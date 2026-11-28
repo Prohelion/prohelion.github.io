@@ -364,3 +364,14 @@ A data source that asks for a local series without its own range now starts ten 
 The value is a compile-time constant, so a plugin built against an earlier SDK keeps `-5m`.
 
 Rebuild the plugin against the 2.3 SDK to use `-10m`.
+
+## InfluxDB historians no longer have Allow retrieval
+
+Installations with an InfluxDB historian are affected.
+
+The **Allow retrieval** setting is removed.
+Which historian answers history queries is now decided only by **Designated tag historian reader**.
+A saved `allowRetrieval` key is ignored.
+
+A historian that is the designated reader now always answers history queries, including one that had **Allow retrieval** turned off.
+If you turned **Allow retrieval** off to stop a historian being read, make sure it is not the designated reader.

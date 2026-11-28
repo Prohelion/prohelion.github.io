@@ -76,8 +76,7 @@ These settings are the same on both historians.
 | **Update interval (seconds)** | Time | 10 | How often data is sent, from 1 to 86400 seconds. |
 | **Logging mode** | Choice | `Snapshot` | Sets what is sent on each interval: `Snapshot`, `On Change` or `Everything`. Refer to [Logging modes](../Logging_Modes.md). |
 | **Auto connect** | On or off | On | Starts the historian when the profile loads. When off, start it with **Start Logger**. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
-| **Allow retrieval** | On or off | On | Allows data to be retrieved through this historian using the [Tag history API](../../Integrating_to_Profinity/APIs/Read_Tag_Data.md). |
-| **Designated tag historian reader** | On or off | Off | Makes this historian the one that dashboards and integrations read older tag history from. Turn it on for exactly one historian in the profile, and only while **Allow retrieval** is on. Refer to [Designated historian](Designated_Historian.md). |
+| **Designated tag historian reader** | On or off | Off | Makes this historian the one that dashboards and integrations read older tag history from. Turn it on for exactly one historian in the profile. Refer to [Designated historian](Designated_Historian.md). |
 
 ## Example
 
@@ -96,7 +95,6 @@ The first is an InfluxDB v2 Historian.
     token: YOUR_INFLUXDB_TOKEN
     intervalSec: 10
     logType: Snapshot
-    allowRetrieval: true
     collections:
     - collectionName: YOUR_COLLECTION_ID
 ```
