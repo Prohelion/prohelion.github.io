@@ -82,7 +82,7 @@ A PLC-5 or SLC has no symbol list, so type the file address, for example `N7:0`.
 | Column | Description |
 |---|---|
 | **Name** | The name of the tag under the component's `Points` tags. It must be unique in its folder. The same name can be used in another folder. |
-| **PLC tag** | The tag name in the PLC. For ControlLogix, CompactLogix and Micro800 this is the Logix tag name. For PLC-5 and SLC it is the file and element, for example `N7:0`. |
+| **PLC tag** | The tag name in the PLC. Required for every named point. For ControlLogix, CompactLogix and Micro800 this is the Logix tag name. For PLC-5 and SLC it is the file and element, for example `N7:0`. |
 | **Data type** | How the value is read: `Boolean`, `Word`, `SignedWord`, `Dword` (the default), `SignedDword` or `Real`. |
 | **Writable** | Allows Profinity to write the PLC tag from the Profinity tag. Off by default. |
 | **Unit** | An optional unit label for the tag. |

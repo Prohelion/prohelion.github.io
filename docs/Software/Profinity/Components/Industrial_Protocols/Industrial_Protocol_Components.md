@@ -49,6 +49,9 @@ A point can sit directly under **Points**, or inside a folder.
 Its tag path is the component name, then `Points`, then any folders, then the point name.
 The same point name can be used in different folders.
 A name must be unique among the points in one folder.
+A name cannot be `meta`, and it cannot contain `/` or `\`.
+A folder with no points in it is allowed.
+When you save the component settings, Profinity checks the table and lists each point that needs fixing, such as a repeated name, a name that cannot be used, or an address with no name.
 
 **New folder** and **New point** add rows by hand.
 **Remove** deletes the points you tick in the table.
