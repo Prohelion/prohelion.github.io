@@ -76,7 +76,7 @@ Browse the server once the client is connected:
 | Column | Type | Default | Description |
 |---|---|---|---|
 | **Name** | Text | Empty | The name of the tag under the component's `Points` tags. It must be unique in its folder. The same name can be used in another folder. |
-| **NodeId** | Text | Empty | The identifier of the node on the server, for example `ns=2;s=Temp`. |
+| **NodeId** | Text | Empty | The identifier of the node on the server, for example `ns=2;s=Temp`. Required for every named point. |
 | **Writable** | On or off | Off | Allows Profinity to write the node from the tag. Nodes stay read-only unless you turn this on. |
 | **Unit** | Text | Empty | An optional unit label for the tag. |
 

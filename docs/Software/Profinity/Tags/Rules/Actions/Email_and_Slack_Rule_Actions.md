@@ -1,6 +1,6 @@
 ---
 title: Email and Slack rule actions
-description: Configure the Email Rule Action and Slack Rule Action settings, including the SMTP server, recipients, Slack webhook URL, channel, and message templates.
+description: Configure the Email Rule Action and Slack Rule Action settings, including the SMTP server, recipients, Slack webhook URL, and message templates.
 type: reference
 owner: Documentation
 last_reviewed: 2026-10-15

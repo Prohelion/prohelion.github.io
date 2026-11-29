@@ -26,7 +26,7 @@ To use InfluxDB Cloud:
 
 1. Sign up for [InfluxDB Cloud](https://cloud2.influxdata.com/) and create an organisation.
 2. Create a bucket for your data.
-3. Generate an API token with read and write access to the bucket. If you turn off **Allow retrieval**, write access alone is enough.
+3. Generate an API token with read and write access to the bucket. If this historian is not the **Designated tag historian reader**, write access alone is enough.
 4. Note the organisation name, bucket name, API token, and the InfluxDB URL shown in your account.
 
 To use a self-hosted InfluxDB on Linux, macOS or Windows:
