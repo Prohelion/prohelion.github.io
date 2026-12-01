@@ -74,6 +74,19 @@ The format of each YAML file is in [Custom Component files](../../Developing_wit
 | **Auto start main script** | **Scripts** | On or off | Off | Starts the main script when the Profile loads. When off, start it with **Start Main Service** from the component's menu. |
 | **Mode** | **Security** | Choice | `All` | `All` lets everyone see the component, and `Restricted` limits it to **Allowed roles**. The tab is shown to users with the **Security administration** permission. |
 
+### Changing a file {#changing-a-file}
+
+Choosing a different file in a file upload field only changes which file the component uses.
+Profinity does not delete the file the component used before, and it does not overwrite a file that is already in the component's folder.
+To remove a file you no longer need, delete it from the profile's folder.
+
+If you enter a name that has no file yet, Profinity creates the file from its standard template and uses that.
+This applies to the dashboard and the DBC file.
+A component can have no main script, rules file, or actions and map files, so Profinity does not create those: they stay empty until you upload one.
+
+When you upload a file with the same name as one the component already has, Profinity keeps the previous version beside it with `.bak` added to its name.
+Profinity refuses a YAML file that is not valid, and keeps the file it would have replaced.
+
 A component installed from a pack on another installation shows **Name**, **Tag tree path**, menu placement, and the fields from the pack's settings map, and it hides **Pack files** and **Scripts**, because those files belong to the pack.
 To pack a component for other installations, refer to [Pack a Custom Component for other installations](Pack_a_Custom_Component.md).
 
