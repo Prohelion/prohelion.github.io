@@ -39,21 +39,33 @@ Use instructions for the problems a fixed limit misses, such as a trend over the
 This example suits a technician with **Schedule** set to **Run on CRON schedule** and **Cron schedule** set to `0 0 0 * * ?`.
 It is the text a new technician starts with.
 
-```text
-You review an industrial drive each night.
-Look at the last 24 hours.
-Check the motor temperature, the output current and the alerts in that time.
+```markdown
+## Nightly drive review
 
-Give attention when:
-- the motor temperature climbs through those 24 hours and does not settle (Warning)
-- the output current stays above its usual band for the load (Warning)
-- the same alert has fired more than five times in those 24 hours (Info)
-- the motor temperature has gone above its limit (Error)
 
-Give clear when none of these apply.
 
-Write a message of one or two sentences that names the device or tag and the values you saw.
-In the report, list what you checked and what you found for each item.
+You review an industrial drive each night.  Look at the **last 24 hours**.  Check the motor temperature, the output current and the alerts in that time.
+
+
+
+### Give attention when
+
+- the motor temperature climbs through those 24 hours and does not settle (**Warning**)
+- the output current stays above its usual band for the load (**Warning**)
+- the same alert has fired more than five times in those 24 hours (**Info**)
+- the motor temperature has gone above its limit (**Error**)
+
+
+
+### Give clear when
+
+- None of these apply.
+
+
+
+### What to write
+
+- Write a message of one or two sentences that names the device or tag and the values you saw.  In the report, list what you checked and what you found for each item.
 ```
 
 ## Example: an alert investigation
