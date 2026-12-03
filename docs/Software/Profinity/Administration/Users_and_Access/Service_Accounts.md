@@ -1,6 +1,6 @@
 ---
 title: Service accounts
-description: "Create service accounts with API tokens that never expire, for automation and external Model Context Protocol (MCP) client access."
+description: "Create service accounts for integrations and MCP clients that sign in with an API token, and choose how long each token lasts."
 type: task
 owner: Documentation
 last_reviewed: 2026-11-11
@@ -9,9 +9,12 @@ last_reviewed: 2026-11-11
 # Service accounts
 
 Create a service account so that an integration or a Model Context Protocol (MCP) client signs in with an API token instead of a password.
-A service account is a user record for automation rather than a person, and its token stays valid until an administrator generates a new one or disables the account.
-Changing the account's roles keeps the same token, and the account's permissions follow its current roles.
+A service account is a user record for automation rather than a person, and its token is its only credential.
+
+The token lasts for the account's **Token lifetime**, which is 30 days, 90 days, 365 days, or Never.
+Generating a new token ends the old one at once.
 Turning the account off ends its token for good, so after you turn it on again, generate a new token.
+Changing the account's roles keeps the same token, and the account's permissions follow its current roles.
 
 You need the **Security administration** permission and the **Profinity Server** licensed feature, which **Users & Groups** uses.
 MCP access also needs the Profinity AI licensed feature, which the Server and Enterprise editions include.
@@ -21,15 +24,18 @@ Treat the token like a password: store it in a secrets manager, and give the acc
 
 ## Create a service account
 
+Turning an existing account into a service account removes its password when you save.
+
 1. Select **ADMIN** in the side menu, then **Users & Groups**.
 2. Select **+ Add user**, or select the row of an existing automation user.
-3. Turn on **Service account**.
-4. Under **Assigned roles**, choose the roles the account needs, as described in [Choose the permissions](#choose-the-permissions).
-5. Select **ADD USER** for a new account, or **SAVE** for an existing one. The account appears in the user list.
-6. Select the account's row, then select the **User Actions** tab.
-7. Select **Generate Token**, then confirm. The **Service account token** dialog shows the token in the **Token** box.
-8. Select **Copy**, which reads **Copied** for a moment, and store the token in a secrets manager.
-9. Select **Close**.
+3. Turn on **Service account**. Profinity hides **Password** and **Require password change on next login**, because a service account has no password.
+4. Under **Token lifetime**, choose how long each token lasts, as described in [Choose how long a token lasts](#choose-how-long-a-token-lasts).
+5. Under **Assigned roles**, choose the roles the account needs, as described in [Choose the permissions](#choose-the-permissions).
+6. Select **ADD USER** for a new account, or **SAVE** for an existing one. The account appears in the user list.
+7. Select the account's row, then select the **User Actions** tab.
+8. Select **Generate Token**, then confirm. The **Service account token** dialog shows the token in the **Token** box.
+9. Select **Copy**, which reads **Copied** for a moment, and store the token in a secrets manager.
+10. Select **Close**.
 
 <figure markdown>
 ![The Service Account Token dialog over the User Actions tab, with the token in a read-only Token box, a Copy button beside the Token label and a Close button](../../images/service-account-token-dialog.png)
@@ -46,6 +52,7 @@ The response has status `200` and returns the same token, with no `refreshToken`
 For an instance on another computer, use its address, as described in [Profinity Web](../System_Configuration/Profinity_Web.md).
 
 On an account that already has a token, **View Token** shows the current token again.
+Its description on the **User Actions** tab says when the token was issued and when it expires.
 
 ## Replace a token
 
@@ -55,6 +62,22 @@ On an account that already has a token, **View Token** shows the current token a
 
 To replace a token, select **Generate Token** on the account's **User Actions** tab, then update each integration with the new token.
 The account keeps its roles and its access.
+
+## Choose how long a token lasts
+
+**Token lifetime** sets how long a token lasts from the moment you select **Generate Token**.
+The choices are 30 days, 90 days, 365 days, and Never, and Never is the default.
+A change to **Token lifetime** applies to the next token you generate, and the current token keeps its expiry.
+
+A shorter lifetime limits how long a leaked token stays useful, and an administrator has to replace the token before it expires.
+Profinity refuses every request that uses an expired token, with a message that gives the date it expired.
+The integration starts working again once you generate a new token and give it to the integration.
+
+In **Users & Groups**, the **STATUS** column shows each service account's token status, such as "Token expires 2 Mar 2027" or "Token never expires".
+On the account's **User Actions** tab, the **View Token** description gives the date and time the token was issued and when it expires.
+
+Profinity records a security audit event 14 days before a token expires and another when it expires.
+A Security Information and Event Management (SIEM) system that receives the security log can warn you in time, as described in [SCIM and SIEM](../System_Configuration/Security/SCIM_and_SIEM.md).
 
 ## Choose the permissions
 
@@ -98,6 +121,8 @@ Profinity then refuses every request with its token, and an AI Technician that r
 | What you see | Cause | What to do |
 |---|---|---|
 | "Service account token is no longer valid. Please log in again or request a new token from an administrator." on requests that worked before | Someone selected **Generate Token** on the account, so the old token stopped working. | Select **View Token** on the account's **User Actions** tab, copy the current token, and update the integration with it. |
+| "Service account token expired on 2 Mar 2027 09:30 UTC. Ask an administrator to generate a new token." | The token reached the end of the account's **Token lifetime**. | Select **Generate Token** on the account's **User Actions** tab, copy the new token, and update the integration with it. |
+| "This is a service account and cannot log in with a password." on the sign-in page | Someone tried to sign in to Profinity as the service account. A service account has no password. | Sign in with a person's account. The integration uses the account's token instead. |
 | "User account is disabled. Please contact an administrator." | The account is disabled. | Turn on **Is the user currently enabled** for the account in **Users & Groups**, and select **SAVE**. |
 | The AI Technician's `Outcome` findings tag reads `blocked` after every round | The account named in **Run as** is disabled. | Enable the account in **Users & Groups**. |
 
