@@ -1,6 +1,6 @@
 ---
 title: Rule scripts
-description: "Run a script when a tag rule fires by setting Script Mode to Run On Alert, and read the alert context the rule passes to it."
+description: "Run a script when a tag rule fires by adding a Rule Action Script component, and read the alert context the rule passes to it."
 type: reference
 owner: Documentation
 last_reviewed: 2026-11-10
@@ -8,7 +8,8 @@ last_reviewed: 2026-11-10
 
 # Rule scripts
 
-A rule script is a script component with **Script mode** set to **Run on alert**, which a [tag rule](../../../Tags/Rules/index.md) runs as one of its actions.
+A rule script is a **CSharp Rule Action Script**, **Python Rule Action Script** or **Lua Rule Action Script** component, which a [tag rule](../../../Tags/Rules/index.md) runs as one of its actions.
+You add one from the **Rule Actions** group, next to the Email, Slack, Webhook and MQTT actions, and its **Script mode** is always **Run on alert**.
 The rule passes the details of the alert to the method the script implements.
 
 A rule runs the script only with both the **Scripting** and **Tag Rule Actions** licensed features, which the Server and Enterprise editions include.
@@ -20,7 +21,7 @@ Refer to [Licensing](../../../Licensing.md).
 A rule script needs these settings in place:
 
 - The language is turned on in **Optional capabilities** in [Application config](../../../Administration/System_Configuration/Application_Config.md): **Enable C# scripting**, **Enable Python scripting**, or **Enable Lua scripting**. Changing Application config needs the **System administration** permission.
-- A **CSharp Script**, **Python Script**, or **Lua Script** component has **Script mode** set to **Run on alert**. The component's script holds the alert method shown in [Example](#example), which you edit with **Edit Script** on the component's menu.
+- A **CSharp Rule Action Script**, **Python Rule Action Script**, or **Lua Rule Action Script** component is [added to the profile](../../../How_To_Guides/Add_Component_to_Profile.md) from the **Rule Actions** group. The component's script holds the alert method shown in [Example](#example), which you edit with **Edit Script** on the component's menu.
 - A rule names the script component in its `actions` list, in the same way as any other rule action. Create the rule in `rules.yaml` or in the rules visual editor, which is under **TAG UTILITIES** > **RULES & ACTIONS**, as described in [Complete rules.yaml example](../../../Tags/Rules/Rules_YAML_Example.md).
 
 This rule runs a script component named `PackTempScript` when the pack temperature passes 45:

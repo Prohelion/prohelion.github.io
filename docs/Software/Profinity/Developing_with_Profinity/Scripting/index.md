@@ -42,7 +42,7 @@ Profinity has five script types, which between them cover seven values of the **
 - [Receive scripts](./Script_Types/Receive_Scripts.md) handle incoming CAN messages, in the Run on receipt of CAN message mode.
 - [Service scripts](./Script_Types/Service_Scripts.md) run continuously, in the Run as service mode.
 - [Tag change scripts](./Script_Types/Tag_Change_Scripts.md) react when a watched tag changes, in the Run on tag change mode.
-- [Rule scripts](./Script_Types/Rule_Scripts.md) handle a rule firing, in the Run on alert mode.
+- [Rule scripts](./Script_Types/Rule_Scripts.md) handle a rule firing. You add one as a CSharp, Python or Lua **Rule Action Script** from the **Rule Actions** group, and it always runs in the Run on alert mode.
 
 For each mode and when to use it, refer to [Script types](./Script_Types/index.md).
 For the rule actions that call a rule script, refer to [Rule actions](../../Tags/Rules/Actions/index.md).

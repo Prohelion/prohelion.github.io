@@ -9,15 +9,16 @@ last_reviewed: 2026-10-28
 # Script types
 
 Profinity supports seven script modes, each with its own trigger and execution context.
-The **Script mode** setting selects the mode:
+The **Script mode** setting selects the mode on a **CSharp Script**, **Python Script** or **Lua Script** component:
 
 - Run on demand
 - Run on receipt of CAN message
 - Run on tag change
-- Run on alert
 - Run on time interval
 - Run on CRON schedule
 - Run as service
+
+The seventh mode, Run on alert, belongs to the **CSharp Rule Action Script**, **Python Rule Action Script** and **Lua Rule Action Script** components in the **Rule Actions** group, which offer no other mode.
 
 This page explains the differences between the modes and when to use each one.
 A [Custom Component](../../Custom_Components/index.md) main script is a service script, and a firmware load, save, or action script runs once.
@@ -37,7 +38,7 @@ A [Custom Component](../../Custom_Components/index.md) main script is a service 
 | [Receive Script](./Receive_Scripts.md) | Run on receipt of CAN message | Answering a packet with a reply message. The script runs each time a matching CAN packet arrives. |
 | [Service Script](./Service_Scripts.md) | Run as service | Continuous monitoring and other work that runs for a long time. The script implements a full lifecycle (start, stop, pause, and continue). |
 | [Tag Change Script](./Tag_Change_Scripts.md) | Run on tag change | Computed tags, reacting to another component's output and chained automation without polling. The script runs each time a watched tag changes. |
-| [Rule Script](./Rule_Scripts.md) | Run on alert | Notifications and side effects beyond the built-in rule actions. The script runs when a rule names it as an action. |
+| [Rule Script](./Rule_Scripts.md) | Run on alert, on a Rule Action Script | Notifications and side effects beyond the built-in rule actions. The script runs when a rule names it as an action. |
 
 Use a Service Script for continuous monitoring or real-time responses, and a Run Script for one-off or manual tasks.
 Keep a Receive, Tag Change or Rule Script handler short, because a new event that arrives while it is still running is handled according to **Trigger overlap**.
@@ -72,7 +73,7 @@ The schedule, receive, and tag change settings appear only for the mode that use
 
 | Setting | Type | Default | Applies to | Meaning |
 |---------|------|---------|------------|---------|
-| **Script mode** | Choice | Run on demand | All | The mode the script runs in |
+| **Script mode** | Choice | Run on demand | All | The mode the script runs in. A Rule Action Script offers only Run on alert, and the other script components do not offer it |
 | **Auto start script** | On or off | Off | All | Starts the script automatically when the component loads: it starts a service, receiver, or watcher, runs an On Demand script once, and arms a scheduled script. Off by default |
 | **Log script output** | On or off | Off | All | Writes the script's console output to the script log. Off by default |
 | **Trigger overlap** | Choice | Drop | Run on receipt of CAN message, Run on tag change, Run on alert | What happens to an event that arrives while the handler is still running. **Drop** (the default) discards it, and **Queue** keeps a short backlog and runs it afterwards |
