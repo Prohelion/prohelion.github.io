@@ -61,7 +61,7 @@ The properties have the same names in C#, Python, and Lua.
 | `Transition` | Text | The change that fired the rule, listed after this table. |
 | `TriggerTagId` | Text | The full path of the tag that fired the rule. |
 | `Value`, `Quality`, `MetaType` | Value, text, text | The triggering tag's value, its quality, and its value type. |
-| `Message`, `ExpandedMessage` | Text | The rule's message, as written and with its placeholders filled in. |
+| `Message`, `ExpandedMessage` | Text | The rule's message as written, and as Markdown with its [tokens](../../../Tags/Rules/Actions/index.md#messages-and-tokens) filled in. A token value that contains a Markdown character, such as `*`, carries a backslash before it so that it reads as text. |
 | `TriggeredTags` | List | Every tag in the rule's scope whose condition is true now. Each row has `TagId`, `Value`, `Quality`, and `MetaType`. |
 | `Parameters` | Dictionary | The named inputs from the action entry, as described after this table. |
 
@@ -72,7 +72,7 @@ The properties have the same names in C#, Python, and Lua.
 - `Updated`: the value changed while the alert stayed tripped, as described under [On update](../../../Tags/Rules/Rule_Settings.md#on-update).
 
 `Parameters` is a dictionary keyed by the names written under `parameters` on the action entry.
-A number or boolean literal arrives as its value, a text literal arrives with its [message placeholders](../../../Tags/Rules/Actions/index.md#message-placeholders) filled in, such as `{TagId}`, and a tag variable arrives as that tag's current value.
+A number or boolean literal arrives as its value, a text literal arrives with its [message tokens](../../../Tags/Rules/Actions/index.md#messages-and-tokens) filled in, such as `{TagId}`, and a tag variable arrives as that tag's current value.
 Read an entry by name, for example `context.Parameters["setpoint"]` in C# and Python, or `context.Parameters['setpoint']` in Lua.
 
 ## Example

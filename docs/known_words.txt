@@ -430,6 +430,7 @@ profinitys
 backplane
 logix
 # Valid English
+strikethrough
 prepended
 rebrands
 

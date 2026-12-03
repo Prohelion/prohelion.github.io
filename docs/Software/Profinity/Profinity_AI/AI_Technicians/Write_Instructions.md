@@ -10,6 +10,8 @@ last_reviewed: 2026-11-11
 
 The **Instructions** setting tells an [AI Technician](./AI_Technician.md) what to review and how to judge it.
 The technician reads the same instructions every round, so clear instructions give the same verdict on the same data.
+**Instructions** is a formatting editor, so a long set of instructions can use headings for each device and lists for each check.
+The technician reads the formatting as Markdown, and **Markdown source** shows the text in that form.
 
 Add an [AI Technician](./AI_Technician.md) to the profile first, as described in [Set up an AI Technician](./Set_Up_an_AI_Technician.md). Selecting **Run AI Technician** to check the instructions needs the **Allow component actions** permission.
 

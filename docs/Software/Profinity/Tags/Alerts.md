@@ -23,7 +23,8 @@ Both tabs show the time, the component, the rule, the level, the status, and an 
 On the **Active** tab the time is labelled **Active Time**, which is when the current episode began.
 
 Each row has a **More info** button that opens a detail dialog.
-The dialog shows the alert's message, tag, time, and status.
+The dialog shows the alert's message with its formatting, and the tag, time, and status.
+Tooltips and other one-line views show the message as plain text.
 It then shows these items from the rule, when the rule defines them:
 
 - The related tag paths from the rule, under **RELATED TAGS**.

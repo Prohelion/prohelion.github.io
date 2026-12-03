@@ -48,8 +48,8 @@ To edit them:
 3. Edit the fields and select **Save**.
 
 **Profile name** must be unique across all profiles.
-**Description** is optional.
-It is shown in the **DESCRIPTION** column of the profiles table on the **Profile** pill, and it is given to a Model Context Protocol (MCP) client when that client connects.
+**Description** is optional, and is written in a formatting editor with a toolbar for bold, lists, links, and headings.
+It is shown as plain text in the **DESCRIPTION** column of the profiles table on the **Profile** pill, and it is given with its formatting, as Markdown, to a Model Context Protocol (MCP) client when that client connects.
 Each **More information** link needs a label and an `https://` address.
 A client that is already connected keeps the text from when it connected.
 Save the profile, then connect the client again, to give it the new description and links.

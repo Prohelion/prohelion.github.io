@@ -1,6 +1,6 @@
 ---
 title: Rule actions
-description: "Choose actions for a tag rule, add Email, Slack, Webhook, MQTT, and script actions, and see how actions are inherited and which message placeholders exist."
+description: "Choose actions for a tag rule, add Email, Slack, Webhook, MQTT, and script actions, and format action messages with tokens."
 type: reference
 owner: Documentation
 last_reviewed: 2026-11-10
@@ -96,7 +96,7 @@ The `tagId` and `value` fields substitute a different tag path and value for tho
 
 A **Run on alert** script action may also carry optional `parameters`: a map of names to values that the script reads from the alert context.
 Each value is either a literal (`string`, `number`, or `boolean`) or a tag variable written as `tag: <path>`, where the path is a full path from the root of the tag tree.
-When the rule fires, string literals expand the [message placeholders](#message-placeholders), and each tag variable becomes that tag's current value.
+When the rule fires, string literals expand the [message tokens](#messages-and-tokens), and each tag variable becomes that tag's current value.
 A missing tag yields no value for that name; the script still runs.
 
 Parameter names are chosen by the script author.
@@ -123,9 +123,23 @@ A script uses it to log, branch, or pass values on.
 The Webhook and MQTT actions send the same list as the `triggeringTags` array of their JSON message, described in [Webhook and MQTT rule actions](Webhook_and_MQTT_Rule_Actions.md).
 The script version of the context is described in [Rule scripts](../../../Developing_with_Profinity/Scripting/Script_Types/Rule_Scripts.md).
 
-## Message placeholders
+## Messages and tokens
 
-The message of an action and the template settings of the Email and Slack actions can include these placeholders.
+A rule's **Description**, the **Enter message** and **Clear message** of a threshold step, the **Message** of an action, and the **Message** of the Email and Slack actions are written in a formatting editor.
+Its toolbar applies bold, italics, strikethrough, code, links, lists, headings, and quotes, and **Markdown source** shows the text as Markdown to edit directly.
+**Insert token** adds a token where the cursor is, and the token is kept as one piece, so formatting never splits it.
+
+Each place a message goes shows it in the form that place supports:
+
+- An email is sent formatted, with a plain-text copy for mail programs that do not show formatting.
+- Slack shows the same formatting in its own style.
+- The detail dialog of the [Alerts Log](../../Alerts.md) shows the message formatted, and the alert lists and tooltips show it as plain text.
+- The **Profinity Log** action and the Webhook and MQTT actions send plain text.
+
+A value that a token puts into a message reads exactly as the device reported it.
+A tag value of `*A*` or `https://example.com` appears as that text, never as italics or a link.
+
+The message of an action and the subject, title, and message of the Email and Slack actions can include these tokens.
 Profinity replaces them when the action fires.
 
 - `{RuleId}`, `{TagId}`, `{Transition}`, `{Quality}`, `{MetaType}`, `{RuleLevel}`, and `{TriggeredTagCount}`.

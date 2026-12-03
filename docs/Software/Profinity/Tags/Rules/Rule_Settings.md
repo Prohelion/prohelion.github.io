@@ -54,7 +54,7 @@ The [AI Technician](../../Profinity_AI/AI_Technicians/AI_Technician.md#built-in-
 
 **Related tags** is a map of alias to tag path, in the same form as the dependencies of a derived tag.
 The expression and the clear expression can read an alias with the same members as a derived-tag alias: `Value`, `Text`, `Bool`, `HasValue`, `Quality`, and `IsStale`.
-The action message can use the alias as a `{alias}` placeholder, as described in [Message placeholders](Actions/index.md#message-placeholders), and the Alerts Log detail dialog lists the paths under **RELATED TAGS**.
+The action message can use the alias as a `{alias}` token, as described in [Messages and tokens](Actions/index.md#messages-and-tokens), and the Alerts Log detail dialog lists the paths under **RELATED TAGS**.
 
 A path that starts with `/` is a full path from the tag tree root.
 A path without a leading `/` is relative to the component in a component rules file, and is a full path in the profile rules file.
@@ -63,7 +63,7 @@ The rule runs when its own scope tag changes, so a change to a related tag alone
 An alias tag that has no value has `HasValue` false in the expression, and is empty text in the message.
 
 An alias starts with a letter or underscore, followed by letters, digits, and underscores only.
-Profinity refuses an empty alias, a duplicate alias, and an alias that matches `tag` or a built-in message placeholder such as `Value` or `TagId`.
+Profinity refuses an empty alias, a duplicate alias, and an alias that matches `tag` or a built-in message token such as `Value` or `TagId`.
 
 ## Throttle and more information links
 

@@ -17,7 +17,7 @@ The message is JSON with these properties:
 - The property names are camelCase.
 - `ruleId` is the stable identifier of the rule, and `ruleName` is its name.
 - `triggerTagId` is the tag whose change caused this firing.
-- `message` is the alert message with its [placeholders](index.md#message-placeholders) expanded, which is the text the Slack and Email actions send. It is empty when the rule has no message.
+- `message` is the alert message with its [tokens](index.md#messages-and-tokens) filled in, as plain text. It is empty when the rule has no message.
 - `transition` is one of `EnteredTrue`, `EnteredFalse`, `EnteredStep`, `ExitedStep`, or `Updated`.
   `Updated` is used when **On update** re-runs the actions because the value changed while the alert stayed true.
 - `triggeringTags` holds the same tags that a script receives as `TriggeredTags`, but each row carries `tagId`, `value`, and `quality` only.
