@@ -3,7 +3,7 @@ title: Store dashboard files in a profile
 description: "Find where to store dashboard images, 3D models, stylesheets, and content files in a profile, and how dashboard YAML refers to them."
 type: reference
 owner: Documentation
-last_reviewed: 2026-10-14
+last_reviewed: 2026-12-05
 ---
 
 # Store dashboard files in a profile
@@ -43,12 +43,41 @@ For the other folders in a profile, refer to [Profile folders](../../Administrat
     └── footer-snippet.html
 ```
 
-Add files by copying them into these folders on the Profinity host.
+Add and remove files in [Profile Settings](#add-and-remove-files-in-profile-settings), or copy them into these folders on the Profinity host.
 Profinity creates the four folders for a new profile.
 The Example Profile that ships with Profinity contains only `images` and `styles`, so in that profile create the `models` or `content` folder beside them before adding files to either.
 
 The folder names are lowercase, and Profinity serves each folder at a capitalised URL path: `/Profile/Images`, `/Profile/Models`, `/Profile/Styles` and `/Profile/Content`.
 Dashboard YAML uses the URL path only inside HTML component content.
+
+## Add and remove files in Profile Settings
+
+The **Files** tab of **Profile Settings** lists the files in the four folders and lets you add and remove them without access to the Profinity host.
+You need the **Modify profiles** permission, as described in [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md).
+
+To add a file:
+
+1. Select **ADMIN** in the side menu, open the **Profile** pill, and select the name of the profile.
+2. Open the **Files** tab.
+3. Select **Upload** in the section for the kind of file, then choose the file.
+
+To remove a file, select the **Delete** button that carries its name.
+If a dashboard, component, stylesheet, or content file still names the file, the confirmation lists up to five of them.
+You can still delete it, and anything that names it then shows a missing file.
+
+Uploading a file with the name of an existing file replaces it.
+Each section accepts only the file types and sizes below.
+
+| Section | File types | Largest file |
+| --- | --- | --- |
+| **Styles** | `.css`, `.scss` | 1 MB |
+| **Images** | `.svg`, `.png`, `.jpg`, `.jpeg`, `.webp` | 2 MB |
+| **Models** | `.glb`, `.gltf`, `.stl`, `.obj` | 50 MB |
+| **Content** | `.html`, `.htm`, `.json`, `.txt`, `.md` | 1 MB |
+
+The lists show the files directly in each folder.
+A model that sits in a subfolder, such as a texture, is not listed, so copy those onto the host.
+The **Files** tab appears for a saved profile, not while you are creating a new one.
 
 ## Images
 

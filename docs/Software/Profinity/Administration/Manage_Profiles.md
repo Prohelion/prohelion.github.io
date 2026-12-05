@@ -3,7 +3,7 @@ title: Manage profiles
 description: "Activate a profile, rename it, edit its description and links, import a profile pack from another instance, and download a profile pack as a ZIP file."
 type: task
 owner: Documentation
-last_reviewed: 2026-11-09
+last_reviewed: 2026-12-05
 ---
 
 # Manage profiles
@@ -30,13 +30,14 @@ The active profile carries the **ACTIVE** marker on its row.
 
 ## Edit profile settings
 
-**Profile Settings** has three tabs.
+**Profile Settings** has four tabs.
 
 | Tab | What it holds |
 | --- | --- |
 | **Profile** | **Profile name**, **Description**, and **More information** |
 | **Home** | **Kiosk mode**, **Kiosk mode user**, **Custom home dashboard**, and the dashboard file |
 | **Tags** | The collections file, the rules file, and the derived tags file |
+| **Files** | The styles, images, models, and content files in the profile, with **Upload** and **Delete**, as described in [Store dashboard files in a profile](../Customising_Profinity/Dashboards/Store_Dashboard_Files.md#add-and-remove-files-in-profile-settings) |
 
 **Kiosk mode user** appears when **Kiosk mode** is on.
 The dashboard file appears when **Custom home dashboard** is on.
