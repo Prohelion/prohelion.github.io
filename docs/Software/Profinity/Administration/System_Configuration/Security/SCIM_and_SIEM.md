@@ -134,6 +134,7 @@ The event names are:
 | Users and roles | `UserCreated`, `UserUpdated`, `UserDeleted`, `PasswordChanged`, `PasswordResetRequestedByAdmin`, `GroupCreated`, `GroupUpdated`, `GroupDeleted`, `ServiceAccountTokenViewed` |
 | Two-factor authentication | `TwoFactorEnabled`, `TwoFactorDisabled`, `TwoFactorVerified`, `TwoFactorFailed`, `TwoFactorResetByAdmin`, `TwoFactorEnforcementCarriedForward`, `RecoveryCodesPendingGenerated`, `RecoveryCodesPendingConfirmed`, `RecoveryCodesPendingDiscarded` |
 | SCIM | `ScimUserProvisioned`, `ScimUserDeactivated` |
+| Themes | `ThemePackApplied`, `ThemePackRestored` |
 | Licence | `LicenseApplied`, `LicenseRejected`, `LicenseExpired`, `LicenseModifiedExternally`, `LicenseClockRollbackDetected`, `LicenseInstanceIdRegenerated` |
 | Firmware | `FirmwareManifestChecked`, `FirmwareImageDownloaded`, `FirmwareUpgradeStarted`, `FirmwareUpgradeCompleted`, `FirmwareUpgradeFailed` |
 | Upgrade | `MigrationCompleted` |

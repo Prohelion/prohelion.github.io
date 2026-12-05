@@ -1,6 +1,6 @@
 ---
 title: System Configuration
-description: "Find the System Configuration tab for application, logging, discovery, web, extensions web, tags, security, and AI settings."
+description: "Find the System Configuration tab for application, logging, discovery, web, extensions web, tags, security, AI, and theme settings."
 type: index
 owner: Documentation
 last_reviewed: 2026-10-14
@@ -35,3 +35,4 @@ If Profinity does not start because `config.yaml` or `security.yaml` is invalid,
 | Extensions web| A second web server for custom applications and the API| [Extensions web](Extensions_Web.md) |
 | Tags| Limits for the in-memory tag history buffer| [Tags](Tags.md) |
 | Security| Sign-in, passwords, sessions, and lockout, two-factor, single sign-on (SSO), System for Cross-domain Identity Management (SCIM), and Security Information and Event Management (SIEM)| [Security](Security/index.md) |
+| Themes| Upload, download, and restore the theme pack, shown when the licence includes themes. These actions apply with no restart| [Themes and branding](../../Customising_Profinity/Theming/index.md) |

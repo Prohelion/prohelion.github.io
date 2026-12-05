@@ -13,7 +13,7 @@ Dashboards show the system in the terms your users know, a theme applies brandin
 White-label mobile builds let an original equipment manufacturer (OEM) ship a branded app.
 
 - [Dashboards](./Dashboards/index.md) builds user interfaces that show live data from Profinity tags in the [Visual Editor](./Dashboards/Build_a_Dashboard.md), with YAML behind it as a fallback.
-- [Themes and branding](./Theming/index.md) applies branding and theme customisation from a `theme.yaml` file.
+- [Themes and branding](./Theming/index.md) applies your own colours, logos, and application title from a theme pack uploaded in **System Configuration**.
 - [Hosting custom applications](./Hosting/index.md) serves a custom web application from Profinity's integrated web server, with Secure Sockets Layer / Transport Layer Security (SSL/TLS) certificates.
 - [OEM white-label mobile](../Mobile/OEM_White_Label.md) ships a branded Profinity mobile app to customers.
 

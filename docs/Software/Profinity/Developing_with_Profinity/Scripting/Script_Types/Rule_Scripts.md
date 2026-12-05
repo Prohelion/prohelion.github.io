@@ -13,7 +13,7 @@ You add one from the **Rule Actions** group, next to the Email, Slack, Webhook a
 The rule passes the details of the alert to the method the script implements.
 
 A rule runs the script only with both the **Scripting** and **Tag Rule Actions** licensed features, which the Server and Enterprise editions include.
-A Desktop edition can add the script, but a rule does not run it.
+Without both, the script is not offered under **Rule Actions**, so a Desktop edition cannot add it.
 Refer to [Licensing](../../../Licensing.md).
 
 ## Set up a rule script

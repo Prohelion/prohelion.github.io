@@ -1,15 +1,16 @@
 ---
 title: Release notes
-description: "Find the release notes for Profinity 2.3.6, 2.3.3, 2.3.2, 2.3.1 and 2.2.5, with new features, breaking changes and upgrade information."
+description: "Find the release notes for Profinity 2.3.7, 2.3.6, 2.3.3, 2.3.2, 2.3.1 and 2.2.5, with new features, breaking changes and upgrade information."
 type: index
 owner: Documentation
-last_reviewed: 2026-11-24
+last_reviewed: 2026-12-05
 ---
 
 # Release notes
 
 Release notes for Profinity V2 list the user-visible changes, what to do when upgrading, and the known issues that affect deployments.
 
+- [Profinity 2.3.7 release notes](2.3.7.md): rich text messages, theme packs, service account tokens that expire, certificate saves, and fixes for charts, collections, and desktop updates.
 - [Profinity 2.3.6 release notes](2.3.6.md): exact tag paths, logging of every tag value, the M48 Gen2 cell readings, and fixes for components, collections, and copy.
 - [Profinity 2.3.3 release notes](2.3.3.md): stricter profile and settings files, one menu layout shape, and service accounts.
 - [Profinity 2.3.2 release notes](2.3.2.md): stale tags and quality in logs and history, component visibility, theme logos, and dashboard caption and chart colours.
