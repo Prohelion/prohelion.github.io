@@ -45,10 +45,14 @@ The **Web** tab and the [Extensions web](Extensions_Web.md) tab both have these 
 | **Windows cert store location** | Choice | None | The location of the store: **Current user** for certificates of the account that runs Profinity, or **Local machine** for certificates of the whole computer. With **None**, Profinity does not use the Windows store, and uses **Cert file** instead, or the generated certificate when **Cert file** is empty. |
 | **Windows cert store subject** | Text | Empty | The subject name of the certificate in the store, exactly as the certificate shows it. |
 | **Cert file** | File upload | Empty | A certificate file for HTTPS, normally in `.pfx` or `.p12` format, in place of the Windows store. |
-| **Cert file password** | Secret | Empty | The password that protects **Cert file**. |
-| **Cert key file** | File upload | Empty | The private key file, `.pem` or `.key`, for a certificate in Privacy-Enhanced Mail (PEM) format. When it is empty, Profinity looks for `privkey.pem` in the same folder as the certificate. |
+| **Cert file password** | Secret | Empty | The password of a `.pfx` or `.p12` **Cert file** that is protected by one. Leave it empty for a file with no password. |
+| **Cert key file** | File upload | Empty | The private key file, `.pem` or `.key`, for a certificate in Privacy-Enhanced Mail (PEM) format. Upload the key without a password, because Profinity refuses a key protected by one. When it is empty, Profinity looks for `privkey.pem` in the same folder as the certificate. |
 
 To find the store and subject name of a certificate on Windows, open the certificate in Windows Certificate Manager (`certmgr.msc`) and read its **Subject** field. The manager's navigation tree shows the store that holds it.
+
+When you save the settings after uploading a certificate or key, Profinity first checks that it can use them with the **Cert file password** you entered.
+If the check fails, Profinity refuses the save and shows the reason on **Cert file**, and the certificate already in use stays in place without a restart.
+Replacing the certificate and its key together restarts Profinity once, after the save.
 
 When **Windows cert store** and **Cert file** are empty, Profinity creates its own certificate the first time HTTPS starts.
 The file is `profinity_generated.pfx` in the `certificates` folder of the [artefacts directory](../../Installation/Artifacts_Directory.md), and it has no password.
@@ -63,4 +67,8 @@ To export and trust the generated certificate, or to create a new one, refer to 
 | Profinity cannot be reached from another computer, with a Server licence | The address is `127.0.0.1`, or an address that the other computer cannot reach. | Set **IP address for HTTP** and **IP address for HTTPS** to `0.0.0.0` or to an address of the host that the other computer can reach. |
 | Profinity cannot be reached from another computer, and the address is right | The host firewall blocks the ports. | Allow **IP port for HTTP** and **IP port for HTTPS** through the host firewall. Refer to [Security](../../Installation/Security.md) for host firewall guidance. |
 | Profinity does not start its web server after a port change | Another program already uses the port. | Enter a free port on this tab. |
-| `profinity_generated.pfx` appears although **Cert file** is set | Profinity could not use **Cert file**. | Check **Cert file** and **Cert file password**. |
+| "This PFX file needs a password. Enter it in Cert file password." on **Cert file** | The `.pfx` or `.p12` file is protected by a password, and **Cert file password** is empty. | Enter the password in **Cert file password** and save again. |
+| "The Cert file password is not correct for this PFX file, or the file is damaged." on **Cert file** | **Cert file password** does not match the file, or the file is damaged. | Enter the right password, or upload the file again. |
+| "The certificate and key could not be loaded together." on **Cert file** | The key in **Cert key file** belongs to another certificate, or it is protected by a password. | Upload the key that belongs to the certificate, without a password. |
+| A key upload is refused with "This key is protected by a password" | The key file is protected by a password. | Remove the password from the key with the tool that created it, and upload it again. |
+| `profinity_generated.pfx` appears although **Cert file** is set | Profinity could not use **Cert file** when it started. | Check **Cert file** and **Cert file password**. |

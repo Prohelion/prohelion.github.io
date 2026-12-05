@@ -29,7 +29,7 @@ With the default ports, open the application at `http://<host>:19080/`.
 ## Production configuration and HTTPS
 
 The Extensions Web server supports Secure Sockets Layer / Transport Layer Security (SSL/TLS) certificates for production environments.
-A certificate comes from either the Windows Certificate Store or a certificate file with its password.
+A certificate comes from either the Windows Certificate Store or a certificate file, with its password when the file has one.
 The certificate file option works on Windows, macOS, and Linux.
 
 When a certificate comes from the Windows Certificate Store, provide all of **Windows cert store**, **Windows cert store location**, and **Windows cert store subject**.

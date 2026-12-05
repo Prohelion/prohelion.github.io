@@ -37,7 +37,7 @@ The certificate file is `profinity_generated.pfx` in the `certificates` folder o
 
 Profinity also creates this file in place of a **Cert file** that is missing, cannot be read, or has a wrong password.
 When you set **Cert file** and still find `profinity_generated.pfx` in the folder, Profinity could not use your file.
-Confirm the path in **Cert file** and the value in **Cert file password**, as described in [HTTPS certificates](../../Administration/System_Configuration/Profinity_Web.md#https-certificates).
+Confirm the path in **Cert file**, and the value in **Cert file password** when the file has a password, as described in [HTTPS certificates](../../Administration/System_Configuration/Profinity_Web.md#https-certificates).
 
 The certificate names `localhost`, the computer's host name, `127.0.0.1`, `::1`, and the address of each network interface that was up when Profinity created it.
 The host in the MCP address has to be one of these names.
@@ -104,8 +104,11 @@ Follow these steps on the computer that runs the AI tool:
 
 ## Export a certificate you supplied
 
-When **Cert file** names your own certificate in a `.pfx` or `.p12` file with a **Cert file password**, export the public certificate from that file in place of step 1.
+When **Cert file** names your own certificate in a `.pfx` or `.p12` file, export the public certificate from that file in place of step 1.
 Then follow steps 3 to 5 of [Export and trust the certificate](#export-and-trust-the-certificate).
+
+For a file with no password, follow step 1 with the full path of your file in place of the path of `profinity_generated.pfx`.
+For a file protected by a password, use the commands for your operating system:
 
 === "macOS or Linux"
 
