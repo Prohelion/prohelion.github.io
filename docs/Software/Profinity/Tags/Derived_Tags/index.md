@@ -31,7 +31,7 @@ flowchart LR
 
 Select **DERIVED TAGS** under **TAG UTILITIES** in the side menu.
 The editor opens as a window over the current page.
-It needs the **View tag collections** permission and a loaded profile.
+It needs the **View derived tags** permission and a loaded profile.
 
 The **Derived tags YAML file (optional)** setting in the **Tags** category of the profile settings names the file the editor works on.
 The editor shows derived tags in a tree of groups on its left side.
@@ -95,8 +95,8 @@ Refer to [Create a derived tag with a script](Create_a_Derived_Tag_with_a_Script
 
 ## Permissions
 
-The derived tags editor uses the same permission pair as collections.
-Reading needs **View tag collections**, and saving needs **Modify tag collections**.
+Derived tags have their own permission pair, separate from collections.
+Reading needs **View derived tags**, and saving needs **Modify derived tags**, which also turns on **View derived tags** and **View tags**.
 Refer to [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md) for how permissions are granted.
 Integrators can also use the [Derived tags API](../../Integrating_to_Profinity/APIs/Reference/Tags/Derived_Tags_API.md).
 

@@ -28,9 +28,9 @@ They are suggestions to build yourself, and none of them exists until you create
 
 | Role | For people who | Switch on |
 |------|----------------|-----------|
-| **Viewer** | Watch the system but never change it | **View CAN data**, **View DBC definitions**, **View tags**, **View tag rules**, **View tag collections**, **View alerts**, **View charging** |
+| **Viewer** | Watch the system but never change it | **View CAN data**, **View DBC definitions**, **View tags**, **View tag rules**, **View tag collections**, **View derived tags**, **View alerts**, **View charging** |
 | **Operator** | Run a vehicle, bench, or pack each day | Everything in Viewer, plus **Allow component actions**, **Send CAN messages**, and **Control charging** |
-| **Engineer** | Set up and tune a system | Everything in Operator, plus **Modify profiles**, **Modify components**, **Modify dashboards**, **View firmware**, **Modify firmware**, **Allow firmware actions**, **Modify tag rules**, and **Modify tag collections** |
+| **Engineer** | Set up and tune a system | Everything in Operator, plus **Modify profiles**, **Modify components**, **Modify dashboards**, **View firmware**, **Modify firmware**, **Allow firmware actions**, **Modify tag rules**, **Modify tag collections**, and **Modify derived tags** |
 | **User manager** | Look after accounts | **Security administration** only |
 | **Site administrator** | Look after the installation | **System administration** only |
 

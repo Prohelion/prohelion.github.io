@@ -25,9 +25,9 @@ These endpoints read or save the whole derived tags document, with JSON request 
 
 | Method | Endpoint | Permission | Purpose |
 |--------|----------|------------|---------|
-| GET | `/api/v2/Tags/DerivedTags` | **View tag collections** | Reads the derived tags document. |
-| PUT | `/api/v2/Tags/DerivedTags` | **Modify tag collections** | Saves the derived tags document. |
-| POST | `/api/v2/Tags/DerivedTags/Validate` | **View tag collections** | Checks whether a derived tag formula compiles against the aliases it uses. |
+| GET | `/api/v2/Tags/DerivedTags` | **View derived tags** | Reads the derived tags document. |
+| PUT | `/api/v2/Tags/DerivedTags` | **Modify derived tags** | Saves the derived tags document. |
+| POST | `/api/v2/Tags/DerivedTags/Validate` | **View derived tags** | Checks whether a derived tag formula compiles against the aliases it uses. |
 
 ### `GET /api/v2/Tags/DerivedTags`
 

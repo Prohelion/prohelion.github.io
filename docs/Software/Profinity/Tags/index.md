@@ -17,7 +17,7 @@ Stale quality has its own icon, separate from the rule alert triangle.
 The **TAG UTILITIES** group in the side menu also appears for users with the **View tags** permission.
 
 The collections and derived tags editors need a loaded profile.
-Saving needs **Modify tag collections** for collections and derived tags, and **Modify tag rules** for rules.
+Saving needs **Modify tag collections** for collections, **Modify derived tags** for derived tags, and **Modify tag rules** for rules.
 
 <figure markdown>
 ![Many source types, such as a Controller Area Network (CAN) DBC signal, a device property, a register or a firmware field, all become one tag with an address, value, quality flag and metadata, readable as an instantaneous value or as time-series history](../images/diagram-tags.png)

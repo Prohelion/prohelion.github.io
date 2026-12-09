@@ -73,6 +73,8 @@ A note in the **What it allows** column means that switching the permission on a
 | **Modify tag rules** | Creating, changing, and deleting tag rules. Also turns on **View tag rules** and **View tags** |
 | **View tag collections** | Seeing tag collections. Also turns on **View tags** |
 | **Modify tag collections** | Creating, changing, and deleting tag collections. Also turns on **View tag collections** and **View tags** |
+| **View derived tags** | Seeing derived tags and the **DERIVED TAGS** menu entry. Also turns on **View tags** |
+| **Modify derived tags** | Creating, changing, and deleting derived tags. Also turns on **View derived tags** and **View tags** |
 
 ### Alerts and plugins
 
