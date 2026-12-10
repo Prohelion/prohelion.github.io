@@ -25,12 +25,12 @@ Choosing **Sso** replaces local sign-in for every user, so prepare before you ch
 
 - Check that an administrator account with a local password exists. It is the way back, as described in [Recovering from a misconfigured provider](#recovering-from-a-misconfigured-provider).
 - Register Profinity with the identity provider, and have its values for the settings in [Configuring the identity provider](#configuring-the-identity-provider).
-- Choose a maintenance window, because saving the **Security** tab restarts Profinity and interrupts active sessions.
+- Choose a maintenance window, because saving the **SSO / SIEM** tab restarts Profinity and interrupts active sessions.
 
 To change the method:
 
 1. Select **ADMIN** in the side menu, then **System Configuration**.
-2. Open the **Security** tab.
+2. Open the **SSO / SIEM** tab.
 3. Set **Sign-in method** to **Local** or **Sso**.
 4. For **Sso**, fill in the **SSO** group, as described in [Configuring the identity provider](#configuring-the-identity-provider).
 5. Select **SAVE**. Profinity restarts.
@@ -38,7 +38,7 @@ To change the method:
 After a change to **Sso**, link each person's account as described in [Linking SSO users to Profinity accounts](#linking-sso-users-to-profinity-accounts), then check that a linked person can sign in with the **Sign in with** button.
 Profinity keeps `config.yaml.bak`, a copy of the configuration as it was before the save, in the `config` folder of the [artefacts directory](../../../Installation/Artifacts_Directory.md).
 
-With **Local** selected, the tab also offers **Enforce two-factor for local users** and **Allow security-key sign-in**.
+With **Local** selected, the **Security** tab offers **Enforce two-factor for local users** and **Allow security-key sign-in**.
 Refer to [Two-factor authentication](./Two_Factor_Authentication/index.md) for both.
 With **Sso** selected, the **SSO** and **SCIM provisioning** groups appear.
 
@@ -108,7 +108,7 @@ Administrators read it from the **Logs** pill on the **ADMIN** page, and when se
 
 A site cannot mix **Local** and **Sso**, so a misconfigured or unreachable identity provider stops every user signing in.
 
-If Profinity starts with **Sso** selected and no **Authority URL (IdP issuer)**, it reverts to **Local** sign-in so that users can still sign in. The **Security** tab refuses to save **Sso** without an authority. A hand-edited `config.yaml` that selects **Sso** without one takes this start-up path.
+If Profinity starts with **Sso** selected and no **Authority URL (IdP issuer)**, it reverts to **Local** sign-in so that users can still sign in. The **SSO / SIEM** tab refuses to save **Sso** without an authority. A hand-edited `config.yaml` that selects **Sso** without one takes this start-up path.
 When the authority is set but wrong, set the **Sign-in method** back to **Local** in the configuration file, by changing `authenticationMode` under `securityPolicy` in `config.yaml`.
 
 To sign in afterwards you need an administrator account with a local password, because Profinity accepts password sign-in only while the method is **Local**.

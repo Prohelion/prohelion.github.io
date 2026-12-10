@@ -1,6 +1,6 @@
 ---
 title: Security
-description: "Find the System Configuration Security tab pages for sign-in, passwords, two-factor, SCIM, SIEM, session lifetime, and login lockout."
+description: "Find the System Configuration Security and SSO / SIEM tab pages for sign-in, passwords, two-factor, SCIM, SIEM, session lifetime, and login lockout."
 type: index
 owner: Documentation
 last_reviewed: 2026-10-14
@@ -8,7 +8,8 @@ last_reviewed: 2026-10-14
 
 # Security
 
-The **Security** tab of **System Configuration** holds the instance-wide authentication and access policy.
+The **Security** and **SSO / SIEM** tabs of **System Configuration** hold the instance-wide authentication and access policy.
+Password, two-factor and session settings are on the **Security** tab. Sign-in method, single sign-on (SSO), SCIM and SIEM export are on the **SSO / SIEM** tab.
 A user needs the **System administration** permission to open it.
 Each group of settings has its own page, and the **Licensed feature** column in the following table shows the licence needed.
 
@@ -21,4 +22,4 @@ Each group of settings has its own page, and the **Licensed feature** column in 
 | System for Cross-domain Identity Management (SCIM) provisioning and Security Information and Event Management (SIEM) export | [SCIM and SIEM](SCIM_and_SIEM.md) | **Enterprise Security** for SCIM |
 | Session lifetime, idle timeout, concurrent sessions, and login lockout | [Session policy and login lockout](Session_Policy.md) | - |
 
-Saving the tab restarts Profinity and interrupts active sessions, as described on the [System Configuration](../index.md) page.
+Saving either tab restarts Profinity and interrupts active sessions, as described on the [System Configuration](../index.md) page.
