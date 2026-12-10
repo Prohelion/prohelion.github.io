@@ -36,6 +36,13 @@ Use a [Group](Group.md) when a set of related components needs a shared `width`,
 The `distributeChildren` setting takes effect only when a `height` or `minHeight` is set on the row itself.
 A height on a parent of the row does not count.
 
+## Padding and background
+
+A row has no padding and no background of its own.
+Set `class: padded-section` to add section padding, and `class: shaded-section` to give the row a grey background.
+Use both, `class: padded-section shaded-section`, to frame a set of panels or charts as one shaded section of the dashboard.
+Dashboards saved with the earlier class name `trunkpadded` keep both.
+
 ## Example
 
 Enter the example in the **YAML** tab of the dashboard editor, as described in [Build a dashboard](../../Build_a_Dashboard.md). The example starts with a `dashboard:` key, so pasting it replaces the whole dashboard in the **YAML** tab.

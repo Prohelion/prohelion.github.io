@@ -173,7 +173,7 @@ dashboard:
                                     source: DBC/VelocityMeasurement/VehicleVelocity
           - row:
               direction: vertical
-              class: trunkpadded
+              class: padded-section shaded-section
               items:
                 - panels:
                     items:
