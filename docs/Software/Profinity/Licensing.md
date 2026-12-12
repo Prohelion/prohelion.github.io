@@ -91,8 +91,10 @@ Production use of Profinity Server on Docker, Linux, or macOS needs a licence fr
 
 ## The 14-day local trial
 
-A new server installation, meaning a Linux, macOS, or Docker installation, starts a one-time, 14-day trial the first time it runs with no licence installed.
-The Windows desktop application, and the Windows service it installs, are Desktop hosts that follow the [Desktop free-use policy](#desktop-free-use-policy) instead. A Windows installation running the console build of Profinity is a server host., and an OEM-customised build leaves the trial out when its `config/custom.yaml` sets `trialEligible` to `false` under `license`. A `custom.yaml` that Profinity cannot read also leaves the trial out.
+A new server installation starts a one-time, 14-day trial the first time it runs with no licence installed.
+A server installation is a Linux, macOS, or Docker installation, or a Windows computer running the console build of Profinity.
+The Windows desktop application, and the [Windows service](Installation/Run_as_a_Service/Run_as_a_Windows_Service.md) that runs it, are Desktop hosts that follow the [Desktop free-use policy](#desktop-free-use-policy) instead.
+An OEM-customised build leaves the trial out when its `config/custom.yaml` sets `trialEligible` to `false` under `license`, and so does a `custom.yaml` that Profinity cannot read.
 The trial:
 
 - Works offline.
@@ -124,23 +126,23 @@ Scripting, AI, custom plugins, and the [Extensions Web](Administration/System_Co
 
 In these five states, a Desktop installation falls back to the features every edition includes, shown in [Features by edition](#features-by-edition), and a server installation runs in restricted mode, described after the table:
 
-| State | What it means |
-|---|---|
-| `Expired` | The licence's expiry date has passed |
-| `Missing` | The instance has no licence file and no trial running, which is the usual state of a Desktop host under the free-use policy |
-| `Invalid` | The licence file fails its signature check, has a start date in the future, or has an unrecognised type |
-| `WrongInstance` | The licence file was issued for a different installation |
-| `UnsupportedVersion` | The licence covers only earlier releases of Profinity |
+| State | What it means | Banner reason |
+|---|---|---|
+| `Expired` | The expiry date of the licence, or of the 14-day local trial, has passed | The licence has expired. |
+| `Missing` | The instance has no licence file and no trial running, which is the usual state of a Desktop host under the free-use policy. A licence file that Profinity cannot read counts as missing | No licence is installed. |
+| `Invalid` | The licence file fails its signature check, has a start date in the future, has an unrecognised type, or holds a local trial, which Profinity records on the installation and never in a licence file | The licence is not valid. |
+| `WrongInstance` | The licence file names a different installation's fingerprint. A licence that names no installation passes this check on any installation | The licence is for a different server. |
+| `UnsupportedVersion` | The licence covers only earlier releases of Profinity, or its release limit is not a version number. A limit of 2.3 covers every build of Profinity 2.3, and a licence with no limit passes this check | The licence version is not supported by this release. |
 
 A server installation in any of these five states runs in *restricted mode*:
 
 - It stays reachable on its configured address, so you can still replace the licence from a browser.
-- A banner on every page says why.
+- A banner on every page gives the reason for the state, followed by "Profinity is running in restricted mode. Install a licence to restore access."
 - Users with the **Security administration** permission can sign in, open the **License** page to upload a new licence, read the **Logs**, and change their own password.
   The side menu shows only **ADMIN** and **LOGOUT**.
 - Other users can sign in and see only a message that the licence needs renewing.
 - Profinity refuses every other page and API request, including from the same computer, until you apply a licence that includes the Server feature.
-  A Desktop licence does not include it, so it does not end restricted mode on a server installation.
+  A Desktop licence leaves the Server feature out, so a server installation with one stays in restricted mode, with the banner reason "This licence does not include server access."
 
 To leave restricted mode, apply a licence as described in [Apply a licence](Installation/Applying_a_Licence.md).
 Profinity restarts, the **License** page waits for it to come back, and then it reloads with everything available again.
