@@ -101,8 +101,7 @@ The 2.2 image kept its data in a `Profinity` folder inside the folder that the 2
     A dashboard that opens without the message **This dashboard no longer matches the schema** needs no change.
 
     !!! warning "Reset from template removes customisations"
-        **Reset from template** replaces the whole dashboard with the latest template, and every customisation is lost.
-        To keep a copy first, select **Edit Dashboard** in the dashboard title bar, select **YAML**, then copy all the YAML into a text file and save it.
+        **Reset from template** replaces the whole dashboard with the latest template, so keep a copy of its YAML first, as described in [Reset a dashboard from the template](../../Customising_Profinity/Dashboards/Troubleshooting.md#reset-a-dashboard-from-the-template).
 
     b. If the message appears, select **Reset from template** and confirm.
     The dashboard opens without the message.

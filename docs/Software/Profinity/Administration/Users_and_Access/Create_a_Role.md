@@ -44,7 +44,7 @@ A person who has quietly held too much access may never be noticed.
 ## Create the role
 
 1. Select **ADMIN** in the side menu, then **Users & Groups**, and open the **Roles** tab.
-2. Select **+ Add role**.
+2. Select **Add role**.
 3. Enter a **Role name**, and a **Description** that says who the role is for, since that description is what the next administrator relies on.
 4. Switch on each permission the role should include.
    The permissions are grouped under headings such as **Administration**, **Components**, **CAN & DBC**, and **Tags**, and each has a one-line explanation beside it.
@@ -59,14 +59,9 @@ The new role appears in the **Roles** tab.
 
 ## Give the role to a person
 
-1. Open the **Users** tab of **Users & Groups** and select the person's row.
-2. Choose one or more roles under **Assigned roles**.
-3. Save.
-
-To remove a role from a person, clear it under **Assigned roles** and select **SAVE**.
-
-A new user is given roles in the same way while the account is being created, as described in [Managing users](./Manage_Users.md#creating-a-new-user).
+To give a person the role, or take it away, select their row on the **Users** tab, choose or clear the role under **Assigned roles**, and select **SAVE**, as described in [Giving a user the right access](./Manage_Users.md#giving-a-user-the-right-access).
 The person's row now lists the role under **Assigned roles**.
+A new user is given roles while the account is being created, as described in [Creating a new user](./Manage_Users.md#creating-a-new-user).
 
 !!! warning "When a role change applies"
     Changing someone's **Assigned roles** signs that person out, and they must sign in again.

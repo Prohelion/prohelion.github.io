@@ -173,57 +173,9 @@ The [3D model](./Component_Reference/Images_and_Models/Model.md) page lists the 
 
 ## Styles
 
-The `styles` folder holds custom CSS stylesheets.
-The web interface applies them to dashboard elements through the `class` parameter and the `class` attribute of HTML content.
-It loads only the file named `profile.css` from the folder, and that file can load other stylesheets in the folder with the CSS `@import` rule.
-The HTML sanitiser removes a `link` element from the `content` of an HTML component, so a stylesheet cannot be linked from the HTML.
-
-```css
-/* styles/profile.css */
-@import url("custom-dashboard.css");
-@import url("theme-override.css");
-```
-
-A dashboard applies the rules with the `class` attribute, on an HTML component or on any component that takes a `class` parameter, such as a `group`, `row` or `readouts` container:
-
-```yaml
-dashboard:
-  items:
-    - row:
-        items:
-          - html:
-              content: |
-                <div class="custom-panel">
-                  <h2>Custom Styled Content</h2>
-                  <p>This content uses custom CSS from the styles folder</p>
-                </div>
-```
-
-```yaml
-dashboard:
-  items:
-    - row:
-        items:
-          - group:
-              class: "custom-info-box"
-              items:
-                - readouts:
-                    items:
-                      - readout:
-                          label: "Temperature"
-                          value: 25.5
-```
-
-The rule for the group goes in `styles/custom-dashboard.css`, which `profile.css` imports:
-
-```css
-.custom-info-box {
-  background-color: #f0f0f0;
-  border: 2px solid #007bff;
-  border-radius: 8px;
-  padding: 1rem;
-}
-```
+The `styles` folder holds custom CSS stylesheets, which dashboard elements use through the `class` parameter and the `class` attribute of HTML content.
+The web interface loads only the file named `profile.css` from the folder, and `profile.css` loads any other stylesheet in the folder with the CSS `@import` rule, such as `@import url("custom-dashboard.css");`.
+To write the stylesheet and apply its classes, refer to [How to style your dashboard](../../How_To_Guides/Style_Dashboard.md).
 
 ## Content
 

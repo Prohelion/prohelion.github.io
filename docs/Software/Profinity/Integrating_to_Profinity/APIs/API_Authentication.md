@@ -21,18 +21,13 @@ For a guided first call, refer to [Make your first API call](First_API_Call.md).
 
 ## Get and use a token
 
-A service account token has no expiry and no refresh token, so it suits a client that runs unattended.
-It works until an administrator generates a new one, changes the account's roles, or disables the account.
+A service account token has no refresh token and lasts for the account's **Token lifetime**, which is Never by default, so it suits a client that runs unattended.
 A sign-in token expires and comes with a refresh token, so it suits an interactive client.
 
 === "Service account"
 
-    1. Select **ADMIN** in the side menu, then **Users & Groups**.
-    2. Select the service account's row, then select the **User Actions** tab.
-    3. If the account already has a token, select **View Token** to show it, and go to step 5. **Generate Token** stops the old token at once.
-    4. Select **Generate Token**, then confirm. The **Service account token** dialog shows the token.
-    5. Select **Copy**, and store the token in a secrets manager.
-    6. Send the token in each request as an `Authorization: Bearer <token>` header.
+    1. Get the token from **Generate Token** or **View Token** on the account's **User Actions** tab in **ADMIN > Users & Groups**, as described in [Create a service account](../../Administration/Users_and_Access/Service_Accounts.md#create-a-service-account).
+    2. Send the token in each request as an `Authorization: Bearer <token>` header.
 
 === "Username and password"
 
@@ -79,7 +74,7 @@ With a service account token, the endpoint returns the same token and no `refres
 | What you see | Cause | What to do |
 |--------------|-------|------------|
 | A `401` response. | The token is missing or has expired. | Sign in again to get a new token, or renew a token that is still valid with `GET /api/v2/Users/Refresh` before it expires. |
-| A `401` response from a client that uses a service account token. | The old token stops working when an administrator generates a new one or disables the account. Changing the account's roles keeps the same token. | Get the current token from an administrator, who shows it with **View Token** on the account's **User Actions** tab. |
+| A `401` response from a client that uses a service account token. | The token reached the end of the account's **Token lifetime**, or an administrator generated a new one or disabled the account. Changing the account's roles keeps the same token. | Get the current token from an administrator, as described in [Service accounts](../../Administration/Users_and_Access/Service_Accounts.md#troubleshooting). |
 | A `403` response. | The user lacks the permission the endpoint needs. | Find the endpoint on the page for its API, read its **Permission** column, and ask an administrator to give the account a role that holds that permission. |
 
 To read tag data with the token, refer to [Read real-time and historical tag data](Read_Tag_Data.md).

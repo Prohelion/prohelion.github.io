@@ -41,18 +41,10 @@ Profinity keeps the set for 15 minutes after the last poll, so poll more often t
 
 ## Binding settings
 
-Each binding needs only `source`, and Profinity skips a binding whose `source` is empty.
-The aggregation settings apply only to the older values from the historian, and they have the same meaning as in a dashboard binding.
-
-| Setting | Type | Default | Effect |
-|---|---|---|---|
-| `source` | Text | None | The full path of the tag. Required. |
-| `start`, `stop` | Text | `start` is `-10m`, `stop` is now | The time window, as a time relative to now such as `-10m`, or an ISO 8601 instant. A binding without either returns the latest value. Values older than the memory window come from the designated historian, as described in [Live and past data](../../Customising_Profinity/Dashboards/Data_Binding/index.md#live-and-past-data). |
-| `seriesMode` | Choice | `instant` | How the window is returned: `instant`, `timeSeries`, or `timeSeriesDelta`. |
-| `aggregationWindow` | Text | None | The length of each interval for the older values from the historian, such as `1m`. |
-| `aggregationFunction` | Choice | `max` | How each interval is reduced: `max`, `mean`, `min`, `last`, `first`, `sum`, or `count`. |
-
-The full list is in [Binding settings reference](../../Customising_Profinity/Dashboards/Data_Binding/Binding_Settings_Reference.md).
+Each binding needs only `source`, the full path of the tag, and Profinity skips a binding whose `source` is empty.
+A binding without `start` or `stop` returns the latest value, and the second binding in step 1 shows a window with aggregation.
+The window and aggregation settings have the same meaning as in a dashboard binding, and aggregation applies only to the older values from the historian.
+For the type, default, and allowed values of each setting, refer to [Binding settings reference](../../Customising_Profinity/Dashboards/Data_Binding/Binding_Settings_Reference.md#mode).
 
 To choose the set's name yourself, add `srcSetId` to the body.
 Profinity then uses that name and replaces any set that already has it, and without `srcSetId` it names the set for you.

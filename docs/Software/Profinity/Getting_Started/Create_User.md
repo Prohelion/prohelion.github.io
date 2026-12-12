@@ -16,18 +16,9 @@ A Windows desktop installation runs as a single built-in desktop user, and the *
 If you open the page directly without that feature, it shows the message "User and group administration requires a Server license."
 [Licensing](../Licensing.md) lists what each edition includes.
 
-1. In the side menu, select **ADMIN**, then **Users & Groups**.
-2. Select **+ Add user**.
-3. Enter a username and an initial password for local sign-in.
-4. Under **Assigned roles**, choose one or more roles.
-    Only **Administrators** exists on a new installation.
-    To assign another role, create it first by following [Create a role](../Administration/Users_and_Access/Create_a_Role.md), then return to this step.
-5. Select **ADD USER** to create the user.
-
-<figure markdown>
-![The Add user panel with the username, password and Assigned roles fields](../images/add_user.png)
-<figcaption>The Add user panel</figcaption>
-</figure>
+1. If the person needs a role other than **Administrators**, create it first by following [Create a role](../Administration/Users_and_Access/Create_a_Role.md).
+   Only **Administrators** exists on a new installation.
+2. Select **ADMIN > Users & Groups**, then **Add user**, and give the account a username, an initial password, and its roles under **Assigned roles**, as described in [Creating a new user](../Administration/Users_and_Access/Manage_Users.md#creating-a-new-user).
 
 To check that it worked, select **LOGOUT** in the menu, then sign in as the new user with the initial password.
 The new user sees only the pages their roles allow.

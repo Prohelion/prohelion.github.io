@@ -136,27 +136,8 @@ Replace `<path-to-your-certificate-file>` with the full path of the file that **
 
 ## Check it worked
 
-From the computer that runs the AI tool, run the check for your operating system:
-
-=== "macOS or Linux"
-
-    ```bash
-    /usr/bin/curl -s -o /dev/null -w "%{http_code}\n" -X POST -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" -d "{}" "<https-address>"
-    ```
-
-    The `curl` in `/usr/bin` checks the certificates the operating system trusts, and a `curl` from another source can keep its own list.
-
-=== "Windows"
-
-    ```powershell
-    curl.exe -s -o NUL -w "%{http_code}\n" -X POST -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" -d "{}" "<https-address>"
-    ```
-
-Replace `<https-address>` with the HTTPS address of the MCP server, from [Choose the MCP server address](Prepare_Profinity.md#choose-the-mcp-server-address).
-For the check on the HTTP address, refer to [Check the server answers](Prepare_Profinity.md#check-the-server-answers).
-
-The command prints `401` and no certificate error.
-A 401 means the server answered and wants a token, so the certificate was accepted.
+From the computer that runs the AI tool, run the HTTPS command for your operating system in [Check the server answers](Prepare_Profinity.md#check-the-server-answers).
+The command prints `401` and no certificate error, which means the computer trusts the certificate and the server is waiting for a token.
 
 ## Fix a certificate error
 

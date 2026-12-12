@@ -1,6 +1,6 @@
 ---
 title: Install AI Skills
-description: "Install the Profinity AI Skills pack, connect Claude Code, Cursor, or Codex through MCP, or set up a ChatGPT Custom GPT."
+description: "Install the Profinity AI Skills pack into Claude Code, Cursor, or Codex, and connect the tool to Profinity through MCP."
 type: task
 owner: Documentation
 last_reviewed: 2026-10-27
@@ -11,6 +11,7 @@ last_reviewed: 2026-10-27
 Install the Profinity AI Skills pack into your AI tool so it can build dashboards, rules, collections, scripts, plugins, derived tags, and example apps from your instance.
 Claude Code, Cursor, and Codex read live tags and alerts through the [MCP Server](../MCP_Server/index.md).
 ChatGPT uses a Custom GPT and the REST API instead.
+One person builds the GPT from the pack for your instance, and others then use it, as described in [Connect ChatGPT to Profinity](Connect_ChatGPT.md).
 For what the skills do, refer to [AI Skills](./index.md) and [AI Skills reference](./AI_Skills_Reference.md).
 
 Prohelion supplies the pack as `profinity-ai-skills.zip` with each Profinity release.
@@ -47,15 +48,3 @@ API reference notes, examples, and schemas sit beside it in the skill's folder.
 
 Ask the tool for a list of components in the active profile.
 A list of names confirms that the skills and the MCP connection are both working.
-
-## Set up ChatGPT
-
-Profinity is deployed per customer, so there is no ready-made GPT to share.
-Whoever builds the GPT does a short one-time setup from the files in the pack, and others then use it.
-
-1. Paste the instructions.
-2. Upload the example files.
-3. Import the OpenAPI Actions file (the file that tells the GPT how to call the REST API). Before you import it, replace the address in its `servers` entry, `https://REPLACE-WITH-YOUR-PROFINITY-HOST`, with your public HTTPS address for Profinity.
-
-The certificate and token steps are in [Connect ChatGPT to Profinity](Connect_ChatGPT.md).
-For what a Custom GPT can and cannot do, refer to [AI Skills reference](./AI_Skills_Reference.md#what-each-tool-can-do).

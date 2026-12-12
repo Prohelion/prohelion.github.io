@@ -92,75 +92,10 @@ Without the `/`, the id is treated as relative to the script's host component.
 
 ## Publishing a computed tag
 
-A common use is computing one tag from another.
-This example follows the derived tag example scripts `CSharpDerivedTagTemplate.cs`, `PythonDerivedTagTemplate.py` and `LuaDerivedTagTemplate.lua`, which Profinity adds to `example_scripts/` in the [Artefacts directory](../../../Installation/Artifacts_Directory.md) on its first start.
-It converts a speed in miles per hour into kilometres per hour whenever the source tag changes, and publishes the result with [`Profinity.Tags.SetValue`](../Script_Operations/Tags.md#writing-tag-values).
+A common use is computing one tag from another, such as converting `SpeedMph` into `SpeedKmh` each time the source tag changes, and publishing the result with [`Profinity.Tags.SetValue`](../Script_Operations/Tags.md#writing-tag-values).
+[Create a derived tag with a script](../../../Tags/Derived_Tags/Create_a_Derived_Tag_with_a_Script.md) gives the steps and that example in C#, Python, and Lua.
+Profinity also adds the derived tag example scripts `CSharpDerivedTagTemplate.cs`, `PythonDerivedTagTemplate.py`, and `LuaDerivedTagTemplate.lua` to `example_scripts/` in the [Artefacts directory](../../../Installation/Artifacts_Directory.md) on its first start.
 Refer to [Derived tags](../../../Tags/Derived_Tags/index.md) for when to choose this over an expression-based derived tag.
-
-=== "C#"
-
-    ```csharp
-    using Profinity.Sdk.Abstractions.Scripting;
-    using Profinity.Sdk.Models.Tags;
-
-    public class CSharpDerivedTagExample : ProfinityScript, IProfinityTagChangeScript
-    {
-        private const string SourceTagPath = "SpeedMph";
-        private const string PublishedTagPath = "SpeedKmh";
-
-        public void OnTagChange(string tagId, DataTagSample sample)
-        {
-            if (!tagId.EndsWith(SourceTagPath, StringComparison.OrdinalIgnoreCase))
-            {
-                return;
-            }
-
-            double speedKmh = Convert.ToDouble(sample.Value) * 1.60934;
-            Profinity.Tags.SetValue(PublishedTagPath, speedKmh);
-        }
-    }
-    ```
-
-=== "Python"
-
-    ```python
-    SOURCE_TAG_PATH = "SpeedMph"
-    PUBLISHED_TAG_PATH = "SpeedKmh"
-
-    def on_tag_change(tagId, sample):
-        if not str(tagId).lower().endswith(SOURCE_TAG_PATH.lower()):
-            return
-
-        speed_kmh = float(sample.Value) * 1.60934
-        Profinity.Tags.SetValue(PUBLISHED_TAG_PATH, speed_kmh)
-    ```
-
-=== "Lua"
-
-    ```lua
-    local SOURCE_TAG_PATH = 'SpeedMph'
-    local PUBLISHED_TAG_PATH = 'SpeedKmh'
-
-    function on_tag_change(tagId, sample)
-        if not tostring(tagId):lower():find(SOURCE_TAG_PATH:lower() .. '$') then
-            return
-        end
-
-        local speedKmh = tonumber(sample.Value) * 1.60934
-        Profinity.Tags:SetValue(PUBLISHED_TAG_PATH, speedKmh)
-    end
-    ```
-
-The example needs the tags `SpeedMph` and `SpeedKmh` on the component that hosts the script.
-Then add the full path of `SpeedMph` to **Tag paths**, from the tag tree root, starting with the component name, for example `/<COMPONENT>/SpeedMph`. The leading `/` is optional.
-Enter the path in the **Tag path** field of the entry.
-The script then runs each time `SpeedMph` changes. Refer to [How to write your first script](../../../How_To_Guides/Write_Your_First_Script.md) for the steps to build the example.
-
-Paths inside the script that start with a name are relative to the script's host component, so this script is meant to run on the component that owns both tags.
-To publish to a tag on another component, start the path with `/`, as described in [Tag paths](../Script_Operations/Tags.md#tag-paths).
-
-Reading the published tag never re-runs the script.
-It returns the last value the script wrote.
 
 ## Behaviour
 

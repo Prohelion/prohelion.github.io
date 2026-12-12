@@ -59,10 +59,7 @@ The failure appears only in the Profinity log.
 | Setting | Type | Default | Purpose |
 |---|------|---|---|
 | **Destination URL** | Secret | Empty | The HTTP or HTTPS endpoint the action posts to when the rule transitions. Stored encrypted. |
-| **Auth mode** | Choice | **None** | **None**, **Bearer token**, **API key header** or **Basic auth**, the same four modes as the [Webhook Publisher](../../../Components/Publishers_and_Subscribers/Webhook_Publisher.md). |
-| **Bearer token** | Secret | None | Shown when **Auth mode** is **Bearer token**. Sent as `Authorization: Bearer <token>`. |
-| **API key header name** / **API key header value** | Text and Secret | None | Shown when **Auth mode** is **API key header**. The header name and value sent on every request, for example `X-Api-Key`. |
-| **Basic auth username** / **Basic auth password** | Text and Secret | None | Shown when **Auth mode** is **Basic auth**. |
+| **Auth mode** | Choice | **None** | **None**, **Bearer token**, **API key header** or **Basic auth**. Each mode shows its required credential fields and adds them as a header, as [Webhook Publisher authentication](../../../Components/Publishers_and_Subscribers/Webhook_Publisher.md#authentication) describes, where the setting is labelled **Authentication**. |
 
 The **Destination URL** may embed a token, for example `https://host/hooks/<secret>`.
 Saving with an empty bearer token reports "You must provide a bearer token when auth mode is Bearer token."

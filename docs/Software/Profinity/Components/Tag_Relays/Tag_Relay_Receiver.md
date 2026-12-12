@@ -79,14 +79,7 @@ The relayed tags appear under the **Receiver tag path prefix**.
 
 With **HTTPS**, the sender posts each update straight to this instance, with a token for a user that holds the **Receive external tags** permission.
 The default Administrators role holds it.
-A [service account](../../Administration/Users_and_Access/Service_Accounts.md) is a user account for automation that signs in with a long-lived token instead of a password.
-Use a service account token, so the relay keeps working without anyone signing in.
-
-1. On this instance, create a service account with a role that holds the **Receive external tags** permission.
-   Refer to [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md) for how to grant it.
-2. On the **User Actions** tab of the account, select **Generate Token**.
-   The **Service account token** dialog shows the token.
-3. Enter the token in the sender's **Bearer token**.
+Enter a token from a [service account](../../Administration/Users_and_Access/Service_Accounts.md) on this instance in the sender's **Bearer token**, so the relay keeps working without anyone signing in, as [Set up a tag relay](Set_Up_a_Tag_Relay.md#set-up-a-relay-over-https) describes.
 
 An instance accepts relayed updates for one Tag Relay Receiver set to HTTPS, so add a single HTTPS receiver per instance.
 That receiver sets the **Receiver tag path prefix** and shows the receiving status.
@@ -157,7 +150,7 @@ If no tags appear, check the [**Logs**](../../Administration/Logs_Config.md) fir
 | Over HTTPS, the sender receives a 409 response with `A non-relay tag already exists at '<id>'.` or another collision message. | A path in the snapshot collides with an existing tag, so the receiver rejects the whole snapshot. | Delete the local tag at that path in the [Derived Tags](../../Tags/Derived_Tags/index.md) editor if it is a derived tag, or change one of the prefixes so that the relayed tags mount in an empty subtree. |
 | Over HTTPS, the sender receives a 409 response with `Multiple active HTTPS Tag Relay Receivers make the receiver prefix ambiguous.` | More than one Tag Relay Receiver set to HTTPS is active on this instance. | Keep a single HTTPS receiver on the instance. |
 | Over HTTPS, the sender receives a 401 or 403 response. | The token is missing or invalid, or its user lacks the **Receive external tags** permission. | Give the sender a service account token with the **Receive external tags** permission, as in [Receiving over HTTPS](#receiving-over-https). |
-| Over HTTPS, the sender receives a 400 response. | The update is malformed, or its body is over 5 MB. | Select fewer tags in the sender's collections, so that each snapshot is 5 MB or smaller. |
+| Over HTTPS, the sender receives a 400 response. | The body is over 5 MB, the update is malformed, or its version is missing or earlier than 2.3. | Select fewer tags in the sender's collections, so that each snapshot is 5 MB or smaller. A Tag Relay Sender sets the format and version itself, so the other causes point to software other than a Tag Relay Sender posting to this instance. |
 | Tags from an HTTPS sender appear at the top of the tag tree, outside the **Receiver tag path prefix**. | No Tag Relay Receiver on this instance is set to **HTTPS**, so no prefix applies. | Set the receiver's **Protocol** to **HTTPS**. |
 | Over HTTPS, the sender receives a 429 response with `Too many relay requests.` | The same user and client address sent more than 120 requests in one minute. | Lengthen the sender's interval, so that it posts fewer than 120 times a minute. |
 | Over HTTPS, the sender receives a 503 response. | This instance has not finished loading its tag tree. | Wait for the instance to finish loading, then check that the sender's next update arrives. |

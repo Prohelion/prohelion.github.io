@@ -28,11 +28,7 @@ For licences, refer to [Apply a licence](../Installation/Applying_a_Licence.md) 
 ## Step 2: Load the example profile
 
 Profinity includes an **Example Profile** that holds pre-configured components, a dashboard, styling, and images.
-To make it the active [profile](Profiles.md):
-
-1. Select **ADMIN** in the side menu.
-2. Select the **Profile** pill, a tab on the **ADMIN** page.
-3. Select **ACTIVATE** on the **Example Profile** row.
+To make it the active [profile](Profiles.md), select **ADMIN** in the side menu, open the **Profile** pill, and select **ACTIVATE** on the **Example Profile** row, as described in [Change the active profile](../Administration/Manage_Profiles.md#change-the-active-profile).
 
 The side menu now lists the Example Profile components, such as **Prohelion BMU** and **Prohelion WaveSculptor 22 - Left**.
 The profile also includes:

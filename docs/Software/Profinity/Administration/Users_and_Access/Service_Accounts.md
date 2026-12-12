@@ -27,7 +27,7 @@ Treat the token like a password: store it in a secrets manager, and give the acc
 Turning an existing account into a service account removes its password when you save.
 
 1. Select **ADMIN** in the side menu, then **Users & Groups**.
-2. Select **+ Add user**, or select the row of an existing automation user.
+2. Select **Add user**, or select the row of an existing automation user.
 3. Turn on **Service account**. Profinity hides **Password** and **Require password change on next login**, because a service account has no password.
 4. Under **Token lifetime**, choose how long each token lasts, as described in [Choose how long a token lasts](#choose-how-long-a-token-lasts).
 5. Under **Assigned roles**, choose the roles the account needs, as described in [Choose the permissions](#choose-the-permissions).
@@ -93,13 +93,7 @@ Restricted components and collections apply to a service account in the same way
 
 ## Use the token
 
-Send the token as a bearer token on every `/api/v2` request:
-
-```http
-Authorization: Bearer <token>
-```
-
-Replace `<token>` with the token from **Generate Token** or **View Token**.
+Send the token in an `Authorization: Bearer <token>` header on every `/api/v2` request, as described in [Authenticate to the Profinity REST API](../../Integrating_to_Profinity/APIs/API_Authentication.md).
 For an MCP client, refer to [Prepare Profinity for an MCP client](../../Profinity_AI/MCP_Server/Prepare_Profinity.md).
 
 ## Run an AI Technician {#run-an-ai-technician}

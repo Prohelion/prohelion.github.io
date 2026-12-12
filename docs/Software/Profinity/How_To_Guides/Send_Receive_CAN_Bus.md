@@ -62,9 +62,8 @@ To send a packet:
    In **Int16**, the values `1234` and `5678` go in `Int16[0]` and `Int16[1]`, and Profinity converts them to bytes.
 5. Set the **Interval [ms]** to choose how often Profinity sends the packet.
    For example, 100 ms sends it 10 times per second.
-   The value is a whole number from 1 to 4,294,967,295.
-   Leave it blank, or enter 0, to send the packet once. Blank is the default.
-   The primary button then reads **SEND** instead of **START**.
+   Leave it blank, its default, to send the packet once, and the primary button reads **SEND** instead of **START**.
+   The [schedule editor reference](../CAN_Utilities/Send_Receive_CAN_Bus_Messages.md#schedule-editor) lists the values the field accepts.
 6. Select **Save** to add the packet to the scheduled list.
    The packet appears in the scheduled packets panel, and it starts sending at once if an interval is set.
 7. To send a packet manually at any time, including a packet that is not on a schedule, select it in the Scheduled CAN Packets list.

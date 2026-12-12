@@ -24,22 +24,8 @@ flowchart LR
 <figcaption>The technician reads the profile and publishes findings tags, which the findings rules and a historian use like any other tags</figcaption>
 </figure>
 
-## Quick start
-
-You need:
-
-- Profinity AI set up and turned on, as described in [Profinity AI settings](../../Administration/System_Configuration/AI_Settings.md).
-- An enabled user for the technician to run as, usually a [service account](../../Administration/Users_and_Access/Service_Accounts.md#run-an-ai-technician).
-- The **Allow component actions** permission, for step 5.
-
-1. Select **ADD COMPONENT**, then select **AI Technician** in the **AI Agents** group.
-2. In **Run as**, choose the user.
-3. On the **Instructions** tab, replace the example instructions with your own review, as described in [Write instructions](./Write_Instructions.md).
-4. Select **ADD COMPONENT**.
-5. Select **Run AI Technician** from the technician's menu.
-6. When the round ends, check that the `Outcome` findings tag reads `attention` or `clear`.
-
-The full procedure, with a schedule, is in [Set up an AI Technician](./Set_Up_an_AI_Technician.md).
+The minimum configuration is a **Run as** user, usually a [service account](../../Administration/Users_and_Access/Service_Accounts.md#run-an-ai-technician), and your own **Instructions**.
+For each step, from the service account to the first round and a nightly schedule, refer to [Set up an AI Technician](./Set_Up_an_AI_Technician.md).
 
 ## Settings
 
