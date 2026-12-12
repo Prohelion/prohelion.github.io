@@ -5,7 +5,8 @@
  * prepass  Runs the objective checks on every page and writes them as JSON. Each page gets
  *          `auto` findings, which the reviewer accepts as given, and `candidates`, which the
  *          reviewer confirms or rejects with a quoted line. Reuses the lint structure checks
- *          and adds the review checks the lint does not hold.
+ *          and adds the review checks the lint does not hold, including blocks of content that
+ *          another page in the run repeats (`duplicate-content`).
  * phrasing Lists every sentence that may use a negative where a positive form says the same thing
  *          (STYLE_GUIDE 2.4), with the lines either side, for the phrasing sweep.
  * apply-phrasing  Applies the rewrites the author accepted, only where the line is unchanged.
@@ -54,9 +55,14 @@ const PHRASING_PATTERNS = {
   'position-reference': (s) => /\b(the (last|first) (\w+ )?(rows?|states?|entries|items|columns?)|(table|section|list|image|diagram|example|panel) (above|below)|(above|below) (table|list|section))\b/i.test(s),
 };
 
+/** A line without link targets, attribute lists or icon shortcodes, which the reader never sees as words. */
+function stripMarkup(line) {
+  return line.replace(/\]\([^)]*\)/g, ']').replace(/\{[^}]*\}/g, '').replace(/:[a-z0-9-]+:/g, '');
+}
+
 /** The reader-facing words of a line: no code, link targets, bold UI labels, quoted output or one-word table cells. */
 function phrasingText(line, kind) {
-  let s = line.replace(/`[^`]*`/g, '').replace(/\]\([^)]*\)/g, ']').replace(/\{[^}]*\}/g, '').replace(/:[a-z0-9-]+:/g, '')
+  let s = stripMarkup(line.replace(/`[^`]*`/g, ''))
     .replace(/\*\*[^*]+\*\*/g, 'LABEL').replace(/"[^"]*"/g, 'QUOTE');
   if (kind === 'table') s = s.split('|').filter((cell) => cell.trim().split(/\s+/).length >= 4).join(' | ');
   return s;
@@ -75,6 +81,9 @@ function phrasingHits(lines, kinds) {
     return patterns.length ? [{ line: i + 1, text: line.trim(), patterns }] : [];
   });
 }
+
+/** Sentences on a line. The Style Guide puts each sentence on its own line, so a line holds at least one. */
+const sentences = (line) => Math.max(1, (line.match(/[.?!](\s|$)/g) || []).length);
 
 function finding(check, severity, category, line, evidence) {
   return { check, severity, category, line, evidence: String(evidence).trim().slice(0, 160) };
@@ -134,9 +143,113 @@ function classify(lines, start) {
   return kinds;
 }
 
+const isTableSeparator = (line) => /^\s*\|[\s:|-]+\|\s*$/.test(line || '');
+
 /** Table header rows: a table line followed by its |---| separator. */
 function tableHeaders(lines, kinds) {
-  return lines.filter((l, i) => kinds[i] === 'table' && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1] || ''));
+  return lines.filter((l, i) => kinds[i] === 'table' && isTableSeparator(lines[i + 1]));
+}
+
+// Cross-page duplication (STYLE_GUIDE 2.4 and 2.9, REVIEW_GUIDE section 6). A block shares most of its five-word
+// runs with a block on another page. Reviewers confirm or reject each match: the owner keeps it, the other page
+// restates it in one sentence and links. A five-word run found on more than TEMPLATE_PAGES pages is a sentence
+// template that sibling pages share on purpose (STYLE_GUIDE 2.4), so it is left to the section pass. Only copied
+// numbered steps start as an improvement: matching tables, lists and prose are mostly sibling pages that share a
+// shape, so they start as polish and the reviewer raises a confirmed copy (REVIEW_GUIDE section 8).
+const SHINGLE_WORDS = 5;
+const MIN_BLOCK_WORDS = 20;
+const MIN_SHINGLES = MIN_BLOCK_WORDS - SHINGLE_WORDS + 1;
+const MIN_SHARED = 0.6;
+const TEMPLATE_PAGES = 5;
+const DRIFTING_KINDS = ['steps'];
+
+/**
+ * The comparable blocks of a page: paragraphs, admonition bodies, lists and table rows, as lower-case words with
+ * line numbers. Front matter, headings, code, HTML, admonition titles and table headers are left out, and so is a
+ * single sentence that links, because that is how a page restates a dependency (STYLE_GUIDE 2.9).
+ */
+function pageBlocks(text) {
+  const lines = text.split('\n');
+  const kinds = classify(lines, frontMatter(text).start);
+  const blocks = [];
+  let cur = null;
+  const close = () => {
+    const restatement = cur && cur.sentences === 1 && cur.links;
+    if (cur && !restatement && cur.words.length >= MIN_BLOCK_WORDS) blocks.push(cur);
+    cur = null;
+  };
+  kinds.forEach((k, i) => {
+    const title = k === 'admonition' && /^(!!!|\?\?\?)/.test(lines[i].trim());
+    const group = title ? null : { prose: 'prose', admonition: 'admonition', list: 'list', table: 'table' }[k];
+    if (cur && cur.group === 'list' && (k === 'blank' || k === 'code')) return; // a list item can hold a blank line or code
+    if (!group || (cur && cur.group !== group)) close();
+    if (!group) return;
+    if (!cur) {
+      const kind = group === 'list' ? (/^\s*\d+\.\s/.test(lines[i]) ? 'steps' : 'list') : group === 'table' ? 'table' : 'prose';
+      cur = { group, kind, start: i + 1, end: i + 1, words: [], sentences: 0, links: false };
+    }
+    cur.end = i + 1;
+    cur.sentences += sentences(lines[i]);
+    cur.links ||= /\]\([^)]+\)/.test(lines[i]);
+    if (group === 'table' && (isTableSeparator(lines[i]) || isTableSeparator(lines[i + 1]))) return;
+    const words = stripMarkup(lines[i].replace(/^\s*([-*+]|\d+\.)\s+/, '').replace(/`/g, '')).toLowerCase().split(/[^a-z0-9]+/);
+    cur.words.push(...words.filter(Boolean));
+  });
+  close();
+  return blocks;
+}
+
+/**
+ * Duplicate-content candidates for a set of pages ({ page, text }), keyed by page. Each page that shares a block
+ * with another page gets one candidate per other page, listing the matching blocks and their lines on both pages.
+ */
+function duplicateCandidates(pages) {
+  const all = pages.flatMap(({ page, text }) => pageBlocks(text).map((b) => {
+    const shingles = new Set();
+    for (let j = 0; j + SHINGLE_WORDS <= b.words.length; j += 1) shingles.add(b.words.slice(j, j + SHINGLE_WORDS).join(' '));
+    return { ...b, page, shingles };
+  }));
+  const pagesWith = new Map();
+  for (const b of all) b.shingles.forEach((s) => (pagesWith.get(s) || pagesWith.set(s, new Set()).get(s)).add(b.page));
+  const blocks = all.map((b) => ({ ...b, shingles: new Set([...b.shingles].filter((s) => pagesWith.get(s).size <= TEMPLATE_PAGES)) }))
+    .filter((b) => b.shingles.size >= MIN_SHINGLES);
+  const index = new Map();
+  blocks.forEach((b, id) => b.shingles.forEach((s) => (index.get(s) || index.set(s, []).get(s)).push(id)));
+  const shared = new Map();
+  for (const ids of index.values()) {
+    for (let x = 0; x < ids.length; x += 1) {
+      for (let y = x + 1; y < ids.length; y += 1) {
+        if (blocks[ids[x]].page === blocks[ids[y]].page) continue;
+        const key = ids[x] * blocks.length + ids[y];
+        shared.set(key, (shared.get(key) || 0) + 1);
+      }
+    }
+  }
+  const byPair = {};
+  const lines = (b) => (b.start === b.end ? `${b.start}` : `${b.start}-${b.end}`);
+  for (const [key, count] of shared) {
+    const a = blocks[Math.floor(key / blocks.length)];
+    const b = blocks[key % blocks.length];
+    const share = count / Math.min(a.shingles.size, b.shingles.size);
+    if (share < MIN_SHARED) continue;
+    for (const [mine, theirs] of [[a, b], [b, a]]) {
+      (byPair[`${mine.page}\n${theirs.page}`] ||= []).push({ mine, theirs, share: Math.round(share * 100) / 100 });
+    }
+  }
+  const result = {};
+  for (const [pair, matches] of Object.entries(byPair)) {
+    const [page, other] = pair.split('\n');
+    matches.sort((m, n) => m.mine.start - n.mine.start);
+    const first = matches[0];
+    const drifts = matches.some((m) => DRIFTING_KINDS.includes(m.mine.kind) || DRIFTING_KINDS.includes(m.theirs.kind));
+    const f = finding('duplicate-content', drifts ? 'improvement' : 'polish', 'consistency', first.mine.start,
+      `${matches.length} block(s) match ${other} lines ${lines(first.theirs)}: ${first.mine.words.slice(0, 12).join(' ')}`);
+    f.other = other;
+    f.matches = matches.map((m) => ({ lines: lines(m.mine), otherLines: lines(m.theirs), kind: m.mine.kind, share: m.share }));
+    (result[page] ||= []).push(f);
+  }
+  for (const list of Object.values(result)) list.sort((m, n) => m.other.localeCompare(n.other));
+  return result;
 }
 
 function prepassPage(file, root) {
@@ -164,7 +277,7 @@ function prepassPage(file, root) {
   [...kinds, 'blank'].forEach((k, i) => {
     if (k === 'prose') {
       if (run === 0) runStart = i;
-      run += Math.max(1, (lines[i].match(/[.?!](\s|$)/g) || []).length);
+      run += sentences(lines[i]);
     } else {
       if (run > MAX_PARAGRAPH_SENTENCES) long.push({ line: runStart + 1, run });
       run = 0;
@@ -256,9 +369,17 @@ function phrasing(out, target) {
   console.log(`${items.length} lines flagged on ${new Set(items.map((i) => i.page)).size} pages -> ${out}`);
 }
 
+/** The pre-pass for every page under target, with the cross-page duplicate candidates added to each page. */
+function prepassAll(target, root = defaultRoot) {
+  const files = listPages(target);
+  const results = files.map((f) => prepassPage(f, root));
+  const duplicates = duplicateCandidates(files.map((f) => ({ page: path.relative(root, f), text: fs.readFileSync(f, 'utf8') })));
+  for (const r of results) r.candidates.push(...(duplicates[r.page] || []));
+  return results;
+}
+
 function prepass(out, target) {
-  const root = defaultRoot;
-  const results = listPages(target || root).map((f) => prepassPage(f, root));
+  const results = prepassAll(target || defaultRoot);
   fs.writeFileSync(out, JSON.stringify(results, null, 1));
   const count = (key) => results.reduce((n, r) => n + r[key].length, 0);
   console.log(`${results.length} pages, ${count('auto')} auto findings, ${count('candidates')} candidates -> ${out}`);
@@ -415,4 +536,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { prepassPage, scorePage, scoreReviews, writeScores, mergeReviews, classify, phrasingHits, applyPhrasing, CATEGORIES, DEDUCTION };
+module.exports = { prepassPage, prepassAll, duplicateCandidates, scorePage, scoreReviews, writeScores, mergeReviews, classify, phrasingHits, applyPhrasing, CATEGORIES, DEDUCTION };

@@ -3,7 +3,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { prepassPage, scorePage, mergeReviews, phrasingHits, applyPhrasing, scoreReviews } = require('./review-pages');
+const { prepassPage, prepassAll, scorePage, mergeReviews, phrasingHits, applyPhrasing, scoreReviews } = require('./review-pages');
 
 // Rules: REVIEW_GUIDE.md section 8 (scoring model) and section 11 (running a review with agents).
 
@@ -134,6 +134,126 @@ test('section-level deductions stop at 30 points', () => {
   const result = scoreReviews(pre, [{ page: 'S/A.md', findings: [] },
     { section: 'S', findings: Array.from({ length: 10 }, () => ({ severity: 'improvement', category: 'consistency', title: 't' })) }]);
   assert.strictEqual(result.sectionRows[0].score, 70);
+});
+
+// Rule: STYLE_GUIDE.md 2.4 and 2.9 (one home per fact; restate a dependency in one line and link to the owner),
+// REVIEW_GUIDE.md section 6 and the duplication severities in section 8.
+const page = (title, body) => ['---', `title: ${title}`, 'type: task',
+  'description: "Shared front matter text that every page in this test repeats word for word on purpose."', '---', '',
+  `# ${title}`, '', ...body, ''].join('\n');
+const SETUP_STEPS = [
+  '1. Open **Administration > Licensing** and select **Add licence** to start the licence wizard.',
+  '2. Paste the licence key you received from Prohelion into the **Licence key** field and select **Next**.',
+  '3. Check that the edition and the expiry date shown match the order you placed, then select **Activate**.',
+  '4. Restart the Profinity service so that the licensed components load with their new limits.',
+];
+const duplicates = (results, name) => results.find((r) => r.page === name).candidates.filter((c) => c.check === 'duplicate-content');
+const writePages = (pages) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'review-dup-'));
+  for (const [name, text] of Object.entries(pages)) fs.writeFileSync(path.join(dir, name), text);
+  return dir;
+};
+
+test('@business a page that copies another page\'s setup steps is flagged, and a page that links to the owner in one sentence is not', () => {
+  const dir = writePages({
+    'Install_Licence.md': page('Install a licence', ['Install a licence to unlock the components your edition includes.', '', ...SETUP_STEPS]),
+    'Set_Up_Pumps.md': page('Set up pump monitoring', ['Before you add a pump, install a licence.', '',
+      ...SETUP_STEPS.map((s) => s.replace('Prohelion', 'your supplier')), '', 'Then add the pump component.']),
+    'Set_Up_Motors.md': page('Set up motor monitoring', [
+      'Motor monitoring needs a licence: [install a licence](Install_Licence.md) before you add a motor.', '',
+      'Then add the motor component.']),
+  });
+  const results = prepassAll(dir, dir);
+  const copied = duplicates(results, 'Set_Up_Pumps.md');
+  assert.strictEqual(copied.length, 1);
+  assert.strictEqual(copied[0].other, 'Install_Licence.md');
+  assert.strictEqual(copied[0].severity, 'improvement');
+  assert.deepStrictEqual(duplicates(results, 'Install_Licence.md').map((c) => c.other), ['Set_Up_Pumps.md']);
+  assert.deepStrictEqual(duplicates(results, 'Set_Up_Motors.md'), []);
+});
+
+test('a duplicate candidate gives the approximate lines on both pages', () => {
+  const dir = writePages({
+    'A.md': page('A', ['Intro line for page A.', '', ...SETUP_STEPS]),
+    'B.md': page('B', ['Intro line for page B that is a little longer.', '', 'Another paragraph here.', '', ...SETUP_STEPS]),
+  });
+  const [dup] = duplicates(prepassAll(dir, dir), 'B.md');
+  assert.deepStrictEqual(dup.matches.map((m) => [m.lines, m.otherLines, m.kind]), [['13-16', '11-14', 'steps']]);
+  assert.strictEqual(dup.line, 13);
+});
+
+const PUMP_TABLE = ['| Setting | Type | Default | Effect |', '|---|---|---|---|',
+  '| **Poll interval** | number | 1000 | How often, in milliseconds, the component reads the pump controller over the network |',
+  '| **Retry count** | number | 3 | How many times the component retries a failed read before it marks the pump offline |'];
+
+test('a copied table, paragraph or bullet list is a polish candidate, and only copied numbered steps start as an improvement', () => {
+  const paragraph = ['A pump that reports a pressure outside its normal band raises an alert on the dashboard,',
+    'and the alert stays visible until an operator acknowledges it from the alerts panel on the same screen.'];
+  const bullets = ['- The pump controller must be reachable from the Profinity host over the plant network at all times.',
+    '- The controller firmware must report pressure and flow in the units the dashboard expects to display.'];
+  const dir = writePages({
+    'Table_Owner.md': page('Table owner', [...PUMP_TABLE]),
+    'Table_Copy.md': page('Table copy', ['The settings are as follows.', '', ...PUMP_TABLE]),
+    'Para_Owner.md': page('Para owner', [...paragraph]),
+    'Para_Copy.md': page('Para copy', ['Something different first.', '', ...paragraph]),
+    'List_Owner.md': page('List owner', [...bullets]),
+    'List_Copy.md': page('List copy', ['Check these first.', '', ...bullets]),
+  });
+  const results = prepassAll(dir, dir);
+  const t = duplicates(results, 'Table_Copy.md');
+  assert.deepStrictEqual(t.map((c) => [c.other, c.severity, c.category, c.matches[0].kind]),
+    [['Table_Owner.md', 'polish', 'consistency', 'table']]);
+  const p = duplicates(results, 'Para_Copy.md');
+  assert.deepStrictEqual(p.map((c) => [c.other, c.severity, c.matches[0].kind]), [['Para_Owner.md', 'polish', 'prose']]);
+  const l = duplicates(results, 'List_Copy.md');
+  assert.deepStrictEqual(l.map((c) => [c.other, c.severity, c.matches[0].kind]), [['List_Owner.md', 'polish', 'list']]);
+});
+
+test('@business two sibling pages with a similar settings table are polish, and a page that copies another page\'s numbered steps is an improvement', () => {
+  const dir = writePages({
+    'Pump_Monitor.md': page('Pump monitor', ['The pump monitor reads a pump controller.', '', ...PUMP_TABLE]),
+    'Compressor_Monitor.md': page('Compressor monitor', ['The compressor monitor reads a compressor controller.', '',
+      ...PUMP_TABLE.map((l) => l.replace(/pump/g, 'compressor'))]),
+    'Install_Licence.md': page('Install a licence', ['Install a licence to unlock the components your edition includes.', '', ...SETUP_STEPS]),
+    'Set_Up_Pumps.md': page('Set up pump monitoring', ['Before you add a pump, install a licence.', '', ...SETUP_STEPS]),
+  });
+  const results = prepassAll(dir, dir);
+  const siblings = duplicates(results, 'Compressor_Monitor.md');
+  assert.deepStrictEqual(siblings.map((c) => [c.other, c.severity]), [['Pump_Monitor.md', 'polish']]);
+  const copied = duplicates(results, 'Set_Up_Pumps.md');
+  assert.deepStrictEqual(copied.map((c) => [c.other, c.severity]), [['Install_Licence.md', 'improvement']]);
+});
+
+test('front matter, code blocks, admonition titles, table headers and short blocks are not compared', () => {
+  const shared = [
+    '!!! note "Licence required for this feature on every edition of the product"', '',
+    '    Short body one.', '',
+    '| Setting | Type | Default | Effect |', '|---|---|---|---|', '| **X** | number | 1 | Short |', '',
+    'Refer to the pump monitoring guide for the full list of settings.', '',
+    '```yaml', 'pump:', '  pollInterval: 1000', '  retryCount: 3', '  address: 192.168.1.10', '  name: Main pump controller on the north side', '```',
+  ];
+  const dir = writePages({ 'One.md': page('One', shared), 'Two.md': page('Two', shared.map((l) => l.replace('Short body one.', 'Short body two.').replace('| **X** |', '| **Y** |'))) });
+  const results = prepassAll(dir, dir);
+  assert.deepStrictEqual(duplicates(results, 'One.md'), []);
+  assert.deepStrictEqual(duplicates(results, 'Two.md'), []);
+});
+
+test('@business a dependency restated in one sentence with a link to its owner is not flagged, however long the sentence', () => {
+  const rule = 'Every pump component needs the Industrial Protocols licensed component group before it can read the controller over the plant network';
+  const dir = writePages({
+    'Licensing.md': page('Licensing', [`${rule}, and the licence is installed from the Licensing page.`, 'A second sentence about editions.']),
+    'Pump.md': page('Pump', [`${rule}, as [Licensing](Licensing.md) explains.`]),
+  });
+  assert.deepStrictEqual(duplicates(prepassAll(dir, dir), 'Pump.md'), []);
+});
+
+test('a sentence template repeated across many sibling pages is not flagged, so the section pass judges it once', () => {
+  const template = ['Replace the token placeholder with a token for a user who holds the permission in the table,',
+    'and use the address that users type to reach Profinity in place of the local address shown in the example.'];
+  const pages = Object.fromEntries(['A', 'B', 'C', 'D', 'E', 'F'].map((n) => [`${n}_API.md`, page(`${n} API`, template)]));
+  const dir = writePages(pages);
+  const results = prepassAll(dir, dir);
+  assert.ok(results.every((r) => !r.candidates.some((c) => c.check === 'duplicate-content')));
 });
 
 test('a line listed in phrasing-keep.json is not flagged again', () => {

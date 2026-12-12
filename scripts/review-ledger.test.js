@@ -3,7 +3,7 @@ const assert = require('node:assert');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
-const { init, setStatus, replace, ingest, ledgerReviews } = require('./review-ledger');
+const { init, setStatus, replace, ingest, add, ledgerReviews } = require('./review-ledger');
 const { scoreReviews } = require('./review-pages');
 
 // Rules: REVIEW_GUIDE.md section 10 (the ledger) and section 8 (scoring).
@@ -103,6 +103,66 @@ test('ingest replaces the findings of each page and section in the files, mergin
   assert.deepStrictEqual(open.map((x) => x.title).sort(), ['Example fails', 'Long paragraph']);
   assert.strictEqual(data.findings.find((x) => x.id === 'section:A#01').status, 'superseded');
   assert.strictEqual(data.pages['B/Two.md'].reviewed, data.created);
+});
+
+// add: REVIEW_GUIDE.md section 10, the ledger ("Add findings"), used by the per-section duplication sweep.
+
+test('adding a duplication finding to a page that already has open findings keeps those findings open', () => {
+  const { ledger, dir } = makeLedger();
+  setStatus(ledger, 'fixed', ['A/One.md#01']);
+  const before = JSON.parse(fs.readFileSync(ledger, 'utf8'));
+  const sweep = path.join(dir, 'sweep.json');
+  fs.writeFileSync(sweep, JSON.stringify([
+    { page: 'A/One.md', findings: [f('improvement', 'consistency', 'Copies the procedure owned by B/Two.md')] },
+  ]));
+  add(ledger, sweep, { wave: 'duplication sweep' });
+  const data = JSON.parse(fs.readFileSync(ledger, 'utf8'));
+  for (const old of before.findings) {
+    assert.deepStrictEqual(data.findings.find((x) => x.id === old.id), old);
+  }
+  const added = data.findings.find((x) => x.id === 'A/One.md#04');
+  assert.strictEqual(added.title, 'Copies the procedure owned by B/Two.md');
+  assert.strictEqual(added.status, 'open');
+  assert.strictEqual(added.wave, 'duplication sweep');
+  assert.strictEqual(data.findings.length, before.findings.length + 1);
+});
+
+test('add leaves a page note, its review mark and the queries alone unless the file supplies new ones', () => {
+  const { ledger, dir } = makeLedger();
+  setStatus(ledger, 'fixed', ['A/One.md#01'], { recheck: true });
+  const before = JSON.parse(fs.readFileSync(ledger, 'utf8'));
+  const plain = path.join(dir, 'plain.json');
+  fs.writeFileSync(plain, JSON.stringify([{ page: 'A/One.md', findings: [f('polish', 'consistency', 'Explains a feature owned elsewhere')] }]));
+  add(ledger, plain);
+  let data = JSON.parse(fs.readFileSync(ledger, 'utf8'));
+  assert.deepStrictEqual(data.pages['A/One.md'], before.pages['A/One.md']);
+  assert.deepStrictEqual(data.queries, before.queries);
+  assert.strictEqual(data.findings.at(-1).wave, '');
+
+  const withNote = path.join(dir, 'with-note.json');
+  fs.writeFileSync(withNote, JSON.stringify([{ page: 'A/One.md', findings: [], note: 'Copies two blocks', queries: ['Which page owns the table?'] }]));
+  add(ledger, withNote);
+  data = JSON.parse(fs.readFileSync(ledger, 'utf8'));
+  assert.strictEqual(data.pages['A/One.md'].note, 'Copies two blocks');
+  assert.strictEqual(data.pages['A/One.md'].recheck, true);
+  assert.deepStrictEqual(data.queries.map((q) => q.query), ['Which default?', 'Which page owns the table?']);
+});
+
+test('add starts a page or section the ledger does not hold yet, and continues section ids', () => {
+  const { ledger, dir } = makeLedger();
+  const sweep = path.join(dir, 'sweep.json');
+  fs.writeFileSync(sweep, JSON.stringify([
+    { page: 'C/Three.md', findings: [f('polish', 'consistency', 'Repeats the owner table')] },
+    { section: 'A', findings: [f('improvement', 'consistency', 'Two pages give different defaults')] },
+  ]));
+  const result = add(ledger, sweep, { wave: 'w' });
+  assert.deepStrictEqual(result, { pages: 1, sections: 1, added: 2 });
+  const data = JSON.parse(fs.readFileSync(ledger, 'utf8'));
+  assert.strictEqual(data.findings.find((x) => x.id === 'C/Three.md#01').status, 'open');
+  assert.strictEqual(data.findings.find((x) => x.id === 'section:A#01').status, 'open');
+  assert.strictEqual(data.findings.find((x) => x.id === 'section:A#02').title, 'Two pages give different defaults');
+  assert.strictEqual(data.pages['C/Three.md'].reviewed, data.created);
+  assert.ok(ledgerReviews(data).some((r) => r.page === 'C/Three.md' && r.findings.length === 1));
 });
 
 test('a finding with an unknown category is skipped with a warning, not stored', () => {

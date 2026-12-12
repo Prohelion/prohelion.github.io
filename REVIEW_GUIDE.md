@@ -32,7 +32,7 @@ A page-by-page review misses all three.
 1. **Map the section.** List the pages in reading order, note each page's type, and note which pages a reader must open to finish one job.
 2. **Read as the reader.** Start at the first page and follow the journey. Note every point where you would stall, backtrack or guess.
 3. **Run the checks.** Apply the checks in sections 3 to 6 of this guide to each page.
-4. **Compare pages.** Look for conflicting facts, changing terms, repeated content and broken handoffs between pages.
+4. **Compare pages.** Look for conflicting facts, changing terms, repeated content and broken handoffs between pages. Repeated content includes a page that copies or re-explains a feature another page owns, which section 6 sets out.
 5. **Write the report.** Use the format in section 7, and score each page and the section using the model in section 8.
 
 ## 3. Rule checks
@@ -146,7 +146,9 @@ Spacing is partly set by the site stylesheet, so raise a spacing problem that ap
 After the page checks, step back and read the section as one journey.
 
 - A job is not split across a chain of short pages.
-- Each fact has one home, and other pages link to it. Where a page restates a dependency, it does so in one sentence and links to the owner (2.9).
+- Each fact has one home, and other pages link to it. Where a page restates a dependency, it does so in one sentence and links to the owner (2.9). A page that copies a procedure or a settings table from the page that owns it, or spends more than a sentence explaining a feature owned elsewhere, has a finding, because the copies drift apart and the reader cannot tell which one is current (2.4, 2.9 and section 5).
+- Judge each pre-pass `duplicate-content` candidate by reading both blocks side by side. Record the finding on the page that holds the copy, in the consistency category, with a rewrite that keeps one sentence and a link to the owner. Reject the candidate on the owning page, and reject a shared sentence template, such as the same opening sentence on sibling pages (2.4). Sibling pages that share a table shape, with different settings in the rows, are following the same template, so reject those too. When you cannot tell which page owns the content, raise a query to the author asking which page should. The group depends on what was copied, as the severity table in section 8 sets out.
+- The pre-pass finds only near-verbatim copies, and the copies that cause real trouble are usually reworded. Read each section for a page that re-documents in its own words a procedure, a set of settings or a definition that another page owns, and for two pages that give different values, names or steps for the same thing. Record each one as a finding directly, with no candidate behind it. The duplication sweep in section 10 runs this check across the whole site.
 - Two pages do not give different values, names or steps for the same thing.
 - No step depends on a prerequisite that the reader meets only later.
 - Sibling pages use the same shape, the same opening template and the same troubleshooting table.
@@ -247,11 +249,19 @@ Choose the group by the effect on the reader, not by how clearly a rule is broke
 
 | Group | Use it when | Examples |
 |---|---|---|
-| Blocker | The reader cannot finish the job, or is told something that leads them wrong | A step that depends on a setting the page never explains, an example that fails as written |
-| Improvement | The reader finishes, but has to search, guess or reread | A required part of the page shape is missing, a step names no control, troubleshooting in prose, shorthand the reader has not been shown, undefined defaults |
-| Polish | The reader is not slowed down | A missing serial comma, a UI label not in bold, a duplicate diagram, a block placed in a slightly better spot, one step without its expected result |
+| Blocker | The reader cannot finish the job, or is told something that leads them wrong | A step that depends on a setting the page never explains, an example that fails as written, a copied procedure or settings table that now disagrees with the page that owns it |
+| Improvement | The reader finishes, but has to search, guess or reread | A required part of the page shape is missing, a step names no control, troubleshooting in prose, shorthand the reader has not been shown, undefined defaults, a procedure or settings table copied from the page that owns it |
+| Polish | The reader is not slowed down | A missing serial comma, a UI label not in bold, a duplicate diagram, a block placed in a slightly better spot, one step without its expected result, a paragraph that explains a feature another page owns |
 
 When you are unsure between two groups, choose the lower one.
+
+Copied content takes its group from what was copied and whether it still matches the owner.
+A copied procedure is an improvement even when it matches today, because the copy drifts the next time the owner changes and then misleads the reader.
+A settings table that matches the owner's can also be an improvement, once you have confirmed that it is a real copy of the owner's settings and not a sibling page with the same table shape.
+The group on a pre-pass `duplicate-content` candidate is only a starting point, so set the final group by these rules.
+A redundant explanatory paragraph is polish, because the reader loses only a little time.
+A copy that now disagrees with the owner on a value, default, name or step is a blocker, because one of the two pages is leading the reader wrong.
+A difference in an example value, such as a sample profile name, is not a disagreement.
 
 Deduct per distinct finding, not per instance.
 Twelve contractions on one page are one polish finding.
@@ -380,11 +390,13 @@ Every review starts from this guide, so record any change to the method here, no
 
 ### Steps
 
-1. **Pre-pass.** From `scripts`, run `npm run review-prepass -- <out.json>`, or add a folder or file to limit it. The script reuses the lint structure checks and adds the review checks that are mechanical: paragraph length, troubleshooting tables, "see" links, version naming, links to earlier versions, excluded components, a closing next step, settings tables without a default column, component pages without an example, and concept or component pages without a diagram. Each page gets `auto` findings, which reviewers accept as given, and `candidates`, which reviewers confirm or reject.
+1. **Pre-pass.** From `scripts`, run `npm run review-prepass -- <out.json>`, or add a folder or file to limit it. The script reuses the lint structure checks and adds the review checks that are mechanical: paragraph length, troubleshooting tables, "see" links, version naming, links to earlier versions, excluded components, a closing next step, settings tables without a default column, component pages without an example, concept or component pages without a diagram, and content repeated from another page. Each page gets `auto` findings, which reviewers accept as given, and `candidates`, which reviewers confirm or reject.
+
+   The `duplicate-content` candidate compares every paragraph, admonition body, list and set of table rows with the blocks on the other pages in the run, so run the pre-pass over the whole of `docs/Software/Profinity` to catch copies between sections. Two blocks match when they share most of their five-word runs. The comparison leaves out front matter, headings, code blocks, admonition titles, table headers, blocks under 20 words, and a single sentence that links, because that is the allowed form of a restated dependency. Wording found on more than five pages is a sentence template that sibling pages share on purpose, so it is left out too and the section pass judges it once. Both pages get the candidate, with `other` naming the other page and `matches` giving the approximate lines on each page and the kind of block (`steps`, `table`, `list` or `prose`). The candidate starts as an improvement when numbered steps match and as polish for any other match, because matching tables, lists and prose are mostly sibling pages that share a shape. That group is only a starting point, and the reviewer sets the final group as section 8 describes.
 2. **Test the brief.** Before a full run, give one reviewer a copy of this guide with the "Calibration pages" subsection removed, have it review those three pages, and compare its findings with the calibration. Change the brief only by changing this guide.
 3. **Page review.** Split the pages into chunks of 8 to 10 pages, keeping each folder together where possible, and give each chunk to one reviewer agent. Use the lowest-cost model that passed the test in step 2.
 4. **Blocker pass.** When a chunk's page review is done, give the same pages and that review's findings file to a second reviewer agent on the same model, using the brief under "Blocker pass" below. One reviewer can miss a blocker that another catches, and a missed blocker is the costliest error in a ranking.
-5. **Section pass.** Give one agent each top-level section, with the page findings for that section, to apply the checks in section 6.
+5. **Section pass.** Give one agent each top-level section, with the page findings for that section, to apply the checks in section 6. Run the duplication sweep below for copied content.
 6. **Score.** Run `npm run review-score -- <prepass.json> <findings.json>... --out <ranking.md> --json <scores.json>`, passing the page review, blocker pass and section pass files. The script merges each page's findings from every file and applies the scoring model in section 8, so reviewers record findings and do not add up scores.
 7. **Report.** Write the report in the format of section 7 from the scored findings, and spot-check the highest-scoring pages before publishing the ranking.
 
@@ -416,7 +428,10 @@ Each reviewer writes one JSON file holding an array with one object per page:
       "purpose": "pass: \"The Example component reads values from a device and mounts them as tags.\"",
       "shape": "fail: no troubleshooting table"
     },
-    "candidates": { "no-closing-next-step": "rejected: the page ends with a link to the setup task" },
+    "candidates": {
+      "no-closing-next-step": "rejected: the page ends with a link to the setup task",
+      "duplicate-content Components/Loggers/Example_Logger.md": "confirmed: lines 40-52 copy the owner's settings table"
+    },
     "findings": [
       {
         "severity": "improvement",
@@ -437,6 +452,7 @@ Each reviewer writes one JSON file holding an array with one object per page:
 `severity` is `blocker`, `improvement` or `polish`.
 `category` is `reader`, `audience`, `consistency`, `voice`, `structure`, `flow` or `visual`.
 A confirmed candidate is listed again under `findings` with its own title, evidence and rewrite.
+A page can have one `duplicate-content` candidate for each other page it matches, so key each answer by the check and the other page.
 The section pass writes objects of the form `{ "section": "Components", "findings": [...] }` to its own file, using the same finding format.
 
 ### The ledger
@@ -453,6 +469,7 @@ The pre-pass findings are not stored, because they are recalculated from the pag
 - **Record a fix:** `npm run review-ledger -- status tasks/reviews/ledger.json fixed --wave "<wave>" --note "<what changed>" --recheck <id>...`, or `--page <page>` for every open finding on a page. `--recheck` marks the page as awaiting re-review.
 - **Drop a finding that is not real,** such as a blocker the code check shows is already correct: `status ... dropped --note "<evidence>"`.
 - **Re-review a page** after fixing it, then `replace tasks/reviews/ledger.json <page> <findings.json>`. This supersedes the page's open findings, keeps the fixed ones as history, and clears the re-review mark.
+- **Add findings without a re-review,** such as the results of the duplication sweep: `add tasks/reviews/ledger.json <findings.json> --wave "<wave>"`. The new findings go on each page and section in the file and continue its numbering. Every finding already on those pages keeps its status, and a page's note and queries change only when the file gives new ones. `ingest` and `replace` are for a full re-review, because they supersede the page's open findings.
 - **Score** after running `npm run review-prepass -- <prepass.json>` for a fresh pre-pass: `score tasks/reviews/ledger.json <prepass.json> --out <ranking.md> --json <scores.json>`. Pages awaiting re-review are listed at the end of the ranking, because their scores are not confirmed.
 - **Count** by status, blockers and wave with `summary`.
 
@@ -482,6 +499,22 @@ The meaning check reads each `rewrite` against its `original` and the lines eith
 A rewrite fails when it drops or adds a fact or a condition, changes who does what, turns a precondition into a trigger or the reverse (an action that needs X first becomes an action that happens when X occurs), breaks the Markdown, reads worse than the original, or still uses a negative it could avoid.
 On a fail, the checker may give a corrected rewrite in `"corrected"`, which must itself pass the same test.
 
+### Duplication sweep
+
+The pre-pass `duplicate-content` candidate catches near-verbatim copies, which are mostly sibling pages sharing a shape.
+The duplication sweep catches the reworded copies: a page that explains, tabulates or walks through something another page owns (section 6).
+It runs one section at a time, and it can run after the page reviews or on its own against the ledger.
+
+1. **Build an owner index.** List every page by its path with its headings on the same line, so a reviewer can see which page owns a subject without opening it. From `docs/Software/Profinity`, this writes the index:
+
+   ```bash
+   node -e 'const fs=require("fs");for(const f of fs.readdirSync(".",{recursive:true}).filter(f=>f.endsWith(".md")).sort())console.log(f+" :: "+fs.readFileSync(f,"utf8").split("\n").filter(l=>/^#{1,3} /.test(l)).join(" | "))' > owner-index.txt
+   ```
+
+2. **Sweep each section.** Give each top-level section to one reviewer agent on the lowest-cost model, with the owner index and section 6 of this guide. The reviewer reads every page in its section and flags each place where the page explains, tabulates or walks through something that another page owns. It opens both pages to confirm each item before flagging it. For each item it records the page and lines, the owner page and lines, the kind of block (`procedure`, `settings-table`, `explanation` or `definition`), a quoted line and a suggested fix.
+3. **Verify.** Give every `procedure` and `settings-table` item, with the section's pre-pass `duplicate-content` candidates, to a reviewer on a stronger model. It reads both blocks, decides which page owns the content, and records `confirmed`, `rejected` or `unclear-owner`. For a confirmed item it sets the group by the rules in section 8, says whether the copy now disagrees with the owner, and writes the fix. Do not skip this step: in the first run the sweep reviewers over-reported by about 60%, mostly one-sentence restatements with a link, tutorial steps with their own values, and wrong guesses at the owner. An `explanation` or `definition` item is polish unless it disagrees with the owner, and the first run did not verify or record those.
+4. **Record.** Write the confirmed items as a review-format file with one object per copying page. Each finding is in the consistency category, cites Style Guide 2.9 and section 6, gives the lines as its location, quotes the copied text as evidence, and gives the fix as its rewrite. Add the file to the ledger with `add`, as described under "The ledger", so the page's existing findings stay as they are. When two items name each other's page as the owner of the same block, choose one owner and record one finding. Raise an `unclear-owner` item as a query to the author.
+
 ### Blocker pass
 
 The blocker reviewer is given this guide, the Style Guide, the page list and the page review's findings file.
@@ -505,7 +538,7 @@ It does not report improvements or polish.
 2. Read as a customer with only the product and these docs (section 1).
 3. Check purpose, structure, voice, audience and mechanics on each page (section 3).
 4. Read aloud for flow, and judge the rendered page for visual spacing (sections 4 and 5).
-5. Compare pages for split jobs, conflicting facts and broken handoffs (section 6).
+5. Compare pages for split jobs, conflicting facts, copied content and broken handoffs (section 6).
 6. Open with a verdict and a score, then group findings as blockers, improvements and polish (section 7).
 7. Give each finding a location, the problem, the rule and a suggested rewrite (section 7).
 8. Score each page out of 100 across seven categories, deducting 10, 4 and 1 for blockers, improvements and polish, and apply the caps (section 8).

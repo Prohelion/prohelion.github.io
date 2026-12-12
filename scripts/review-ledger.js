@@ -8,7 +8,10 @@
  * replace   After re-reviewing a page, supersede its open findings and add the new ones.
  * ingest    Replace the findings of every page and section in the given review files (a page review and its
  *           blocker pass together).
- * score     Score pages and sections from the open and deferred findings, plus the fresh pre-pass.
+ * add       Append the findings of every page and section in a review file, such as a duplication sweep, and leave
+ *           the findings already on those pages untouched. Page notes and queries change only when the file supplies
+ *           new ones.
+ * score    Score pages and sections from the open and deferred findings, plus the fresh pre-pass.
  * summary   Count findings by status, severity and wave.
  *
  * A page whose findings were fixed is marked `recheck` until it is re-reviewed with `replace`. `score` lists those
@@ -24,6 +27,7 @@
  *   npm run review-ledger -- status <ledger.json> <status> [--note <text>] [--wave <name>] [--recheck] (<id>... | --page <page>)
  *   npm run review-ledger -- replace <ledger.json> <page> <findings.json>
  *   npm run review-ledger -- ingest <ledger.json> <findings.json>...
+ *   npm run review-ledger -- add <ledger.json> <findings.json> [--wave <name>]
  *   npm run review-ledger -- score <ledger.json> <prepass.json> --out <ranking.md> [--json <scores.json>]
  *   npm run review-ledger -- summary <ledger.json>
  */
@@ -38,7 +42,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 const read = (file) => JSON.parse(fs.readFileSync(file, 'utf8'));
 const write = (file, data) => fs.writeFileSync(file, JSON.stringify(data, null, 1));
 
-function toRecord(page, section, f, index, when) {
+function toRecord(page, section, f, index, when, wave = '') {
   const owner = page || `section:${section}`;
   return {
     id: `${owner}#${String(index).padStart(2, '0')}`,
@@ -52,7 +56,7 @@ function toRecord(page, section, f, index, when) {
     evidence: f.evidence || '',
     rewrite: f.rewrite || '',
     status: 'open',
-    wave: '',
+    wave,
     note: '',
     updated: when,
   };
@@ -65,20 +69,32 @@ function nextIndex(ledger, owner) {
   return Math.max(0, ...used) + 1;
 }
 
-function addReview(ledger, review, when) {
+/** Append a review's findings, continuing the page's or section's id numbering. Returns the number added. */
+function addFindings(ledger, review, when, wave = '') {
   const owner = review.page || `section:${review.section}`;
+  let added = 0;
   for (const f of review.findings || []) {
     if (!(f.category in CATEGORIES) || !(f.severity in DEDUCTION)) {
       console.warn(`Skipped, unknown category or severity: ${owner} ${f.severity}/${f.category} "${f.title}"`);
       continue;
     }
-    ledger.findings.push(toRecord(review.page, review.section, f, nextIndex(ledger, owner), when));
+    ledger.findings.push(toRecord(review.page, review.section, f, nextIndex(ledger, owner), when, wave));
+    added += 1;
   }
+  return added;
+}
+
+function addQueries(ledger, review, when) {
+  for (const q of review.queries || []) {
+    ledger.queries.push({ page: review.page, query: q, status: 'open', updated: when });
+  }
+}
+
+function addReview(ledger, review, when) {
+  addFindings(ledger, review, when);
   if (review.page) {
     ledger.pages[review.page] = { note: review.note || '', noPurpose: Boolean(review.noPurpose), reviewed: when, recheck: false };
-    for (const q of review.queries || []) {
-      ledger.queries.push({ page: review.page, query: typeof q === 'string' ? q : q, status: 'open', updated: when });
-    }
+    addQueries(ledger, review, when);
   }
 }
 
@@ -210,6 +226,38 @@ function ingest(ledgerFile, findingsFiles) {
   return { pages: Object.keys(merged).length, superseded, added, reraised };
 }
 
+/**
+ * Append the findings of every page and section in a review file, such as a duplication sweep, without touching the
+ * findings already in the ledger. A page note or queries are added only when the file supplies them.
+ */
+function add(ledgerFile, findingsFile, { wave = '' } = {}) {
+  const ledger = read(ledgerFile);
+  const when = today();
+  const reviews = read(findingsFile);
+  const pages = Object.values(mergeReviews(reviews.filter((r) => r.page)));
+  const sections = reviews.filter((r) => r.section && !r.page);
+  let added = 0;
+  for (const review of pages) {
+    added += addFindings(ledger, review, when, wave);
+    const meta = ledger.pages[review.page];
+    if (!meta) {
+      ledger.pages[review.page] = { note: review.note || '', noPurpose: Boolean(review.noPurpose), reviewed: when, recheck: false };
+    } else if (review.note) {
+      meta.note = review.note;
+    }
+    if (review.queries.length) {
+      const queriesBefore = ledger.queries.length;
+      addQueries(ledger, review, when);
+      reconcileQueries(ledger, review.page, queriesBefore, when);
+    }
+  }
+  for (const review of sections) added += addFindings(ledger, review, when, wave);
+  write(ledgerFile, ledger);
+  const result = { pages: pages.length, sections: new Set(sections.map((r) => r.section)).size, added };
+  console.log(`${added} findings added on ${result.pages} pages and ${result.sections} sections; existing findings unchanged`);
+  return result;
+}
+
 function ledgerReviews(ledger) {
   const counted = ledger.findings.filter((f) => COUNTED.includes(f.status));
   const pageReviews = Object.entries(ledger.pages).map(([page, meta]) => ({
@@ -268,6 +316,10 @@ if (require.main === module) {
       replace(args[0], args[1], args[2]);
     } else if (command === 'ingest' && args.length >= 2) {
       ingest(args[0], args.slice(1));
+    } else if (command === 'add') {
+      const wave = flag('--wave');
+      if (args.length !== 2) throw new Error('add needs <ledger.json> <findings.json> [--wave <name>]');
+      add(args[0], args[1], { wave });
     } else if (command === 'reconcile-queries' && args.length === 2) {
       // Apply the repeat-query check to queries added after position <n>, for an ingest that ran without it.
       const ledger = read(args[0]);
@@ -285,7 +337,7 @@ if (require.main === module) {
     } else if (command === 'summary' && args[0]) {
       summary(args[0]);
     } else {
-      console.error('Usage: review-ledger.js init | status | replace | ingest | reconcile-queries | score | summary (see the header of this file)');
+      console.error('Usage: review-ledger.js init | status | replace | ingest | add | reconcile-queries | score | summary (see the header of this file)');
       process.exit(2);
     }
   } catch (e) {
@@ -294,4 +346,4 @@ if (require.main === module) {
   }
 }
 
-module.exports = { init, setStatus, replace, ingest, score, summary, ledgerReviews, STATUSES };
+module.exports = { init, setStatus, replace, ingest, add, score, summary, ledgerReviews, STATUSES };
