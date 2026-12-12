@@ -32,12 +32,7 @@ You need:
 
 ## The certificate Profinity generates
 
-When [**Cert file**](../../Administration/System_Configuration/Profinity_Web.md#https-certificates) and **Windows cert store** are empty, Profinity creates its own certificate the first time HTTPS starts.
-The certificate file is `profinity_generated.pfx` in the `certificates` folder of the [artefacts directory](../../Installation/Artifacts_Directory.md), and it has no password.
-
-Profinity also creates this file in place of a **Cert file** that is missing, cannot be read, or has a wrong password.
-When you set **Cert file** and still find `profinity_generated.pfx` in the folder, Profinity could not use your file.
-Confirm the path in **Cert file**, and the value in **Cert file password** when the file has a password, as described in [HTTPS certificates](../../Administration/System_Configuration/Profinity_Web.md#https-certificates).
+When no certificate is set, or Profinity cannot use the **Cert file**, Profinity creates its own certificate, `profinity_generated.pfx` with no password, in the `certificates` folder, as described in [HTTPS certificates](../../Administration/System_Configuration/Profinity_Web.md#https-certificates).
 
 The certificate names `localhost`, the computer's host name, `127.0.0.1`, `::1`, and the address of each network interface that was up when Profinity created it.
 The host in the MCP address has to be one of these names.

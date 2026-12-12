@@ -15,10 +15,8 @@ To apply a licence file, refer to [Apply a licence](Installation/Applying_a_Lice
 A licence sets the most that an instance can use, and configuration can switch parts of it off.
 A licensed feature, such as Profinity AI, is available whenever the licence includes it, unless the [site configuration](Administration/System_Configuration/index.md) (`config.yaml`) switches it off. Scripting and Profinity AI each have a setting that does this: the **Enable C# scripting**, **Enable Python scripting** and **Enable Lua scripting** settings on the [Application config](Administration/System_Configuration/Application_Config.md) tab, and the [AI settings](Administration/System_Configuration/AI_Settings.md).
 
-Components work differently.
-A component is available only when the licence, the original equipment manufacturer (OEM) customisation file (`custom.yaml`), and `config.yaml` all allow it, so either file can hide a component group or type that the licence includes.
+A component is available only when the licence, the original equipment manufacturer (OEM) customisation file `custom.yaml`, and `config.yaml` all allow it, as described in [Choose available components](Administration/Choose_Available_Components.md#why-a-component-can-be-unavailable).
 Data Relay is a licensed feature that works through components (Tag Relays, the MQTT Publisher and Subscriber, the Webhook Publisher and the ThingsBoard Logger), so these components follow the component rule.
-Refer to [Choose available components](Administration/Choose_Available_Components.md).
 
 ## What each edition includes
 

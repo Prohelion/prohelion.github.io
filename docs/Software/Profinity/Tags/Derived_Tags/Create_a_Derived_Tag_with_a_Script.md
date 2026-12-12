@@ -89,6 +89,8 @@ Profinity does not keep an earlier version when you save.
     end
     ```
 
+Profinity adds `using System;` to every C# script before it compiles it, so the C# example uses `StringComparison` and `Convert` without that line.
+
 In the example, `SpeedKmh` is relative to the component that hosts the script, so it is `Vehicles/Car1/SpeedKmh` when the script runs in the Car1 component.
 
 Tag paths passed to `Profinity.Tags` are relative to the script's own host component.

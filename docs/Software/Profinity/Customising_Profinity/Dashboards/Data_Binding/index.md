@@ -39,20 +39,8 @@ For how Profinity builds and maintains the tag tree, refer to [Tag layer](../../
 
 ### Binding source paths
 
-The `source` of a binding is a tag path, and it takes one of two forms:
-
-| Form | Example | Meaning |
-|------|---------|---------|
-| Relative | `DBC/BusMeasurement/BusVoltage` | A tag of the component that owns the dashboard |
-| Absolute | `/Prohelion BMU/DBC/PackStateOfCharge/SOCPercent` | A tag of a named component, which can be a different component |
-
-A path without a leading `/` is relative to the component that owns the dashboard.
-The common branches are `DBC/...` and `Properties/...`.
-Profinity resolves a relative path under the owning component when the dashboard loads.
-
-A relative path makes a dashboard reusable, because the dashboard does not contain the name of a component.
-The component can be renamed, or the dashboard applied to another component with the same tags.
-A component dashboard needs a leading `/` to bind to a tag in a different component.
+A `source` with no leading `/`, such as `DBC/BusMeasurement/BusVoltage`, is relative to the component that owns the dashboard, so the dashboard keeps working when that component is renamed or moved.
+A `source` that starts with `/`, such as `/Prohelion BMU/DBC/PackStateOfCharge/SOCPercent`, names a tag of any component, as described in [Absolute and relative dashboard binds](../../../Tags/Selecting_Tags/Tag_Paths.md#absolute-and-relative-dashboard-binds).
 
 A dashboard that has no owning component, such as a home dashboard, names the component in full.
 The path can start with `/`, which is the form the Visual Editor writes, or without it, as in `Prohelion BMU/Properties/StatusColourText` in the Example Profile that ships with Profinity. On a dashboard with no owning component, the first segment must be a component name. A path that starts with `DBC/`, `Properties/` or `Firmware/` does not resolve there.

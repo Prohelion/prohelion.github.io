@@ -79,18 +79,9 @@ The 2.2 image kept its data in a `Profinity` folder inside the folder that the 2
 
 3. On **ADMIN > License**, apply the licence file, as described in [Apply a licence](../Applying_a_Licence.md).
     The **State** shows `Valid`, or `Expiring` when 30 days or fewer remain.
-    A Linux, macOS, or Docker installation starts the 14-day local trial the first time Profinity 2.3 runs with no licence installed, unless an OEM build turns trials off. An upgraded installation starts the trial too, because 2.2 recorded no licence or trial. A Windows desktop or service installation has no trial. When the trial ends, Profinity runs in restricted mode until the licence is applied. [Features by edition](../../Licensing.md#features-by-edition) lists the features of each edition, and [The 14-day local trial](../../Licensing.md#the-14-day-local-trial) describes the trial.
+    Until you apply it, a Linux, macOS, or Docker installation runs [the 14-day local trial](../../Licensing.md#the-14-day-local-trial) and then restricted mode.
 
-4. Update each integration that calls one of these 2.2 data endpoints, which Profinity 2.3 removes, so that it uses the tag, tag collection, tag rule, and alert APIs:
-
-    - `GET /api/v2/Data`
-    - `GET /api/v2/Data/AllInfo`
-    - `GET /api/v2/Data/{component}`
-    - `GET /api/v2/Data/{component}/AllInfo`
-    - `GET /api/v2/Data/{component}/{message}/{signal}`
-    - `POST /api/v2/Data/Query`
-    - `GET /api/v2/Data/QueryDelta/{sourceSet}`
-
+4. Update each integration that calls a 2.2 endpoint under `/api/v2/Data`, which Profinity 2.3 removes, to use the replacement listed in [REST API errors](../../Release_Notes/Breaking_Changes_2_3.md#rest-api-errors).
     To read tag values, refer to [Read real-time and historical tag data](../../Integrating_to_Profinity/APIs/Read_Tag_Data.md), and for the collection and alert APIs, refer to the [API reference](../../Integrating_to_Profinity/APIs/Reference/index.md).
     The Swagger page on the 2.3 instance lists every endpoint, including those of the tag rules API.
     Change any integration that reads a `success` flag or a `message` field to read the HTTP status code and the `application/problem+json` body instead, as described in [REST API errors](../../Release_Notes/Breaking_Changes_2_3.md#rest-api-errors).
@@ -115,10 +106,7 @@ The 2.2 image kept its data in a `Profinity` folder inside the folder that the 2
     Profinity 2.3 holds the key for a limited session of 30 minutes by default and never saves it in the profile, so enter it in each session in which you change the firmware configuration.
 
 7. In the **Change Settings** dialog of each Building Automation and Control Networks (BACnet) component, set **Device instance** to the instance number of the device at **Remote host**.
-    The number is the instance of the device's own Device object, which the device's configuration shows. If you do not know it, the **Error** message on the component names the number to use.
-    A component whose **Device instance** differs from the device shows **Error** with a message that states the number to use:
-    `The device at <host> reports Device instance <actual>, but Device instance is set to <n>. Set Device instance to <actual>, or correct the Remote host.`
-    Refer to [BACnet](../../Components/Industrial_Protocols/BACnet.md).
+    If you do not know the number, the **Error** message on the component names it, as described in [BACnet troubleshooting](../../Components/Industrial_Protocols/BACnet.md#troubleshooting).
 
 To check the upgrade, sign in and open each custom dashboard.
 Each dashboard loads without the message **This dashboard no longer matches the schema**.

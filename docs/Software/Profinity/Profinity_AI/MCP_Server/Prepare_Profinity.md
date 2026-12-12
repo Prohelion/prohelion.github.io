@@ -41,14 +41,16 @@ Give the account a role with the **MCP integration**, **View tags**, and **View 
 The **Administrators** role has all three, and a role with only these three is enough for a tool that reads data.
 
 1. In the side menu, select **ADMIN**, then **Users & Groups**.
-2. Select **+ Add user**.
+2. Select **Add user**.
 3. Enter a name, such as `mcp-service`.
-4. Turn on **Service account**.
-5. Under **Assigned roles**, choose the role.
-6. Select **ADD USER**.
-7. Select the new user's row, open the **User Actions** tab, and select **Generate Token**. The dialog shows the token once.
-8. Copy the token into a password manager or secrets store.
+4. Turn on **Service account**. The **Token lifetime** setting appears.
+5. Under **Token lifetime**, choose how long the token lasts, as described in [Choose how long a token lasts](../../Administration/Users_and_Access/Service_Accounts.md#choose-how-long-a-token-lasts).
+6. Under **Assigned roles**, choose the role.
+7. Select **ADD USER**.
+8. Select the new user's row, open the **User Actions** tab, and select **Generate Token**, then confirm. The **Service account token** dialog shows the token.
+9. Copy the token into a password manager or secrets store.
 
+To copy the current token again later, select **View Token** on the same tab.
 Selecting **Generate Token** again replaces the token at once, and every tool that holds the old token stops connecting until you give it the new one.
 
 ## Store the token in an environment variable

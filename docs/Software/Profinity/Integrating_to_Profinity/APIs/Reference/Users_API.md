@@ -23,12 +23,8 @@ Refer to [Fix 401 and 403 responses](../API_Authentication.md#fix-401-and-403-re
 ## Sign-in responses
 
 The sign-in endpoints share these responses.
-A successful sign-in returns the access `token`, a `refreshToken`, the `username`, an `id`, and the user's `permissions`.
-A user who must complete two-factor authentication or change a password first receives a `preAuthToken` in place of a `token`, with `requiresTwoFactor`, `requiresPasswordChange`, or `requiresTwoFactorSetup` set to `true`.
-A `preAuthToken` is short lived, and it works only on the sign-in endpoints.
-`requiresTwoFactor` leads to `POST /api/v2/Users/Authenticate/TwoFactor`, and `requiresPasswordChange` leads to `POST /api/v2/Users/Current/ChangePassword`.
-For `requiresTwoFactorSetup`, the user enrols an authenticator in the web interface and the client signs in again, as described in [Sign-in responses](../API_Authentication.md#sign-in-responses).
-A service account has no `refreshToken`.
+A successful sign-in returns a `token` and a `refreshToken`.
+A user who must complete two-factor authentication or change a password first receives a short-lived `preAuthToken` instead, which works only on the sign-in endpoints, as described in [Sign-in responses](../API_Authentication.md#sign-in-responses).
 
 ## Sign-in
 

@@ -37,9 +37,7 @@ Refer to that page for the reverse comparison.
 </figure>
 
 A Profinity instance with a [Tag Relay Sender](../Components/Tag_Relays/Tag_Relay_Sender.md) component exports the member tags of the collections selected in the sender.
-In **Snapshot** mode it sends a complete snapshot at the interval set on the [Tag Relay Sender](../Components/Tag_Relays/Tag_Relay_Sender.md), under **Snapshot / change interval (seconds)**.
-In On change mode it sends a complete snapshot on connect and reconnect, and again every **Resync interval (seconds)** (default 300 seconds), and sends only value changes between those snapshots.
-Full snapshots include tag metadata such as units.
+It sends them as full snapshots at a set interval, or as changed values between periodic full snapshots, as described in the sender's [Tag Relay settings](../Components/Tag_Relays/Tag_Relay_Sender.md#tag-relay-settings).
 
 The receiver holds the latest accepted values for each mirrored tag.
 A rejected snapshot leaves the previous values in place, as the [Tag Relay Sender troubleshooting](../Components/Tag_Relays/Tag_Relay_Sender.md#troubleshooting) describes.

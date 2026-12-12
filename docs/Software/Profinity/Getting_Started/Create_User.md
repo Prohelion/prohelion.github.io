@@ -9,12 +9,7 @@ last_reviewed: 2026-10-14
 # Create a user
 
 Create a user account for each person who signs in to Profinity, and give it the roles that match their job.
-You need the **Security administration** permission and the **Profinity Server** licensed feature, which the **Server** and **Enterprise** editions include.
-
-Without the Profinity Server feature, you can sign in, but you cannot create or manage user accounts or roles.
-A Windows desktop installation runs as a single built-in desktop user, and the **ADMIN** page lists **Users & Groups** only when the licence includes the Profinity Server feature, which Enterprise also includes.
-If you open the page directly without that feature, it shows the message "User and group administration requires a Server license."
-[Licensing](../Licensing.md) lists what each edition includes.
+You need the **Security administration** permission and the **Profinity Server** licensed feature, which shows **Users & Groups** on the **ADMIN** page and comes with the editions listed in [Licensing](../Licensing.md#features-by-edition).
 
 1. If the person needs a role other than **Administrators**, create it first by following [Create a role](../Administration/Users_and_Access/Create_a_Role.md).
    Only **Administrators** exists on a new installation.

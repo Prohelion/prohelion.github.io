@@ -132,8 +132,4 @@ Two rules cannot share a path: Profinity refuses to load the rules, and the erro
 
 ## Permissions
 
-| Task | Permission |
-|------|------------|
-| View rules | **View tag rules** |
-| Edit rules | **Modify tag rules** |
-| View alerts | **View alerts** |
+Viewing rules needs the **View tag rules** permission, editing them needs **Modify tag rules**, and viewing their alerts needs **View alerts**, as described in [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md).

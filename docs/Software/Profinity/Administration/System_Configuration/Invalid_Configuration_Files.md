@@ -52,13 +52,8 @@ If the whole file cannot be read, the editor tells you so and shows a message in
 
 ## Menu layout
 
-A menu layout that is invalid is ignored, and every component appears in its default group.
-A layout is invalid when it has a mistake such as a misspelt key, a component listed twice, or a value of the wrong type, or when it uses an older format.
-Profinity writes one message to the log that names the problem, and the profile file is not changed.
-
-The **Menu Layout** editor shows a notice that gives the reasons.
-Saving from the editor replaces the ignored layout.
-Refer to [Menu Layout](../Menu_Layout.md) for how to arrange groups and components in the editor.
+A menu layout with a mistake, such as a misspelt key, a component listed twice, or a value of the wrong type, is ignored, and every component appears in its default group until you save a new layout in the **Menu Layout** editor.
+Refer to [When a saved layout cannot be used](../Menu_Layout.md#when-a-saved-layout-cannot-be-used) for the log message, the editor notice, and how saving replaces the layout.
 
 ## Profiles
 

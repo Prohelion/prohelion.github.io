@@ -101,7 +101,8 @@ rules:
 
 Replace `YOUR_DOCS_LINK` with the address of a page of your own, or remove the `moreInformation` entry.
 
-The `scope.prefix` of `Vehicles/Car1` is the default for every rule. `disableActions` switches off an action that a parent passes down, by its `parent/action` id, so `profile/ProfinityLog` turns off the `ProfinityLog` action that the profile passes down. Action messages accept the tokens `{RuleId}`, `{TagId}`, `{Transition}`, `{Value}`, `{Quality}`, `{MetaType}`, `{RuleLevel}`, `{TriggeredTagCount}`, `{TriggeredTagIds}`, `{TagValue}`, `{ThresholdLevel}` and `{ThresholdMessage}`, and any related-tag alias such as `{coolantTemperature}`.
+The `scope.prefix` of `Vehicles/Car1` is the default for every rule. `disableActions` switches off an action that a parent passes down, by its `parent/action` id, so `profile/ProfinityLog` turns off the `ProfinityLog` action that the profile passes down.
+Action messages such as `Cell {TagId} is at {Value} V` use the tokens listed in [Messages and tokens](Actions/index.md#messages-and-tokens), and any related-tag alias such as `{coolantTemperature}`.
 A `prefix` that starts with a name in a group or rule joins beneath its parent, so `pack_temperature` watches `Vehicles/Car1/Battery/PackTemperature`.
 A prefix with a leading `/` replaces the inherited one, and `/` alone covers the whole tag tree.
 Every rule must end up with a `prefix`, a `collection`, or both.

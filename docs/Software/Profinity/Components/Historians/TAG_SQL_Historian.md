@@ -167,7 +167,6 @@ Refer to [Logs](../../Administration/Logs_Config.md) for where to read them.
 !!! warning "Moving a component starts a new history in this historian"
     This historian records history under the tag's path, so moving a component changes its tag paths.
     The history recorded under the old paths stays there, and queries for the new path return a new series that begins with its first point.
-    The InfluxDB historians and loggers and the Prometheus logger identify a tag by its component, message, and signal instead, so their history carries on after a move.
-    Refer to [Change the path on a deployed component](../../Tags/Selecting_Tags/Nest_a_Component_in_the_Tag_Tree.md#change-the-path-on-a-deployed-component).
+    Refer to [Change the path on a deployed component](../../Tags/Selecting_Tags/Nest_a_Component_in_the_Tag_Tree.md#change-the-path-on-a-deployed-component) for the historians whose history carries on after a move.
 
 For the steps to set up data logging, refer to [How to configure data logging](../../How_To_Guides/Configure_Data_Logging.md).

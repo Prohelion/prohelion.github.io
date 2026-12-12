@@ -128,9 +128,7 @@ The subscriber applies metrics from node-level and device-level publishers, and 
 
 ## Reconnection
 
-The subscriber keeps trying to connect every 5 seconds, both when the broker is down at start and after a lost connection.
-It stays in **Error** until the broker is back, and the log records the reason once for each outage.
-Refer to [Connections and reconnecting](../../Connections_and_Reconnecting.md) for the full behaviour.
+While the broker is down, at start or after a lost connection, the subscriber stays in **Error** and reconnects by itself, as described in [Connections and reconnecting](../../Connections_and_Reconnecting.md).
 
 ## Status and troubleshooting
 

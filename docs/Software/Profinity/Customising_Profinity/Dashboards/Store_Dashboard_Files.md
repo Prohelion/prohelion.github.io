@@ -180,7 +180,7 @@ To write the stylesheet and apply its classes, refer to [How to style your dashb
 ## Content
 
 The `content` folder holds HTML snippets and templates that an HTML component shows.
-Files from this folder cannot be included directly in YAML, and the HTML sanitiser removes `script`, `embed`, `object`, `form`, `input` and `button`, and any element not on its allow list, such as `link` and `style`.
+Files from this folder cannot be included directly in YAML, and the HTML component removes scripts and every other element missing from its [allowed tags and attributes](./Component_Reference/Content/HTML.md#allowed-html).
 An HTML component therefore shows a content file in an `iframe` or links to it with an `a` element.
 A Markdown file shown this way appears as plain text, because dashboards have no Markdown renderer.
 

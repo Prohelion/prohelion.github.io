@@ -21,6 +21,7 @@ You need the **Security administration** permission and a licence that includes 
 
 ## What each permission allows
 
+Profinity has 29 permissions.
 The permission tables follow the headings in the role editor and use the names shown there.
 A note in the **What it allows** column means that switching the permission on also switches on the one named.
 

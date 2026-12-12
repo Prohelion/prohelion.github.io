@@ -91,17 +91,9 @@ For the scripting pages, refer to [Profinity Scripting](../Developing_with_Profi
 ### Default credentials
 
 !!! danger "Change default credentials immediately"
-    Which installations include a default administrator account depends on the installation type and licence.
-    Refer to [Who can sign in, by installation type](Applying_a_Licence.md#who-can-sign-in) for the full list.
-    On Linux, macOS, Docker, and the Windows service, and on the Windows desktop application once a licence with the Profinity Server feature is applied, the default account uses these credentials:
-
-    - Username: `admin`
-    - Password: `password`
-
-    Profinity asks for a new password at the first sign-in with these credentials, and leaving the default credentials active exposes the system to unauthorised access.
-
-The Windows desktop application creates this account only when a licence with the Profinity Server feature is applied.
-For who can sign in on each installation type, refer to [Who can sign in, by installation type](./Applying_a_Licence.md#who-can-sign-in).
+    The default administrator account signs in with the username `admin` and the password `password`, and Profinity asks for a new password at the first sign-in.
+    Which installations create this account depends on the installation type and licence, as set out in [Who can sign in, by installation type](./Applying_a_Licence.md#who-can-sign-in).
+    Leaving the default credentials active exposes the system to unauthorised access.
 
 ### User account practices
 
@@ -125,26 +117,20 @@ Refer to [SSO and sign-in method](../Administration/System_Configuration/Securit
 
 ### Security roles
 
-Profinity uses 27 granular permissions grouped into roles, and users receive assigned roles.
-Profinity has no security groups or per-user permission lists. The **Users & Groups** menu under **ADMIN** manages users and roles, and its name is left over from older security groups. A security file from an earlier version that holds groups is converted to roles when it loads.
+Profinity grants permissions only through roles, and each user holds one or more roles, as described in [Roles and permissions](../Administration/Users_and_Access/Roles_and_Permissions.md).
 Assign users only the permissions their work needs.
 
 Give monitoring accounts read-only roles for dashboards and the Tag Explorer, and use individual administrator accounts.
 Review accounts and role assignments periodically.
 
 The **Send CAN messages** permission lets a user inject CAN frames onto the bus, so assign it only to trusted users.
-Refer to [Roles and permissions](../Administration/Users_and_Access/Roles_and_Permissions.md) for the full catalogue and the built-in Administrators role, and [Managing users](../Administration/Users_and_Access/Manage_Users.md) for user management.
+Refer to [Managing users](../Administration/Users_and_Access/Manage_Users.md) for user management.
 
 ## Kiosk Mode security
 
-Kiosk Mode signs a selected user in automatically without a login, which needs careful configuration.
-Profinity does not restrict which enabled user is selected, including administrators, so anyone at the kiosk inherits that user's permissions.
-Use a dedicated user with only the view permissions the display needs, such as a read-only role, and review that user's permissions regularly.
-
+Anyone at a kiosk display acts as the kiosk user, so choose a dedicated user with view permissions only, as described in [Kiosk Mode](../Administration/Kiosk_Mode.md#choosing-the-kiosk-user).
 Monitor kiosk access through the `SECURITY|` login entries in the Profinity logs.
-Secure the device physically, because Kiosk Mode bypasses the login page.
-In production, isolate the device on its own network segment, and disable Kiosk Mode when you no longer need it.
-Refer to [Kiosk Mode](../Administration/Kiosk_Mode.md) for the configuration.
+Secure the device physically, because Kiosk Mode bypasses the login page, and in production isolate it on its own network segment.
 
 ## Production deployment checklist
 

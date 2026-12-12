@@ -122,13 +122,7 @@ Sparkplug B is available on the MQTT Publisher only, not on the [Webhook Publish
 The MQTT Publisher shows **On** while it is running, **Off** when it is stopped, and **Error** when it is running but cannot reach the broker, which includes a failed publish.
 The status returns to **On** after the next successful publish.
 
-The publisher keeps trying to connect every 5 seconds.
-A broker that is down when the publisher starts, or that goes away later, leaves the publisher in **Error** until the broker is back.
-You do not need to restart the publisher.
-
-A rejected login is treated the same way, so fixing the credentials needs no restart either.
-The log records the reason once for each outage.
-Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md) for the full behaviour.
+While the broker is down or rejects the login, the publisher stays in **Error** and reconnects by itself, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md).
 
 Check the [Logs](../../Administration/Logs_Config.md) for the underlying message first.
 

@@ -21,11 +21,7 @@ Refer to [System Configuration](index.md) for what to expect.
     Without it the feature is unavailable.
     Refer to [Licensing](../../Licensing.md) for what each edition includes.
 
-Once enabled, the assistant can do three things:
-
-- Query live data from this Profinity instance through the built-in Model Context Protocol (MCP) server.
-- Search docs.prohelion.com for how-to and reference material.
-- Search the web, if the administrator enables it.
+Once enabled, the assistant answers from this instance's live data, the Prohelion documentation, and the web when you turn on web search, as described in [What Profinity AI can see](../../Profinity_AI/How_Profinity_AI_Works.md#what-profinity-ai-can-see).
 
 An external AI provider (Claude, OpenAI, or OpenRouter) or a local, self-hosted model answers the requests.
 

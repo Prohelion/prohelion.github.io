@@ -66,7 +66,7 @@ This page answers common questions about creating Profinity dashboards in a sent
 ## Advanced questions
 
 - How do I create an interactive image? Use the `image` component with regions, icons, and data values, as in the [Image](./Component_Reference/Images_and_Models/Image.md#example) reference example.
-- How do I use the `html` component? Use the `html` component, as in the [HTML](./Component_Reference/Content/HTML.md#example) reference example, and note the elements that the HTML sanitiser removes, which are listed in [Store dashboard files in a profile](./Store_Dashboard_Files.md#content).
+- How do I use the `html` component? Use the `html` component, as in the [HTML](./Component_Reference/Content/HTML.md#example) reference example, and note the elements that it removes, which are listed in [Allowed tags and attributes](./Component_Reference/Content/HTML.md#allowed-html).
 - How do I organise a large dashboard, improve performance or make it reusable? Keep the main dashboard to key metrics, place detail in an `accordion` or in tabs, and group related components with `group` or `panel`.
   Set `refreshInterval` (in milliseconds, minimum 1000) on charts that do not need live updates.
   Use relative tag paths so that one dashboard fits every component with the same tags, and reference profile assets by filename only.

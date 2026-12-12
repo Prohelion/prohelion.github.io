@@ -15,11 +15,7 @@ Each file on a [Custom Component](index.md) is optional while the component live
 <figcaption>Custom Component settings with pack files and scripts</figcaption>
 </figure>
 
-The settings for an authored component are arranged on four tabs: **Settings**, **Pack files**, **Scripts**, and **Security**.
-
-- **Pack files** groups the uploads into **Device**, **Presentation**, **Behaviour**, **Maps**, and **Firmware**.
-- **DBC settings** on the **Settings** tab holds the CAN database (DBC) options **Rebase DBC** and **Rebase address**.
-- **Scripts** holds **Main script (optional)** and **Auto start main script**.
+The **Pack files** tab of the component's settings groups the uploads into **Device**, **Presentation**, **Behaviour**, **Maps**, and **Firmware**, and every tab and field is described in [Settings](../../Components/Custom_Components/Using_a_Custom_Component.md#settings).
 
 `component_metadata.yaml` is not an upload.
 You create it by hand in the component folder, and the pack requires it.

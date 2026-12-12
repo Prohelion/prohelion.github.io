@@ -55,14 +55,9 @@ To ask a question yourself, in your own words, use [AI Chat](../AI_Chat.md).
 
 ## How an AI Technician works
 
-Each review is called a *round*.
-A round starts on a schedule, when a user selects **Run AI Technician**, or when a rule on another device names the technician as one of its actions.
-
-During a round, Profinity AI follows your instructions.
-It reads tag values and history, alerts, and alert rules through the read-only tools of the [MCP Server](../MCP_Server/index.md), signed in as the user named in **Run as**, so it sees what that user can see.
-When an alert started the round, the technician also gets the details of that alert.
-
-The round finishes with `attention` when a person needs to look, `clear` when all is well, or `blocked` when the round stopped early, for example because the AI provider timed out.
+Each review is called a *round*, and a schedule, a user, or an alert on another device can start one.
+During a round, Profinity AI follows your instructions and reads the profile through the read-only tools of the [MCP Server](../MCP_Server/index.md), signed in as the user named in **Run as**.
+The round ends with `attention`, `clear`, or `blocked`, and the technician writes its answer to tags under its **Findings** branch.
 
 <figure markdown>
 ```mermaid
@@ -75,27 +70,18 @@ flowchart LR
 <figcaption>A schedule, a user, or an alert wakes the technician, the technician publishes its findings tags, and the findings rules raise the alert and run its actions</figcaption>
 </figure>
 
-The technician writes its answer to tags under its **Findings** branch: the outcome, the severity, the message, and a report of what it checked.
-Built-in rules on those tags raise alerts in the [Alerts Log](../../Tags/Alerts.md), next to every other alert, and you add the actions, such as an email or a Slack message.
-A dashboard shows the latest finding.
-A historian that stores text keeps each finding, so you can look back at what the technician said about a device on any day.
-
-[How an AI Technician works](./How_AI_Technicians_Work.md) goes through rounds, wakes, and limits in detail.
+Built-in rules on the findings tags raise alerts in the [Alerts Log](../../Tags/Alerts.md), next to every other alert, and you add the actions, such as an email or a Slack message.
+A dashboard shows the latest finding, and a historian that stores text keeps each one.
+[How an AI Technician works](./How_AI_Technicians_Work.md) goes through rounds, wakes, outcomes, and limits in detail.
 
 ## Leaving a technician running
 
 A technician runs as a user, usually a [service account](../../Administration/Users_and_Access/Service_Accounts.md#run-an-ai-technician) with read-only roles.
 Its tools only read, so the profile stays exactly as it was.
 
-AI rounds take time and cost money, so each technician has limits.
-It runs one round at a time, waits out a cooldown after each alert, and stops at a daily limit, so a burst of alerts starts one review, not fifty.
-Scheduled rounds skip the cooldown and the daily limit, so the nightly review always runs.
-
-If a round fails, the technician reports `blocked` and keeps the previous severity, so a valid alert stays raised.
-After three failed rounds in a row, it raises a **Technician not working** alert.
-
-In Profinity 2.3, a wake that arrives during a round is dropped, and every technician uses the one AI provider and model set for the instance.
-The round log on the dashboard is cleared when Profinity restarts, but the last finding is saved and restored.
+Each technician runs one round at a time and has a cooldown and a daily limit, so a burst of alerts starts one review, not fifty, as described in [Limits that keep AI reviews rare](./How_AI_Technicians_Work.md#limits-that-keep-ai-reviews-rare).
+A failed round keeps the previous severity, so a valid alert stays raised.
+Every technician uses the one AI provider and model set for the instance.
 
 ## Set up and use an AI Technician
 
