@@ -268,6 +268,8 @@ These decisions come from the product owners. Apply them without asking again.
 ```
 
 - Every image has alt text that says what it shows, not "screenshot" or "diagram".
+- Leave counts, version numbers and dates out of alt text, such as "page 1 of 21", "Version 2.3" or "14 October 2026". They change every time the screenshots are refreshed, and the alt text then describes a different image. Write "a table of Warning alerts", not "a table of Warning alerts, shown as page 1 of 21".
+- Capture product screenshots with the screenshot script in `scripts/screenshots`, so every image is taken the same way and can be taken again. The script uses a 1400 by 900 viewport at a device scale factor of 2, the light colour scheme, and the Example Profile with its demo data. Until the script is in place, capture by hand at the same settings. A screenshot shows no real passwords, tokens, licence keys, customer names or personal data.
 - Do not carry information by colour alone.
 - Concept and component pages include a diagram of where the subject sits in the data flow. Sibling pages in the same category reuse the same diagram shape, so readers can compare them.
 - Draw diagrams as Mermaid, not as image files. Mermaid is enabled in `mkdocs.yml`, so a diagram is plain text in the page, reviewed in a pull request and edited like any other content. Use an image only for a screenshot of the product, or for a drawing Mermaid cannot express.

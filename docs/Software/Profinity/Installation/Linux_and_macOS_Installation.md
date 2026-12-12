@@ -103,7 +103,7 @@ For the accounts on each installation type, refer to [Who can sign in, by instal
 After you sign in, the Profinity homepage appears.
 
 <figure markdown>
-![The Profinity welcome page, headed "Welcome to Profinity Version 2.3", with Documentation, Add Component and Help shortcuts.](../images/homepage.png)
+![The Profinity welcome page, with Documentation, Add Component and Help shortcuts.](../images/homepage.png)
 <figcaption>Profinity homepage</figcaption>
 </figure>
 

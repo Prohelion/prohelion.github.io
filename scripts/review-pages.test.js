@@ -256,6 +256,45 @@ test('a sentence template repeated across many sibling pages is not flagged, so 
   assert.ok(results.every((r) => !r.candidates.some((c) => c.check === 'duplicate-content')));
 });
 
+// Rule: STYLE_GUIDE.md section 3, Images and diagrams: alt text carries no counts, version numbers or dates,
+// because they go stale at every screenshot refresh. Plan: automated documentation screenshots, wave 1.
+const altPage = (body) => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'review-alt-'));
+  const file = path.join(dir, 'Screens.md');
+  fs.writeFileSync(file, ['---', 'title: Screens', 'type: reference', '---', '', '# Screens', '', ...body, ''].join('\n'));
+  return prepassPage(file, dir);
+};
+const volatileAlt = (result) => result.candidates.find((c) => c.check === 'volatile-alt-text');
+
+test('@business a screenshot whose alt text names a version, a page count or a date is put to the reviewer to confirm', () => {
+  const result = altPage([
+    '![The welcome page, headed "Welcome to Profinity Version 2.3", with Help shortcuts.](images/homepage.png)', '',
+    '![The Alerts page, History tab, with a table of Warning alerts, shown as page 1 of 21.](images/alerts.png)', '',
+    '![The Alerts Log filtered to alerts raised on 2026-10-14.](images/log.png)', '',
+    '![The Alerts page, History tab, with a table of Warning alerts marked Active or Cleared.](images/alerts-clean.png)',
+  ]);
+  const candidate = volatileAlt(result);
+  assert.ok(candidate, 'volatile-alt-text candidate raised');
+  assert.deepStrictEqual(candidate.lines, [8, 10, 12]);
+  assert.ok(!result.auto.some((a) => a.check === 'volatile-alt-text'), 'a candidate, not an auto finding');
+});
+
+test('alt text with a patch number, a v-prefixed version, page N or a written date is flagged', () => {
+  for (const alt of ['About dialog showing 2.3.1', 'The v2 sign-in page', 'The V2.3 about box', 'Tag list on page 3', 'Report for 14 October 2026', 'Report for October 2026']) {
+    assert.ok(volatileAlt(altPage([`![${alt}](images/x.png)`])), alt);
+  }
+});
+
+test('@business alt text that only says what the image shows, including numbers that are part of it, is not flagged', () => {
+  const result = altPage([
+    '![The BMU dashboard with cell voltages for CMU 1 to 15 and a 12.00 V supply gauge.](images/bmu.png)', '',
+    '![V1 and V2 tools connected to one Virtual Bridge.](images/bridge.png)', '',
+    'Profinity 2.3 shows page 1 of 21 in the alerts history.', '',
+    '```markdown', '![Welcome to Profinity Version 2.3](images/homepage.png)', '```',
+  ]);
+  assert.strictEqual(volatileAlt(result), undefined);
+});
+
 test('a line listed in phrasing-keep.json is not flagged again', () => {
   const kept = JSON.parse(fs.readFileSync(path.join(__dirname, 'phrasing-keep.json'), 'utf8'))[0];
   assert.deepStrictEqual(phrasingHits([kept], ['prose']), []);

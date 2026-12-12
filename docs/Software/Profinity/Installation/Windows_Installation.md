@@ -22,7 +22,7 @@ The installer requires an account with administrator rights, because it installs
 Profinity opens its homepage in the desktop window.
 
 <figure markdown>
-![The Profinity welcome page, headed "Welcome to Profinity Version 2.3", with Documentation, Add Component and Help shortcuts.](../images/homepage.png)
+![The Profinity welcome page, with Documentation, Add Component and Help shortcuts.](../images/homepage.png)
 <figcaption>Profinity homepage</figcaption>
 </figure>
 

@@ -41,7 +41,7 @@ Tables show 25, 50, 75, or 100 rows per page, and 25 by default.
 </figure>
 
 <figure markdown>
-![The Alerts page, History tab, with a date range filter and a table of Warning alerts marked Active or Cleared, shown as page 1 of 21.](../images/alerts-history-tab.png)
+![The Alerts page, History tab, with a date range filter and a table of Warning alerts marked Active or Cleared.](../images/alerts-history-tab.png)
 <figcaption>Alert history</figcaption>
 </figure>
 

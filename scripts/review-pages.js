@@ -82,6 +82,26 @@ function phrasingHits(lines, kinds) {
   });
 }
 
+// Volatile alt text (STYLE_GUIDE section 3, Images and diagrams). A version, a count or a date in alt text goes
+// stale at the next screenshot refresh. These are leads for a reviewer: a number can be part of what the image shows.
+// A bare decimal such as 2.3 is left out, because alt text uses decimals for readings (12.00 V). A capital V with no
+// minor number (V1, V2) is a product or protocol generation, which does not change (STYLE_GUIDE 2.5).
+const MONTH = '(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*';
+const VOLATILE_ALT = [
+  /\b\d+\.\d+\.\d+\b/, // a patch number: 2.3.1
+  /\bv\d+(\.\d+)*\b|\bV\d+\.\d+/, // a release: v2, v2.3, V2.3
+  /\b(version|release|Profinity)\s+\d/i, // Version 2.3, Profinity 2.3
+  /\b\d+\s+of\s+\d+\b|\bpage\s+\d/i, // page 1 of 21, page 3
+  /\b\d{4}-\d{2}-\d{2}\b|\b\d{1,2}\/\d{1,2}\/\d{2,4}\b/, // 2026-10-14, 14/10/2026
+  new RegExp(`\\b(\\d{1,2}\\s+)?${MONTH}\\s+(\\d{1,2},?\\s+)?\\d{4}\\b`, 'i'), // 14 October 2026, October 2026
+];
+
+/** Image alt text on each line outside code, with its line number. */
+function altTexts(lines, kinds) {
+  return lines.flatMap((line, i) => (kinds[i] === 'code' ? []
+    : [...line.matchAll(/!\[([^\]]*)\]\(/g)].map((m) => ({ line: i + 1, alt: m[1] }))));
+}
+
 /** Sentences on a line. The Style Guide puts each sentence on its own line, so a line holds at least one. */
 const sentences = (line) => Math.max(1, (line.match(/[.?!](\s|$)/g) || []).length);
 
@@ -347,6 +367,15 @@ function prepassPage(file, root) {
     const f = finding('negative-phrasing', negatives.length >= WIDESPREAD ? 'improvement' : 'polish', 'voice',
       negatives[0].line, `${negatives.length} line(s), first: ${negatives[0].text}`);
     f.lines = negatives.map((n) => n.line);
+    candidates.push(f);
+  }
+
+  // Alt text with a version, a count or a date (STYLE_GUIDE section 3): every flagged image, for the reviewer to rule on
+  const volatile = altTexts(lines, kinds).filter((a) => VOLATILE_ALT.some((re) => re.test(a.alt)));
+  if (volatile.length) {
+    const f = finding('volatile-alt-text', 'polish', 'consistency', volatile[0].line,
+      `${volatile.length} image(s), first: ${volatile[0].alt}`);
+    f.lines = volatile.map((a) => a.line);
     candidates.push(f);
   }
 
