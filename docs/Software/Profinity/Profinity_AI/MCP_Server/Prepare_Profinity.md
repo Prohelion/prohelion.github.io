@@ -36,7 +36,7 @@ For the other settings in the group, refer to [Profinity AI settings](../../Admi
 ## Create a service account token
 
 The AI tool sends a token with every call.
-A [service account](../../Administration/Users_and_Access/Service_Accounts.md) holds a token that does not expire, so the tool stays connected.
+A [service account](../../Administration/Users_and_Access/Service_Accounts.md) holds a token that lasts for the account's **Token lifetime**, so the tool stays connected until that token expires or you replace it.
 Give the account a role with the **MCP integration**, **View tags**, and **View alerts** permissions.
 The **Administrators** role has all three, and a role with only these three is enough for a tool that reads data.
 

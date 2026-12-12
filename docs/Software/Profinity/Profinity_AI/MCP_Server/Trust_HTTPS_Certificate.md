@@ -51,7 +51,7 @@ The default `certificates` folder depends on how Profinity is installed:
 | Linux | `/var/lib/prohelion/profinity/certificates` |
 | Windows desktop | `$env:LOCALAPPDATA\Prohelion\Profinity\certificates` |
 | Windows service | `$env:LOCALAPPDATA\Prohelion\Profinity\certificates` for the account the service runs under, as described in [Run Profinity as a Windows service](../../Installation/Run_as_a_Service/Run_as_a_Windows_Service.md) |
-| Docker, with the published compose file | `$HOME/Prohelion/certificates` on the host, which is `/app/Prohelion/certificates` in the container |
+| Docker, with the published compose file | `$HOME/Prohelion/certificates` on the host, which is `/var/lib/prohelion/profinity/certificates` in the container |
 | Docker, with the one-line installer | `$HOME/profinity-docker/data/certificates`, or `data/certificates` in the folder you gave with `--dir` |
 
 When `PROFINITY_HOME` is set, the folder is `certificates` under that path instead, as described in [Artefacts directory](../../Installation/Artifacts_Directory.md).
