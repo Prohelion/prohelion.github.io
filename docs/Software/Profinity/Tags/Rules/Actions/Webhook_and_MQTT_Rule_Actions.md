@@ -59,10 +59,10 @@ The failure appears only in the Profinity log.
 | Setting | Type | Default | Purpose |
 |---|------|---|---|
 | **Destination URL** | Secret | Empty | The HTTP or HTTPS endpoint the action posts to when the rule transitions. Stored encrypted. |
-| **Auth mode** | Choice | **None** | **None**, **Bearer token**, **API key header** or **Basic auth**. Each mode shows its required credential fields and adds them as a header, as [Webhook Publisher authentication](../../../Components/Publishers_and_Subscribers/Webhook_Publisher.md#authentication) describes, where the setting is labelled **Authentication**. |
+| **Authentication** | Choice | **None** | **None**, **Bearer token**, **API key header** or **Basic auth**. Each mode shows its required credential fields and adds them as a header, as [Webhook Publisher authentication](../../../Components/Publishers_and_Subscribers/Webhook_Publisher.md#authentication) describes. |
 
 The **Destination URL** may embed a token, for example `https://host/hooks/<secret>`.
-Saving with an empty bearer token reports "You must provide a bearer token when auth mode is Bearer token."
+Saving with an empty bearer token reports "You must provide a bearer token when Authentication is Bearer token."
 The other modes report a matching message for their missing fields.
 
 ## MQTT action settings
