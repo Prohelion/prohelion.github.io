@@ -56,7 +56,7 @@ Both options are on by default, and you can switch them off.
 
 ## Schedule editor
 
-The Scheduled CAN Packets list at the bottom of the screen shows every scheduled packet, and the `+` icon opens the schedule editor to define a packet.
+The **SAVED CAN PACKETS** list at the bottom of the screen shows every saved packet, and its **Add schedule** (**+**) icon opens the schedule editor to define a packet.
 To send, schedule, stop, and restore packets, refer to [How to send and receive CAN bus messages](../How_To_Guides/Send_Receive_CAN_Bus.md).
 
 The default byte order is little endian, which most Prohelion devices use.

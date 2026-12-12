@@ -46,13 +46,13 @@ The columns, the **Spaced data** and **Heatmap** toggles, and the sort and filte
     Check what is connected to the bus, and what the packet's CAN ID and data mean, before you send it.
     Be especially careful with a scheduled packet, which keeps sending until you delete it.
 
-A packet can be sent once, or saved so that Profinity adds it to the Scheduled CAN Packets list and continues to send it in the background.
+A packet can be sent once, or saved so that Profinity adds it to the **SAVED CAN PACKETS** list and continues to send it in the background.
 To send a packet:
 
-1. Select the **+** icon in the Scheduled CAN Packets list at the bottom of the screen.
-   The packet editor opens.
+1. Select **Add schedule**, the **+** icon beside the **SAVED CAN PACKETS** heading at the bottom of the screen.
+   The schedule editor opens.
    To start from a received packet instead, double-click it or select it in the CAN Activity panel.
-   Then select the **Open in schedule editor** **+** icon at the top of the page.
+   Then select **Open in schedule editor**, the **+** icon at the top of the CAN Activity panel.
 2. Enter the **CAN ID** (hex or decimal).
 3. Select the **Endian** byte order, which is little endian by default.
    The [schedule editor reference](../CAN_Utilities/Send_Receive_CAN_Bus_Messages.md#schedule-editor) explains why little endian is the default.
@@ -64,25 +64,25 @@ To send a packet:
    For example, 100 ms sends it 10 times per second.
    Leave it blank, its default, to send the packet once, and the primary button reads **SEND** instead of **START**.
    The [schedule editor reference](../CAN_Utilities/Send_Receive_CAN_Bus_Messages.md#schedule-editor) lists the values the field accepts.
-6. Select **Save** to add the packet to the scheduled list.
-   The packet appears in the scheduled packets panel, and it starts sending at once if an interval is set.
-7. To send a packet manually at any time, including a packet that is not on a schedule, select it in the Scheduled CAN Packets list.
+6. Select **SAVE** to add the packet to the **SAVED CAN PACKETS** list.
+   The packet appears in the list, and it starts sending at once if an interval is set.
+7. To send a packet manually at any time, including a packet that is not on a schedule, select it in the **SAVED CAN PACKETS** list.
    Then select the **Send** arrow button, or press the **Space** key.
    Profinity sends the packet immediately.
 8. Check the CAN Activity panel, where the sent message appears with an outgoing direction.
    Confirm that the CAN ID and data match your configuration.
 
-## Manage scheduled packets
+## Manage saved packets
 
-The Scheduled CAN Packets list at the bottom of the screen shows every scheduled packet.
-Profinity saves a scheduled packet with the profile, so the saved packets are restored after you change profile or restart Profinity.
+The **SAVED CAN PACKETS** list at the bottom of the screen shows every saved packet.
+Profinity saves each packet with the profile, so the saved packets are restored after you change profile or restart Profinity.
 A packet with an interval starts sending when you save it, and it keeps sending after the user signs out.
-Packets do not start automatically after a profile change or a restart of Profinity. To restart a stopped packet, open it in the Scheduled CAN Packets list and select **START**.
+Packets do not start automatically after a profile change or a restart of Profinity. To restart a stopped packet, open it in the **SAVED CAN PACKETS** list and select **START**.
 
-To stop a packet, select it in the scheduled packets panel, then select **Delete** or press the **Delete** key.
+To stop a packet, select it in the **SAVED CAN PACKETS** list, then select **Delete** or press the **Delete** key.
 This removes the packet from the schedule, and Profinity does not keep a copy, so a deleted packet cannot be restored. To use it again, create the packet again.
 To change a packet, select it, then select **Edit** or double-click it.
-Change the settings, and select **Save**.
+Change the settings, and select **SAVE**.
 
 To avoid sending unexpected traffic to a live bus, send a packet manually before you schedule it.
 Also check that the CAN ID, data format, and CAN bus bit rate match what the network expects.
@@ -91,8 +91,8 @@ Also check that the CAN ID, data format, and CAN bus bit rate match what the net
 
 | What you see | Cause | What to do |
 |---|---|---|
-| A scheduled packet never appears in the CAN Activity panel. | Usually one of these: (1) the adapter is disconnected, so its status indicator is not green; (2) the signed-in user lacks the **Send CAN messages** permission; (3) the CAN ID is invalid; (4) no interval is set, so the packet waits for a manual send. | Work through the causes in that order. Then select the packet and select the **Send** arrow, to confirm that it transmits before you rely on the schedule. |
+| A saved packet never appears in the CAN Activity panel. | Usually one of these: (1) the adapter is disconnected, so its status indicator is not green; (2) the signed-in user lacks the **Send CAN messages** permission; (3) the CAN ID is invalid; (4) no interval is set, so the packet waits for a manual send. | Work through the causes in that order. Then select the packet and select the **Send** arrow, to confirm that it transmits before you rely on the schedule. |
 | A packet that was sent is missing from the CAN Activity panel. | A filter usually hides it. The adapter may also be receiving no traffic back, or the CAN bus bit rate may differ from the network. | Clear the filters, check that the adapter is receiving traffic, and check the bit rate in the adapter's settings (for example **Candapter BaudRate** or **PCAN BaudRate**; a Tritium bridge uses **Bit rate (kbps)** in its firmware settings). |
 | The data differs from what was entered. | The byte order or the data format is usually wrong. | Check that the **Endian** setting matches your system. Check the conversion between bytes and integers. Review the raw data to confirm the values. |
 
-For every option of the packet editor, refer to [Send / receive CAN bus messages](../CAN_Utilities/Send_Receive_CAN_Bus_Messages.md).
+For every option of the schedule editor, refer to [Send / receive CAN bus messages](../CAN_Utilities/Send_Receive_CAN_Bus_Messages.md).

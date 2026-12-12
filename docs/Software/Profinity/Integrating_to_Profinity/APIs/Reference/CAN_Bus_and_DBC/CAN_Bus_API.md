@@ -334,7 +334,7 @@ A response of `false` means no adapter sent the packet, for example because none
 
 ## Scheduled packets
 
-These endpoints manage the same list as **Scheduled CAN Packets** in the **SEND & RECEIVED CAN** window.
+These endpoints manage the **SAVED CAN PACKETS** list in the **SEND & RECEIVED CAN** window.
 Refer to [How to send and receive CAN bus messages](../../../../How_To_Guides/Send_Receive_CAN_Bus.md) for the list on screen.
 Each scheduled packet has a schedule ID, which is the `{id}` in these endpoints and is different from its CAN ID.
 
@@ -435,7 +435,7 @@ The response is the schedule ID of the new packet, such as:
 1
 ```
 
-A number in the response shows that Profinity added the packet, and the packet appears in **Scheduled CAN Packets** with its count rising.
+A number in the response shows that Profinity added the packet, and the packet appears in the **SAVED CAN PACKETS** list with its count rising.
 To stop it, send `POST /api/v2/CAN/Scheduled/Stop/<id>`, replacing `<id>` with that schedule ID.
 
 `POST /api/v2/CAN/Scheduled` returns this error:
