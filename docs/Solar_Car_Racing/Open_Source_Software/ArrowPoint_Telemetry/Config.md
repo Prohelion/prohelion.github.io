@@ -44,7 +44,7 @@ The Telemetry system is configured via the use of a properties file which is sto
 | **Telemetry Data Forwarder** | |
 | enable.data.forward = false |Enable the telemetry data forwarder, which will forward telemetry data to another telemetry instance |
 | data.forward.cron = 0 * * * * * | CRON schedule on which the latest data will be forwarded |
-| data.forward.url = | URL to which the data should be forwarded, the url should end in the url forward-data.json for example http://ec2-33-159-9-132.eu-central-1.compute.amazonaws.com:9000/forward-data.json |
+| data.forward.url = | URL to which the data should be forwarded, the url should end in the url forward-data.json for example http://your-server.example.com:9000/forward-data.json |
 | | |
 | **Alerting and Lights** | |
 | enable.alerts = true |Enable the external lighting system for alerting |
