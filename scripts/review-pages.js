@@ -102,6 +102,44 @@ function altTexts(lines, kinds) {
     : [...line.matchAll(/!\[([^\]]*)\]\(/g)].map((m) => ({ line: i + 1, alt: m[1] }))));
 }
 
+// Suggested media (REVIEW_GUIDE.md pre-pass). A UI step is a numbered item outside code that tells the reader to act in
+// the app: a bold label with an action verb, or an opening verb. A page with three or more UI steps and no image is
+// offered a screenshot, and a page with five or more whose text describes motion and has no video is offered a clip.
+// Both are leads for the reviewer, never defects: a clip supplements the written steps and never replaces them.
+const UI_VERBS = 'select|click|open|choose|enter|type|press|turn on|switch|drag|add|set|expand|go to';
+const UI_STEP_LABEL = new RegExp(`\\*\\*[^*]+\\*\\*`);
+const UI_STEP_VERB = new RegExp(`\\b(${UI_VERBS})\\b`, 'i');
+const UI_STEP_OPENING = new RegExp(`^(${UI_VERBS})\\b`, 'i');
+const UI_SET_VALUE = /^set\s+`/i;
+const SCREEN_OPENING_VERB = /\b(open|go to|navigate)\b/i;
+const MIN_UI_STEPS = 3;
+const LONG_UI_STEPS = 6;
+const VIDEO_UI_STEPS = 5;
+// Bare "change", "move", "live" and "watch" are left out: they describe values, files, live data and readers on many pages
+// with no motion on screen. "drop-down" and "short-lived" do not match.
+const MOTION_WORDS = ['drag', 'drop', 'reorder', 'replay', 'resize', 'before and after', 'live (?:update|preview|view)', 'watch (?:the|it|how|as)'];
+const MOTION_SOURCE = `\\b(${MOTION_WORDS.join('|')})(s|ing)?\\b(?!-)`;
+const MOTION_PATTERN = new RegExp(MOTION_SOURCE, 'i');
+// Areas that never get a media suggestion: release history, earlier versions and the API pages (calls, not screens).
+const NO_MEDIA_AREAS = ['Release_Notes', 'Previous_Versions', 'Integrating_to_Profinity/APIs'];
+// Subjects the screenshot tool cannot capture, so a person has to take the picture.
+const NEEDS_EXTERNAL = /\b(SSO|SCIM|SIEM|SAML|OIDC|broker|Peak adapter|installer|mobile app|AI provider|API key)\b/i;
+
+/** The UI steps outside code, as { line, text }. */
+function uiSteps(lines, kinds) {
+  return lines.flatMap((line, i) => {
+    const m = kinds[i] === 'list' && line.match(/^\s*\d+\.\s+(.*)$/);
+    if (!m) return [];
+    const text = m[1];
+    const labelled = UI_STEP_LABEL.test(text);
+    if (!labelled && UI_SET_VALUE.test(text)) return []; // "Set `HTTP_PORT` to 8080" edits a file or the environment
+    return (labelled && UI_STEP_VERB.test(text)) || UI_STEP_OPENING.test(text) ? [{ line: i + 1, text }] : [];
+  });
+}
+
+/** Lines outside fenced code that match a pattern. */
+const outsideCode = (lines, kinds, re) => lines.filter((l, i) => kinds[i] !== 'code' && re.test(l));
+
 /** Sentences on a line. The Style Guide puts each sentence on its own line, so a line holds at least one. */
 const sentences = (line) => Math.max(1, (line.match(/[.?!](\s|$)/g) || []).length);
 
@@ -377,6 +415,25 @@ function prepassPage(file, root) {
       `${volatile.length} image(s), first: ${volatile[0].alt}`);
     f.lines = volatile.map((a) => a.line);
     candidates.push(f);
+  }
+
+  // Suggested media: a screenshot for a task with no image, a clip for a long or motion-based task with no video
+  const mediaSteps = NO_MEDIA_AREAS.some((area) => rel.split(path.sep).join('/').includes(area)) ? [] : uiSteps(lines, kinds);
+  if (mediaSteps.length >= MIN_UI_STEPS) {
+    const manual = NEEDS_EXTERNAL.test(lines.filter((l, i) => kinds[i] !== 'code').join('\n'));
+    if (!outsideCode(lines, kinds, /!\[|<img|<figure/i).length) {
+      const at = mediaSteps.find((st) => SCREEN_OPENING_VERB.test(st.text)) || mediaSteps[0];
+      const stepNo = Number(lines[at.line - 1].match(/\d+/)[0]);
+      const message = `${mediaSteps.length} UI steps and no image: a screenshot likely belongs at step ${stepNo}, ${at.text}`;
+      const long = mediaSteps.length >= LONG_UI_STEPS && !manual;
+      candidates.push(finding('missing-screenshot', long ? 'improvement' : 'polish', 'reader', at.line,
+        manual ? `Manual capture likely: ${message}` : message));
+    }
+    const motion = [...new Set((outsideCode(lines, kinds, MOTION_PATTERN).join('\n').match(new RegExp(MOTION_SOURCE, 'gi')) || []).map((w) => w.toLowerCase()))];
+    if (mediaSteps.length >= VIDEO_UI_STEPS && motion.length && !outsideCode(lines, kinds, /<video/i).length) {
+      const message = `${mediaSteps.length} UI steps and motion words (${motion.join(', ')}): a short clip would supplement, never replace, the written steps`;
+      candidates.push(finding('missing-video', 'polish', 'reader', mediaSteps[0].line, manual ? `Manual capture likely: ${message}` : message));
+    }
   }
 
   return { page: rel, type, words: text.split(/\s+/).length, auto, candidates };

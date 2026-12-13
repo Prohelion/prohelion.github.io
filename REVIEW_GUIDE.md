@@ -33,7 +33,8 @@ A page-by-page review misses all three.
 2. **Read as the reader.** Start at the first page and follow the journey. Note every point where you would stall, backtrack or guess.
 3. **Run the checks.** Apply the checks in sections 3 to 6 of this guide to each page.
 4. **Compare pages.** Look for conflicting facts, changing terms, repeated content and broken handoffs between pages. Repeated content includes a page that copies or re-explains a feature another page owns, which section 6 sets out.
-5. **Write the report.** Use the format in section 7, and score each page and the section using the model in section 8.
+5. **Suggest screenshots and clips.** Confirm or reject the pre-pass media candidates, and note any other step where the reader would be helped by seeing the screen, as "Screenshots and clips" in section 3 sets out.
+6. **Write the report.** Use the format in section 7, and score each page and the section using the model in section 8.
 
 ## 3. Rule checks
 
@@ -106,6 +107,37 @@ A part the page needs and does not have is a finding: an improvement for a setti
 | `reference` | One-line description, complete entries in a consistent format, grouped logically |
 | `index` | Short paragraph on what the section holds and who it is for, links with one line each, cards where the reader chooses between parallel options |
 
+### Screenshots and clips
+
+Screenshots and tutorial clips are made by the capture tool in the Profinity code repository, in `tools/docs-screenshots`, so a review can say where a new one is needed and hand the suggestion straight to that tool.
+Like the flow checks in section 4, the media check belongs to this guide and not the Style Guide, so its findings cite `media-gap` as their rule.
+Confirm or reject each pre-pass `missing-screenshot` and `missing-video` candidate by reading the page, then look for the gaps the script cannot see, such as a page that has one image but leaves a later dialog unshown.
+
+A screenshot helps where the reader has to find or recognise a screen, dialog, tab or control, or where the page describes a result the reader should compare with their own screen.
+Suggest one for each step the reader has to find, not one for each paragraph, and none where an image on the page already shows that screen.
+A clip helps on a task of about 4 to 9 steps in the Profinity web app where movement, live data or a before and after shows more than stills can, such as starting a CAN log replay and watching the values change.
+It has to be possible with scripted clicks against the Example Profile and last 15 to 45 seconds.
+Reject a clip for a settings reference table, a page with fewer than 4 UI steps, a task that needs hardware or an outside service, or a long configuration that would run past about 45 seconds.
+A clip sits beside the written steps and never replaces them.
+
+Record a confirmed suggestion as a finding on the page that needs it, in the `reader` category with `media-gap` as the rule.
+A page has at most one screenshot finding and one clip finding, so the score counts each gap once.
+The finding's rewrite lists the suggestions in step order, and one suggestion on the page is marked "most valuable", the one to make if only one is made.
+Each suggestion gives what the capture tool needs, so it can become an entry in `manifest.json` (stills) or `clips.json` (clips) in the tool's folder with no further research.
+
+| Part | What to give | Where it goes in the tool |
+|---|---|---|
+| Kind | Screenshot or video | `manifest.json` or `clips.json` |
+| Place | The step number or the heading of the section where it goes | The page in `pages` |
+| Screen | The screen, dialog, tab or control to show, by its UI label | `target` and `steps`, or a clip's `start` and `title` |
+| State | `first-run`, `example-profile`, or `replay` (the Example Profile with its log replaying), and anything set up first, such as a component added or a dialog open | `state`, with `setup` or the first `steps`. A clip starts from `example-profile` or `replay` |
+| Automatable | Yes, or "Manual capture likely" and the reason, such as a physical adapter or an AI provider | `manual` |
+| Words | For a screenshot, alt text that says what it shows, with no counts, versions or dates. For a clip, a caption outline of 4 to 9 lines, one per step, using the page's own UI labels | `alt`, or each clip step's `caption` |
+
+The review only suggests.
+An image or clip reaches the docs only through the capture tool, using the real Example Profile, never a scratch dashboard or simulated data, and only after a person approves it on the tool's review page.
+A screen the tool cannot reach goes into the manifest as a manual item with its reason.
+
 ## 4. Flow and ease of reading
 
 Rules do not make a page easy to read.
@@ -136,7 +168,7 @@ Visual space comes from paragraph breaks, block elements and headings.
 - **Rhythm of block types:** A mix of paragraphs, lists, tables and images, not one texture for a whole screen. A page that alternates heading and bullet list is a template showing through.
 - **Heading spacing:** Headings fall at natural pauses. Too many fragment the page, and too few leave long unbroken stretches.
 - **Procedures:** Steps are short enough to scan, and an expected result or code block does not bury the next step.
-- **Admonitions and figures:** One or two per page, placed where the reader needs the pause, not clustered.
+- **Admonitions and figures:** One or two admonitions per page, placed where the reader needs the pause. Each figure sits beside the step or paragraph it shows, and figures are not clustered.
 - **Narrow screens:** Tables and diagrams remain legible at phone width.
 
 If you can only see the source, say that you could not judge visual flow, and ask for the built page or a screenshot.
@@ -187,7 +219,7 @@ Give each finding the same four parts:
 
 - **Location:** The page and the heading or paragraph.
 - **Problem:** What goes wrong for the reader, in one or two sentences.
-- **Rule:** The Style Guide section it breaks, or "flow" or "visual flow" where no rule applies.
+- **Rule:** The Style Guide section it breaks, or "flow", "visual flow" or `media-gap` where no rule applies.
 - **Suggested rewrite:** Replacement wording, or the structural change, so the author can compare it with the original.
 
 Report each distinct problem once, and then list its other locations.
@@ -251,8 +283,8 @@ Choose the group by the effect on the reader, not by how clearly a rule is broke
 | Group | Use it when | Examples |
 |---|---|---|
 | Blocker | The reader cannot finish the job, or is told something that leads them wrong | A step that depends on a setting the page never explains, an example that fails as written, a copied procedure or settings table that now disagrees with the page that owns it |
-| Improvement | The reader finishes, but has to search, guess or reread | A required part of the page shape is missing, a step names no control, troubleshooting in prose, shorthand the reader has not been shown, undefined defaults, a procedure or settings table copied from the page that owns it |
-| Polish | The reader is not slowed down | A missing serial comma, a UI label not in bold, a duplicate diagram, a block placed in a slightly better spot, one step without its expected result, a paragraph that explains a feature another page owns |
+| Improvement | The reader finishes, but has to search, guess or reread | A required part of the page shape is missing, a step names no control, troubleshooting in prose, shorthand the reader has not been shown, undefined defaults, a procedure or settings table copied from the page that owns it, a task of six or more UI steps with no screenshot |
+| Polish | The reader is not slowed down | A missing serial comma, a UI label not in bold, a duplicate diagram, a block placed in a slightly better spot, one step without its expected result, a paragraph that explains a feature another page owns, a suggested screenshot on a shorter task, a suggested clip |
 
 When you are unsure between two groups, choose the lower one.
 
@@ -263,6 +295,10 @@ The group on a pre-pass `duplicate-content` candidate is only a starting point, 
 A redundant explanatory paragraph is polish, because the reader loses only a little time.
 A copy that now disagrees with the owner on a value, default, name or step is a blocker, because one of the two pages is leading the reader wrong.
 A difference in an example value, such as a sample profile name, is not a disagreement.
+
+A media gap is never a blocker, because the written steps still carry the task.
+A screenshot finding is an improvement when the page has no image and six or more UI steps the tool can capture, and polish otherwise, including every "Manual capture likely" suggestion.
+A clip finding is always polish, because a clip only adds to the written steps.
 
 Deduct per distinct finding, not per instance.
 Twelve contractions on one page are one polish finding.
@@ -391,9 +427,11 @@ Every review starts from this guide, so record any change to the method here, no
 
 ### Steps
 
-1. **Pre-pass.** From `scripts`, run `npm run review-prepass -- <out.json>`, or add a folder or file to limit it. The script reuses the lint structure checks and adds the review checks that are mechanical: paragraph length, troubleshooting tables, "see" links, version naming, links to earlier versions, excluded components, a closing next step, settings tables without a default column, component pages without an example, concept or component pages without a diagram, alt text that names a version, a count or a date, and content repeated from another page. Each page gets `auto` findings, which reviewers accept as given, and `candidates`, which reviewers confirm or reject.
+1. **Pre-pass.** From `scripts`, run `npm run review-prepass -- <out.json>`, or add a folder or file to limit it. The script reuses the lint structure checks and adds the review checks that are mechanical: paragraph length, troubleshooting tables, "see" links, version naming, links to earlier versions, excluded components, a closing next step, settings tables without a default column, component pages without an example, concept or component pages without a diagram, alt text that names a version, a count or a date, content repeated from another page, and tasks in the app with no image or video. Each page gets `auto` findings, which reviewers accept as given, and `candidates`, which reviewers confirm or reject.
 
    The `duplicate-content` candidate compares every paragraph, admonition body, list and set of table rows with the blocks on the other pages in the run, so run the pre-pass over the whole of `docs/Software/Profinity` to catch copies between sections. Two blocks match when they share most of their five-word runs. The comparison leaves out front matter, headings, code blocks, admonition titles, table headers, blocks under 20 words, and a single sentence that links, because that is the allowed form of a restated dependency. Wording found on more than five pages is a sentence template that sibling pages share on purpose, so it is left out too and the section pass judges it once. Both pages get the candidate, with `other` naming the other page and `matches` giving the approximate lines on each page and the kind of block (`steps`, `table`, `list` or `prose`). The candidate starts as an improvement when numbered steps match and as polish for any other match, because matching tables, lists and prose are mostly sibling pages that share a shape. That group is only a starting point, and the reviewer sets the final group as section 8 describes.
+
+   The two media candidates count the numbered steps that act in the Profinity web app, leaving out code blocks. `missing-screenshot` flags a page with at least 3 UI steps and no image, and points at the first step that opens a screen, dialog or tab. It starts as an improvement at 6 or more steps and as polish otherwise. `missing-video` flags a page with at least 5 UI steps, a motion word such as drag, drop, reorder, live, replay, watch or "before and after", and no video. It is always polish, because a clip is a suggestion that adds to the written steps and never replaces them. When a page mentions an outside service or device the tool cannot reach, such as SSO, SCIM, SIEM, SAML, OIDC, a broker, the Peak adapter, the installers, the mobile app or an AI provider, the candidate's evidence starts "Manual capture likely" and it stays polish. Release notes, previous versions and the API pages are never flagged. The reviewer confirms or rejects each one as "Screenshots and clips" in section 3 sets out.
 2. **Test the brief.** Before a full run, give one reviewer a copy of this guide with the "Calibration pages" subsection removed, have it review those three pages, and compare its findings with the calibration. Change the brief only by changing this guide.
 3. **Page review.** Split the pages into chunks of 8 to 10 pages, keeping each folder together where possible, and give each chunk to one reviewer agent. Use the lowest-cost model that passed the test in step 2.
 4. **Blocker pass.** When a chunk's page review is done, give the same pages and that review's findings file to a second reviewer agent on the same model, using the brief under "Blocker pass" below. One reviewer can miss a blocker that another catches, and a missed blocker is the costliest error in a ranking.
@@ -442,6 +480,15 @@ Each reviewer writes one JSON file holding an array with one object per page:
         "location": "Quick start, after step 4",
         "evidence": "4. Save the settings.",
         "rewrite": "Add after step 4: \"The component status shows **On**, and its tags appear in Tag Explorer.\""
+      },
+      {
+        "severity": "polish",
+        "category": "reader",
+        "title": "No screenshot of the settings dialog the quick start opens",
+        "rule": "media-gap",
+        "location": "Quick start, step 2",
+        "evidence": "2. Open the component's settings.",
+        "rewrite": "1. Step 2 (most valuable): screenshot of the Example component's settings dialog on the **Settings** tab. State: example-profile. Automatable: yes. Alt text: The Example component settings dialog open on the Settings tab."
       }
     ],
     "queries": [],
@@ -451,7 +498,8 @@ Each reviewer writes one JSON file holding an array with one object per page:
 ```
 
 `severity` is `blocker`, `improvement` or `polish`.
-`category` is `reader`, `audience`, `consistency`, `voice`, `structure`, `flow` or `visual`.
+`category` is `reader`, `audience`, `consistency`, `voice`, `structure`, `flow` or `visual`, and the scoring and ledger scripts skip a finding with any other value.
+A media gap is therefore a `reader` finding with `media-gap` as its `rule` (section 3), which is how it is found again in the ledger.
 A confirmed candidate is listed again under `findings` with its own title, evidence and rewrite.
 A page can have one `duplicate-content` candidate for each other page it matches, so key each answer by the check and the other page.
 The section pass writes objects of the form `{ "section": "Components", "findings": [...] }` to its own file, using the same finding format.
@@ -516,6 +564,16 @@ It runs one section at a time, and it can run after the page reviews or on its o
 3. **Verify.** Give every `procedure` and `settings-table` item, with the section's pre-pass `duplicate-content` candidates, to a reviewer on a stronger model. It reads both blocks, decides which page owns the content, and records `confirmed`, `rejected` or `unclear-owner`. For a confirmed item it sets the group by the rules in section 8, says whether the copy now disagrees with the owner, and writes the fix. Do not skip this step: in the first run the sweep reviewers over-reported by about 60%, mostly one-sentence restatements with a link, tutorial steps with their own values, and wrong guesses at the owner. An `explanation` or `definition` item is polish unless it disagrees with the owner, and the first run did not verify or record those.
 4. **Record.** Write the confirmed items as a review-format file with one object per copying page. Each finding is in the consistency category, cites Style Guide 2.9 and section 6, gives the lines as its location, quotes the copied text as evidence, and gives the fix as its rewrite. Add the file to the ledger with `add`, as described under "The ledger", so the page's existing findings stay as they are. When two items name each other's page as the owner of the same block, choose one owner and record one finding. Raise an `unclear-owner` item as a query to the author.
 
+### Media sweep
+
+A full review records media gaps page by page.
+To gather suggestions for the capture tool without a full review, run the media check on its own.
+
+1. **Pre-pass.** Run the pre-pass over the pages, and collect each page's `missing-screenshot` and `missing-video` candidates.
+2. **Sweep.** Give each chunk of 8 to 10 pages, with its candidates, to one reviewer agent on the lowest-cost model, with "Screenshots and clips" in section 3. The reviewer reads every page in full, confirms or rejects each candidate, adds the gaps the script missed, and writes a review-format file holding only `media-gap` findings.
+3. **Record.** Add the file to the ledger with `add`, as described under "The ledger", so each page's other findings stay as they are.
+4. **Approve.** The author approves the list of open `media-gap` findings before anyone turns a suggestion into a manifest or clip entry.
+
 ### Blocker pass
 
 The blocker reviewer is given this guide, the Style Guide, the page list and the page review's findings file.
@@ -550,3 +608,4 @@ It does not report improvements or polish.
 13. Report a missing rule requirement as a finding, not a query, and check page shapes part by part (sections 1 and 3).
 14. Compare your findings with the calibration pages before scoring (section 8).
 15. For a large review, run the pre-pass, test the brief on the calibration pages, then fan out in chunks of 8 to 10 pages (section 10).
+16. Suggest a screenshot where the reader must find a screen, and a clip only where motion or live data helps, giving what the capture tool needs (section 3).

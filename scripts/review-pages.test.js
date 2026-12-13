@@ -299,3 +299,110 @@ test('a line listed in phrasing-keep.json is not flagged again', () => {
   const kept = JSON.parse(fs.readFileSync(path.join(__dirname, 'phrasing-keep.json'), 'utf8'))[0];
   assert.deepStrictEqual(phrasingHits([kept], ['prose']), []);
 });
+
+// Suggested media (REVIEW_GUIDE.md pre-pass candidates `missing-screenshot` and `missing-video`).
+const mediaPage = (body, rel = 'Set_Up_Pumps.md') => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'review-media-'));
+  const file = path.join(dir, rel);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, ['---', 'title: Set up pumps', 'type: task', '---', '', '# Set up pumps', '', ...body, ''].join('\n'));
+  return prepassPage(file, dir);
+};
+const candidate = (result, check) => result.candidates.find((c) => c.check === check);
+const steps = (n) => Array.from({ length: n }, (_, i) => `${i + 1}. Select **Option ${i + 1}**.`);
+
+test('@business a task with three or more steps in the app and no image is offered a screenshot, as polish', () => {
+  const result = mediaPage(['1. Open **Settings**.', '2. Select **Components**.', '3. Click **Add**.']);
+  const c = candidate(result, 'missing-screenshot');
+  assert.ok(c, 'missing-screenshot candidate raised');
+  assert.strictEqual(c.severity, 'polish');
+  assert.match(c.evidence, /3 UI steps/);
+  assert.strictEqual(c.line, 8, 'points at the first step that opens a screen');
+  assert.ok(!result.auto.some((a) => a.check === 'missing-screenshot'), 'a candidate, not an auto finding');
+});
+
+test('@business a long task in the app with no image is an improvement', () => {
+  assert.strictEqual(candidate(mediaPage(steps(6)), 'missing-screenshot').severity, 'improvement');
+  assert.strictEqual(candidate(mediaPage(steps(5)), 'missing-screenshot').severity, 'polish');
+});
+
+test('the screenshot is suggested at the first step that opens a screen, dialog or tab', () => {
+  const c = candidate(mediaPage(['1. Check the cable is plugged in.', '2. Open the **Alerts** page.', '3. Select **Add**.', '4. Enter a **Name**.']), 'missing-screenshot');
+  assert.strictEqual(c.line, 9);
+  assert.match(c.evidence, /step 2/);
+});
+
+test('a step counts when it holds a bold label and an action verb, or starts with one', () => {
+  const result = mediaPage(['1. Press the **Start** button.', '2. Turn on the pump.', '3. Go to the Alerts page.', '4. The **Status** column shows the result.', '5. Wait for the pump to settle.']);
+  assert.match(candidate(result, 'missing-screenshot').evidence, /3 UI steps/);
+});
+
+test('fewer than three steps never qualifies, and nor do steps inside fenced code', () => {
+  assert.strictEqual(candidate(mediaPage(steps(2)), 'missing-screenshot'), undefined);
+  assert.strictEqual(candidate(mediaPage(['```markdown', ...steps(6), '```']), 'missing-screenshot'), undefined);
+});
+
+test('@business a page that already has an image is not offered a screenshot', () => {
+  for (const image of ['![The Settings page.](images/a.png)', '<img src="images/a.png" alt="Settings">', '<figure><img src="a.png"></figure>']) {
+    assert.strictEqual(candidate(mediaPage([image, '', ...steps(6)]), 'missing-screenshot'), undefined, image);
+  }
+  assert.ok(candidate(mediaPage(['```markdown', '![x](a.png)', '```', '', ...steps(6)]), 'missing-screenshot'), 'an image in a code sample is not an image');
+});
+
+test('release notes, earlier versions and the API pages are left alone', () => {
+  for (const rel of ['Release_Notes/2.3.md', 'Previous_Versions/Old.md', 'Integrating_to_Profinity/APIs/First_API_Call.md']) {
+    const result = mediaPage([...steps(8), 'You can drag and drop the rows.'], rel);
+    assert.strictEqual(candidate(result, 'missing-screenshot'), undefined, rel);
+    assert.strictEqual(candidate(result, 'missing-video'), undefined, rel);
+  }
+});
+
+test('@business a page whose steps cannot be captured by the screenshot tool says a manual capture is likely, as polish', () => {
+  for (const word of ['SSO', 'SAML', 'installer', 'mobile app', 'API key', 'AI provider', 'Peak adapter']) {
+    const c = candidate(mediaPage([`Set up ${word} first.`, '', ...steps(8)]), 'missing-screenshot');
+    assert.match(c.evidence, /^Manual capture likely:/, word);
+    assert.strictEqual(c.severity, 'polish', word);
+  }
+});
+
+test('@business a long task with drag, reorder or live behaviour and no video is offered a clip, as polish', () => {
+  const result = mediaPage(['![The page.](images/a.png)', '', 'Drag a tile to reorder the dashboard.', '', ...steps(5)]);
+  const c = candidate(result, 'missing-video');
+  assert.ok(c, 'missing-video candidate raised');
+  assert.strictEqual(c.severity, 'polish');
+  assert.match(c.evidence, /drag/);
+  assert.match(c.evidence, /reorder/);
+  assert.match(c.evidence, /supplement, never replace, the written steps/);
+});
+
+test('a task with fewer than five steps, or with no motion words, is not offered a clip', () => {
+  assert.strictEqual(candidate(mediaPage(['Drag a tile.', '', ...steps(4)]), 'missing-video'), undefined);
+  assert.strictEqual(candidate(mediaPage(['Set the name.', '', ...steps(8)]), 'missing-video'), undefined);
+});
+
+test('a page that already has a video is not offered a clip', () => {
+  assert.strictEqual(candidate(mediaPage(['<video src="video/a.mp4" controls></video>', '', 'Drag a tile.', '', ...steps(8)]), 'missing-video'), undefined);
+});
+
+test('a page with a video but no image still gets the screenshot suggestion, and the clip and screenshot are independent', () => {
+  const result = mediaPage(['<video src="video/a.mp4" controls></video>', '', ...steps(4)]);
+  assert.ok(candidate(result, 'missing-screenshot'));
+  const noMotion = mediaPage(['![x](a.png)', '', 'Drag a tile.', '', ...steps(5)]);
+  assert.strictEqual(candidate(noMotion, 'missing-screenshot'), undefined);
+  assert.ok(candidate(noMotion, 'missing-video'));
+});
+
+// False positives found by reading flagged pages in docs/Software/Profinity.
+test('a page that only says a value changes, or a drop-down list, or a short-lived token, is not offered a clip', () => {
+  for (const line of ['The value changes when you save.', 'Pick one from the drop-down list.', 'The token is short-lived.', 'Move the file to the folder.', 'It reads live data from the bus.', 'A viewer is someone who only watches the system.']) {
+    assert.strictEqual(candidate(mediaPage([line, '', ...steps(8)]), 'missing-video'), undefined, line);
+  }
+  assert.ok(candidate(mediaPage(['Watch the tile update.', '', ...steps(8)]), 'missing-video'), 'watch the tile counts');
+  assert.match(candidate(mediaPage(['The tile shows a live preview.', '', ...steps(8)]), 'missing-video').evidence, /live preview/);
+});
+
+test('a step that sets a value in a file or the environment is not a step in the app', () => {
+  const result = mediaPage(['1. Set `HTTP_PORT` to `8080` in the environment.', '2. Add the variable under **User** variables.', '3. Select **Restart**.']);
+  assert.strictEqual(candidate(result, 'missing-screenshot'), undefined);
+  assert.ok(candidate(mediaPage(['1. Set **Name** to `Pump`.', '2. Select **Save**.', '3. Open **Alerts**.']), 'missing-screenshot'), 'a labelled set step still counts');
+});
