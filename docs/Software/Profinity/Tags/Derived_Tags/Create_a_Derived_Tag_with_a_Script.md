@@ -89,6 +89,13 @@ Profinity does not keep an earlier version when you save.
     end
     ```
 
+A new Python script opens on the tag change starter template, with **NEW FROM TEMPLATE**, **RELOAD**, and **SAVE** below the editor.
+
+<figure markdown>
+![The script editor for a Python Script component, open on the Python tag change starter template with its on_tag_change function, and the NEW FROM TEMPLATE, RELOAD, and SAVE buttons below the code.](../../images/python_tag_change_script.png)
+<figcaption>Python tag change starter template in the script editor</figcaption>
+</figure>
+
 Profinity adds `using System;` to every C# script before it compiles it, so the C# example uses `StringComparison` and `Convert` without that line.
 
 In the example, `SpeedKmh` is relative to the component that hosts the script, so it is `Vehicles/Car1/SpeedKmh` when the script runs in the Car1 component.

@@ -37,6 +37,14 @@ To check from a client, connect it to the **Bind URL** and browse **Objects** > 
 
 ## Settings
 
+The settings dialog has **Settings** and **Security** tabs, and every setting is on the **Settings** tab.
+**Name** and **Tag tree path** are in the **Component identifier** group, and the server settings are in the **Communications** group.
+
+<figure markdown>
+![The OPC UA Server settings dialog on its Settings tab, with the Component identifier group holding Name and Tag tree path, and the Communications group holding Bind URL, Auto connect, and Trust all client certificates](../../images/opc-ua-server-settings.png)
+<figcaption>OPC UA Server settings</figcaption>
+</figure>
+
 | Setting | Type | Default | Description |
 |---|---|---|---|
 | **Name** | Text | `OPC UA Server` | The name of the component. Must be unique within the profile. |

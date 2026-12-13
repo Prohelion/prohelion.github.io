@@ -13,7 +13,8 @@ You need the **Security administration** permission and a licence that includes 
 Roles need that feature on every type of installation.
 
 Refer to [Who can sign in, by installation type](../../Installation/Applying_a_Licence.md#who-can-sign-in) for what each installation signs in with.
-Roles are managed from **Users & Groups**, the same place used to [create users](./Manage_Users.md).
+Roles are managed on the **Roles** tab of the **USERS & ROLES** page, which the **Users & Groups** pill on the **ADMIN** page opens.
+It is the same page used to [create users](./Manage_Users.md).
 [Roles and permissions](./Roles_and_Permissions.md) lists every permission and what it allows.
 
 ## Which roles to create
@@ -26,7 +27,7 @@ Give everyone else a narrower role of your own.
 Most sites need only a handful of roles, and the roles in the following table are a good place to start.
 They are suggestions to build yourself, and none of them exists until you create it.
 
-| Role | For people who | Switch on |
+| Role | For people who | Select |
 |------|----------------|-----------|
 | **Viewer** | Watch the system but never change it | **View CAN data**, **View DBC definitions**, **View tags**, **View tag rules**, **View tag collections**, **View derived tags**, **View alerts**, **View charging** |
 | **Operator** | Run a vehicle, bench, or pack each day | Everything in Viewer, plus **Allow component actions**, **Send CAN messages**, and **Control charging** |
@@ -44,15 +45,20 @@ A person who has quietly held too much access may never be noticed.
 ## Create the role
 
 1. Select **ADMIN** in the side menu, then **Users & Groups**, and open the **Roles** tab.
-2. Select **Add role**.
+2. Select **ADD ROLE**.
 3. Enter a **Role name**, and a **Description** that says who the role is for, since that description is what the next administrator relies on.
-4. Switch on each permission the role should include.
-   The permissions are grouped under headings such as **Administration**, **Components**, **CAN & DBC**, and **Tags**, and each has a one-line explanation beside it.
-5. Select **SAVE**.
+4. Select each permission the role should include.
+   The permissions are grouped under headings such as **Administration**, **Components**, **CAN & DBC**, and **Tags**.
+5. Select **ADD ROLE** at the foot of the dialog.
 
-Some permissions need another one to be useful, so Profinity switches the second one on for you and locks it while the first remains on.
-Turning on **Send CAN messages**, for example, also turns on **View CAN data**, because a person who can send messages needs to see the bus.
-To clear the locked permission, switch off the one that requires it.
+<figure markdown>
+![The Role settings dialog opened from ADD ROLE on the Roles tab, with the Role name and Description fields above permission checkboxes grouped under headings such as Administration, Components, CAN & DBC, Tags, Plugins, and Integrations](../../images/roles-tab-add-role.png)
+<figcaption>Adding a role on the Roles tab</figcaption>
+</figure>
+
+Some permissions need another one to be useful, so Profinity selects the second one for you and locks it while the first remains selected.
+Selecting **Send CAN messages**, for example, also selects **View CAN data**, because a person who can send messages needs to see the bus.
+To clear the locked permission, clear the one that requires it.
 The permissions that work this way have a note in the **What it allows** column of the [permission list](./Roles_and_Permissions.md#what-each-permission-allows).
 
 The new role appears in the **Roles** tab.
@@ -83,6 +89,6 @@ To limit which roles can see a particular component or collection, refer to [Res
 | What you see | Cause | What to do |
 |---|---|---|
 | **DELETE ROLE** is disabled, or the delete fails with "Cannot delete a role that is assigned to users." | Users still hold the role under **Assigned roles** | Remove the role from each of those users and select **SAVE**, then select **DELETE ROLE** and confirm. |
-| A permission switch is locked on and cannot be switched off | Another permission needs it, so it stays on while that permission is on | Switch off the permission that requires it, and the locked permission can then be cleared. |
+| A permission checkbox is locked and cannot be cleared | Another permission needs it, so it stays selected while that permission is selected | Clear the permission that requires it, and the locked permission can then be cleared. |
 | A removed permission still works for a person who is signed in | Their current access token keeps the old permissions until it expires, 120 minutes by default, or the session refreshes | Ask the person to sign out and sign in again. |
 

@@ -65,7 +65,7 @@ The remaining rows differ by edition:
 
 - A Desktop installation is free for personal, non-commercial use, under the [Desktop free-use policy](#desktop-free-use-policy).
   Every other installation starts with the [14-day local trial](#the-14-day-local-trial), unless an OEM-customised build leaves the trial out or the machine has already used it.
-- User accounts, roles, and the **Users & Groups** page come with the Profinity Server feature.
+- User accounts, roles, and the **Users & Groups** pill on the **ADMIN** page come with the Profinity Server feature.
   For who can sign in on each installation type, refer to [Who can sign in, by installation type](Installation/Applying_a_Licence.md#who-can-sign-in).
 - Kiosk Mode is included in every edition, but setting it up needs Profinity Server.
   It signs a display in as an enabled Profinity user, and you create that dedicated kiosk user in **Users & Groups**, which comes with Profinity Server.

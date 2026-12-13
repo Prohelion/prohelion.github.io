@@ -59,7 +59,7 @@ This page answers common questions about creating Profinity dashboards in a sent
 
 | What you see | Cause | What to do |
 |--------------|-------|------------|
-| The dashboard does not load | The dashboard YAML fails validation against the schema. | Open it in the Visual Editor and read the entries under **Schema validation issues**. |
+| The dashboard does not load | The dashboard YAML fails validation against the schema. | Open it in the Visual Editor and read the red banner above the dashboard tree, which reports each problem. |
 | Data is not updating, or a chart is blank | The `source` differs from the path of a tag, the tag has no current value, or a chart binding lacks `seriesMode: timeSeries`. | Check that the `source` matches the path of a tag in the Tag Explorer, that the tag has a current value, and that a chart binding sets `seriesMode: timeSeries`. Refer to [Data not updating](./Troubleshooting.md#data-not-updating) and [Charts not rendering](./Troubleshooting.md#charts-not-rendering). |
 | Images do not load | The file is not being found. | Refer to the **Image does not appear** row in [Component-specific troubleshooting](./Troubleshooting.md#component-specific-troubleshooting). |
 

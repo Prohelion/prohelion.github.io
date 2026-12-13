@@ -11,6 +11,12 @@ last_reviewed: 2026-10-14
 The **System Configuration** pill is on the **ADMIN** page, which you open by selecting **ADMIN** in the side menu.
 It holds the configuration options for the core Profinity instance.
 The settings are grouped into tabs, and each tab has its own page, listed in the **Tabs at a glance** table.
+**System Configuration** opens on its **Application config** tab.
+
+<figure markdown>
+![The System Configuration dialog open on its Application config tab, with the row of tabs across the top and the RELOAD and SAVE buttons at the foot](../../images/app_configuration.png)
+<figcaption>System Configuration, open on the Application config tab</figcaption>
+</figure>
 
 !!! warning "Saving changes restarts Profinity"
     Saving changes in **System Configuration** restarts Profinity and interrupts all active sessions.

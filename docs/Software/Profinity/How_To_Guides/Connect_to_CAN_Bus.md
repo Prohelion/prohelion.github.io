@@ -71,8 +71,15 @@ The SocketCAN adapter is available on Linux and Docker installations only, and i
 
 ## Connect the adapter and check for traffic
 
+The adapter dashboard has a connection switch in its title bar, which reads **OFF** while the adapter is disconnected, and shows the connection under **STATUS**.
+
+<figure markdown>
+![A Prohelion Virtual CAN to Ethernet Bridge dashboard while disconnected, with the switch in its title bar reading OFF, STATUS showing Disconnected, and empty Messages Received (Per Second) and Messages Sent (Per Second) charts](../images/adapter-dashboard-connect.png)
+<figcaption>An adapter dashboard before the adapter connects</figcaption>
+</figure>
+
 1. Select the adapter in the side menu.
-2. If **Auto connect** is off, select **Connect** on the adapter dashboard, and wait for the adapter to connect.
+2. If **Auto connect** is off, turn on the switch in the title bar of the adapter dashboard, and wait for the adapter to connect.
 3. Check the status indicator next to the adapter in the side menu. A green indicator means the adapter is connected and data is arriving, and amber means it is connected with no data, as [Adapter status](../Components/CAN_Bus_Protocols/CAN_Bus_Adapters/CAN_Bus_Adapter_Troubleshooting.md#adapter-status) explains.
 4. Select **CAN UTILITIES** in the side menu, then **SEND & RECEIVED CAN**, and check that messages appear in the CAN Activity panel. A user with only the **View CAN data** permission sees **RECEIVED CAN** instead.
 
@@ -80,7 +87,7 @@ The SocketCAN adapter is available on Linux and Docker installations only, and i
 |---|---|---|
 | The adapter shows amber, and the CAN Activity panel stays empty | The adapter is connected, but no data arrives, because the bit rate differs from the bus, the bus is not terminated, or no device is transmitting. | Check the bit rate, the 120 ohm terminators, and that a device on the bus is sending. Refer to [CAN bus adapter troubleshooting](../Components/CAN_Bus_Protocols/CAN_Bus_Adapters/CAN_Bus_Adapter_Troubleshooting.md). |
 | The adapter is not discovered | Discovery depends on the adapter type and the network. | Add the adapter by its type and enter its settings, as in step 2 of [Add the adapter in Profinity](#add-the-adapter-in-profinity). |
-| The connection to the bridge fails | A bridge in TCP mode accepts one connection at a time, and one that was connected and disconnected rapidly rejects new TCP connections for a short time. | Check that no other program is connected to the bridge, wait 30 seconds to a minute, then select **Connect** on the adapter dashboard again. Refer to [Common Problems & Solutions](../../../Solar_Car_Racing/CAN_Ethernet_Bridge/Common_Problems_And_Solutions.md). |
+| The connection to the bridge fails | A bridge in TCP mode accepts one connection at a time, and one that was connected and disconnected rapidly rejects new TCP connections for a short time. | Check that no other program is connected to the bridge, wait 30 seconds to a minute, then turn on the switch in the title bar of the adapter dashboard again. Refer to [Common Problems & Solutions](../../../Solar_Car_Racing/CAN_Ethernet_Bridge/Common_Problems_And_Solutions.md). |
 
 Next, add the devices on the bus, such as a [Prohelion BMU](../Components/Battery_Management_Systems/Prohelion_BMU/index.md), and watch their messages as described in [How to send and receive CAN bus messages](./Send_Receive_CAN_Bus.md).
 For the bridge manual and datasheet, refer to [CAN Bus to Ethernet Bridge](../../../Solar_Car_Racing/CAN_Ethernet_Bridge/index.md).

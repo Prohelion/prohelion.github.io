@@ -27,8 +27,14 @@ An external AI provider (Claude, OpenAI, or OpenRouter) or a local, self-hosted 
 
 ## Enable Profinity AI
 
-Select **ADMIN** in the side menu, then **System Configuration**.
-Find the **Profinity AI** category and set the fields in the following table. **Enable MCP server** sits in its own **MCP server** group on this page.
+Select **ADMIN** in the side menu, then **System Configuration**, and open the **AI** tab.
+Set the fields in the **Profinity AI** group, as the following table describes.
+**Enable MCP server** sits in its own **MCP server** group below them.
+
+<figure markdown>
+![The AI tab of System Configuration, with Enable Profinity AI selected and the Provider, Model, API key, Enable web search, Reasoning, and Response timeout (seconds) fields in the Profinity AI group, and Enable MCP server selected and greyed out in the MCP server group](../../images/ai-settings-enable-profinity-ai.png)
+<figcaption>The AI tab of System Configuration</figcaption>
+</figure>
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|

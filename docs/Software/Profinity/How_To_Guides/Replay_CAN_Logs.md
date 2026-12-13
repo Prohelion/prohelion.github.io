@@ -56,6 +56,25 @@ Then delete the existing log with the trashcan icon, and upload the new file.
 <figcaption>CAN Data Log Replayer</figcaption>
 </figure>
 
+A short clip shows steps 1 and 3 with `example_log.csv`, ending on the Example Profile home page as its values change.
+
+<figure markdown>
+<video controls muted preload="metadata" width="100%">
+  <source src="../video/replay-a-can-log.mp4" type="video/mp4">
+  Your browser does not support the video tag. The steps are written out above.
+</video>
+<figcaption>Replaying the example CAN log</figcaption>
+</figure>
+
+??? note "Transcript"
+    Replay the example CAN log
+
+    1. Select CAN UTILITIES in the side menu, then CAN LOG REPLAY.
+    2. Select example_log.csv in the list.
+    3. Select Play, the Replay CANBus Log button.
+    4. Open the home page.
+    5. Components receive the messages and the dashboard values change.
+
 ## Control the replay
 
 While a replay plays, the position slider moves through the log.

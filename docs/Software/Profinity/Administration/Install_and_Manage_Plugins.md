@@ -10,12 +10,12 @@ last_reviewed: 2026-10-15
 
 Use the **INSTALLED PLUGINS** half of **Components & Plugins** to install plugins and to switch them on and off.
 A **plugin** adds compiled components to Profinity, such as support for a device or protocol that does not ship in the box.
-The other half of the screen, **COMPONENT CATALOGUE**, hides or shows individual component types, as described in [Choose available components](Choose_Available_Components.md).
+The other half of the screen, **COMPONENT CATALOG**, hides or shows individual component types, as described in [Choose available components](Choose_Available_Components.md).
 
 Opening the screen needs the **View plugins** permission and a licence that includes the **Custom Plugins** feature.
 An unlicensed instance does not show the **Components & Plugins** pill.
 
-Uploading, enabling, disabling, deleting, or changing the catalogue needs **Modify plugins**.
+Uploading, enabling, disabling, deleting, or changing the **COMPONENT CATALOG** table needs **Modify plugins**.
 Only users with **Modify plugins** see the action buttons on the tables.
 Refer to [Roles and permissions](Users_and_Access/Roles_and_Permissions.md) for the permissions.
 
@@ -41,13 +41,13 @@ It may contain only letters, digits, hyphens, and underscores.
 |---|---|---|
 | "You must provide a plugin archive (.zip or .nupkg)." is shown when you upload | No file is chosen | Choose the correct file, and upload it again. |
 | "Plugin archive must use a .zip or .nupkg extension." is shown when you upload | The file has any other extension | Rename the package or choose the correct file, and upload it again. |
-| The plugin's components do not appear in the catalogue after you upload or enable it | The plugin is disabled, the licence does not include custom plugins, or the plugin failed to load. | A restart is not normally needed, as Profinity loads an uploaded or enabled plugin straight away. If the components still do not appear, restart Profinity from the **Restart Profinity** pill on the **ADMIN** page, which interrupts active sessions. |
+| The plugin's components do not appear in the **COMPONENT CATALOG** table after you upload or enable it | The plugin is disabled, the licence does not include custom plugins, or the plugin failed to load. | A restart is not normally needed, as Profinity loads an uploaded or enabled plugin straight away. If the components still do not appear, restart Profinity from the **Restart Profinity** pill on the **ADMIN** page, which interrupts active sessions. |
 
 
 ## Disable or remove a plugin
 
 **Disable** a plugin to stop its components loading without removing it, and **Delete** it to remove it.
-The components of a disabled plugin do not appear in the component catalogue at all.
+The components of a disabled plugin do not appear in the **COMPONENT CATALOG** table at all.
 Enable the plugin again before you manage its components there.
 
 **Delete** removes the plugin folder and its registry entry, and Profinity keeps no copy, so the deletion cannot be undone.

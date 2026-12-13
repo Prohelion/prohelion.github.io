@@ -26,25 +26,36 @@ flowchart LR
 !!! info "Licence required"
     The OPC UA plugin requires the **Industrial Protocols** licensed component group, and [Install an industrial protocol plugin](Install_an_Industrial_Protocol_Plugin.md) explains how to obtain, install, and licence it.
 
-Add the client to your [Profile](../../Getting_Started/Profiles.md) from the **Industrial Protocols** group in the component catalogue, as described in [How to add a component to your profile](../../How_To_Guides/Add_Component_to_Profile.md).
-You can change the settings in the Settings section later from the component's **Change Settings** menu action.
+Add the client to your [Profile](../../Getting_Started/Profiles.md) from the **Industrial Protocols** group of the **AVAILABLE COMPONENTS** list, as described in [How to add a component to your profile](../../How_To_Guides/Add_Component_to_Profile.md).
+You can change the settings later from the component's **Change Settings** menu action.
 
 Viewing the dashboard requires the **Security administration** permission, described under [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md).
 
 ## Quick start
 
-1. Set **Endpoint URL** to the address of the server, starting with `opc.tcp://`.
-2. Check that **Name** is unique within the profile. The default is `OPC UA Client`.
-3. In the **Points** tab, select **New point**, then enter a **Name** and a **NodeId**.
-4. Select **Save**.
-5. If **Auto connect** is off, which is its default, switch the component on with the **Connect / Disconnect** menu action.
-6. On the component dashboard, check that **STATUS** shows **Connected** and **CONNECTED** is true. The tags under the component's `Points` tags show Good quality and a changing value.
+1. Select **ADD COMPONENT**, then select **OPC UA Client** in the **Industrial Protocols** group.
+2. On the **Settings** tab, check that **Name** is unique within the profile. The default is `OPC UA Client`.
+3. On the **Communications** tab, set **Endpoint URL** to the address of the server, starting with `opc.tcp://`.
+4. On the **Points** tab, select **New point**, then enter a **Name** and a **NodeId**.
+5. Select **ADD COMPONENT** at the bottom of the dialog, or **SAVE** when you change an existing component.
+6. If **Auto connect** is off, which is its default, switch the component on with the **Connect / Disconnect** menu action.
+7. On the component dashboard, check that **STATUS** shows **Connected** and **CONNECTED** is true. The tags under the component's `Points` tags show Good quality and a changing value.
 
-## Settings
+## Communications settings
+
+The settings dialog has **Settings**, **Communications**, **Points**, and **Security** tabs.
+**Name** is in the **Component identifier** group of the **Settings** tab, with **Tag tree path**, and must be unique within the profile.
+The default name is `OPC UA Client`.
+The **Points** tab holds the [point map](#point-map), and the **Security** tab controls who can see the component, as described in [Restrict a component or collection](../../Administration/Users_and_Access/Component_And_Collection_Security/Restrict_a_Component_or_Collection.md).
+Every other setting is in the **Communications** group of the **Communications** tab.
+
+<figure markdown>
+![The OPC UA Client settings dialog on its Communications tab, with the Communications group holding the endpoint URL, security and sign-in options, certificate trust, polling and reconnect timings, and Auto connect](../../images/opc-ua-client-settings.png)
+<figcaption>OPC UA Client communications settings</figcaption>
+</figure>
 
 | Setting | Type | Default | Description |
 |---|---|---|---|
-| **Name** | Text | `OPC UA Client` | The name of the component. Must be unique within the profile. |
 | **Endpoint URL** | Text | `opc.tcp://127.0.0.1:4840` | The address of the server. Required, and must start with `opc.tcp://`. |
 | **Use security** | On or off | Off | When off, the client connects without message security. Turn it on to connect to an endpoint that uses security (message signing or encryption). When the server offers no such endpoint, the connection fails with the message "No OPC UA endpoint was selected for" and the address, and Profinity does not fall back to an unsecured connection. |
 | **Username** | Text | Empty | An optional user name. Leave it empty to connect anonymously. |
@@ -69,7 +80,7 @@ Each row becomes one tag.
 Folders and **Browse** are described in [Industrial protocol components](Industrial_Protocol_Components.md#point-map).
 Browse the server once the client is connected:
 
-1. Select **Save**.
+1. Select **SAVE**.
 2. On the component dashboard, check that **STATUS** shows **Connected** and **CONNECTED** is true.
 3. Select **Browse**. It lists the saved server one folder at a time, using the endpoint last saved. If the client is not connected, **Browse** shows "OPC UA client is not connected."
 

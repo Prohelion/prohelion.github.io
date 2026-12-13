@@ -34,7 +34,7 @@ A horizontal group arranges its components side by side.
 This example shows a horizontal group containing an icon and HTML content.
 
 <figure markdown>
-![A battery icon on the left with the blue heading Battery Status and the line Current battery state of charge and voltage information beside it.](../../images/group_horizontal.png)
+![A battery icon in a recessed frame on the left, with the heading Battery Status and the line Current battery state of charge and voltage information beside it.](../../images/group_horizontal.png)
 <figcaption>Horizontal group</figcaption>
 </figure>
 

@@ -51,7 +51,17 @@ The total messages sent on the component dashboard has increased.
 
 ## Settings
 
+The settings dialog shows **Component identifier**, with the component's **Name** and **Tag tree path**, then the **Tag relay** group and a group for the chosen **Protocol**, **HTTPS** or **MQTT**.
+The capture has the default **HTTPS** protocol in **Snapshot** mode, so **Resync interval (seconds)** and the **MQTT** group are hidden, and it holds example values, a masked bearer token, and a selected collection.
+
+<figure markdown>
+![The Tag Relay Sender settings dialog on its Settings tab with the HTTPS protocol chosen, showing the Component identifier, Tag relay, and HTTPS groups, and the bearer token masked](../../images/tag-relay-sender-settings.png)
+<figcaption>Tag Relay Sender settings with the HTTPS protocol</figcaption>
+</figure>
+
 ### Tag Relay settings
+
+These settings are in the **Tag relay** group.
 
 | Setting | Type | Default | Purpose |
 |---|---|---|---|
@@ -71,6 +81,8 @@ Every full snapshot includes tag metadata such as units, and the receiver accept
 
 ### HTTPS settings
 
+These settings are in the **HTTPS** group, shown when **Protocol** is **HTTPS**.
+
 | Setting | Type | Default | Purpose |
 |---|---|---|---|
 | **Remote base URL** | Text | None | Required for HTTPS. The base address of the receiving instance, for example `https://receiver:443/`. Profinity adds the path it sends to. |
@@ -78,6 +90,8 @@ Every full snapshot includes tag metadata such as units, and the receiver accept
 | **Trust all server certificates** | On or off | Off | Accepts the receiving instance's Transport Layer Security (TLS) certificate without validating it. Turn it on only for a trusted receiver that uses a self-signed certificate. |
 
 ### MQTT settings
+
+These settings are in the **MQTT** group, shown when **Protocol** is **MQTT**.
 
 | Setting | Type | Default | Purpose |
 |---|---|---|---|

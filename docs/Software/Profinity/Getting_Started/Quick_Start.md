@@ -30,8 +30,15 @@ For licences, refer to [Apply a licence](../Installation/Applying_a_Licence.md) 
 Profinity includes an **Example Profile** that holds pre-configured components, a dashboard, styling, and images.
 To make it the active [profile](Profiles.md), select **ADMIN** in the side menu, open the **Profile** pill, and select **ACTIVATE** on the **Example Profile** row, as described in [Change the active profile](../Administration/Manage_Profiles.md#change-the-active-profile).
 
-The side menu now lists the Example Profile components, such as **Prohelion BMU** and **Prohelion WaveSculptor 22 - Left**.
-The profile also includes:
+The home page now shows the Example Profile's own home dashboard, and the side menu groups its components under **BATTERY MANAGEMENT SYSTEMS**, **MOTOR CONTROLLERS**, and **MPPTS**.
+Select a group to list its components, such as **Prohelion BMU** under **BATTERY MANAGEMENT SYSTEMS**.
+
+<figure markdown>
+![The Example Profile home dashboard, with the side menu grouped into Battery Management Systems, Motor Controllers, and MPPTs, and the Battery Management Systems group open to list Prohelion 12V and Prohelion BMU](../images/quick-start-example-profile-sidebar.png)
+<figcaption>The Example Profile, with the Battery Management Systems group open in the side menu</figcaption>
+</figure>
+
+The profile includes:
 
 - A Prohelion 12v.
 - A Prohelion Battery Management Unit (BMU).
@@ -49,7 +56,7 @@ Profinity includes an example log, `example_log.csv`, that replays recorded traf
 4. Select **Play**.
 
 The dashboards of the Example Profile components now show moving data.
-Open **Prohelion BMU** in the side menu to check.
+Open **Prohelion BMU** from the **BATTERY MANAGEMENT SYSTEMS** group in the side menu to check.
 The playback controls pause, resume, and move to a new position in the log.
 For the full set of controls, refer to [Log / replay CAN bus messages](../CAN_Utilities/Logging_Replaying_CAN_Bus_Messages.md).
 
@@ -58,7 +65,7 @@ For the full set of controls, refer to [Log / replay CAN bus messages](../CAN_Ut
 You need the **Modify dashboards** permission, which the desktop user and the `admin` account hold.
 Every dashboard in Profinity is built the same way, so the source of an existing dashboard shows the format for a new one.
 
-1. Select **Prohelion BMU** in the side menu.
+1. In the side menu, select **BATTERY MANAGEMENT SYSTEMS**, then **Prohelion BMU**.
 2. Select the pencil (**Edit Dashboard**) icon in the menu at the right of the dashboard title bar.
    The dashboard editor opens in **DESIGN** mode, the visual editor.
 3. Select the **YAML** tab to see the dashboard source.
@@ -69,7 +76,7 @@ Every dashboard in Profinity is built the same way, so the source of an existing
 The dashboard now shows your new label.
 **DESIGN** mode shows an outline, not a live preview, so the change is visible only after you close the editor.
 
-The home page is still the standard home page, because the Example Profile home dashboard is off until **Custom home dashboard** is enabled.
+The home page is the Example Profile's own home dashboard, which the profile turns on with **Custom home dashboard**.
 To edit the home page, refer to [Profile Dashboard](../Administration/Profile_Dashboard.md).
 
 ## Step 5: Look at the rules and alerts

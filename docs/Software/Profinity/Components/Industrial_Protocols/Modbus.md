@@ -30,43 +30,63 @@ flowchart LR
 !!! info "Licence required"
     The Modbus plugin requires the **Industrial Protocols** licensed component group, and [Install an industrial protocol plugin](Install_an_Industrial_Protocol_Plugin.md) explains how to obtain, install, and licence it.
 
-Add a Modbus Device to your [Profile](../../Getting_Started/Profiles.md) from the **Industrial Protocols** group in the component catalogue, as described in [How to add a component to your profile](../../How_To_Guides/Add_Component_to_Profile.md).
+Add a Modbus Device to your [Profile](../../Getting_Started/Profiles.md) from the **Industrial Protocols** group of the **AVAILABLE COMPONENTS** list, as described in [How to add a component to your profile](../../How_To_Guides/Add_Component_to_Profile.md).
 Add one component for each slave you want to read.
-You can change the settings in the Communications settings section later from the component's **Change Settings** menu action.
+You can change the settings later from the component's **Change Settings** menu action.
 
 ## Quick start
 
 You need a Modbus TCP slave that this computer can reach over the network, and its IP address. Viewing the dashboard needs you to be signed in and allowed to see the component.
 
 1. Select **ADD COMPONENT**, then select **Modbus Device** in the **Industrial Protocols** group.
-2. Leave **Connection mode** as **TCP**, and set **Host** to the IP address of the slave.
-3. In the **Point map**, add one row with a **Name** and the **Address** of the register. Leave **Table** as **HoldingRegister** and **Data type** as **Word**.
+2. On the **Communications** tab, leave **Connection mode** as **TCP**, and set **Host** to the IP address of the slave.
+3. On the **Points** tab, select **New point**, then enter a **Name** and the **Address** of the register. Leave **Table** as **HoldingRegister** and **Data type** as **Word**.
 4. Select **ADD COMPONENT** at the bottom of the dialog.
 5. If **Auto connect** is off, which is its default, select **Connect / Disconnect** from the component's menu to start polling.
 6. On the component dashboard, check that **STATUS** shows **Connected** and **CONNECTED** is true.
 
 ## Communications settings
 
-Which settings apply depends on the **Connection mode**.
+The settings dialog has **Settings**, **Communications**, **Points**, and **Security** tabs.
+**Name** is in the **Component identifier** group of the **Settings** tab, with **Tag tree path**, and must be unique within the profile.
+The default name is `Modbus Device`.
+The **Points** tab holds the [point map](#point-map), and the **Security** tab controls who can see the component, as described in [Restrict a component or collection](../../Administration/Users_and_Access/Component_And_Collection_Security/Restrict_a_Component_or_Collection.md).
+Every other setting is on the **Communications** tab, and **Connection mode** decides which of its groups the tab shows.
 
-| Setting | Type | Default | Applies to | Description |
-|---|---|---|---|---|
-| **Name** | Text | `Modbus Device` | Both | The name of the component. Must be unique within the profile. |
-| **Connection mode** | Choice | `Tcp` | Both | `Tcp` or `Rtu`, shown as TCP or RTU in the UI. |
-| **Host** | Text | `127.0.0.1` | TCP | The IP address of the slave. Required. |
-| **Port** | Whole number | `502` | TCP | The TCP port. Between `1` and `65535`. |
-| **Serial port** | Choice | Empty | RTU | The serial port the slave is connected to. Required for RTU. |
-| **Baud rate** | Whole number | `9600` | RTU | The serial baud rate. |
-| **Parity** | Choice | `None` | RTU | The serial parity. |
-| **Data bits** | Whole number | `8` | RTU | `7` or `8`. |
-| **Stop bits** | Choice | `One` | RTU | The number of stop bits. |
-| **Unit ID** | Whole number | `1` | Both | The Modbus unit (slave) address. Between `0` and `255`. |
-| **Poll interval (ms)** | Time | `1000` | Both | How often the point map is read, in milliseconds. Between `50` and `600000`. |
-| **Request timeout (ms)** | Time | `1000` | Both | How long Profinity waits for the slave to answer a request, in milliseconds. Between `50` and `60000`. |
-| **Reconnect delay (ms)** | Time | `2000` | Both | How long Profinity waits between connection attempts, in milliseconds. Between `0` and `600000`. |
-| **Auto connect** | On or off | Off | Both | Connects automatically when the profile is loaded. Off by default, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md#the-auto-connect-switch). |
+<figure markdown>
+![The Modbus Device settings dialog on its Communications tab in TCP mode, with the Communications group holding the connection mode, unit ID, polling and reconnect timings, and Auto connect, followed by the TCP settings group with Host and Port](../../images/modbus-device-settings.png)
+<figcaption>Modbus Device communications settings in TCP mode</figcaption>
+</figure>
 
-With **Auto connect** on, profinity keeps trying to connect when the device is down at start and after a connection is lost, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md). With **Auto connect** off, it connects only after you switch the component on.
+The **Communications** group applies in both modes.
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| **Connection mode** | Choice | `TCP` | `TCP` or `RTU`. Selects whether the tab shows the **TCP settings** group or the **Serial settings** group. The profile file holds `Tcp` or `Rtu`. |
+| **Unit ID** | Whole number | `1` | The Modbus unit (slave) address. Between `0` and `255`. |
+| **Poll interval (ms)** | Time | `1000` | How often the point map is read, in milliseconds. Between `50` and `600000`. |
+| **Request timeout (ms)** | Time | `1000` | How long Profinity waits for the slave to answer a request, in milliseconds. Between `50` and `60000`. |
+| **Reconnect delay (ms)** | Time | `2000` | How long Profinity waits between connection attempts, in milliseconds. Between `0` and `600000`. |
+| **Auto connect** | On or off | Off | Connects automatically when the profile is loaded. Off by default, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md#the-auto-connect-switch). |
+
+With **Auto connect** on, Profinity keeps trying to connect when the device is down at start and after a connection is lost, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md). With **Auto connect** off, it connects only after you switch the component on.
+
+With **Connection mode** set to `TCP`, the **TCP settings** group follows.
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| **Host** | Text | `127.0.0.1` | The IP address of the slave. Required. |
+| **Port** | Whole number | `502` | The TCP port. Between `1` and `65535`. |
+
+With **Connection mode** set to `RTU`, the **Serial settings** group takes the place of **TCP settings**.
+
+| Setting | Type | Default | Description |
+|---|---|---|---|
+| **Serial port** | Choice | Empty | The serial port the slave is connected to. Required for RTU. |
+| **Baud rate** | Whole number | `9600` | The serial baud rate. |
+| **Parity** | Choice | `None` | The serial parity. |
+| **Data bits** | Whole number | `8` | `7` or `8`. |
+| **Stop bits** | Choice | `One` | The number of stop bits. |
 
 Match the serial settings to those configured on the slave.
 If they differ, the slave does not answer.

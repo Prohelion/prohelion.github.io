@@ -44,6 +44,14 @@ To check that it works, look for the POST at your receiver.
 
 ## Settings
 
+The settings dialog shows **Component identifier**, with the component's **Name** and **Tag tree path**, then the **Connection settings** and **Logger settings** groups.
+The capture holds an example **Destination URL**, masked because it is a secret, and a selected collection.
+
+<figure markdown>
+![The Webhook Publisher settings dialog on its Settings tab, with the Component identifier, Connection settings, and Logger settings groups, the Destination URL masked, and Authentication set to None](../../images/webhook-publisher-settings.png)
+<figcaption>Webhook Publisher settings</figcaption>
+</figure>
+
 ### Connection settings
 
 | Setting | Type | Default | Required | Purpose |
@@ -51,13 +59,13 @@ To check that it works, look for the POST at your receiver.
 | **Destination URL** | Secret | Empty | Yes | The HTTP or HTTPS address the publisher POSTs to on each publish. It is stored encrypted and masked on screen, because webhook URLs often embed an access token. A save without it fails with "You must provide a webhook destination URL." |
 | **Authentication** | Choice | **None** | No | **None**, **Bearer token**, **API key header** or **Basic auth**. Defaults to **None**. Refer to [Authentication](#authentication). |
 
-### Publishing settings {#logger-settings}
+### Logger settings {#logger-settings}
 
 | Setting | Type | Default | Purpose |
 |---|---|---|---|
-| **Collections** | Choice | None | The tag collections to publish. Add one or more, and choose each by name in the **Collection** field. An empty entry fails validation with "You must select a collection." |
 | **Logging mode** | Choice | **Snapshot** | What the publisher sends. **Snapshot** sends every member on each interval, and **On change** sends only the members whose values changed since the previous interval. Refer to [Logging modes](../Logging_Modes.md) for the three modes and what each publishes. |
 | **Update interval (seconds)** | Time | 10 | From 1 to 86400 seconds. Refer to [Logging modes](../Logging_Modes.md) for how each mode uses it. |
+| **Collections** | Choice | None | The tag collections to publish. Add one or more, and choose each by name in the **Collection** field. An empty entry fails validation with "You must select a collection." |
 | **Auto connect** | On or off | On | Starts the publisher when the profile loads. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
 
 ## Authentication

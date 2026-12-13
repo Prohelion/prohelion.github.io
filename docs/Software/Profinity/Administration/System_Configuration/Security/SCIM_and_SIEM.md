@@ -10,7 +10,7 @@ last_reviewed: 2026-10-14
 
 System for Cross-domain Identity Management (SCIM) provisioning lets an identity provider create and deactivate Profinity users automatically.
 Security Information and Event Management (SIEM) export forwards Profinity's security audit events to a collector.
-You set both on the **SSO / SIEM** tab of [System Configuration](../index.md), which needs the **System administration** permission.
+You set them in the **SCIM provisioning** and **SIEM export** groups on the **Security** tab of [System Configuration](../index.md), which needs the **System administration** permission.
 Saving the tab restarts Profinity and interrupts active sessions.
 
 ## SCIM provisioning

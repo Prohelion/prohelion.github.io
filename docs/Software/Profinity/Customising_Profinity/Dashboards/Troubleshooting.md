@@ -16,8 +16,8 @@ In each example, replace the tag path, such as `DBC/Temperature/Value`, with the
 
 | What you see | Cause | What to do |
 |---|---|---|
-| The dashboard does not load, or **SAVE** is unavailable in the editor | The dashboard has a schema error. The usual causes are a missing colon, wrong indentation, an unknown property name, or a missing required property. | Open **Edit Dashboard** and read the **Schema validation issues** list, which names each problem. Correct each entry. The editor allows **SAVE** once the list is empty. |
-| The message "This dashboard no longer matches the schema" appears, with **Reset from template** and **View logs** | The saved layout was written for an earlier schema and no longer matches it. | Select **View logs** to read the reason. Correct the schema errors that **Schema validation issues** lists, or reset the dashboard from the template as described in [Reset a dashboard from the template](#reset-a-dashboard-from-the-template). **View logs** appears only for users with the **Security administration** permission. |
+| The dashboard does not load, or **SAVE** in the editor shows the message "This dashboard cannot be saved until the schema validation issues are fixed." | The dashboard has a schema error. The usual causes are a missing colon, wrong indentation, an unknown property name, or a missing required property. | Open **Edit Dashboard** and read the red banner above the dashboard tree, which names the problem, and check each element marked **Invalid**. Correct each one. The editor accepts **SAVE** once the banner has gone. |
+| The message "This dashboard no longer matches the schema" appears, with **Reset from template** and **View logs** | The saved layout was written for an earlier schema and no longer matches it. | Select **View logs** to read the reason. Correct the schema errors that the red banner in **Edit Dashboard** reports, or reset the dashboard from the template as described in [Reset a dashboard from the template](#reset-a-dashboard-from-the-template). **View logs** appears only for users with the **Security administration** permission. |
 
 ### Reset a dashboard from the template
 
@@ -31,7 +31,7 @@ In each example, replace the tag path, such as `DBC/Temperature/Value`, with the
 3. Close the editor and select **Reset from template**.
 4. Check that the dashboard loads from the template.
 
-To return to your layout, open **Edit Dashboard**, select the **YAML** tab, replace its content with the YAML from your copy, correct each entry in **Schema validation issues**, and select **SAVE**.
+To return to your layout, open **Edit Dashboard**, select the **YAML** tab, replace its content with the YAML from your copy, correct each element that the red banner above the dashboard tree reports, and select **SAVE**.
 
 Profinity has no restore command. To restore the replaced dashboard from its `.bak` file, copy `<file>.bak` back over the dashboard file of the same name in the same folder. For the default home dashboard, copy `dashboard.yaml.bak` over `dashboard.yaml`.
 
@@ -245,7 +245,7 @@ dashboard:
 
 To find a problem before it reaches the dashboard:
 
-- Read the **Schema validation issues** list in **Edit Dashboard** before you save.
+- Check **Edit Dashboard** for a red banner above the dashboard tree before you save.
 - Compare your dashboard with the annotated [Motor controller dashboard example](./Motor_Controller_Dashboard_Example.md) and the examples in the [Component reference](./Component_Reference/index.md).
 - Read the full schema for the exact property rules. Sign in to Profinity, then open `/api/v2/UI/schema` on the Profinity address. This endpoint serves the web interface, so do not build integrations on it.
 

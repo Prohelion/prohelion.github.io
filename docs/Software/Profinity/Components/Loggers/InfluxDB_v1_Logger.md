@@ -47,19 +47,27 @@ Data appears in the database after the first **Update interval (seconds)**, 10 s
 
 ## Settings
 
-| Setting | Type | Default | Effect |
-|---|---|---|---|
-| **InfluxDB database** | Text | None | The database that the data is written to. Required. |
-| **InfluxDB username** | Text | Blank | The user name for a server that needs a sign-in. Leave it blank for a server without one. |
-| **InfluxDB password** | Secret | Blank | The password for a server that needs a sign-in. Leave it blank for a server without one. |
-| **InfluxDB retention policy** | Text | `autogen` | The retention policy that the data is written with. |
-| **Influx server URL** | Text | `http://localhost:8086/` | The address of the InfluxDB server. |
-| **Dashboard URL** | Text | Blank | The full address of an InfluxDB dashboard. When it is set, Profinity shows a link to it. |
-| **InfluxDB health check** | On or off | On | Checks at regular intervals that the server answers. Turn it off for InfluxDB Cloud, which does not support the check. The check is the part that fails, not the connection. Refer to the InfluxDB documentation for what Cloud supports. |
-| **Collections** | Choice | None | The [tag collections](../../Tags/Collections/index.md) whose tags are logged. The logger needs at least one before it can start. The picker shows each collection's display name, and the profile stores its `id`. |
-| **Update interval (seconds)** | Time | `10` | How often data is sent, from 1 to 86400 seconds. |
-| **Logging mode** | Choice | `Snapshot` | What is sent on each interval: `Snapshot`, `On Change`, or `Everything`. Refer to [Logging modes](../Logging_Modes.md). |
-| **Auto connect** | On or off | On | Starts the logger when the profile loads. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
+The settings dialog shows **Component identifier**, with the component's **Name** and **Tag tree path**, then the **Connection settings** and **Logger settings** groups.
+The capture holds example connection values, a masked password, and a selected collection, and the table gives the defaults.
+
+<figure markdown>
+![The InfluxDB v1 Logger settings dialog on its Settings tab, with the Component identifier, Connection settings, and Logger settings groups, and the password masked](../../images/influxdb-v1-logger-settings.png)
+<figcaption>InfluxDB v1 Logger settings</figcaption>
+</figure>
+
+| Setting | Group | Type | Default | Effect |
+|---|---|---|---|---|
+| **InfluxDB database** | **Connection settings** | Text | None | The database that the data is written to. Required. |
+| **Influx server URL** | **Connection settings** | Text | `http://localhost:8086/` | The address of the InfluxDB server. |
+| **Dashboard URL** | **Connection settings** | Text | Blank | The full address of an InfluxDB dashboard. When it is set, Profinity shows a link to it. |
+| **InfluxDB username** | **Connection settings** | Text | Blank | The user name for a server that needs a sign-in. Leave it blank for a server without one. |
+| **InfluxDB password** | **Connection settings** | Secret | Blank | The password for a server that needs a sign-in. Leave it blank for a server without one. |
+| **InfluxDB retention policy** | **Connection settings** | Text | `autogen` | The retention policy that the data is written with. |
+| **InfluxDB health check** | **Connection settings** | On or off | On | Checks at regular intervals that the server answers. Turn it off for InfluxDB Cloud, which does not support the check. The check is the part that fails, not the connection. Refer to the InfluxDB documentation for what Cloud supports. |
+| **Logging mode** | **Logger settings** | Choice | `Snapshot` | What is sent on each interval: `Snapshot`, `On Change`, or `Everything`. Refer to [Logging modes](../Logging_Modes.md). |
+| **Update interval (seconds)** | **Logger settings** | Time | `10` | How often data is sent, from 1 to 86400 seconds. |
+| **Collections** | **Logger settings** | Choice | None | The [tag collections](../../Tags/Collections/index.md) whose tags are logged. The logger needs at least one before it can start. The picker shows each collection's display name, and the profile stores its `id`. |
+| **Auto connect** | **Logger settings** | On or off | On | Starts the logger when the profile loads. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
 
 ## Example
 

@@ -11,7 +11,7 @@ A panels component is a grid that lays out several [panel](Panel.md) containers,
 The panels sit side by side and wrap onto the next line when the row has no room left.
 
 <figure markdown>
-![Two panels side by side, CELL TEMPERATURE (°C) and NODE VOLTAGES (V), each holding a bar chart.](../../images/panels.png)
+![The CELL TEMPERATURE (°C) and NODE VOLTAGES (V) panels side by side, each holding a bar chart.](../../images/panels.png)
 <figcaption>Panels component showing a grid layout of multiple panel containers</figcaption>
 </figure>
 

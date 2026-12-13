@@ -36,7 +36,7 @@ The **Active** tab can also be filtered by acknowledgement status, and the **His
 Tables show 25, 50, 75, or 100 rows per page, and 25 by default.
 
 <figure markdown>
-![The Alerts page, Active tab, listing three Warning-level "Local MPPT limit" alerts for Elmar Solar MPPT components, each with acknowledge, silence and info buttons.](../images/alerts-active-tab.png)
+![The Alerts page, Active tab, listing Warning-level "Local MPPT limit" alerts for Elmar Solar MPPT components and "Motor current limit" alerts for the left and right WaveSculptor motor controllers, each with acknowledge, silence and info buttons.](../images/alerts-active-tab.png)
 <figcaption>Active alerts table</figcaption>
 </figure>
 

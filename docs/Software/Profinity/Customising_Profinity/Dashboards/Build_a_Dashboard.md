@@ -31,10 +31,17 @@ The editor opens in **DESIGN** mode, which is the Visual Editor.
 ## Add and arrange elements
 
 1. In the dashboard tree, select the container to add into, such as a row, group, or pill. Leave the dashboard root selected to add at the top level.
-2. Select **Add**. The **Add component** window lists the element types that fit the selection, such as Row, Group, Pill, Readout, Lamp, Chart, and Action.
+2. Select **Add**. The **Add component** window lists the element types that the selection can hold. A row offers the content elements, such as **Readouts**, **Lamp**, **Chart**, and **Action**, while the dashboard root offers only **Title bar**, **Row**, **Accordion**, and **Footer**.
 3. Choose a type. The new element appears in the tree as the first child of the selected container, and it is selected. With the dashboard root selected, it appears at the top of the dashboard.
 4. Drag the new element in the tree to its final position. The tree shows a drop position only where the dashboard schema permits one.
 5. In the **Inspector**, set the properties of the element.
+
+With a row selected, the **Add component** window offers every element type that a row can hold.
+
+<figure markdown>
+![The Add component window over the Visual Editor, showing a grid of buttons for the element types a row can hold, such as Row, Group, Pill, Readouts, Chart, Lamp, Interactive image, and HTML.](../../images/dashboard-add-component-window.png)
+<figcaption>Add component window with a row selected</figcaption>
+</figure>
 
 Each property in the inspector uses the control that suits it, as listed in the [Visual Editor reference](./Visual_Editor.md#inspector).
 
@@ -67,17 +74,27 @@ For how a binding names a tag and the modes it supports, refer to [Data binding]
 
 You can also start from tags.
 Choosing tags to link to a dashboard opens the **Add component for selected tag(s)** window, which offers only the element types that suit the chosen tags.
+For one tag it offers **Value (in pill)**, which wraps the bound value in a pill, and **Readout**.
 Refer to [Create collections, rules, and dashboard bindings from tags](../../Tags/Create_Collections_Rules_and_Bindings_from_Tags.md).
 Elements show live alert indicators when their bound tags have active rule alerts, as described in [Alerts Log](../../Tags/Alerts.md).
 
 ## Validate and save
 
-1. Check the **Schema validation issues** list. It shows each part of the dashboard that does not match the dashboard schema.
-2. Fix each issue in the inspector or in the **YAML** tab.
-3. When the list is empty, select **SAVE**.
+The editor checks the dashboard against the dashboard schema as you edit.
+When an element breaks the schema, a red banner appears above the dashboard tree and the element carries an **Invalid** badge.
+For one element, the banner shows the path and the schema message, such as `/dashboard/items/0/row: must NOT have additional properties`, and for several it gives the number of elements with problems.
+
+<figure markdown>
+![The Visual Editor with a red banner above the dashboard tree that reads /dashboard/items/0/row: must NOT have additional properties, a VIEW button in the banner, and an Invalid badge on the Row element in the tree.](../../images/dashboard-schema-validation-issues.png)
+<figcaption>Schema problem reported in the Visual Editor</figcaption>
+</figure>
+
+1. If the red banner shows, select **VIEW** in it. The tree selects the first element marked **Invalid**.
+2. Fix each problem in the inspector or in the **YAML** tab.
+3. When the banner has gone, select **SAVE**.
 4. Close the editor, and check that the dashboard shows your elements with live values from their tags.
 
-**SAVE** stores the dashboard only when the list is empty, so a saved dashboard always matches the schema, and Profinity also refuses an invalid dashboard sent through the API.
+**SAVE** stores the dashboard only once every schema error is fixed, so a saved dashboard always matches the schema, and Profinity also refuses an invalid dashboard sent through the API.
 Closing the editor with unsaved changes asks for confirmation before it discards them.
 
 ## Copy a dashboard as a template
@@ -104,5 +121,5 @@ For when the **YAML** tab is the better tool, refer to [YAML tab](./Visual_Edito
 | What you see | Cause | What to do |
 |---|---|---|
 | **Add** is unavailable | The selected element cannot hold other elements. | Select a container, such as a row, group, or pill, or select the dashboard root. |
-| **SAVE** shows a message and the dashboard is not saved | The **Schema validation issues** list still has entries. | Fix each entry in the inspector or the **YAML** tab, then select **SAVE** again. |
+| **SAVE** shows the message "This dashboard cannot be saved until the schema validation issues are fixed." and the dashboard is not saved | The dashboard still has a schema error, which the red banner above the dashboard tree reports. | Fix each element marked **Invalid** in the inspector or the **YAML** tab, then select **SAVE** again. |
 | An element shows no value after you save | The binding names a tag that does not exist or has no value. | Check the tag path in **TAG EXPLORER**, as described in [Troubleshoot dashboards](./Troubleshooting.md#data-not-updating). |

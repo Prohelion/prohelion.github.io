@@ -1,0 +1,11 @@
+Add a Prohelion Virtual CAN to Ethernet Bridge
+
+1. Expand the side menu.
+2. Select ADD COMPONENT.
+3. Select ADAPTERS to show the Adapters group.
+4. Select Prohelion Virtual CAN to Ethernet Bridge.
+5. Check that Network adapter shows an interface your clients can reach.
+6. Check that Bus number is not used by another bridge. The default is 13.
+7. Select ADD COMPONENT at the bottom of the dialog.
+8. Open the new adapter from the ADAPTERS group.
+9. The status reads No CAN traffic until a CAN packet arrives.

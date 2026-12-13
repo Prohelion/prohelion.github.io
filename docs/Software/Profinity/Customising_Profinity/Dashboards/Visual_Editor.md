@@ -1,6 +1,6 @@
 ---
 title: Visual Editor reference
-description: "Look up the Visual Editor areas: dashboard tree, inspector, footer buttons, schema validation issues and the YAML tab."
+description: "Look up the Visual Editor areas: dashboard tree, inspector, footer buttons, schema validation errors and the YAML tab."
 type: reference
 owner: Documentation
 last_reviewed: 2026-10-28
@@ -18,7 +18,7 @@ For the steps, refer to [Build a dashboard in the Visual Editor](./Build_a_Dashb
 |------|--------------|
 | **Dashboard tree** | Shows every element, nested as it is in the dashboard. |
 | **Inspector** | Shows the properties of the selected element. |
-| **Schema validation issues** | Lists anything that does not match the dashboard schema. |
+| Error banner | Appears above the dashboard tree when the dashboard does not match the dashboard schema. |
 | **Footer buttons** | **NEW FROM TEMPLATE**, **RELOAD** and **SAVE**, and **DELETE** for a home dashboard. |
 
 ## Dashboard tree
@@ -49,15 +49,21 @@ With nothing selected, the inspector shows the dashboard switches, all of which 
 |--------|--------|
 | **NEW FROM TEMPLATE** | Replaces the contents of the editor with the template after a confirmation prompt. The saved dashboard changes only when you select **SAVE**. |
 | **RELOAD** | Loads the saved dashboard again and discards the changes made since it was saved. |
-| **SAVE** | Stores the dashboard. It is refused while any schema validation issue remains. |
+| **SAVE** | Stores the dashboard. While the error banner shows, it is refused with the message "This dashboard cannot be saved until the schema validation issues are fixed." |
 | **DELETE** | A red button that appears only when you edit an existing home dashboard. It asks for confirmation, then removes the dashboard file, clears it from the profile settings and returns to the home page. Component dashboards do not offer it. |
 
 For the template, refer to [Where dashboards are used](./Where_Dashboards_Are_Used.md#starter-template).
 
-## Schema validation issues
+## Schema validation errors
 
-The editor checks the dashboard against the dashboard schema while it is edited, and lists each problem under **Schema validation issues**.
-The YAML tab provides syntax highlighting and auto-complete.
+The editor checks the dashboard against the dashboard schema while it is edited, and shows a red banner above the dashboard tree when anything does not match.
+When one element has one problem, the banner gives its path and the reason, such as `/dashboard/items/0/row: must NOT have additional properties`.
+When there are more, the banner says how many elements have problems that must be fixed before saving.
+**View** on the banner selects the first affected element.
+
+Each affected element shows an **Invalid** badge in the tree, and hovering over the badge shows the problem.
+The inspector header also shows **Invalid** while the selected element has a problem.
+The **YAML** tab marks schema problems in the text, and provides syntax highlighting and auto-complete.
 
 ## YAML tab
 

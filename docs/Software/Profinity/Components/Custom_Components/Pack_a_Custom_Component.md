@@ -26,9 +26,17 @@ Run `profinity-component-pack` on Windows, macOS or Linux. The commands are the 
    Fix each problem and validate again until it reports none.
 2. Run `profinity-component-pack pack --component-dir <path> --output <path.zip|path.nupkg>`, where the output ends in `.zip` or `.nupkg`.
    Refer to [Component Pack CLI](../../Developing_with_Profinity/SDK/Component_Pack_CLI.md) for the commands and flags.
-3. On the other installation, an administrator selects **ADMIN**, then **Components & Plugins**, and uses the **UPLOAD PLUGIN** panel to upload the `.zip` or `.nupkg` package. The package then appears in the list on that page.
+3. On the other installation, an administrator selects **ADMIN**, then **Components & Plugins**, and uses the **UPLOAD PLUGIN (.ZIP OR .NUPKG)** panel to upload the `.zip` or `.nupkg` package. The package then appears as a row in the **INSTALLED PLUGINS** table on that page.
 4. Open the profile and select **ADD COMPONENT**.
    The component is listed under the name that `component_metadata.yaml` gives it.
+
+In the **INSTALLED PLUGINS** table, **Loaded** shows **Yes** for each package that Profinity has loaded.
+**In profile** shows **Yes** when the active profile uses one of the package's components, and **No** when it does not.
+
+<figure markdown>
+![The INSTALLED PLUGINS table on the Components & Plugins page, where Loaded shows Yes for every plugin and In profile shows No in red for the plugins the profile does not use, beside the UPLOAD PLUGIN (.ZIP OR .NUPKG) panel, with the COMPONENT CATALOG table below](../../images/components-plugins-installed-plugins.png)
+<figcaption>Installed plugins on the Components & Plugins page</figcaption>
+</figure>
 
 When the component is added, it behaves as described in [Using a Custom Component](Using_a_Custom_Component.md).
 

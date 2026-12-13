@@ -45,14 +45,22 @@ The other settings keep their defaults, which suit most profiles, and the follow
 
 ## Settings
 
-| Setting | Type | Default | Effect |
-|---|---|---|---|
-| **Collections** | Choice | None | The [tag collections](../../Tags/Collections/index.md) whose tags are recorded. The picker shows each collection's display name, and the profile stores its `id`. |
-| **Logging mode** | Choice | `Snapshot` | What is written on each interval: `Snapshot`, `On Change`, or `Everything`. Refer to [Logging modes](../Logging_Modes.md). |
-| **Auto connect** | On or off | On | Starts the historian when the profile loads. When it is off, start the historian with **Start Logger** from its menu. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
-| **Update interval (seconds)** | Whole number | `10` | The seconds between writes, from 1 to 86400. |
-| **Retention (days)** | Whole number | `30` | After each write, Profinity deletes samples older than this many days. |
-| **Designated tag historian reader** | On or off | On | Makes this historian the one that dashboards and integrations read older tag history from. Turn it on for exactly one historian in the profile. Refer to [Designated historian](Designated_Historian.md). |
+The settings dialog shows **Component identifier**, with the component's **Name** and **Tag tree path**, then the **Logger settings** and **Data storage** groups.
+The capture has a collection selected and example values in **Update interval (seconds)** and **Retention (days)**, and the table gives the defaults.
+
+<figure markdown>
+![The TAG Local Historian settings dialog on its Settings tab, with the Component identifier, Logger settings, and Data storage groups, and the Designated tag historian reader box ticked](../../images/tag-local-historian-settings.png)
+<figcaption>TAG Local Historian settings</figcaption>
+</figure>
+
+| Setting | Group | Type | Default | Effect |
+|---|---|---|---|---|
+| **Update interval (seconds)** | **Logger settings** | Whole number | `10` | The seconds between writes, from 1 to 86400. |
+| **Collections** | **Logger settings** | Choice | None | The [tag collections](../../Tags/Collections/index.md) whose tags are recorded. The picker shows each collection's display name, and the profile stores its `id`. |
+| **Auto connect** | **Logger settings** | On or off | On | Starts the historian when the profile loads. When it is off, start the historian with **Start Logger** from its menu. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
+| **Logging mode** | **Logger settings** | Choice | `Snapshot` | What is written on each interval: `Snapshot`, `On Change`, or `Everything`. Refer to [Logging modes](../Logging_Modes.md). |
+| **Retention (days)** | **Data storage** | Whole number | `30` | After each write, Profinity deletes samples older than this many days. |
+| **Designated tag historian reader** | **Data storage** | On or off | On | Makes this historian the one that dashboards and integrations read older tag history from. Turn it on for exactly one historian in the profile. Refer to [Designated historian](Designated_Historian.md). |
 
 Because the default is on, turn **Designated tag historian reader** off on this historian when another historian in the profile is already the reader.
 When two or more historians have it on, Profinity uses none of them, and windows of older history return no data.

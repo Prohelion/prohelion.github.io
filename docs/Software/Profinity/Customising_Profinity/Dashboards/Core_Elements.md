@@ -23,7 +23,7 @@ A [titlebar](./Component_Reference/Layout/Titlebar.md) is the header of the dash
 It typically holds status lamps, navigation menus and the component name.
 
 <figure markdown>
-![Titlebar with a green status lamp and the component name on the left and three icon buttons on the right](images/titlebar.png)
+![Titlebar with a green status lamp and the component name on the left, and a document icon and a sliders icon on the right](images/titlebar.png)
 <figcaption>Dashboard titlebar</figcaption>
 </figure>
 
@@ -31,7 +31,7 @@ A [row](./Component_Reference/Layout/Row.md) is a layout container that holds co
 Rows divide the dashboard into logical sections.
 
 <figure markdown>
-![A row holding a grid of status lamps titled Battery Events beside a state diagram titled Battery State](images/row.png)
+![A row holding a BATTERY EVENTS grid of lamps beside a BATTERY STATE diagram with the current state highlighted](images/row.png)
 <figcaption>Row layout container</figcaption>
 </figure>
 
@@ -39,7 +39,7 @@ An [accordion](./Component_Reference/Layout/Accordion.md) is a collapsible secti
 It keeps the main dashboard focused on key information.
 
 <figure markdown>
-![Collapsed accordion header reading MORE DETAILS with a downward arrow](images/accordion.png)
+![Collapsed accordion header reading SYSTEM DETAILS with a downward arrow](images/accordion.png)
 <figcaption>Accordion header</figcaption>
 </figure>
 

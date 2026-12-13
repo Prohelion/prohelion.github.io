@@ -15,16 +15,22 @@ You need Profinity running, and the **Modify profiles** permission, which allows
 1. In the side menu, select **ADMIN**, then the **Profile** pill.
    The profile list opens.
 2. Select **Add profile**.
+   The dialog opens on its **Profile** tab.
 3. Enter a unique **Profile name** that identifies the site or purpose, for example "Production Site" or "Test Rig".
-4. Optional: Add a description.
+4. Optional: Enter a **Description**.
 5. Select **ADD PROFILE**.
    Profinity creates the profile and makes it the active profile immediately, while Profinity keeps running.
+
+<figure markdown>
+![The Add profile dialog on its Profile tab, with the Profile name, Description, and More information fields, the Home and Tags tabs, and the ADD PROFILE button](../images/add-profile-dialog.png)
+<figcaption>The Add profile dialog</figcaption>
+</figure>
 
 To check, close the dialog.
 The profile list reloads, and the row of the new profile is marked **ACTIVE**.
 The side menu shows components once you add some.
 
-To import a Profile Pack instead, use **Upload profile pack** and choose the ZIP file that you downloaded from the other Profinity instance, as [Manage profiles](../Administration/Manage_Profiles.md#import-a-profile-pack) describes.
+To import a Profile Pack instead, close the dialog, select **UPLOAD PROFILE PACK** on the profile list, and choose the ZIP file that you downloaded from the other Profinity instance, as [Manage profiles](../Administration/Manage_Profiles.md#import-a-profile-pack) describes.
 A Profile Pack is a ZIP of a profile's folder, and [Profiles](../Administration/Profiles.md#profile-packs) lists what it contains.
 Each profile keeps its own components, so a component added to one profile does not appear in another.
 **ACTIVATE** on any row switches to that profile.

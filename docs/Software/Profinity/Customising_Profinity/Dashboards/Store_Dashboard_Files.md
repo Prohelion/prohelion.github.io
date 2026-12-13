@@ -59,9 +59,16 @@ To add a file:
 
 1. Select **ADMIN** in the side menu, open the **Profile** pill, and select the name of the profile.
 2. Open the **Files** tab.
-3. Select **Upload** in the section for the kind of file, then choose the file.
+3. In the section for the kind of file, select its upload button, such as **Upload images file**, then choose the file.
 
-To remove a file, select the **Delete** button that carries its name.
+The tab lists the **Styles**, **Images**, **Models**, and **Content** sections, each with its upload button and a **Delete** button for every file already in the folder.
+
+<figure markdown>
+![The Files tab of Profile Settings, with Styles, Images, Models, and Content sections, each holding an upload button and a Delete button for each file in that folder.](../../images/profile-settings-files-tab.png)
+<figcaption>Files tab of Profile Settings</figcaption>
+</figure>
+
+To remove a file, select the **Delete** button that carries its name and size.
 If a dashboard, component, stylesheet, or content file still names the file, the confirmation lists up to five of them.
 You can still delete it, and anything that names it then shows a missing file.
 

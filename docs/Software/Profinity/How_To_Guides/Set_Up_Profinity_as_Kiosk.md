@@ -25,14 +25,19 @@ You need:
 Kiosk Mode is set for each profile and applies only to the active profile.
 
 1. Select **ADMIN** in the side menu, then open the **Profile** pill.
-2. Select the name of the profile to display. **Profile Settings** opens.
-3. Select the **Home** tab, then turn on **Kiosk mode**.
+2. Select the name of the profile to display. The profile settings dialog opens.
+3. Select the **Home** tab, then select **Kiosk mode**.
 4. In **Kiosk mode user**, choose the kiosk user. Anyone at the display acts as this user.
-5. Select **Save**.
+5. Select **SAVE**.
 6. If the profile is not already active, select **ACTIVATE** on its row in the profile list.
 
 The profile's row carries the **ACTIVE** marker.
 Profinity refuses the save when **Kiosk mode user** is empty or names a user that is disabled.
+
+<figure markdown>
+![The Home tab of a profile's settings, with Kiosk mode selected and kiosk-display chosen as the Kiosk mode user, above the Dashboard group and the SAVE button](../images/kiosk-mode-home-tab.png)
+<figcaption>Kiosk mode on the Home tab of the profile settings</figcaption>
+</figure>
 
 ## Open the browser full screen at startup
 

@@ -10,9 +10,9 @@ last_reviewed: 2026-10-15
 
 The **Tag Explorer** context menu creates [collections](Collections/index.md), [rules](Rules/index.md), and [dashboard](../Customising_Profinity/Dashboards/index.md) bindings from selected tags, so you do not copy the selection into the visual editors by hand.
 **Tag Explorer** itself requires the **View tags** permission.
-Each context menu action then checks its own permission.
+The context menu always offers **Copy value(s)**, and each action after it checks its own permission.
 
-An action whose permission is missing is shown disabled, and the whole menu is hidden from a user who holds none of these permissions.
+An action whose permission is missing is shown disabled, and the actions after **Copy value(s)** appear only for a user who holds at least one of their permissions.
 The permission for each action is listed under [Menu actions](#menu-actions).
 
 To create one from selected tags:
@@ -31,14 +31,15 @@ To create one from selected tags:
 
 | Action | Scope | Permission |
 |--------|-------|------------|
-| **Add tag(s) to dashboard…** | Leaf tags only | **Modify dashboards** |
+| **Copy value(s)** | Any selection | **View tags** |
+| **Add tag(s) to dashboard…** | Leaf tags only, when a dashboard exists to add to | **Modify dashboards** |
 | **Create collection from tag(s)…** | Branch, leaf, or root | **Modify tag collections** |
 | **Create rule from tag(s)…** | Selected tags | **Modify tag rules** |
 | **Rules on this tag** | Selected tags | **View tag rules** |
 
 The actions behave as follows:
 
-- **Add tag(s) to dashboard…** opens a dashboard picker and creates a binding draft. Completing the bind still requires the dashboard editor.
+- **Add tag(s) to dashboard…** is available once there is a dashboard to add to, which is a saved dashboard of a component you can view, or a custom home dashboard that the profile uses. It opens the **Add tags to dashboard** picker and creates a binding draft. Completing the bind still requires the dashboard editor.
 - **Create collection from tag(s)…** opens a submenu for the primary filter (**Branch**, **Meta type**, **Unit**, **Value**, or **Quality**). It then opens an insert-location picker, and then the collections visual editor with a draft collection.
 - **Create rule from tag(s)…** opens an insert-location picker, and then the rules visual editor with a draft rule.
 - **Rules on this tag** lists the rules that run on the selection and opens the rules editor with the chosen rule selected.

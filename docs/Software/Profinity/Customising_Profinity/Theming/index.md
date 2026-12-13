@@ -38,6 +38,11 @@ Profinity keeps the previous theme as a backup, and you can save your own copy f
    It shows the new colours and logos at once.
    Any other browser window that is already open shows them after you reload it.
 
+<figure markdown>
+![The Themes tab of System Configuration, with the Upload theme pack, Download current theme, and Restore stock theme buttons, each beside a line that says what it does](../../images/themes-tab.png)
+<figcaption>The Themes tab of System Configuration</figcaption>
+</figure>
+
 If Profinity refuses the pack, a message gives the reason and the running theme stays in place.
 Match the message to a fix in [Theme pack rules](#theme-pack-rules), correct the pack, and upload it again.
 

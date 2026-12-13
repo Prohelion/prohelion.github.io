@@ -54,6 +54,14 @@ The data arrives in the form shown in [Payload formats](#payload-formats).
 
 ## Settings
 
+The settings dialog shows **Component identifier**, with the component's **Name** and **Tag tree path**, then the **Connection settings**, **Sparkplug**, and **Logger settings** groups.
+The capture has **Payload** set to **JSON**, so the **Sparkplug** group is hidden, and it holds example connection values and a selected collection.
+
+<figure markdown>
+![The MQTT Publisher settings dialog on its Settings tab with the JSON payload chosen, showing the Component identifier, Connection settings, and Logger settings groups, with the password masked](../../images/mqtt-publisher-settings.png)
+<figcaption>MQTT Publisher settings with the JSON payload</figcaption>
+</figure>
+
 ### Connection settings
 
 | Setting | Type | Required | Default | Purpose |
@@ -70,23 +78,23 @@ The URL sets the connection:
 - Use `mqtts://` to enable TLS, and `mqtt://` for an unencrypted connection.
 - The port comes from the URL. When the URL has no port, the publisher uses 1883 for `mqtt://` and 8883 for `mqtts://`.
 
-### Sparkplug settings
+### Sparkplug group
 
-These settings are shown only when **Payload** is **Sparkplug B**:
+The **Sparkplug** group appears only when **Payload** is **Sparkplug B**.
 
 | Setting | Type | Required | Default | Purpose |
 |---|---|---|---|---|
 | **Group ID** | Text | Yes | None | The Sparkplug group ID used in the topic path. A save without it fails with "You must provide a Sparkplug Group ID." |
 | **Edge node ID** | Text | No | Empty | The Sparkplug edge node ID. Defaults to **Device ID** when left empty. |
 
-### Publishing settings
+### Logger settings
 
 | Setting | Type | Default | Purpose |
 |---|---|---|---|
-| **Collections** | Choice | None | The tag collections to publish. Add one or more, and choose each by name in the **Collection** field. An empty entry fails validation with "You must select a collection." |
-| **Auto connect** | On or off | On | Starts the publisher when the profile loads. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
 | **Logging mode** | Choice | **Snapshot** | What the publisher sends on each interval. Refer to [Logging modes](../Logging_Modes.md) for the three modes and what each publishes. |
 | **Update interval (seconds)** | Time | 10 | From 1 to 86400 seconds. Refer to [Logging modes](../Logging_Modes.md) for how each mode uses it. |
+| **Collections** | Choice | None | The tag collections to publish. Add one or more, and choose each by name in the **Collection** field. An empty entry fails validation with "You must select a collection." |
+| **Auto connect** | On or off | On | Starts the publisher when the profile loads. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
 
 ## Payload formats
 

@@ -47,6 +47,14 @@ The tags then appear under the **Tag path prefix**, at the paths described in [W
 
 ## Settings
 
+The settings dialog shows **Component identifier**, with the component's **Name** and **Tag tree path**, then the **Connection settings**, **Sparkplug**, and **Tags** groups.
+The capture holds example values, including a **Topic filter** narrowed to one group, and the tables give the defaults.
+
+<figure markdown>
+![The MQTT Subscriber settings dialog on its Settings tab, with the Component identifier, Connection settings, Sparkplug, and Tags groups, and the password masked](../../../images/mqtt-subscriber-settings.png)
+<figcaption>MQTT Subscriber settings</figcaption>
+</figure>
+
 ### Connection settings
 
 | Setting | Type | Required | Default | Purpose |
@@ -58,14 +66,14 @@ The tags then appear under the **Tag path prefix**, at the paths described in [W
 | **Username** / **Password** | Text and Secret | No | None | Credentials for broker authentication, when the broker requires them. The password is stored encrypted. |
 | **Client ID** | Text | No | Empty | The MQTT client ID. Leave blank to generate one. |
 
-### Sparkplug settings
+### Sparkplug group
 
 | Setting | Type | Required | Default | Purpose |
 |---|---|---|---|---|
 | **Topic filter** | Text | Yes | `spBv1.0/#` | The Sparkplug topic filter to subscribe to. Defaults to `spBv1.0/#`, the whole Sparkplug B namespace. Narrow it to one group, for example `spBv1.0/Plant1/#`, to subscribe to only that group. |
 | **Host ID** | Text | Yes | None | The name this subscriber announces as a Sparkplug primary host application, for example `Profinity`. It must not contain `+`, `#` or `/`. |
 
-### Tags settings
+### Tags group
 
 | Setting | Type | Required | Default | Purpose |
 |---|---|---|---|---|

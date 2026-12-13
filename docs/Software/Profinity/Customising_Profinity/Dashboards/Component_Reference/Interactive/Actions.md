@@ -10,8 +10,8 @@ last_reviewed: 2026-10-14
 An action is a clickable button or icon that runs an action on a component, runs a system action, navigates to another location, or sends an HTTP request.
 
 <figure markdown>
-![A dark toolbar with an ON switch on the left and three icon buttons beside it.](../../images/actions.png)
-<figcaption>Actions component showing interactive buttons for system controls and navigation</figcaption>
+![A dark title bar holding a switch set to ON, followed by a row of action icons.](../../images/actions.png)
+<figcaption>The title bar of the Prohelion BMU dashboard in the Example Profile, with an ON switch, which is a Toggle, followed by action icons. The YAML examples on this page place actions in the body of a dashboard instead</figcaption>
 </figure>
 
 Use an action for system controls, navigation buttons, data refresh and other commands that the user starts with a click.

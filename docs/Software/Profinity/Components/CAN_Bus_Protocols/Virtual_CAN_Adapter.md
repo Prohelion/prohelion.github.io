@@ -31,6 +31,12 @@ The adapter publishes eight tags under its component path: `Properties/IsDesired
 ## Quick start
 
 You need a Peak or SocketCAN adapter in the same profile, added first, so the bridge has a CAN network to relay.
+Selecting the component opens its settings dialog on the **Settings** tab, with the defaults filled in.
+
+<figure markdown>
+![The Prohelion Virtual CAN to Ethernet Bridge settings dialog on its Settings tab, with the Component identifier, Bridge settings, and Connection settings groups above the ADD COMPONENT and RELOAD buttons](../../images/add_component_properties.png)
+<figcaption>Prohelion Virtual CAN to Ethernet Bridge settings</figcaption>
+</figure>
 
 1. Select **ADD COMPONENT**, then select **Prohelion Virtual CAN to Ethernet Bridge** in the **Adapters** group.
 2. Check that **Network adapter** shows the interface that your clients can reach. Profinity selects the first available multicast interface by default.
@@ -38,9 +44,33 @@ You need a Peak or SocketCAN adapter in the same profile, added first, so the br
 4. Select **ADD COMPONENT** at the bottom of the dialog. **Auto connect** is on by default, so the adapter starts when the profile loads.
 5. Check that the adapter's status reads **Connected** while CAN traffic flows, or **No CAN traffic** if no CAN packet has arrived for 5 seconds.
 
+A short clip shows these steps, from the side menu to the new adapter's status.
+
+<figure markdown>
+<video controls muted preload="metadata" width="100%">
+  <source src="../../video/add-a-component.mp4" type="video/mp4">
+  Your browser does not support the video tag. The steps are written out above.
+</video>
+<figcaption>Adding a Prohelion Virtual CAN to Ethernet Bridge</figcaption>
+</figure>
+
+??? note "Transcript"
+    Add a Prohelion Virtual CAN to Ethernet Bridge
+
+    1. Expand the side menu.
+    2. Select ADD COMPONENT.
+    3. Select ADAPTERS to show the Adapters group.
+    4. Select Prohelion Virtual CAN to Ethernet Bridge.
+    5. Check that Network adapter shows an interface your clients can reach.
+    6. Check that Bus number is not used by another bridge. The default is 13.
+    7. Select ADD COMPONENT at the bottom of the dialog.
+    8. Open the new adapter from the ADAPTERS group.
+    9. The status reads No CAN traffic until a CAN packet arrives.
+
 ## Virtual adapter settings
 
 To relay traffic, add a Virtual Adapter to the Profile after the adapter for the physical CAN network, and set the parameters in the following table.
+**Auto connect** is in the **Connection settings** group, and the other parameters are in **Bridge settings**.
 
 | Parameter | Type | Description | Default |
 |-----------|----|-------------|---------|

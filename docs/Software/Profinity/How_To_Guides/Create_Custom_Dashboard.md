@@ -47,16 +47,23 @@ In a Dashboard Component, which has no DBC file, start the source with `/` and t
 
 ## Add more components
 
-1. In the dashboard tree, select the **pill group** that holds the value.
-2. Select **Add**, and choose **Value (in pill)** in the **Add component** window.
+1. In the dashboard tree, select the **Pill group** that holds the value.
+2. Select **ADD** above the dashboard tree, and choose **Value** in the **Add component** window.
 3. Set its label to `PRESSURE` in the **Inspector** and bind it to the pressure tag in the **Binding** section.
+
+The **Add component** window lists only the components that fit inside the element selected in the dashboard tree.
+
+<figure markdown>
+![The Add component window over the dashboard editor with a row selected, showing a button for each component that fits in a row, such as Group, Pill, Readouts, Chart, and Lamp, and a CLOSE button](../images/dashboard-add-component-window.png)
+<figcaption>The Add component window with a row selected in the dashboard tree</figcaption>
+</figure>
 
 To see or edit the YAML for what you built, select the **YAML** tab, as [Visual Editor reference](../Customising_Profinity/Dashboards/Visual_Editor.md#yaml-tab) describes.
 
 ## Validate and save
 
-1. Fix anything listed under **Schema validation issues**, because the editor blocks **SAVE** while any entry remains.
-2. Select **SAVE** when the list is empty.
+1. Fix anything that the red banner above the dashboard tree reports, because the editor refuses **SAVE** while a schema error remains.
+2. Select **SAVE** when the banner has gone.
 3. Select the close icon (x) at the top right of the editor to see the result on the dashboard, because **DESIGN** is an outline and not a live preview.
 
 The dashboard now shows your two labelled values with live data.
