@@ -84,7 +84,7 @@ dashboard:
 |---|---|---|
 | A window that reaches back to older values returns no data | Data logging is not set up for the profile. | Set up data logging, as described in [How to configure data logging](../../How_To_Guides/Configure_Data_Logging.md). |
 | A window that reaches back to older values returns no data, and data logging is set up | No historian has **Designated tag historian reader** turned on, so Profinity has nowhere to read older values from. | Turn on **Designated tag historian reader** on exactly one historian, as described in [Designated historian](../../Components/Historians/Designated_Historian.md). |
-| The binding returns no data at all | `start`, `stop` or `aggregationWindow` is not a value Profinity can read, or the window does not make sense. `start` and `stop` take a time relative to now, such as `-10m`, or an ISO 8601 instant. A blank `start` means 10 minutes before `stop`. A blank `stop`, `0m` and `now()` mean the anchor time. A `start` in the future is not invalid by itself, but a `start` after the `stop` is. `aggregationWindow` takes a positive length in `s`, `m`, `h` or `d`, such as `1m`, and can be left blank. Zero, a negative value, `w` and `y` are not valid. Using `store`, `timeRangeStart` or `timeRangeStop` in a binding also makes the query invalid. | Correct the value. Start with the simple binding in the following example, then add `aggregationWindow` back once it returns data. The settings are described in [Binding settings reference](./Data_Binding/Binding_Settings_Reference.md). |
+| The binding returns no data at all | The chart's `start` or `stop`, or the binding's `aggregationWindow`, is not a value Profinity can read, or the window does not make sense. `start` and `stop` take a time relative to now, such as `-10m`, or an ISO 8601 instant. A blank `start` means 10 minutes before `stop`. A blank `stop`, `0m` and `now()` mean the anchor time. A `start` in the future is not invalid by itself, but a `start` after the `stop` is. `aggregationWindow` takes a positive length in `s`, `m`, `h` or `d`, such as `1m`, and can be left blank. Zero, a negative value, `w` and `y` are not valid. Using `store`, `timeRangeStart` or `timeRangeStop` in a binding also makes the query invalid. | Correct the value. Start with the simple binding in the following example, then add `aggregationWindow` back once it returns data. The settings are described in [Binding settings reference](./Data_Binding/Binding_Settings_Reference.md). |
 
 ``` yaml
 # A simple time series binding over the last 10 minutes
@@ -94,12 +94,12 @@ dashboard:
         items:
           - chart:
               type: line
+              start: "-10m"
+              stop: "0m"
               bind:
                 - target: value
                   source: DBC/Temperature/Value
                   seriesMode: timeSeries
-                  start: "-10m"
-                  stop: "0m"
 ```
 
 ### Old time range settings are refused
@@ -154,7 +154,7 @@ dashboard:
 
 | What you see | Cause | What to do |
 |---|---|---|
-| A chart shows only the latest value, or appears blank | The binding does not set `seriesMode: timeSeries`. | Add `seriesMode: timeSeries` with a `start` and `stop` window, as in the time series example after this table. Then check in **TAG EXPLORER** that the tag has a current value. |
+| A chart shows only the latest value, or appears blank | The binding does not set `seriesMode: timeSeries`. | Add `seriesMode: timeSeries` to the binding and a `start` and `stop` window to the chart, as in the time series example after this table. Then check in **TAG EXPLORER** that the tag has a current value. |
 | A chart is blank for a window that reaches back to older values | The designated historian holds no points for the tag in that window, or the window is not valid. | Check the window as described in [Historical data does not appear](#historical-data-does-not-appear), and check that the designated historian records the tag. |
 | A chart does not draw the static data in its `value` property | Profinity draws static data only when `value` has a `labels` array and a `datasets` array. | Give the data `labels` and `datasets`, as in the structured data example after this table. |
 
@@ -166,12 +166,12 @@ dashboard:
         items:
           - chart:
               type: line
+              start: "-5m"
+              stop: "0m"
               bind:
                 - target: value
                   source: DBC/Data/Value
                   seriesMode: timeSeries
-                  start: "-5m"
-                  stop: "0m"
 ```
 
 ``` yaml
@@ -203,13 +203,13 @@ dashboard:
         items:
           - chart:
               type: line
+              start: "-5m"
+              stop: "0m"
               refreshInterval: 1000
               bind:
                 - target: value
                   source: DBC/Data/Value
                   seriesMode: timeSeries
-                  start: "-5m"
-                  stop: "0m"
 ```
 
 ``` yaml
@@ -237,7 +237,7 @@ dashboard:
 | Pill values do not group | A `pillgroup` has no `items` array, or an item sits outside a `value` object. | Give each `pillgroup` an `items` array, and wrap each item in a `value` object. |
 | Lamps do not light or change colour | The `enabled` binding returns a value other than `0`, `1`, `false` or `true`, or the lamp has no `value`. A greyed-out lamp has `enabled` set to `false`. | Make the `enabled` binding return `0` or `1` (or `false` or `true`), and set the lamp `value`, usually to `1`. A lamp bound to `color` takes the colour name that the binding returns, as described in [Conditional styling](./Data_Binding/Conditional_Styling.md). |
 | A table shows no data or no highlighting | `tableHeaders` has the wrong structure, an `accessorKey` differs from a data property name, or the data array is not bound. Highlighting needs numeric values and threshold properties. | Check `tableHeaders` against [Table header parameters](./Component_Reference/Data/Tables.md#table-header-parameters), match each `accessorKey` to a data property name, and bind the data array. For highlighting, use numeric values with `highlightAtOrBelow` or `highlightAtOrAbove`. |
-| A chart type is refused, or a time series chart does not update | `type` holds a value that is not supported, or the binding has no time series settings. | Set `type` (not `charttype`) to `bar`, `line`, `radar`, `doughnut`, `pie`, `polarArea`, `bubble` or `scatter`. For a time series chart, set `seriesMode: timeSeries` with a `start` and `stop` window. |
+| A chart type is refused, or a time series chart does not update | `type` holds a value that is not supported, or the binding has no time series settings. | Set `type` (not `charttype`) to `bar`, `line`, `radar`, `doughnut`, `pie`, `polarArea`, `bubble` or `scatter`. For a time series chart, set `seriesMode: timeSeries` on the binding and a `start` and `stop` window on the chart. |
 | Image regions do not respond, or data values are missing | A region has no position values or no valid `action`, or a data value has a wrong `bind`, `displayType` or `maxValue`. | Give each region `x`, `y`, `width` and `height` as percentages of the image size. Set `action` to an object with `invoke` set to `Navigate`, `Component`, `System` or `Endpoint`, and add a `target` for `Navigate` or an `actionId` for `Component` and `System`. Check the `bind` and `displayType` of each data value, and set `maxValue` for the `graph` display type. |
 | HyperText Markup Language (HTML) content does not render | The HTML is not valid or is escaped wrongly in YAML, or it uses an element that Profinity removes. Profinity removes `script`, `embed`, `object`, `form`, `input` and `button`, and any element it does not allow, such as `link` or `style`. | Make the HTML valid, and use a literal block (`\|`, which keeps line breaks) or a folded block (`>`, which joins lines) for content over several lines. Remove content that relies on a removed element, and put style rules in `profile.css` instead. In an `img` tag, give the address of the image, such as `/Profile/Images/system-diagram.svg`, and keep the file in the `images` folder of the profile. |
 

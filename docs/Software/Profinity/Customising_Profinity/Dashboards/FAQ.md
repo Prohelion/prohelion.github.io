@@ -31,7 +31,7 @@ This page answers common questions about creating Profinity dashboards in a sent
 
 - How do I display a simple value? Use a `readout` component, as in the [Readouts](./Component_Reference/Data/Readouts.md#example) reference example.
 - How do I show multiple related values? Use a `pill` component, which groups values beside an icon, as in the [starter template](./Where_Dashboards_Are_Used.md#starter-template) and the [Pill](./Component_Reference/Layout/Pill.md#example) reference example.
-- How do I create a chart? Use a `chart` component whose binding sets `seriesMode: timeSeries` with a `start` and `stop` window.
+- How do I create a chart? Use a `chart` component with a `start` and `stop` window, whose binding sets `seriesMode: timeSeries`.
   For examples, refer to [Time series](./Data_Binding/index.md#time-series) and the [Charts](./Component_Reference/Data/Charts.md#example) reference example.
 - How do I show status indicators? Use a `lamps` component, and bind its `enabled` or `color` target to a tag, as in [Conditional styling](./Data_Binding/Conditional_Styling.md).
 - How do I organise components into sections? Use `row` and `group` to arrange components, `panels` for titled panels, and `accordion` for collapsible sections, as described in [Core elements](./Core_Elements.md).
@@ -48,7 +48,7 @@ This page answers common questions about creating Profinity dashboards in a sent
   The same dashboard therefore works for any component that has the same tags.
   A source that starts with `/` names a tag in another component.
   Refer to [Binding source paths](./Data_Binding/index.md#binding-source-paths).
-- How do I show historical data? Set `start` and `stop` on a series binding with `seriesMode: timeSeries`.
+- How do I show historical data? Set `start` and `stop` on the chart, and `seriesMode: timeSeries` on its binding.
   Older values come from the designated historian, which needs data logging to be enabled, as described in [Live and past data](./Data_Binding/index.md#live-and-past-data).
   Add `aggregationWindow` and `aggregationFunction` to aggregate the older values into intervals.
 - How do I view a dashboard at a past time? Select **View at a time** in the title bar, when the profile has a designated historian.

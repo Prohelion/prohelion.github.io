@@ -96,6 +96,7 @@ dashboard:
                     items:
                       - chart:
                           type: "line"
+                          start: "-10m"
                           value:
                             labels: ["Jan", "Feb", "Mar"]
                             datasets:
@@ -184,14 +185,14 @@ dashboard:
                                           source: 'DBC/BusMeasurement/BusCurrent'
                       - chart:
                           type: "line"
+                          start: "-5m"
+                          stop: "0m"
                           legend: false
                           refreshInterval: 1000
                           bind:
                             - target: value
                               source: 'DBC/BusMeasurement/BusVoltage'
                               seriesMode: timeSeries
-                              start: "-5m"
-                              stop: "0m"
                       - lamps:
                           items:
                             - lampgroup:
@@ -254,10 +255,10 @@ dashboard:
                                           source: 'DBC/Temperature/Value'
                             - chart:
                                 type: "line"
+                                start: "-5m"
+                                stop: "0m"
                                 bind:
                                   - target: value
                                     source: 'DBC/Temperature/Value'
                                     seriesMode: timeSeries
-                                    start: "-5m"
-                                    stop: "0m"
 ```

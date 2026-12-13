@@ -38,15 +38,15 @@ A component at the top level stays there when you edit or rename it.
 
 - The search box filters the list by group or component name.
 - **NEW MENU GROUP** adds a custom group.
-- **DELETE** removes the selected custom group, and its components move to the default group for their type.
+- The bin on the row of a custom group deletes it, after you confirm. Its components move to the default group for their type.
 - **RESET LOCATION** returns the selected component to the group it belongs to by default.
 
 Selecting a group opens its settings in the **Inspector**.
 **Name** sets the label shown in the menu.
-
-The **Appearance** section sets the icon, either a standard icon or an image from the profile.
+**Icon source** sets the icon, either a standard icon or an image from the profile.
 Groups take their icon from the component type unless one is set.
-Selecting a component shows its name. For a component at the top level, the Inspector also shows its **Menu icon**.
+
+Selecting a component shows its name in the Inspector. Its **Appearance** section sets the component's icon.
 
 <figure markdown>
 ![Menu Layout editor with the Prohelion 12v component being dragged to a new position in the menu structure](../images/component-menu-placement.png)

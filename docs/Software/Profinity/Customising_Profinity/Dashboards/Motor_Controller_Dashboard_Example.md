@@ -182,25 +182,25 @@ dashboard:
                           items:
                             - chart:
                                 type: line
+                                start: "-5m"
+                                stop: "0m"
                                 legend: false
                                 bind:
                                   - target: value
                                     source: Properties/BusPower
                                     seriesMode: timeSeries
-                                    start: "-5m"
-                                    stop: "0m"
                       - panel:
                           title: VELOCITY (M/S)
                           items:
                             - chart:
                                 type: line
+                                start: "-5m"
+                                stop: "0m"
                                 legend: false
                                 bind:
                                   - target: value
                                     source: DBC/VelocityMeasurement/VehicleVelocity
                                     seriesMode: timeSeries
-                                    start: "-5m"
-                                    stop: "0m"
                       - panel:
                           title: CONTROLLER LIMITS
                           items:
@@ -502,7 +502,7 @@ dashboard:
 The bindings in this dashboard follow three patterns, which [Data binding](./Data_Binding/index.md) describes in full:
 
 - A readout bound to a `DBC/` tag shows the latest value.
-- A chart bound with `seriesMode: timeSeries` and a `start` and `stop` window shows recent history.
+- A chart with a `start` and `stop` window and a binding that sets `seriesMode: timeSeries` shows recent history.
 - A lamp bound to `enabled` with `toType: boolean` shows a status flag.
 
 The `DBC/` paths are relative to the component that owns the dashboard, so the dashboard works for any component that publishes the same tags, such as a second WaveSculptor22 controller.

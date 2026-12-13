@@ -56,8 +56,8 @@ These settings decide whether the binding reads the latest value or a window of 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
 | `seriesMode` | string | `instant` | `instant` (the default), `timeSeries`, or `timeSeriesDelta`. A chart plots a series of samples when this is `timeSeries` or `timeSeriesDelta`. The Visual Editor shows the window settings only for these two modes |
-| `start` | string | `-10m` | Start of the time window, relative to now, such as `-10m`, or an ISO 8601 instant. When `stop` is set and this is omitted, the window starts 10 minutes before the stop time |
-| `stop` | string | None | End of the time window, relative to now, where `0m` is now. When omitted, the window ends at now |
+| `start` | string | `-10m` | Start of the time window, relative to now, such as `-10m`, or an ISO 8601 instant. A chart takes it as a setting of the chart itself, shared by every series, and rejects it on a binding |
+| `stop` | string | None | End of the time window, relative to now, where `0m` is now. When omitted, the window ends at now. A chart takes it as a setting of the chart itself |
 | `aggregationWindow` | string | None | Length of each interval used for the older values that come from the designated historian (for example `1m`). When omitted, the interval is 1 second for a window up to 1 hour, 10 seconds up to 24 hours, and 1 minute for longer windows. |
 | `aggregationFunction` | string | `max` | How each interval is reduced for the older values from the designated historian: `max` (the default), `mean`, `min`, `last`, `first`, `sum`, or `count` |
 

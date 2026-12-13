@@ -31,6 +31,8 @@ Use [Readouts](Readouts.md) when only the latest value matters, and a [Table](Ta
 | `id` | string | No | None | Optional identifier of the chart. The value is not displayed |
 | `type` | string | Yes | None | Chart type, one of `bar`, `line`, `radar`, `doughnut`, `pie`, `polarArea`, `bubble` or `scatter`. Refer to [Chart types](#chart-types) for details |
 | `value` | object or array | No | None | Static chart data, or a starting shape for a chart whose live series come from `bind` |
+| `start` | string | Line charts and charts with a time series | `-10m` | Start of the one time window that every series on the chart shares, relative to now, such as `-10m`, or an ISO 8601 instant. Pie, doughnut, radar and polar area charts do not accept it |
+| `stop` | string | No | `0m` | End of the shared time window, where `0m` is now |
 | `legend` | boolean | No | Depends on chart type | Whether to show the legend. The default is `true` for `line`, `pie`, `doughnut` and `polarArea` charts, and `false` for `bar`, `radar`, `bubble` and `scatter` charts. A `line` chart with more than one series always shows its legend, and `legend: false` does not hide it. On the other chart types, set `legend` to `false` to hide it |
 | `refreshInterval` | number | No | None | Automatic refresh interval in milliseconds. The web interface honours values of `1000` and above. A smaller value is ignored, and the chart uses its live data bindings instead |
 | `min` | number | No | None | Fixed lower bound of the value axis. The bound is calculated from the data when omitted |
@@ -54,8 +56,8 @@ A chart binding accepts two chart-only properties, as well as the common binding
 
 The same reference describes `seriesMode`, `start`, `stop`, `aggregationWindow` and `aggregationFunction`.
 A `seriesMode` of `timeSeriesDelta` plots the differences between successive samples.
-Set `start` and `stop` together on a `timeSeries` binding that needs a particular history.
-The [Visual Editor](../../Visual_Editor.md) sets `-10m` and `0m` when you choose a series mode and the binding has no window yet. A window that you have already set is kept, and clearing the series mode clears the window.
+Set `start` and `stop` on the chart, not on a binding, so that every series shares one window.
+The [Visual Editor](../../Visual_Editor.md) sets `-10m` and `0m` on the chart when you choose a series mode and the chart has no window yet. A window that you have already set is kept, and clearing the series mode clears the window.
 Older values that a window reaches back to come from the [designated historian](../../../../Components/Historians/Designated_Historian.md), as described in [Live and past data](../../Data_Binding/index.md#live-and-past-data).
 
 ## Chart types
@@ -99,6 +101,7 @@ dashboard:
         items:
           - chart:
               type: line
+              start: "-10m"
               legend: true
               value:
                 labels: ["Jan", "Feb", "Mar", "Apr"]
@@ -118,14 +121,14 @@ dashboard:
         items:
           - chart:
               type: line
+              start: "-5m"
+              stop: "0m"
               label: Bus Current
               legend: false
               bind:
                 - target: value
                   source: "DBC/BusMeasurement/BusCurrent"
                   seriesMode: timeSeries
-                  start: "-5m"
-                  stop: "0m"
 ```
 
 The same time series chart with a refresh interval of 5000 milliseconds:
@@ -137,6 +140,8 @@ dashboard:
         items:
           - chart:
               type: line
+              start: "-5m"
+              stop: "0m"
               label: Bus Current
               legend: false
               refreshInterval: 5000
@@ -144,6 +149,4 @@ dashboard:
                 - target: value
                   source: "DBC/BusMeasurement/BusCurrent"
                   seriesMode: timeSeries
-                  start: "-5m"
-                  stop: "0m"
 ```

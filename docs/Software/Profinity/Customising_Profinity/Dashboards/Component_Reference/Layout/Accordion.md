@@ -192,10 +192,10 @@ dashboard:
                           items:
                             - chart:
                                 type: "line"
+                                start: "-5m"
+                                stop: "0m"
                                 bind:
                                   - target: value
                                     source: 'DBC/Metrics/History'
                                     seriesMode: timeSeries
-                                    start: "-5m"
-                                    stop: "0m"
 ```
