@@ -67,8 +67,8 @@ The capture holds an example device ID, a masked access token, and a selected co
 | **Name** | **Component identifier** | Text | ThingsBoard Logger | The name shown in the Profile. |
 | **ThingsBoard access token** | **Connection settings** | Secret | None | The access token for the device. Required, and stored encrypted. |
 | **ThingsBoard device ID** | **Connection settings** | Text | None | The device ID in ThingsBoard. Required. Profinity also uses it as the MQTT client ID. |
-| **Server URL** | **Connection settings** | Text | mqtts://mqtt.thingsboard.cloud:8883/ | The ThingsBoard MQTT server. The default is ThingsBoard Cloud with TLS. Change it for another region or your own server. An mqtt:// address is unencrypted and sends the access token in clear text. |
-| **Trust all server certificates** | **Connection settings** | On or off | Off | Turns off Transport Layer Security (TLS) server certificate validation. It applies only to an mqtts:// address. Turn it on only for your own ThingsBoard server that uses a self-signed certificate. |
+| **Server URL** | **Connection settings** | Text | `mqtts://mqtt.thingsboard.cloud:8883/` | The ThingsBoard MQTT server. The default is ThingsBoard Cloud with TLS. Change it for another region or your own server. An `mqtt://` address is unencrypted and sends the access token in clear text. |
+| **Trust all server certificates** | **Connection settings** | On or off | Off | Turns off Transport Layer Security (TLS) server certificate validation. It applies only to an `mqtts://` address. Turn it on only for your own ThingsBoard server that uses a self-signed certificate. |
 | **Update interval (seconds)** | **Logger settings** | Time | 60 | Seconds between samples sent to ThingsBoard, from 1 to 86400. |
 | **Logging mode** | **Logger settings** | Choice | Snapshot | Chooses between **Snapshot**, **On change** and **Everything**. Refer to [Logging modes](../Logging_Modes.md) for what each mode sends. |
 | **Collections** | **Logger settings** | Choice | None | The tag collections to send. At least one is required. |
