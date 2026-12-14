@@ -19,9 +19,14 @@ You set it per [profile](Profiles.md), and it applies whenever that profile is t
 
 ## Enabling Kiosk Mode
 
-To set Kiosk Mode for a profile, open the **Home** tab of the profile settings, enable **Kiosk mode**, and select a **Kiosk mode user**.
+To set Kiosk Mode for a profile, open the **Home** tab of the profile settings, select **Kiosk mode**, and choose a **Kiosk mode user**.
 The user must be enabled, as described in [Choosing the kiosk user](#choosing-the-kiosk-user).
 The steps, together with the browser and operating system setup that opens Profinity full screen on the display, are in [How to set up Profinity as a kiosk application](../How_To_Guides/Set_Up_Profinity_as_Kiosk.md).
+
+<figure markdown>
+![The Home tab of a profile's settings, with Kiosk mode selected and kiosk-display chosen as the Kiosk mode user, above the Dashboard group and the SAVE button](../images/kiosk-mode-home-tab.png)
+<figcaption>Kiosk mode on the Home tab of the profile settings</figcaption>
+</figure>
 
 Profinity rejects the save if Kiosk Mode is enabled without a Kiosk mode user.
 It also rejects the save if the selected user no longer exists or has been disabled.

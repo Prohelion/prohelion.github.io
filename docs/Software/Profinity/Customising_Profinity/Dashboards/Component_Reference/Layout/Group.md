@@ -34,7 +34,7 @@ A horizontal group arranges its components side by side.
 This example shows a horizontal group containing an icon and HTML content.
 
 <figure markdown>
-![A battery icon on the left with the blue heading Battery Status and the line Current battery state of charge and voltage information beside it.](../../images/group_horizontal.png)
+![A battery icon in a recessed frame on the left, with the heading Battery Status and the line Current battery state of charge and voltage information beside it.](../../images/group_horizontal.png)
 <figcaption>Horizontal group</figcaption>
 </figure>
 
@@ -84,6 +84,7 @@ dashboard:
                           precision: 2
                 - chart:
                     type: "line"
+                    start: "-10m"
                     value:
                       labels: ["00:00", "06:00", "12:00", "18:00"]
                       datasets:
@@ -117,6 +118,7 @@ dashboard:
               items:
                 - chart:
                     type: "line"
+                    start: "-10m"
                     value:
                       labels: ["00:00", "06:00", "12:00", "18:00"]
                       datasets:

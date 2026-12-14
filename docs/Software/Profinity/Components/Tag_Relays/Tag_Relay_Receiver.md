@@ -47,7 +47,6 @@ To set up a sender and a receiver together for the first time, refer to [Set up 
 5. Save the settings.
    Saving restarts the receiver.
    An MQTT receiver starts when the profile loads if **Auto connect** is on. Otherwise it stays **Off** until you turn on the **Connect / Disconnect Toggle** on its component dashboard.
-   Otherwise its status shows **Off**, and you turn the toggle on.
    A receiver set to HTTPS starts running without a start step.
 
 To check that it works, wait for the sender's next update and open **Tag Explorer**.
@@ -55,18 +54,32 @@ The relayed tags appear under the **Receiver tag path prefix**.
 
 ## Settings
 
+The settings dialog shows **Component identifier**, with the component's **Name** and **Tag tree path**, then the **Tag relay** group.
+**Protocol** defaults to **HTTPS**, and an HTTPS receiver needs only its **Receiver tag path prefix**.
+Choosing **MQTT** shows **Auto connect** in the **Tag relay** group and adds the **MQTT** group.
+The capture has **MQTT** chosen, with example values in every MQTT field and the password masked.
+
+<figure markdown>
+![The Tag Relay Receiver settings dialog on its Settings tab with the MQTT protocol chosen, showing the Component identifier, Tag relay, and MQTT groups, and the MQTT password masked](../../images/tag-relay-receiver-settings.png)
+<figcaption>Tag Relay Receiver settings with the MQTT protocol</figcaption>
+</figure>
+
 ### Tag Relay settings
+
+These settings are in the **Tag relay** group.
 
 | Setting | Type | Default | Purpose |
 |---|---|---|---|
 | **Protocol** | Choice of **HTTPS** or **MQTT** | **HTTPS** | With **HTTPS**, the sender posts each update straight to this instance, so every connection starts at the sender. With **MQTT**, the receiver subscribes to a topic on a broker and applies each update it receives. Set it to match the sender's **Protocol**. |
+| **Auto connect** | On or off | On | Shown only when **Protocol** is **MQTT**. Connects to the broker when the profile loads. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
 | **Receiver tag path prefix** | Text | None | Required. The profile subtree that receives every update from the sender. It sits outside the tag path of every component and the prefix of every other receiver in the profile, and the check ignores case. The sender's **Sender tag path prefix** is added beneath it. Refer to [Tag paths](../../Tags/Selecting_Tags/Tag_Paths.md). |
 
 ### MQTT settings
 
+These settings are in the **MQTT** group, shown when **Protocol** is **MQTT**.
+
 | Setting | Type | Default | Purpose |
 |---|---|---|---|
-| **Auto connect** | On or off | On | Connects to the broker when the profile loads. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
 | **MQTT broker URL** | URL starting `mqtt://`, `mqtts://`, `http://` or `https://` | None | Required for MQTT. The broker's connection URL. Use `mqtts://` for Transport Layer Security (TLS). |
 | **MQTT broker port** | Whole number, 1 to 65535 | `1883` | The broker's port. A port in the broker URL takes precedence. With an `mqtts://` URL that has no port, leaving this at `1883` connects on `8883`. |
 | **Trust all server certificates** | On or off | Off | Accepts the broker's TLS certificate without validating it. Turn it on only for a trusted broker that uses a self-signed certificate. |

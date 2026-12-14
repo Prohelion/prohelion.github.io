@@ -3,7 +3,7 @@ title: Profinity AI settings
 description: "Set the provider, model, API key, web search and timeout for the instance-wide Profinity AI assistant, and see what data leaves the instance."
 type: reference
 owner: Documentation
-last_reviewed: 2026-10-28
+last_reviewed: 2026-12-14
 ---
 
 # Profinity AI settings
@@ -27,16 +27,22 @@ An external AI provider (Claude, OpenAI, or OpenRouter) or a local, self-hosted 
 
 ## Enable Profinity AI
 
-Select **ADMIN** in the side menu, then **System Configuration**.
-Find the **Profinity AI** category and set the fields in the following table. **Enable MCP server** sits in its own **MCP server** group on this page.
+Select **ADMIN** in the side menu, then **System Configuration**, and open the **AI** tab.
+Set the fields in the **Profinity AI** group, as the following table describes.
+**Enable MCP server** sits in its own **MCP server** group below them.
+
+<figure markdown>
+![The AI tab of System Configuration, with Enable Profinity AI selected and the Provider, Model, API key, Enable web search, Reasoning, and Response timeout (seconds) fields in the Profinity AI group, and Enable MCP server selected and greyed out in the MCP server group](../../images/ai-settings-enable-profinity-ai.png)
+<figcaption>The AI tab of System Configuration</figcaption>
+</figure>
 
 | Field | Type | Default | Description |
 |-------|------|---------|-------------|
 | **Enable Profinity AI** | On or off | Off | Turns the feature on for the instance. Enabling it also turns on the MCP server, since Profinity AI depends on it. |
 | **Provider** | Choice | Claude | **Claude**, **OpenAI**, **OpenRouter**, or **Local / self-hosted**. |
 | **Base URL** | Text | None | Absolute `http(s)` URL of a local or self-hosted OpenAI-compatible endpoint, for example Ollama. Shown and required only when Provider is **Local**. |
-| **Model** | Text | None | The model identifier to send to the provider. |
 | **API key** | Secret | None | The provider's API key, stored encrypted and masked in the UI. Not shown or required when Provider is **Local**. |
+| **Model** | Choice | None | The model to send to the provider. After you leave **API key**, or **Base URL** when the provider is **Local / self-hosted**, Profinity loads the models that credential can call. The field stays disabled until that provider accepts the credential. Changing provider clears the previous list. A long list has a search box. The choice is stored as the provider's model id. |
 | **Enable web search** | On or off | Off | Lets the assistant search the web as part of answering a question. Available for **Claude**, **OpenAI**, and **OpenRouter**; not available for **Local**. |
 | **Reasoning** | Choice | Medium | **Low**, **Medium**, or **High**. Higher settings can produce better answers at the cost of a longer response time. |
 | **Response timeout (seconds)** | Time | 300 | 30 to 3600. Local and reasoning-heavy models often need several minutes to respond. |
@@ -45,7 +51,7 @@ Find the **Profinity AI** category and set the fields in the following table. **
 Profinity rejects a save that leaves the configuration in an inconsistent state, according to these rules:
 
 - The response timeout must fall within 30 to 3600 seconds.
-- A model must be set before Profinity AI can be enabled.
+- A model must be set before Profinity AI can be enabled. Profinity does not choose one for you.
 - Every provider except **Local** requires an API key.
 - **Local** requires a well-formed absolute `http(s)` base URL in place of an API key.
 - The MCP server must stay enabled while Profinity AI is enabled.
@@ -54,7 +60,9 @@ Profinity treats a configuration that passes these checks as ready to use.
 
 | What you see | Cause | What to do |
 |---|---|---|
-| The chat returns an error after you save a configuration that looks valid | The configuration has, for example, a revoked API key. Profinity does not make a live test call to the provider when you save the configuration, so the fault appears only once a user sends a chat message. | Check the **API key**, **Model**, and **Base URL**. |
+| The Model field stays disabled | The current provider has not accepted the credential, or you have not entered one yet. A previous provider's models are cleared when you change provider. | Check the **API key** in the field. The lookup uses that value, including a saved key until you change it. A rejected key is marked on that field and stays marked. For **Local / self-hosted**, check the **Base URL**. The Model field enables when that provider returns its models. |
+| The chat says the model is not available | The saved model id is not one that provider will call. | Choose another model on this tab. |
+| The chat returns an error after you save a configuration that looks valid | The configuration has, for example, a revoked API key. Saving does not send a chat message, so some faults appear only once a user sends one. | Check the **API key**, **Model**, and **Base URL**. |
 | Chat fails or times out | The provider could not be reached or the stream failed, so Profinity shows an error in the chat instead of a reply. | Check the **API key**, **Model**, and **Base URL**. |
 | Chat times out | Local and reasoning-heavy models often need several minutes to respond. | Raise **Response timeout (seconds)** for slow models. |
 

@@ -11,8 +11,8 @@ A pill is a compact status display that shows several related values, arranged i
 It suits component status and key metrics.
 
 <figure markdown>
-![A rounded bar with a battery icon, then Battery voltage, current and state of charge, minimum and maximum cell voltage, and minimum and maximum cell temperature readings.](../../images/pill.png)
-<figcaption>Pill with an icon and grouped readouts</figcaption>
+![A rounded box with a battery icon on the left, then groups of readings for battery voltage, current, state of charge, and the lowest and highest cell voltages and temperatures.](../../images/pill.png)
+<figcaption>The battery pill on the Prohelion BMU dashboard in the Example Profile, with an icon and groups of values. The YAML example on this page builds a motor controller pill in the same way</figcaption>
 </figure>
 
 Use a pill for component status and key metrics, where several related values sit beside one icon.

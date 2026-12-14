@@ -11,7 +11,7 @@ last_reviewed: 2026-10-15
 Profinity monitors and manages every Prohelion Battery Management System (BMS) through the BMU dashboard.
 The dashboard appears as a tab in the sidebar once a Battery Management Unit (BMU) is added to the [Profile](../../../Getting_Started/Profiles.md).
 The model and generation that you select when you add the BMS must match the hardware.
-The BMU sits in the **Battery Management Systems** group of the component catalogue. It produces tags from the CAN signals in its DBC file.
+The BMU sits in the **Battery Management Systems** group of the **AVAILABLE COMPONENTS** list. It produces tags from the CAN signals in its DBC file.
 
 <figure markdown>
 ```mermaid

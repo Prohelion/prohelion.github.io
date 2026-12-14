@@ -56,13 +56,20 @@ Without the **Scripting** feature, the component uses its DBC file, dashboard, a
 ## Settings
 
 The settings dialog has the **Settings**, **Pack files**, **Scripts**, and **Security** tabs.
+The **Settings** tab holds the **Component identifier** group, with **Name** and **Tag tree path**, and the **DBC settings** group.
+
+<figure markdown>
+![The Custom Component settings dialog on its Settings tab, with the Component identifier and DBC settings groups, and the Pack files, Scripts, and Security tabs beside it](../../images/custom-component-settings.png)
+<figcaption>Custom Component settings</figcaption>
+</figure>
+
 Each file field on **Pack files** is optional, so leave a field empty when the component does not need that file.
 The format of each YAML file is in [Custom Component files](../../Developing_with_Profinity/Custom_Components/Files.md).
 
 | Setting | Tab | Type | Default | Effect |
 |---|---|---|---|---|
 | **Rebase DBC** | **Settings** | On or off | Off | Resets the DBC file to the base address in **Rebase address**. |
-| **Rebase address** | **Settings** | Hexadecimal number | `0x0` | The base CAN address of the device, to which Profinity resets the addresses of the DBC file when **Rebase DBC** is on. |
+| **Rebase address** | **Settings** | Hexadecimal number | `0x0` | The base CAN address of the device, to which Profinity resets the addresses of the DBC file. Shown only when **Rebase DBC** is on. |
 | **Upload DBC file (optional)** | **Pack files** | File upload | None | The DBC file that decodes the component's CAN messages. |
 | **Upload dashboard (optional)** | **Pack files** | File upload | None | The dashboard YAML file that is the component's page. |
 | **Rules YAML file (optional)** | **Pack files** | File upload | None | The [tag rules](../../Tags/Rules/index.md) for the component's tags. |

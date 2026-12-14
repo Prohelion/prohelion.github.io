@@ -1,0 +1,11 @@
+Create a threshold rule
+
+1. Select RULES & ACTIONS under TAG UTILITIES.
+2. In the Rule Set list, select Profile.
+3. Select + RULE.
+4. Set Display name to Max cell temperature.
+5. In Item Scope, enter /Prohelion BMU/DBC/MinMaxCellTemp/MaxCellTemp.
+6. Set Rule type to Threshold rule.
+7. Set Operator to > and Value to 33.
+8. Set Clear value (deadband) to 32.5.
+9. Leave Level as Warning. The first step is done.

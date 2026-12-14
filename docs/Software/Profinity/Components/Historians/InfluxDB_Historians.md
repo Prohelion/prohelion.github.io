@@ -56,27 +56,29 @@ Data appears in InfluxDB after the first **Update interval (seconds)**, 10 secon
 
 ## Settings
 
-These settings say where the data is stored, and differ between the two historians.
+The settings dialog shows **Component identifier**, with the component's **Name** and **Tag tree path**, then the **Connection settings**, **Logger settings**, and **Data storage** groups, in the same order on both historians.
+The v2 historian asks for a bucket and an organisation in **Connection settings**, and the v3 historian asks for a database in their place.
+The capture shows the v2 historian with example connection values, a masked token, and a selected collection, and the table gives the defaults.
 
-| Setting | Type | Applies to | Default | Purpose |
+<figure markdown>
+![The InfluxDB v2 Historian settings dialog on its Settings tab, with the Component identifier, Connection settings, Logger settings, and Data storage groups in that order, a collection selected under Logger settings, and the token masked](../../images/influxdb-v2-historian-settings.png)
+<figcaption>InfluxDB v2 Historian settings</figcaption>
+</figure>
+
+| Setting | Group | Type | Default | Purpose |
 |---|---|---|---|---|
-| **InfluxDB bucket** | Text | InfluxDB v2 Historian | None | The InfluxDB bucket that the data is stored in. Required. |
-| **InfluxDB organisation** | Text | InfluxDB v2 Historian | None | The InfluxDB organisation that owns the bucket. Required. |
-| **InfluxDB database** | Text | InfluxDB v3 Historian | None | The InfluxDB v3 database that the data is stored in. Required. |
-
-These settings are the same on both historians.
-
-| Setting | Type | Default | Purpose |
-|---|---|---|---|
-| **InfluxDB token** | Secret | None | The security token of the InfluxDB user that Profinity connects as. Required, and stored encrypted. |
-| **Influx server URL** | Text | `http://localhost:8086/` | The endpoint URL that InfluxDB is running on. |
-| **Dashboard URL** | Text | Blank | The URL of the InfluxDB dashboard. Optional, and leaving it blank shows no dashboard link. |
-| **InfluxDB health check** | On or off | On | Checks the health of the InfluxDB server when the component connects and about every 30 seconds while it runs. Turn it off for InfluxDB Cloud, and refer to the InfluxDB documentation for what Cloud supports. |
-| **Collections** | Choice | None | One or more [tag collections](../../Tags/Collections/index.md) whose tags are recorded. The picker shows display names (and group path); the profile stores the collection id. At least one collection must be configured before the component starts. |
-| **Update interval (seconds)** | Time | 10 | How often data is sent, from 1 to 86400 seconds. |
-| **Logging mode** | Choice | `Snapshot` | Sets what is sent on each interval: `Snapshot`, `On Change` or `Everything`. Refer to [Logging modes](../Logging_Modes.md). |
-| **Auto connect** | On or off | On | Starts the historian when the profile loads. When off, start it with **Start Logger**. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
-| **Designated tag historian reader** | On or off | Off | Makes this historian the one that dashboards and integrations read older tag history from. Turn it on for exactly one historian in the profile. Refer to [Designated historian](Designated_Historian.md). |
+| **InfluxDB bucket** | **Connection settings** | Text | None | InfluxDB v2 Historian only. The InfluxDB bucket that the data is stored in. Required. |
+| **Influx server URL** | **Connection settings** | Text | `http://localhost:8086/` | The endpoint URL that InfluxDB is running on. |
+| **Dashboard URL** | **Connection settings** | Text | Blank | The URL of the InfluxDB dashboard. Optional, and leaving it blank shows no dashboard link. |
+| **InfluxDB health check** | **Connection settings** | On or off | On | Checks the health of the InfluxDB server when the component connects and about every 30 seconds while it runs. Turn it off for InfluxDB Cloud, and refer to the InfluxDB documentation for what Cloud supports. |
+| **InfluxDB token** | **Connection settings** | Secret | None | The security token of the InfluxDB user that Profinity connects as. Required, and stored encrypted. |
+| **InfluxDB organisation** | **Connection settings** | Text | None | InfluxDB v2 Historian only. The InfluxDB organisation that owns the bucket. Required. |
+| **InfluxDB database** | **Connection settings** | Text | None | InfluxDB v3 Historian only. The InfluxDB v3 database that the data is stored in. Required. |
+| **Logging mode** | **Logger settings** | Choice | **Snapshot** | Sets what is sent on each interval: **Snapshot**, **On change** or **Everything**. Refer to [Logging modes](../Logging_Modes.md). |
+| **Update interval (seconds)** | **Logger settings** | Time | 10 | How often data is sent, from 1 to 86400 seconds. |
+| **Collections** | **Logger settings** | Choice | None | One or more [tag collections](../../Tags/Collections/index.md) whose tags are recorded. The picker shows display names (and group path); the profile stores the collection id. At least one collection must be configured before the component starts. |
+| **Auto connect** | **Logger settings** | On or off | On | Starts the historian when the profile loads. When off, start it with **Start Logger**. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
+| **Designated tag historian reader** | **Data storage** | On or off | Off | Makes this historian the one that dashboards and integrations read older tag history from. Turn it on for exactly one historian in the profile. Refer to [Designated historian](Designated_Historian.md). |
 
 ## Example
 

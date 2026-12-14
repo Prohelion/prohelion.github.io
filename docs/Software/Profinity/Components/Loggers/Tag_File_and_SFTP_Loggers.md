@@ -55,12 +55,27 @@ A tag that holds text, a date, an identifier, or a list is written as text, with
 For what every destination holds for each kind of tag, refer to [What each destination holds for a tag](../Logging_Modes.md#what-each-destination-holds-for-a-tag).
 A logger shows **Off** and needs a collection before it can start, so create and select a collection first.
 
+The settings dialog has the **Settings**, **Rotation & archive**, and **Security** tabs.
+On the TAG File Logger, the **Settings** tab shows **Component identifier**, with the component's **Name** and **Tag tree path**, then the **Logger settings** group.
+The capture has a collection selected and an example **Update interval (seconds)**, and the table gives the defaults.
+On the TAG SFTP Logger, the **Settings** tab shows **Component identifier**, then the **Remote server settings** and **Logger settings** groups.
+
+<figure markdown>
+![The TAG File Logger settings dialog on its Settings tab, with the Component identifier and Logger settings groups, and the Rotation & archive and Security tabs beside it](../../images/tag-file-logger-settings.png)
+<figcaption>TAG File Logger settings</figcaption>
+</figure>
+
+The **Logger settings** group holds the settings in the following table, in this order on both loggers.
+
 | Setting | Type | Default | Purpose |
 |---|---|---|---|
-| **Collections** | Choice | None | One or more [tag collections](../../Tags/Collections/index.md) whose member values are logged. The picker shows display names (and group path); the profile stores the collection id. At least one collection must be configured before the logger starts. |
 | **Update interval (seconds)** | Time | 10 | The seconds between writes. The value must be between 1 and 86400. A value outside this range is refused, and the dialog shows "The field IntervalSec must be between 1 and 86400." Refer to [Logging modes](../Logging_Modes.md) for how each mode uses it. |
+| **Collections** | Choice | None | One or more [tag collections](../../Tags/Collections/index.md) whose member values are logged. The picker shows display names (and group path); the profile stores the collection id. At least one collection must be configured before the logger starts. |
+| **Auto connect** | On or off | On | Starts the logger when the profile loads. When it is off, select **Start Logger** from the component's menu. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
 | **Logging mode** | Choice | **Snapshot** | **Snapshot**, **On change** or **Everything**. Refer to [Logging modes](../Logging_Modes.md) for what each mode writes. |
 | **File format** | Choice | **CSV** | **CSV** or **JSON lines**. Refer to [File formats](#file-formats). |
+
+**Rotate by** and the archive settings are on the **Rotation & archive** tab of both loggers, and [File logger rotation, archive, and SFTP settings](File_Logger_Rotation_Archive_and_SFTP.md) describes them with the remote server settings.
 
 ### File formats {#file-formats}
 

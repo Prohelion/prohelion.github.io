@@ -32,7 +32,7 @@ They record the bus, so they do not use tag collections.
 
 You need a CAN adapter connected to a CAN bus that carries traffic. The logger writes a message only when it receives one, so without traffic the file records no messages.
 
-1. Add the **CAN File Logger** from the **Loggers** group in the component catalogue, as described in [How to add a component to your profile](../../How_To_Guides/Add_Component_to_Profile.md).
+1. Add the **CAN File Logger** from the **Loggers** group of the **AVAILABLE COMPONENTS** list, as described in [How to add a component to your profile](../../How_To_Guides/Add_Component_to_Profile.md).
 2. Check **Name**. The default is `CAN File Logger`.
 3. Select **ADD COMPONENT** at the bottom of the dialog.
 4. Leave **Auto connect** on, which is its default, so the logger starts when the profile loads. If it is off, select **Start Logger** from the menu.

@@ -54,19 +54,28 @@ You need the Data Relay licensed feature, the ThingsBoard Logger plugin installe
 Only one ThingsBoard Logger can exist in a Profile.
 Add it from **ADD COMPONENT** (refer to [How to add a component to your profile](../../How_To_Guides/Add_Component_to_Profile.md)) and choose **ThingsBoard Logger** under **Loggers**.
 Complete the settings in the following table.
+The settings dialog shows **Component identifier**, with the component's **Name** and **Tag tree path**, then the **Connection settings** and **Logger settings** groups.
+The capture holds an example device ID, a masked access token, and a selected collection.
 
-| Setting | Type | Default | Notes |
-|---|---|---|---|
-| **Name** | Text | ThingsBoard Logger | The name shown in the Profile. |
-| **ThingsBoard access token** | Secret | None | The access token for the device. Required, and stored encrypted. |
-| **ThingsBoard device ID** | Text | None | The device ID in ThingsBoard. Required. Profinity also uses it as the MQTT client ID. |
-| **Update interval (seconds)** | Time | 60 | Seconds between samples sent to ThingsBoard, from 1 to 86400. |
-| **Collections** | Choice | None | The tag collections to send. At least one is required. |
-| **Logging mode** | Choice | Snapshot | Chooses between **Snapshot**, **On change** and **Everything**. Refer to [Logging modes](../Logging_Modes.md) for what each mode sends. |
-| **Auto connect** | On or off | On | Starts sending when the Profile loads. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
+<figure markdown>
+![The ThingsBoard Logger settings dialog on its Settings tab, with the Component identifier, Connection settings, and Logger settings groups, and the access token masked](../../images/thingsboard-logger-settings.png)
+<figcaption>ThingsBoard Logger settings</figcaption>
+</figure>
+
+| Setting | Group | Type | Default | Notes |
+|---|---|---|---|---|
+| **Name** | **Component identifier** | Text | ThingsBoard Logger | The name shown in the Profile. |
+| **ThingsBoard access token** | **Connection settings** | Secret | None | The access token for the device. Required, and stored encrypted. |
+| **ThingsBoard device ID** | **Connection settings** | Text | None | The device ID in ThingsBoard. Required. Profinity also uses it as the MQTT client ID. |
+| **Server URL** | **Connection settings** | Text | mqtts://mqtt.thingsboard.cloud:8883/ | The ThingsBoard MQTT server. The default is ThingsBoard Cloud with TLS. Change it for another region or your own server. An mqtt:// address is unencrypted and sends the access token in clear text. |
+| **Trust all server certificates** | **Connection settings** | On or off | Off | Turns off Transport Layer Security (TLS) server certificate validation. It applies only to an mqtts:// address. Turn it on only for your own ThingsBoard server that uses a self-signed certificate. |
+| **Update interval (seconds)** | **Logger settings** | Time | 60 | Seconds between samples sent to ThingsBoard, from 1 to 86400. |
+| **Logging mode** | **Logger settings** | Choice | Snapshot | Chooses between **Snapshot**, **On change** and **Everything**. Refer to [Logging modes](../Logging_Modes.md) for what each mode sends. |
+| **Collections** | **Logger settings** | Choice | None | The tag collections to send. At least one is required. |
+| **Auto connect** | **Logger settings** | On or off | On | Starts sending when the Profile loads. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
 
 A collection must be selected before the component can start.
-It connects out from the Profinity server to thingsboard.cloud using MQTT on TCP port 1883, so the firewall or network must allow that outbound connection.
+It connects out from the Profinity server to the ThingsBoard server in the **Server URL** setting, so the firewall or network must allow that outbound connection. ThingsBoard Cloud uses port 8883 with TLS and port 1883 without it.
 No inbound port is needed.
 
 
@@ -82,7 +91,7 @@ The component can be saved only with an access token and a device ID.
 | ThingsBoard Logger is not in **ADD COMPONENT** | The plugin is not installed, or Data Relay is not licensed. | Install the plugin and check the licence for the Profile. |
 | No data reaches ThingsBoard after the component is added | The token and device ID do not match the device in ThingsBoard. | Check the token and device ID against the device in ThingsBoard. |
 | No data reaches ThingsBoard after the component is added | No collection is selected. | Select at least one collection. |
-| No data reaches ThingsBoard after the component is added | Outbound traffic on port 1883 is blocked. | Allow outbound traffic on port 1883. |
+| No data reaches ThingsBoard after the component is added | Outbound traffic on port 1883, or on 8883 with TLS, is blocked. | Allow outbound traffic on the port you use. |
 
 Then read the Profinity logs for the connection error.
 For the shared settings of MQTT components, refer to [MQTT Publisher](../Publishers_and_Subscribers/MQTT_Publisher.md).

@@ -29,7 +29,7 @@ A component that has DBC support also has a **Messages and Signals** item in its
 That item opens the same viewer, already filtered to that component.
 
 <figure markdown>
-![The CAN DBC Viewer listing CAN messages and signals with filters on each column](../images/dbc_canbus_message.png)
+![The DBC Messages & Signals table listing each signal with its component, message, value, and unit, with the list of components open under the Component column filter](../images/dbc_canbus_message.png)
 <figcaption>CAN DBC Viewer</figcaption>
 </figure>
 

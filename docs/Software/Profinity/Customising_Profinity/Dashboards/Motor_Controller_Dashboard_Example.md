@@ -25,7 +25,7 @@ For those top-level elements, refer to [Core elements](./Core_Elements.md).
 Each component used here has a smaller example of its own in the [Component reference](./Component_Reference/index.md).
 
 <figure markdown>
-![The WaveSculptor22 dashboard with a status pill, two line charts, the controller limit and error lamps, and an open More Details section](./images/full_example.png)
+![The WaveSculptor22 dashboard below the component title bar, with a status pill, line charts of bus power and velocity, the controller limit and error lamps, and an open More Details section of readouts](./images/full_example.png)
 <figcaption>The example dashboard as it appears for a WaveSculptor22 component. The title bar across the top is the component's own and is not part of the dashboard YAML.</figcaption>
 </figure>
 
@@ -182,25 +182,25 @@ dashboard:
                           items:
                             - chart:
                                 type: line
+                                start: "-5m"
+                                stop: "0m"
                                 legend: false
                                 bind:
                                   - target: value
                                     source: Properties/BusPower
                                     seriesMode: timeSeries
-                                    start: "-5m"
-                                    stop: "0m"
                       - panel:
                           title: VELOCITY (M/S)
                           items:
                             - chart:
                                 type: line
+                                start: "-5m"
+                                stop: "0m"
                                 legend: false
                                 bind:
                                   - target: value
                                     source: DBC/VelocityMeasurement/VehicleVelocity
                                     seriesMode: timeSeries
-                                    start: "-5m"
-                                    stop: "0m"
                       - panel:
                           title: CONTROLLER LIMITS
                           items:
@@ -502,7 +502,7 @@ dashboard:
 The bindings in this dashboard follow three patterns, which [Data binding](./Data_Binding/index.md) describes in full:
 
 - A readout bound to a `DBC/` tag shows the latest value.
-- A chart bound with `seriesMode: timeSeries` and a `start` and `stop` window shows recent history.
+- A chart with a `start` and `stop` window and a binding that sets `seriesMode: timeSeries` shows recent history.
 - A lamp bound to `enabled` with `toType: boolean` shows a status flag.
 
 The `DBC/` paths are relative to the component that owns the dashboard, so the dashboard works for any component that publishes the same tags, such as a second WaveSculptor22 controller.

@@ -287,7 +287,7 @@ The [Component settings](#component-settings) section describes the settings tha
 
 Lists the component types that the active profile can add.
 Each entry has `name` and `description` as the **ADD COMPONENT** page shows them, `componentGroup`, and `componentType`, which is the value for `{componentType}`.
-The list holds the types that the licence includes and that the component catalogue on the **Components & Plugins** pill makes available.
+The list holds the types that the licence includes and that the **COMPONENT CATALOG** table on the **Components & Plugins** pill makes available.
 Refer to [Choose available components](../../../../Administration/Choose_Available_Components.md) and [Licensing](../../../../Licensing.md) for how each one limits the list.
 For a packed [Custom Component](../../../../Components/Custom_Components/Pack_a_Custom_Component.md), `{componentType}` is `CustomComponent`.
 Any signed-in user can read the list, and the call returns `200`.
@@ -315,7 +315,7 @@ The call worked when the response is a list of entries with `name`, `description
 
 | What you see | Cause | What to do |
 |---|---|---|
-| `404` | No component types are available. | Check the licence and the component catalogue, as [Choose available components](../../../../Administration/Choose_Available_Components.md) describes. |
+| `404` | No component types are available. | Check the licence and the **COMPONENT CATALOG** table, as [Choose available components](../../../../Administration/Choose_Available_Components.md) describes. |
 
 ### `POST /api/v2/ActiveProfile/ComponentType/{componentType}/Settings`
 
@@ -356,7 +356,7 @@ The add worked when the response has the message "Successfully created the compo
 
 | What you see | Cause | What to do |
 |---|---|---|
-| `400` with "This component type is disabled or unavailable." | The component catalogue hides the type, or the licence lacks it. | Refer to [Choose available components](../../../../Administration/Choose_Available_Components.md). |
+| `400` with "This component type is disabled or unavailable." | The **COMPONENT CATALOG** table hides the type, or the licence lacks it. | Refer to [Choose available components](../../../../Administration/Choose_Available_Components.md). |
 | `400` with "You must provide settings to set to the component" | The body holds no settings. | Send the array of settings that [Component settings](#component-settings) describes. |
 | `404` | No component type matches `{componentType}`. | Use a `componentType` from `GET /api/v2/ActiveProfile/ComponentTypes`. |
 | `409` about the name | Another component in the profile has that name. | Choose another `SETTINGS.Name`. |

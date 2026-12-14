@@ -11,7 +11,7 @@ Tabs organise information into separate views that the user switches between.
 The header of each tab carries a status lamp and a caption.
 
 <figure markdown>
-![A row of 15 tabs labelled CMU 1 to CMU 15, each with a green lamp. The CMU 1 tab is open, showing total voltage, PCB temperature and cell temperature values and a bar chart of voltages.](../../images/tabs.png)
+![A row of tabs labelled CMU 1 onwards, each with a status lamp in its header. The CMU 1 tab is open, showing total voltage, PCB temperature, and cell temperature readouts beside a bar chart of voltages.](../../images/tabs.png)
 <figcaption>Tabs with header lamps</figcaption>
 </figure>
 

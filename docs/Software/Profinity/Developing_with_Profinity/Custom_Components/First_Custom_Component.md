@@ -79,6 +79,13 @@ A Custom Component does not need one.
 4. Set **Upload DBC file (optional)** to `hello.dbc`.
 5. Select **SAVE**.
 
+The **Pack files** tab groups its file fields in the **Device**, **Presentation**, **Behaviour**, and **Maps** sections, and a file you choose shows **Ready to upload** beside its name.
+
+<figure markdown>
+![The Pack files tab of a Custom Component, with hello.dbc chosen for Upload DBC file (optional) and marked Ready to upload, and the dashboard, rules YAML, and actions YAML upload fields in the sections beneath.](../../images/custom-component-pack-files-tab.png)
+<figcaption>Pack files tab with the DBC file chosen</figcaption>
+</figure>
+
 The component menu includes **Messages and Signals** and **Edit DBC File**.
 
 ## Add the main script

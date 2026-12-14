@@ -79,12 +79,12 @@ Derived tags suit calculated values that several dashboards, rules, or the API a
 
 The mode of a binding decides what the dashboard reads from the tag.
 The `source` is a tag path in every mode.
-The default mode, `seriesMode: instant` with no `start` or `stop`, shows only the latest value of the tag.
+The default mode, `seriesMode: instant`, shows only the latest value of the tag.
 Readouts, lamps, and most other components use it, and it is the setting to leave unchanged unless a chart needs history.
 
 ### Time series
 
-A chart plots history when its binding sets `seriesMode` to `timeSeries` or `timeSeriesDelta`, and sets the window with `start` and `stop`.
+A chart plots history when its binding sets `seriesMode` to `timeSeries` or `timeSeriesDelta`, and the chart sets the window with `start` and `stop`.
 The values of `seriesMode` are:
 
 - `timeSeries` plots the values of the tag across the window.
@@ -98,20 +98,20 @@ dashboard:
         items:
           - chart:
               type: line
+              start: "-5m"
+              stop: "0m"
               bind:
                 - target: value
                   source: DBC/VelocityMeasurement/VehicleVelocity
                   seriesMode: timeSeries
-                  start: "-5m"
-                  stop: "0m"
 ```
 
-A series binding that sets `stop` but omits `start` starts its window 10 minutes before the stop time.
-A series binding that sets `start` but omits `stop` ends its window at now.
-A series binding that sets neither shows the last ten minutes, ending now.
+A chart that sets `stop` but omits `start` starts its window 10 minutes before the stop time.
+A chart that sets `start` but omits `stop` ends its window at now.
+Every series on the chart shares the one window.
 
 Time values use a relative form, where `-5m` is five minutes before now and `0m` is now.
-Set both `start` and `stop` on a series binding to state the history that the chart shows.
+Set both `start` and `stop` on the chart to state the history that it shows.
 Time series bindings suit charts, trends and the live history of any numeric tag.
 
 ### Live and past data
@@ -149,12 +149,12 @@ dashboard:
         items:
           - chart:
               type: line
+              start: "-1h"
+              stop: "0m"
               bind:
                 - target: value
                   source: DBC/BusMeasurement/BusVoltage
                   seriesMode: timeSeries
-                  start: "-1h"
-                  stop: "0m"
                   aggregationWindow: "1m"
                   aggregationFunction: mean
 ```

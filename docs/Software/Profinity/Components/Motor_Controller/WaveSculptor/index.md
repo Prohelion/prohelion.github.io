@@ -32,7 +32,7 @@ Add the WaveSculptor22 component, whichever controller you have.
 
 You need a CAN adapter connected to a powered CAN bus. The WaveSculptor takes its low-voltage supply from the CAN cable, and the dashboard shows no data without the adapter.
 
-1. Add the **WaveSculptor22** component from the **Motor Controllers** group in the component catalogue, as described in [How to add a component to your profile](../../../How_To_Guides/Add_Component_to_Profile.md).
+1. Add the **WaveSculptor22** component from the **Motor Controllers** group of the **AVAILABLE COMPONENTS** list, as described in [How to add a component to your profile](../../../How_To_Guides/Add_Component_to_Profile.md).
 2. Check **Name**. The default is `WaveSculptor22`, and it must be unique in the profile.
 3. Set **Base address** to the address programmed into the controller, which you set in wsConfig as described in [Configure the WaveSculptor](Update_WaveSculptor_Configuration_and_Firmware.md#configure-the-wavesculptor). The default is `0x400`.
 4. Select **ADD COMPONENT** at the bottom of the dialog.

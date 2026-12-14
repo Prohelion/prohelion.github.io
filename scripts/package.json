@@ -4,9 +4,9 @@
   "description": "Scripts for validating and processing Profinity documentation",
   "private": true,
   "scripts": {
-    "validate-dashboards": "node validate-dashboard-examples.js",
+    "validate-dashboards": "node validate-dashboard-examples.js --recursive",
     "validate-schema": "node validate-dashboard-examples.js --schema-only",
-    "validate": "node validate-dashboard-examples.js",
+    "validate": "node validate-dashboard-examples.js --recursive",
     "verify-2.3-urls": "node verify-2.3-doc-urls.js",
     "update-2.3-checklist": "node verify-2.3-doc-urls.js -- --update-checklist",
     "validate-dashboards:all": "node validate-dashboard-examples.js --recursive",

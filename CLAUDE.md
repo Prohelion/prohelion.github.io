@@ -44,7 +44,7 @@ Run from the repository root unless stated. There is no BDD tooling for docs, so
 - Build: `venv/bin/mkdocs build -d <temp-dir>`. It must show no new warnings, including spellcheck. Add real product terms to `docs/known_words.txt` instead of rewording around them.
 - Lint against the style guide: `cd scripts && node lint-docs.js`. Add `--details` for each finding. It must show 0 errors and 0 warnings.
 - URL check: `node scripts/verify-2.3-doc-urls.js`. It reads the built `site/` and needs the dev server (`./start.sh`, then http://127.0.0.1:8000) for the HTTP part.
-- Dashboard YAML examples: `cd scripts && npm run validate-dashboards`.
+- Dashboard YAML examples: `cd scripts && npm run validate-dashboards`. It reads the engine's `ui.schema.json` from the sibling `Profinity` checkout and covers every sub-folder, including `Component_Reference`. Run it again whenever that schema changes.
 - Do not run the C# or React tests from the Profinity source repository for a docs change.
 
 ## Working rules

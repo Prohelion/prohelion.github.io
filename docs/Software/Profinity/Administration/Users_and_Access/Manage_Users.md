@@ -15,14 +15,20 @@ A role is a named set of permissions such as viewing tags, sending CAN messages,
 Setting up a new person means creating the account and choosing the role that matches their job.
 [Roles and permissions](./Roles_and_Permissions.md) describes the roles and the permissions inside them.
 
-You manage users from **Users & Groups**.
-It needs the **Security administration** permission and a Server licence.
+You manage users from the **Users & Groups** pill on the **ADMIN** page.
+It opens a page headed **USERS & ROLES**, with a **Users** tab and a **Roles** tab.
+The page needs the **Security administration** permission and a Server licence.
 Refer to [Who can sign in, by installation type](../../Installation/Applying_a_Licence.md#who-can-sign-in) for which installations use user accounts.
+
+<figure markdown>
+![The USERS & ROLES page on the Users tab, with the ADD USER button, a search box, and a table of users with NAME, ROLE, STATUS, and LAST LOGIN columns](../../images/users-and-groups-users-tab.png)
+<figcaption>The Users tab of the USERS & ROLES page</figcaption>
+</figure>
 
 ## Creating a new user
 
 1. Select **ADMIN** in the side menu, then **Users & Groups**.
-2. Select **Add user**.
+2. On the **Users** tab, select **ADD USER**.
 3. Fill in the fields in the table that follows.
 4. Optionally choose one or more roles under **Assigned roles**, then select **ADD USER**. Profinity confirms with the message "Successfully created the user".
 
@@ -55,7 +61,7 @@ Examples are a viewer role for people who only watch the system and a role for p
 Because **Administrators** includes managing users and changing the system configuration, keep it for initial setup and emergencies.
 Named individuals use narrower roles the rest of the time.
 
-To change the access of an existing user, select the user's row in **Users & Groups** to open their settings dialog, edit **Assigned roles**, then select **SAVE**. Profinity confirms with the message "Successfully updated the user".
+To change the access of an existing user, select the user's row on the **Users** tab to open their settings dialog, edit **Assigned roles**, then select **SAVE**. Profinity confirms with the message "Successfully updated the user".
 
 !!! warning "Changing roles signs people out"
     Changing a user's **Assigned roles** ends that user's active sessions, and they must sign in again.

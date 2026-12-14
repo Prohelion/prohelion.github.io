@@ -73,7 +73,7 @@ A shorter lifetime limits how long a leaked token stays useful, and an administr
 Profinity refuses every request that uses an expired token, with a message that gives the date it expired.
 The integration starts working again once you generate a new token and give it to the integration.
 
-In **Users & Groups**, the **STATUS** column shows each service account's token status, such as "Token expires 2 Mar 2027" or "Token never expires".
+The **Users** tab of the **USERS & ROLES** page, which the **Users & Groups** pill on the **ADMIN** page opens, shows each service account's token status in its **STATUS** column, such as "Token expires 2 Mar 2027" or "Token never expires".
 On the account's **User Actions** tab, the **View Token** description gives the date and time the token was issued and when it expires.
 
 Profinity records a security audit event 14 days before a token expires and another when it expires.
@@ -107,7 +107,7 @@ The session lasts for the technician's **Round timeout (seconds)** plus two minu
 
 ## Revoke access
 
-To stop the account signing in, turn off **Is the user currently enabled** for the account in **Users & Groups**, and select **SAVE**.
+To stop the account signing in, turn off **Is the user currently enabled** for the account on the **Users** tab of the **USERS & ROLES** page, and select **SAVE**.
 Profinity then refuses every request with its token, and an AI Technician that runs as the account stops, recording a `blocked` [finding](../../Profinity_AI/AI_Technicians/AI_Technician.md#findings-tags) on each round.
 
 ## Troubleshooting
@@ -117,7 +117,7 @@ Profinity then refuses every request with its token, and an AI Technician that r
 | "Service account token is no longer valid. Please log in again or request a new token from an administrator." on requests that worked before | Someone selected **Generate Token** on the account, so the old token stopped working. | Select **View Token** on the account's **User Actions** tab, copy the current token, and update the integration with it. |
 | "Service account token expired on 2 Mar 2027 09:30 UTC. Ask an administrator to generate a new token." | The token reached the end of the account's **Token lifetime**. | Select **Generate Token** on the account's **User Actions** tab, copy the new token, and update the integration with it. |
 | "This is a service account and cannot log in with a password." on the sign-in page | Someone tried to sign in to Profinity as the service account. A service account has no password. | Sign in with a person's account. The integration uses the account's token instead. |
-| "User account is disabled. Please contact an administrator." | The account is disabled. | Turn on **Is the user currently enabled** for the account in **Users & Groups**, and select **SAVE**. |
-| The AI Technician's `Outcome` findings tag reads `blocked` after every round | The account named in **Run as** is disabled. | Enable the account in **Users & Groups**. |
+| "User account is disabled. Please contact an administrator." | The account is disabled. | Turn on **Is the user currently enabled** for the account on the **Users** tab of the **USERS & ROLES** page, and select **SAVE**. |
+| The AI Technician's `Outcome` findings tag reads `blocked` after every round | The account named in **Run as** is disabled. | Enable the account on the **Users** tab of the **USERS & ROLES** page. |
 
 To manage the other accounts on the instance, refer to [Managing users](Manage_Users.md).

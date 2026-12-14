@@ -1,6 +1,6 @@
 ---
 title: EtherNet/IP
-description: Configure the EtherNet/IP PLC component to poll Allen-Bradley CIP tags into Profinity tags, with CIP path, PLC kind and data type settings.
+description: Configure the EtherNetIP PLC component to poll Allen-Bradley CIP tags into Profinity tags, with CIP path, PLC kind and data type settings.
 type: component
 owner: Documentation
 last_reviewed: 2026-11-02
@@ -8,7 +8,7 @@ last_reviewed: 2026-11-02
 
 # EtherNet/IP
 
-The **EtherNet/IP PLC** component is a Common Industrial Protocol (CIP) tag client for Allen-Bradley (Rockwell) programmable logic controllers (PLCs).
+The **EtherNetIP PLC** component is a Common Industrial Protocol (CIP) tag client for Allen-Bradley (Rockwell) programmable logic controllers (PLCs).
 It connects to one PLC and polls the PLC tags you list in its point map.
 It publishes each one as a Profinity tag.
 It supports ControlLogix, CompactLogix, Micro800, PLC-5, and SLC controllers.
@@ -18,19 +18,19 @@ It supports ControlLogix, CompactLogix, Micro800, PLC-5, and SLC controllers.
 flowchart LR
     PLC["Allen-Bradley PLC"]
     subgraph Profinity
-        Component["EtherNet/IP PLC"] --> Tags
+        Component["EtherNetIP PLC"] --> Tags
     end
     PLC --> Component
 ```
-<figcaption>The EtherNet/IP PLC component in Profinity polls the PLC tags in its point map from one PLC and publishes each as a Profinity tag</figcaption>
+<figcaption>The EtherNetIP PLC component in Profinity polls the PLC tags in its point map from one PLC and publishes each as a Profinity tag</figcaption>
 </figure>
 
 !!! info "Licence required"
     The EtherNet/IP plugin requires the **Industrial Protocols** licensed component group, and [Install an industrial protocol plugin](Install_an_Industrial_Protocol_Plugin.md) explains how to obtain, install, and licence it.
 
-Add an EtherNet/IP PLC to your [Profile](../../Getting_Started/Profiles.md) from the **Industrial Protocols** group in the component catalogue, as described in [How to add a component to your profile](../../How_To_Guides/Add_Component_to_Profile.md).
+Add an EtherNetIP PLC to your [Profile](../../Getting_Started/Profiles.md) from the **Industrial Protocols** group of the **AVAILABLE COMPONENTS** list, as described in [How to add a component to your profile](../../How_To_Guides/Add_Component_to_Profile.md).
 Add one component for each PLC you want to read.
-You can change the settings in the Communications settings section later from the component's **Change Settings** menu action.
+You can change the settings later from the component's **Change Settings** menu action.
 
 You list each PLC tag by name in the point map.
 The component does not browse the PLC's CIP objects to discover tags for you. On a ControlLogix, CompactLogix or Micro800 controller, **Browse** reads the PLC's tag symbol list instead.
@@ -39,19 +39,29 @@ The component does not browse the PLC's CIP objects to discover tags for you. On
 
 **You need** the **Industrial Protocols** licensed component group, as described in [Install an industrial protocol plugin](Install_an_Industrial_Protocol_Plugin.md), and network access to the PLC.
 
-1. Select **ADD COMPONENT**, then select **EtherNet/IP PLC** in the **Industrial Protocols** group.
-2. Set **Gateway** to the IP address of the PLC, or of the gateway module that the PLC sits behind. The default is `127.0.0.1`.
+1. Select **ADD COMPONENT**, then select **EtherNetIP PLC** in the **Industrial Protocols** group.
+2. On the **Communications** tab, set **Gateway** to the IP address of the PLC, or of the gateway module that the PLC sits behind. The default is `127.0.0.1`.
 3. Check that **PLC kind** matches your controller, and keep **CIP path** at `1,0` for a CPU in slot 0 of the same chassis.
-4. Select **ADD COMPONENT** at the bottom of the dialog, or **SAVE** when you change an existing component.
-5. In the **Point map**, add a row with a **Name** and a **PLC tag**, and set its **Data type** to match the PLC tag. The default is `Dword`.
+4. On the **Points** tab, select **New point**, enter a **Name** and a **PLC tag**, and set its **Data type** to match the PLC tag. The default is `Dword`.
+5. Select **ADD COMPONENT** at the bottom of the dialog, or **SAVE** when you change an existing component.
 6. If **Auto connect** is off, which is its default, switch the component on with the **Connect / Disconnect** menu action.
 7. On the component dashboard, check that **STATUS** shows **Connected** and **CONNECTED** is true, and that the tags under `Points` show values rather than bad quality.
 
 ## Communications settings
 
+The settings dialog has **Settings**, **Communications**, **Points**, and **Security** tabs.
+**Name** is in the **Component identifier** group of the **Settings** tab, with **Tag tree path**, and must be unique within the profile.
+The default name is `EtherNetIP PLC`.
+The **Points** tab holds the [point map](#point-map), and the **Security** tab controls who can see the component, as described in [Restrict a component or collection](../../Administration/Users_and_Access/Component_And_Collection_Security/Restrict_a_Component_or_Collection.md).
+Every other setting is in the **Communications** group of the **Communications** tab.
+
+<figure markdown>
+![The EtherNetIP PLC settings dialog on its Communications tab, with the Communications group holding the gateway, CIP path, PLC kind, polling and reconnect timings, and Auto connect](../../images/ethernet-ip-plc-settings.png)
+<figcaption>EtherNetIP PLC communications settings</figcaption>
+</figure>
+
 | Setting | Type | Default | Description |
 |---|---|---|---|
-| **Name** | Text | `EtherNet/IP PLC` | The name of the component. Must be unique within the profile. |
 | **Gateway** | Text | `127.0.0.1` | The IP address of the PLC, or of the gateway module that the PLC sits behind. Required. |
 | **CIP path** | Text | `1,0` | The route to the PLC's central processing unit (CPU), as comma-separated values. |
 | **PLC kind** | Choice | `ControlLogix` | The family of PLC: `ControlLogix`, `CompactLogix`, `Micro800`, `PLC-5` or `SLC`. |
@@ -68,7 +78,7 @@ Profinity sends the **CIP path** to the PLC as you enter it:
 - For a PLC-5 or SLC controller, Profinity sends the CIP path on every read when it is not blank, including the default `1,0`.
 - Micro800 controllers ignore this setting while **Browse** reads the PLC's tag symbol list.
 
-With **Auto connect** on, profinity keeps trying to connect when the PLC is down at start and after a connection is lost, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md). With **Auto connect** off, it connects only after you switch the component on.
+With **Auto connect** on, Profinity keeps trying to connect when the PLC is down at start and after a connection is lost, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md). With **Auto connect** off, it connects only after you switch the component on.
 
 ## Point map
 

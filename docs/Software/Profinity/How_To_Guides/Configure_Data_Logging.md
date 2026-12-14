@@ -59,8 +59,14 @@ A component whose licensed feature is missing shows as unavailable.
 
 The TAG File Logger, TAG SFTP Logger, TAG Local Historian, TAG SQL Historian, InfluxDB loggers and historians, Prometheus Logger and both publishers log only the tags in the collections you select.
 
-1. In **Collections**, add one or more tag collections to log or publish.
+1. In **Collections**, keep **(All Tags)** to log every tag, or choose one or more named tag collections from the list beneath it.
+   A new component opens with **(All Tags)** selected, and choosing a named collection replaces it.
    The list shows each collection's display name, with its group path when it sits in a group, as described in [Collections](../Tags/Collections/index.md).
+
+<figure markdown>
+![The TAG File Logger settings dialog on its Settings tab, with (All Tags) in the Collections list and a list beneath it for adding a collection, the Update interval (seconds), Auto connect, Logging mode, and File format settings, and the ADD COMPONENT button](../images/tag-file-logger-collections.png)
+<figcaption>Collections in the settings of a new TAG File Logger</figcaption>
+</figure>
 
 These components start only when at least one collection is configured.
 

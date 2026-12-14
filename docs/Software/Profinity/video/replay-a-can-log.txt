@@ -1,0 +1,7 @@
+Replay the example CAN log
+
+1. Select CAN UTILITIES in the side menu, then CAN LOG REPLAY.
+2. Select example_log.csv in the list.
+3. Select Play, the Replay CANBus Log button.
+4. Open the home page.
+5. Components receive the messages and the dashboard values change.

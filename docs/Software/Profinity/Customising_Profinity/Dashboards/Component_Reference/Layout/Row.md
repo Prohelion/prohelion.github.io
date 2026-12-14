@@ -11,8 +11,8 @@ A row is a layout container that holds several components and arranges them vert
 Rows are the basic building blocks of dashboard layout.
 
 <figure markdown>
-![A row holding the Battery Events lamp grid on the left and a state diagram titled Battery State on the right.](../../images/row.png)
-<figcaption>Row layout container organising multiple components in a dashboard</figcaption>
+![A row holding a BATTERY EVENTS grid of lamps on the left and a BATTERY STATE diagram on the right, with the current state highlighted.](../../images/row.png)
+<figcaption>A row on the Prohelion BMU dashboard in the Example Profile, holding the BATTERY EVENTS lamps beside the BATTERY STATE diagram. The YAML example on this page places lamps and a readout in a row</figcaption>
 </figure>
 
 ## When to use

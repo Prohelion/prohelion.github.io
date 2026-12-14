@@ -17,6 +17,11 @@ Open **TAG LOG REPLAY** from the side menu.
 It requires the **Replay tag changes** permission, which also turns on **View tags**.
 Refer to [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md) for the full list of permissions.
 
+<figure markdown>
+![The TAG LOG REPLAY page with the Upload tag change log files panel, a Log file panel holding the play, stop, and loop buttons and the position slider for the selected log, and a list of logs with a trashcan icon on each row.](../../images/tag-log-replay.png)
+<figcaption>TAG LOG REPLAY with a log selected</figcaption>
+</figure>
+
 !!! warning "Replay overwrites live values"
     Replayed values are applied to the same tags that live devices write to.
     Stop the component that writes these tags, or disconnect its device, first, or the live and replayed values compete. Refer to [Connections and reconnecting](../../Components/Connections_and_Reconnecting.md#stopping) for how a component stops.
@@ -36,13 +41,14 @@ To add a log recorded on this instance, copy the file:
 1. Copy the recorded file from its `tag_logs/<profile name>/<logger name>/` folder into `tag_logs/replay/`. Profinity creates that folder at start-up.
 2. In **TAG LOG REPLAY**, check that the log is in the list.
 
-To add a log recorded on another Profinity instance, use the **Upload tag change log files** control in **TAG LOG REPLAY** and choose the file.
+To add a log recorded on another Profinity instance, drag the file onto the **Upload tag change log files** panel in **TAG LOG REPLAY**, or select **browse** in the panel and choose the file.
 Profinity places uploaded logs in `tag_logs/replay/` automatically.
 
 To replay a log:
 
-1. Select the log in the list and select the play button. A replay starts only when no other tag replay is running.
-2. Watch the position slider. It moves through the log while the replay plays.
+1. Select the log in the list. Its name appears in the **Log file** panel, above the replay buttons and the position slider.
+2. In the **Log file** panel, select the play button. A replay starts only when no other tag replay is running.
+3. Watch the position slider. It moves through the log while the replay plays.
 
 While a replay plays, the position slider shows the current point in the log.
 The replay controls are:

@@ -68,8 +68,13 @@ For the action object, refer to [Action context](../Script_Operations/Action.md)
 
 ## Script settings
 
-Each script component has the following settings.
+Each script component has the following settings, in the **Script settings**, **Script schedule**, **Device settings**, and **Tag change settings** sections of its **Settings** tab.
 The schedule, receive, and tag change settings appear only for the mode that uses them.
+
+<figure markdown>
+![The settings of a CSharp Script component with Script mode set to Run on tag change, showing Auto start script, Log script output, and Trigger overlap under Script settings, Maximum run time (seconds) under Script schedule, and Tag paths under Tag change settings.](../../../images/script-tag-change-settings.png)
+<figcaption>Script component settings in Run on tag change mode</figcaption>
+</figure>
 
 | Setting | Type | Default | Applies to | Meaning |
 |---------|------|---------|------------|---------|

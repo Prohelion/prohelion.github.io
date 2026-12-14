@@ -37,9 +37,9 @@ You need:
 - The **Security administration** permission to view the component dashboard in step 7.
 
 1. Select **ADD COMPONENT**, then select **BACnet Device** in the **Industrial Protocols** group.
-2. In the settings dialog, set **Remote host** to the IP address of the BACnet device.
+2. On the **Communications** tab, set **Remote host** to the IP address of the BACnet device.
 3. Set **Device instance** to the instance number of that device.
-4. In the **Point map**, add one row with a **Name**, an **Object type**, and an **Instance**.
+4. On the **Points** tab, select **New point**, then enter a **Name**, an **Object type**, and an **Instance**.
 5. Select **ADD COMPONENT** at the bottom of the dialog.
 6. Select **Connect / Disconnect** from the component's menu. **Auto connect** is off by default, so the component does not connect on its own.
 7. On the component dashboard, check that **STATUS** shows **Connected** and **CONNECTED** is true, and that the tag for your row, under the component's **Points** folder, shows Good quality.
@@ -48,9 +48,19 @@ To change the settings later, select **Change Settings** from the component's me
 
 ## Communications settings
 
+The settings dialog has **Settings**, **Communications**, **Points**, and **Security** tabs.
+**Name** is in the **Component identifier** group of the **Settings** tab, with **Tag tree path**, and must be unique within the profile.
+The default name is `BACnet Device`.
+The **Points** tab holds the [point map](#point-map), and the **Security** tab controls who can see the component, as described in [Restrict a component or collection](../../Administration/Users_and_Access/Component_And_Collection_Security/Restrict_a_Component_or_Collection.md).
+Every other setting is in the **Communications** group of the **Communications** tab.
+
+<figure markdown>
+![The BACnet Device settings dialog on its Communications tab, with the Communications group holding the local port, remote host, device instance, polling and reconnect timings, and Auto connect](../../images/bacnet-device-settings.png)
+<figcaption>BACnet Device communications settings</figcaption>
+</figure>
+
 | Setting | Type | Default | Description |
 |---|---|---|---|
-| **Name** | Text | `BACnet Device` | The name of the component. Must be unique within the profile. |
 | **Local UDP port** | Whole number | `47808` | The User Datagram Protocol (UDP) port that Profinity uses on this computer, from `1` to `65535`. `47808` is the standard BACnet/IP port. |
 | **Remote host** | Text | `127.0.0.1` | The IP address of the BACnet device. Required. The default is this computer, not the device, and Profinity sends every request to this address, so set it before you connect. |
 | **Device instance** | Whole number | `0` | The instance number that the device holds in its own Device object, from `0` to `4194302`. Set it even when the instance is `0`. |

@@ -31,7 +31,7 @@ This page answers common questions about creating Profinity dashboards in a sent
 
 - How do I display a simple value? Use a `readout` component, as in the [Readouts](./Component_Reference/Data/Readouts.md#example) reference example.
 - How do I show multiple related values? Use a `pill` component, which groups values beside an icon, as in the [starter template](./Where_Dashboards_Are_Used.md#starter-template) and the [Pill](./Component_Reference/Layout/Pill.md#example) reference example.
-- How do I create a chart? Use a `chart` component whose binding sets `seriesMode: timeSeries` with a `start` and `stop` window.
+- How do I create a chart? Use a `chart` component with a `start` and `stop` window, whose binding sets `seriesMode: timeSeries`.
   For examples, refer to [Time series](./Data_Binding/index.md#time-series) and the [Charts](./Component_Reference/Data/Charts.md#example) reference example.
 - How do I show status indicators? Use a `lamps` component, and bind its `enabled` or `color` target to a tag, as in [Conditional styling](./Data_Binding/Conditional_Styling.md).
 - How do I organise components into sections? Use `row` and `group` to arrange components, `panels` for titled panels, and `accordion` for collapsible sections, as described in [Core elements](./Core_Elements.md).
@@ -48,7 +48,7 @@ This page answers common questions about creating Profinity dashboards in a sent
   The same dashboard therefore works for any component that has the same tags.
   A source that starts with `/` names a tag in another component.
   Refer to [Binding source paths](./Data_Binding/index.md#binding-source-paths).
-- How do I show historical data? Set `start` and `stop` on a series binding with `seriesMode: timeSeries`.
+- How do I show historical data? Set `start` and `stop` on the chart, and `seriesMode: timeSeries` on its binding.
   Older values come from the designated historian, which needs data logging to be enabled, as described in [Live and past data](./Data_Binding/index.md#live-and-past-data).
   Add `aggregationWindow` and `aggregationFunction` to aggregate the older values into intervals.
 - How do I view a dashboard at a past time? Select **View at a time** in the title bar, when the profile has a designated historian.
@@ -59,7 +59,7 @@ This page answers common questions about creating Profinity dashboards in a sent
 
 | What you see | Cause | What to do |
 |--------------|-------|------------|
-| The dashboard does not load | The dashboard YAML fails validation against the schema. | Open it in the Visual Editor and read the entries under **Schema validation issues**. |
+| The dashboard does not load | The dashboard YAML fails validation against the schema. | Open it in the Visual Editor and read the red banner above the dashboard tree, which reports each problem. |
 | Data is not updating, or a chart is blank | The `source` differs from the path of a tag, the tag has no current value, or a chart binding lacks `seriesMode: timeSeries`. | Check that the `source` matches the path of a tag in the Tag Explorer, that the tag has a current value, and that a chart binding sets `seriesMode: timeSeries`. Refer to [Data not updating](./Troubleshooting.md#data-not-updating) and [Charts not rendering](./Troubleshooting.md#charts-not-rendering). |
 | Images do not load | The file is not being found. | Refer to the **Image does not appear** row in [Component-specific troubleshooting](./Troubleshooting.md#component-specific-troubleshooting). |
 

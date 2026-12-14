@@ -137,7 +137,12 @@ It writes the alert details to the script output, which the reader sees in the s
     end
     ```
 
-When you create a script component, its editor starts with a template that already holds an alert method in the same form.
+When you create a script component, its editor starts with a template that already holds an alert method like the example, without the lines that read `Parameters`.
+
+<figure markdown>
+![The script editor for a Python Rule Action Script component, open on the Python alert starter template with its on_alert function, and the NEW FROM TEMPLATE, RELOAD, and SAVE buttons below the code.](../../../images/python_rule_action_script.png)
+<figcaption>Python alert starter template in the script editor</figcaption>
+</figure>
 
 ## Behaviour
 

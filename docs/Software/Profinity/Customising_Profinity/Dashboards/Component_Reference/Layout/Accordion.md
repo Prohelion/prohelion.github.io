@@ -10,7 +10,7 @@ last_reviewed: 2026-10-14
 An accordion is a set of collapsible sections that the user expands and collapses as needed, which keeps a dashboard uncluttered.
 
 <figure markdown>
-![A dark accordion header reading MORE DETAILS with a downward chevron beneath it.](../../images/accordion.png)
+![A dark accordion header reading SYSTEM DETAILS with a downward chevron beneath it.](../../images/accordion.png)
 <figcaption>Accordion component displaying collapsible sections for organising dashboard content</figcaption>
 </figure>
 
@@ -192,10 +192,10 @@ dashboard:
                           items:
                             - chart:
                                 type: "line"
+                                start: "-5m"
+                                stop: "0m"
                                 bind:
                                   - target: value
                                     source: 'DBC/Metrics/History'
                                     seriesMode: timeSeries
-                                    start: "-5m"
-                                    stop: "0m"
 ```

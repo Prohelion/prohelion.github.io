@@ -13,7 +13,7 @@ When the profile has a designated historian, the titlebar also shows the **Live*
 Refer to [View a dashboard at a past time](../../../../How_To_Guides/View_Dashboard_at_a_Past_Time.md) for how to use it.
 
 <figure markdown>
-![A dark titlebar with a green status lamp and the title Prohelion BMU, and three icon buttons at the right.](../../images/titlebar.png)
+![A dark titlebar with a green status lamp and the title Prohelion BMU, and a document icon and a sliders icon at the right.](../../images/titlebar.png)
 <figcaption>Dashboard titlebar component showing a status lamp and a menu toolbar</figcaption>
 </figure>
 

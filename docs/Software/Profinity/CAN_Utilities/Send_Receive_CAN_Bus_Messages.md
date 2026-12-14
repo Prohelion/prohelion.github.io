@@ -27,14 +27,16 @@ Refer to [Roles and permissions](../Administration/Users_and_Access/Roles_and_Pe
 ## Receive CAN packets
 
 Select **CAN UTILITIES** in the side menu, then **SEND & RECEIVED CAN**.
-The window shows all the CAN bus messages currently travelling across your network.
+The **CAN ACTIVITY** table lists the CAN messages that Profinity receives from its connected CAN adapters, or from a replayed log.
+A badge at the right of the **CAN ACTIVITY** heading reads **CAN Adapters Connected** while an adapter is connected, or **No CAN Adapters Are Connected** when none is.
+Sending packets needs at least one connected adapter.
 
 <figure markdown>
-![The Receive CAN Packets window with the CAN Activity table of messages travelling across the network](../images/receive_can_packets.png)
-<figcaption>Receive CAN Packets</figcaption>
+![The CAN ACTIVITY table of received messages, with each data byte coloured by how often it changes and a No CAN Adapters Are Connected badge beside the heading, above an empty SAVED CAN PACKETS table](../images/receive_can_packets.png)
+<figcaption>The CAN ACTIVITY and SAVED CAN PACKETS panels of the SEND & RECEIVED CAN window while no CAN adapter is connected</figcaption>
 </figure>
 
-The **CAN Activity** table has these columns:
+The **CAN ACTIVITY** table has these columns:
 
 | Column | Contents |
 |--------|----------|
@@ -45,7 +47,7 @@ The **CAN Activity** table has these columns:
 | **Count** | The number of times the message was seen |
 | **CycleTime [ms]** | Milliseconds since the previous frame with the same CAN ID in the same direction. Received and sent frames are timed separately. The first frame of an ID shows 0. It is not a time of day. |
 
-Select the **CAN Activity** table headers to filter or sort by CAN ID, Direction, Data, **Flags**, Count or **CycleTime [ms]**.
+Select the **CAN ACTIVITY** table headers to filter or sort by CAN ID, Direction, Data, **Flags**, Count or **CycleTime [ms]**.
 
 Two toggle buttons sit at the top of the window:
 

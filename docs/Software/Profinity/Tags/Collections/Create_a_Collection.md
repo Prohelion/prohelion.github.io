@@ -12,10 +12,18 @@ This procedure gives the engineers on Car 1 a collection of its cell voltages th
 Open the collections editor first, as described in [Tag collections](index.md#open-the-collections-editor), which lists the permissions it needs.
 Choosing **Restricted** also needs the **Security administration** permission, as described under [Saving and security](index.md#saving-and-security).
 
-1. Create a group called **Car 1** with the scope `Vehicles/Car1`.
-2. Inside it, create a collection with the **Display name** **Cell voltages** and the scope `Battery`.
-3. Set its expression to `tag.Meta.Type == "dbc.signal" && tag.MatchesName("*Voltage") && tag.HasValue`.
-4. Set its security to **Restricted**, and allow the **Engineers** role.
+1. Select **GROUP** to create a group called **Car 1**, with the **Scope** `Vehicles/Car1`.
+2. With the group selected, select **COLLECTION**. Give the new collection the **Display name** **Cell voltages** and the **Scope** `Battery`.
+3. In the **Expression** section, set its expression to `tag.Meta.Type == "dbc.signal" && tag.MatchesName("*Voltage") && tag.HasValue`.
+4. In the **Security** section, set **Mode** to **Restricted**.
+5. In **Allowed roles**, choose **Engineers** from the **Add role…** list.
+
+The collection sits inside the group in the tree, and its **Security** section shows the allowed roles.
+
+<figure markdown>
+![The Editing Collections dialog with a collection named Cell voltages selected inside the group Car 1, and the Inspector showing its scope, its expression, and a Security section with Mode set to Restricted and Engineers listed under Allowed roles.](../../images/collection-group-restricted.png)
+<figcaption>A restricted collection inside a group, shown with a different scope and expression</figcaption>
+</figure>
 
 When a collection or group takes its scope from the group above it, a small icon appears in front of its **Scope** field.
 Hover over the icon, or tab to it, to see the full path and the group it comes from.

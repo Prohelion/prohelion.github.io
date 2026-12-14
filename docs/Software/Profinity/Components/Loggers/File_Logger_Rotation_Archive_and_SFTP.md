@@ -14,6 +14,13 @@ They cover rotating, archiving, and compressing log files, and connecting to a S
 ## SFTP settings
 
 The CAN SFTP Logger and the TAG SFTP Logger send each completed log file to the remote server and need the following settings.
+They are in the **Remote server settings** group on the **Settings** tab of the logger's settings dialog, beside the logger's own **Logger settings** group.
+
+<figure markdown>
+![The CAN SFTP Logger settings dialog on its Settings tab, with the Component identifier, Remote server settings, and Logger settings groups, the password masked, and the Rotation & archive and Security tabs beside it](../../images/can-sftp-logger-settings.png)
+<figcaption>CAN SFTP Logger settings</figcaption>
+</figure>
+
 
 | Setting | Type | Default | Effect |
 |---|---|---|---|
@@ -35,6 +42,7 @@ Refer to [Logs](../../Administration/Logs_Config.md) for where to read them.
 
 ## Archive, compression, and rotation
 
+These settings are in the **Log rotation** and **Archiving** groups on the **Rotation & archive** tab of the logger's settings dialog.
 Rotation closes the current log file and starts a new one.
 The **Rotate by** setting selects **No rotation**, **Time** or **File size**.
 It defaults to **No rotation**, so a logger writes one growing file until you switch rotation on.

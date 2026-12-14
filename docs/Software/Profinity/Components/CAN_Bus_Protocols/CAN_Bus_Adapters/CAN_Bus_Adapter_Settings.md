@@ -23,11 +23,19 @@ Every adapter has the parameters in the following table.
 | **Name** | Text | The name of the component. Must be unique. | The adapter's model name, such as `SocketCANd Adapter` or `Ewert CANdapter` |
 | **Auto connect** | On or off | Connects to the adapter when the profile loads. Refer to [Connections and reconnecting](../../Connections_and_Reconnecting.md). | On |
 
+**Name** sits in the **Component identifier** group with **Tag tree path**, which [Nest a component in the tag tree](../../../Tags/Selecting_Tags/Nest_a_Component_in_the_Tag_Tree.md) explains.
 The remaining parameters depend on the type of adapter.
 
 ### Tritium CAN to Ethernet bridge
 
 The **Tritium Can to Ethernet Bridge** adapter connects to a Prohelion or Tritium CAN to Ethernet bridge.
+Its settings dialog groups the parameters under **Bridge settings**, **Connection settings**, **TCP CAN packet forwarding**, **Selective filtering**, and **Device settings**, and shows only the fields that apply to the chosen **Network protocol**.
+The following capture has `TCP` chosen, so it shows the forwarding fields and hides **Allow loopback traffic**.
+
+<figure markdown>
+![The Tritium Can to Ethernet Bridge settings dialog on its Settings tab with TCP chosen as the network protocol, showing the Component identifier, Bridge settings, Connection settings, TCP CAN packet forwarding, and Device settings groups](../../../images/tritium-can-to-ethernet-bridge-settings.png)
+<figcaption>Tritium Can to Ethernet Bridge settings with TCP chosen</figcaption>
+</figure>
 
 | Parameter | Type | Description | Default |
 |-----------|----|-------------|---------|
@@ -36,10 +44,10 @@ The **Tritium Can to Ethernet Bridge** adapter connects to a Prohelion or Tritiu
 | **IP address** | Text | The IP address of the bridge. TCP only. | `127.0.0.1` |
 | **Bus number** | Whole number | The bus number of the bridge, from 0 to 13 for `V1` and 0 to 32767 for `V2`. It must match the Virtual Bus Number set in the bridge firmware, because Profinity drops packets from other bus numbers. | 13 |
 | **UDP TTL** | Whole number | The time to live of the UDP packets that Profinity transmits, from 1 to 1024. | 128 |
-| **Forward address** | Hexadecimal number | The lowest CAN identifier that the bridge forwards. TCP only. | `0x0` |
-| **Forward address range** | Hexadecimal number | The size of the identifier range that the bridge forwards. TCP only. | All CAN identifiers |
-| **Allow loopback traffic** | On or off | Shows the packets that the bridge receives back from its own transmissions. UDP only. | Off |
 | **Auto connect** | On or off | Connects to the bridge when the profile loads. | On |
+| **Forward address** | Hexadecimal number | The lowest CAN identifier that the bridge forwards. TCP only. | `0x0` |
+| **Forward address range** | Hexadecimal number | The size of the identifier range that the bridge forwards. TCP only. | `0xFFFFFFFF`, all CAN identifiers |
+| **Allow loopback traffic** | On or off | Shows the packets that the bridge receives back from its own transmissions. UDP only. | Off |
 | **Milliseconds valid** | Whole number | How long the CAN traffic from the bridge counts as valid before Profinity assumes the connection is lost, from -1 to 60000 milliseconds. | 5000 |
 
 UDP uses the multicast group 239.255.60.60 on port 4876, so several clients can share one bridge.

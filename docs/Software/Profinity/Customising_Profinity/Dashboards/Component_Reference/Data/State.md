@@ -56,6 +56,6 @@ dashboard:
                   PRECHARGE --> RUN
               bind:
                 - target: value
-                  source: /Prohelion BMU/Properties/State/Controller/CurrentState/Name
+                  source: /Prohelion BMU/Properties/State/Controller/CurrentStateName
                   toType: string
 ```

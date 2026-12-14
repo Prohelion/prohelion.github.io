@@ -32,7 +32,7 @@ The components, what they connect to, and how a point map row identifies a value
 | Plugin | Component | Connects to | A point map row identifies a value by |
 |---|---|---|---|
 | BACnet | **BACnet Device** | One BACnet device, over BACnet/IP only and not BACnet Master-Slave/Token-Passing (MS/TP) | **Object type** and **Instance** |
-| EtherNet/IP | **EtherNet/IP PLC** | One PLC | **PLC tag** |
+| EtherNet/IP | **EtherNetIP PLC** | One PLC | **PLC tag** |
 | Modbus | **Modbus Device** | One Modbus slave, over TCP or over a serial line using RTU framing | **Table** and **Address** |
 | OPC UA | **OPC UA Client** | A remote OPC UA server | **NodeId** |
 | OPC UA | **OPC UA Server** | Listens for OPC UA clients | Not applicable, because it exposes the readable scalar tags in the profile's tag tree |
@@ -43,7 +43,13 @@ For a Siemens S7-1200 or S7-1500, the S7 plugin reads absolute addresses, and th
 ## Point map
 
 The **Points** tab of the component settings is where you choose what the component polls.
-It shows the folders under **Points**, and a table of the points in the folder you have selected.
+It has **New point**, **New folder**, and **Remove** buttons, and a **Browse** button on the components that can list their device's points, above a table of the points in the folder you have selected.
+Once the map has folders, a tree of the folders under **Points** appears beside the table.
+
+<figure markdown>
+![The Points tab of an OPC UA Client settings dialog before the component is connected, with a Not connected notice, the New point, New folder, Remove, and Browse buttons, a search box, and an empty points table](../../images/component-points-tab.png)
+<figcaption>The Points tab of a new component</figcaption>
+</figure>
 
 A point can sit directly under **Points**, or inside a folder.
 Its tag path is the component name, then `Points`, then any folders, then the point name.
@@ -63,6 +69,8 @@ Added and removed points need the component settings saved before they are polle
 **Browse** is the same action on every protocol that publishes a point list.
 The component plugs that list into this tab.
 **Browse** stays unavailable until the component is connected, and it uses the connection last saved.
+Until then, the tab shows a **Not connected** notice.
+Create the component, connect it, and then return to the tab to browse.
 The device that gets listed is the one at the address last saved.
 
 Modbus does not publish a register list, and S7 does not publish the variables inside a data block, so those components have no **Browse** button.
@@ -70,7 +78,7 @@ You add those points by hand.
 
 The OPC UA client lists the server's nodes.
 The BACnet device lists its objects, grouped by object type.
-An EtherNet/IP PLC lists its tags when it is a ControlLogix, CompactLogix or Micro800 controller.
+An EtherNetIP PLC lists its tags when it is a ControlLogix, CompactLogix or Micro800 controller.
 A PLC-5 or SLC has no symbol list, so **Browse** stays unavailable and you type the file address, for example `N7:0`.
 
 Opening **Browse** does not add points and does not read their values.

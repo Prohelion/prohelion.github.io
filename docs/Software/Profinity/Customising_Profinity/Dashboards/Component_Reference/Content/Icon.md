@@ -11,7 +11,7 @@ last_reviewed: 2026-10-14
 An icon is a single graphic that displays an icon from the [Carbon icon library](https://carbondesignsystem.com/elements/icons/library/) or an image from the `/Profile/Images` directory.
 
 <figure markdown>
-![A small grey car icon with a signal-bars symbol above its roof.](../../images/icon.png)
+![A small black SysProvision icon, a target with a play arrow at its lower right.](../../images/icon.png)
 <figcaption>Icon component displaying an icon from the Profile Images directory</figcaption>
 </figure>
 
