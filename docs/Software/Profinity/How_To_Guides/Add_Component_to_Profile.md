@@ -9,7 +9,8 @@ last_reviewed: 2026-10-28
 # How to add a component to your profile
 
 Add a component to the active [profile](../Getting_Started/Profiles.md) from the sidebar or homepage to monitor a CAN bus device, then check its status and connect it.
-You need Profinity running, an active profile, and the **Modify components** permission, which allows you to add a component, change its settings, and remove it, as described in [Roles and permissions](../Administration/Users_and_Access/Roles_and_Permissions.md).
+You need Profinity running, an active profile, and the **Modify components** permission.
+That permission lets you add a component, change its settings, and remove it, as described in [Roles and permissions](../Administration/Users_and_Access/Roles_and_Permissions.md).
 
 Some component types also need a licensed feature, such as a historian.
 A component type that is not licensed shows as unavailable.
@@ -42,12 +43,12 @@ The **COMPONENT TYPES** filter limits the list to one category:
 To add a component:
 
 1. Select **ADD COMPONENT** on the homepage or at the bottom of the sidebar.
-   The homepage tile is shown only when the home screen has Add Component turned on.
-   A page opens that lists every component type that can be added, including hardware devices, data loggers, and custom scripts.
+   The homepage tile appears only when the home screen has Add Component turned on.
+   A page opens that lists every component type you can add, including hardware devices, data loggers, and custom scripts.
    Profinity can auto-discover some CAN bus adapters, and it shows a discovered adapter at the top of the page.
 2. Select the type to add.
    Profinity prompts for these settings, and the settings that are specific to the component type differ for each component:
-    - A **Component Name**, which must be unique in the profile.
+    - A **Component Name**, which must be unique in the profile, ignoring capitals.
     - A **CAN ID** or address, where the device needs one.
     - The **Auto connect** setting, which starts the component automatically (explained after these steps).
 3. Select **ADD COMPONENT** at the bottom of the dialog.
@@ -64,17 +65,19 @@ To add a component:
 <figcaption>Example of defining component properties</figcaption>
 </figure>
 
-The start setting is **Auto connect**, which every component that connects to a broker, device, server, or database has, except the Elcon charger, and each component type has its own default, listed in [Connections and reconnecting](../Components/Connections_and_Reconnecting.md).
+Every component that connects to a broker, device, server, or database has an **Auto connect** setting, except the Elcon charger.
+Each component type has its own default, listed in [Connections and reconnecting](../Components/Connections_and_Reconnecting.md).
 With it on, the component connects when the profile loads.
 With it off, the component waits until you switch it on with its **Connect** or **Start** action, and it stays off until you do.
 
-Hovering the mouse over a component icon in the sidebar presents a list of all devices associated with the current profile that match that component type.
+Hover over a component icon in the sidebar to see every device in the current profile that matches that component type.
 You can change the properties later by opening the **Change Settings** menu from the component's dashboard.
 The dedicated component pages describe the properties of each component and how to configure it.
 
-Multiple components of the same type can be added to a profile, but each must have a unique name.
+You can add more than one component of the same type to a profile, but each must have a unique name.
 Profinity refuses a device that listens on a range of CAN addresses if the range overlaps the range of another such device in the profile.
-Only one ThingsBoard Logger can be added to a profile. A Custom Component can also be limited to one instance in its metadata.
+A profile can hold only one ThingsBoard Logger.
+A Custom Component's metadata can also limit it to one instance.
 If the name is already used in the profile, Profinity refuses the component and asks you to choose another name.
 
 ## Check the component status
@@ -88,18 +91,18 @@ Each component has a coloured indicator on its icon that displays the operationa
 | Red | Error | The device is in an error state |
 | Grey | Idle | The device is idle |
 | Outlined, no fill | Off | The component is switched off, has not started, or is still making its first connection attempt |
-| Empty (white) | N/A | The device is not available or cannot be contacted |
+| Empty (white) | N/A | The device is not available or Profinity cannot contact it |
 
 | What you see | Cause | What to do |
 |---|---|---|
 | A red indicator | The component is in an error state. | Check the [logs](../Administration/Logs_Config.md). |
-| The component stays red, or shows an empty lamp, after you add it | Usually, an adapter that is not connected. The CAN bus may also not be delivering data. | Refer to [CAN bus adapter troubleshooting](../Components/CAN_Bus_Protocols/CAN_Bus_Adapters/CAN_Bus_Adapter_Troubleshooting.md), which covers the usual causes and fixes for an adapter. |
+| The component stays red, or shows an empty lamp, after you add it | The most common cause is an adapter that is not connected. The CAN bus may also not be delivering data. | Refer to [CAN bus adapter troubleshooting](../Components/CAN_Bus_Protocols/CAN_Bus_Adapters/CAN_Bus_Adapter_Troubleshooting.md), which covers the usual causes and fixes for an adapter. |
 | An outlined lamp | The component is switched off, has not started, or is still making its first connection attempt. | Check **Auto connect**, and start the component. |
 
 ## Connect the component
 
 A component that holds a connection, such as an adapter, shows a **Connect** button on its dashboard.
-A component that starts automatically needs no click.
+A component that starts automatically connects without this step.
 To connect the component:
 
 1. Select the component in the sidebar.
@@ -112,7 +115,8 @@ Deleting a component removes its settings from the profile and deletes its folde
 Deleting a local historian also deletes its history database.
 Log files from file and SFTP loggers stay on the device, and data in an external database or on a remote server stays where it is.
 To bring a deleted component back, import the profile pack that you downloaded before the deletion, as described in [Import a profile pack](../Administration/Manage_Profiles.md#import-a-profile-pack).
-The import adds the pack as a separate profile, and it is refused while a profile with the same name exists, so give the pack file a name that no profile uses.
+The import adds the pack as a separate profile.
+Profinity refuses the import while a profile with the same name exists, so give the pack file a name that no profile uses.
 
 Deleting a component needs the **Modify components** permission.
 To remove a component that is no longer required:

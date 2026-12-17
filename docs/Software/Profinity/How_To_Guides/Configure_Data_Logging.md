@@ -25,8 +25,8 @@ This page holds the steps every destination shares: adding the component, select
 
 | Destination | Component | Category | What it needs |
 |-------------|-----------|----------|---------------|
-| A file on the local file system | **[CAN File Logger](../Components/Loggers/CAN_File_and_SFTP_Loggers.md)** (native CAN bus messages), **[TAG File Logger](../Components/Loggers/Tag_File_and_SFTP_Loggers.md)** (tag values) | Loggers | No licensed feature |
-| A file on an SFTP server | **CAN SFTP Logger**, **TAG SFTP Logger** | Loggers | No licensed feature |
+| A file on the local file system | **[CAN File Logger](../Components/Loggers/CAN_File_Logger.md)** (native CAN bus messages), **[TAG File Logger](../Components/Loggers/Tag_File_and_SFTP_Loggers.md)** (tag values) | Loggers | No licensed feature |
+| A file on an SFTP server | **[CAN SFTP Logger](../Components/Loggers/CAN_SFTP_Logger.md)**, **[TAG SFTP Logger](../Components/Loggers/Tag_File_and_SFTP_Loggers.md)** | Loggers | No licensed feature |
 | Local queryable history (managed SQLite) | **[TAG Local Historian](../Components/Historians/TAG_Local_Historian.md)** | Historians | Historians |
 | InfluxDB v1 | **[InfluxDB v1 Logger](../Components/Loggers/InfluxDB_v1_Logger.md)** | Loggers | No licensed feature |
 | InfluxDB v2 or v3 | **[InfluxDB v2 Historian](../Components/Historians/InfluxDB_Historians.md)**, **[InfluxDB v3 Historian](../Components/Historians/InfluxDB_Historians.md)** | Historians | Historians |

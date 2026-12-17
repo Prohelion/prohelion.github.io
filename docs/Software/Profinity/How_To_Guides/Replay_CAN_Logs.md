@@ -16,7 +16,7 @@ Before you start, you need:
 
 - Profinity running.
 - A recorded CAN bus log file.
-  It comes from the CAN File Logger or the CAN SFTP Logger (refer to [CAN file and SFTP loggers](../Components/Loggers/CAN_File_and_SFTP_Loggers.md)), or it is the `example_log.csv` supplied with Profinity, in the `can_bus_logs/replay` folder.
+  It comes from the [CAN File Logger](../Components/Loggers/CAN_File_Logger.md) or the [CAN SFTP Logger](../Components/Loggers/CAN_SFTP_Logger.md), or it is the `example_log.csv` supplied with Profinity, in the `can_bus_logs/replay` folder.
   SFTP is the Secure Shell (SSH) File Transfer Protocol.
   Logs from InfluxDB or Prometheus cannot be replayed, so use a File or SFTP logger to record logs for later replay.
 - The **Replay CAN logs** permission (refer to [Roles and permissions](../Administration/Users_and_Access/Roles_and_Permissions.md)), which provides the **CAN LOG REPLAY** side-menu entry and also turns on **View CAN data**.
@@ -90,7 +90,7 @@ The trashcan icon deletes a log file from the list, which is separate from contr
 
 | What you see | Cause | What to do |
 |---|---|---|
-| An uploaded log does not play. | Only a CAN message log recorded by a File or SFTP logger can be replayed, so a file of another kind does not play. | Record the log with the [CAN file and SFTP loggers](../Components/Loggers/CAN_File_and_SFTP_Loggers.md), the CAN File Logger or the CAN SFTP Logger. |
+| An uploaded log does not play. | Only a CAN message log recorded by a File or SFTP logger can be replayed, so a file of another kind does not play. | Record the log with the [CAN File Logger](../Components/Loggers/CAN_File_Logger.md) or the [CAN SFTP Logger](../Components/Loggers/CAN_SFTP_Logger.md). |
 | The **CAN LOG REPLAY** entry is missing from the side menu. | The signed-in user lacks the **Replay CAN logs** permission. | Give the user the **Replay CAN logs** permission, which is described in [Roles and permissions](../Administration/Users_and_Access/Roles_and_Permissions.md). |
 | The replay runs, but the dashboards stay empty. | No component in the active profile listens to the replayed CAN IDs. | Load the profile that the log was recorded against. |
 

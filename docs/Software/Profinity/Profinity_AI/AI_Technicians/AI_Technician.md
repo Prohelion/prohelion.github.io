@@ -9,7 +9,8 @@ last_reviewed: 2026-11-11
 # AI Technician
 
 The AI Technician component, in the **AI Agents** group, has [Profinity AI](../index.md) review the profile and publishes the verdict as tags.
-It needs the **AI** licensed feature, included in the **Server** and **Enterprise** editions, and Profinity AI configured under [Profinity AI settings](../../Administration/System_Configuration/AI_Settings.md).
+It needs the **AI** licensed feature, included in the **Server** and **Enterprise** editions.
+It also needs Profinity AI configured under [Profinity AI settings](../../Administration/System_Configuration/AI_Settings.md).
 Each review is a round, and a round starts on a wake: a schedule, the **Run AI Technician** action, or an alert.
 For what happens during a round, refer to [How an AI Technician works](./How_AI_Technicians_Work.md).
 
@@ -30,21 +31,27 @@ For each step, from the service account to the first round and a nightly schedul
 
 ## Settings
 
-Every setting is on the **Settings** tab, except **Instructions**, which has its own tab.
+The **Settings** tab of the settings dialog shows the **Component identifier**, **AI technician**, **Schedule**, and **Limits** groups, and **Instructions** has its own tab.
 
-| Setting | Type | Default | Effect |
-|---------|------|---------|--------|
-| **Name** | Text | AI Technician | The component name. Rules name the technician by this name when they use it as an action. |
-| **Enabled** | On or off | On | When off, every wake is dropped and no rounds run. |
-| **Run as** | Dropdown of enabled users, required | None | The user each round signs in as. Its roles limit what the technician can see. |
-| **Instructions** | Text, required, full width | An example industrial drive review | Instructions for the technician. Refer to [Write instructions](./Write_Instructions.md). |
-| **Log output** | On or off | Off | Also writes the round log to the Profinity log. Dropped wakes and blocked rounds are written to the Profinity log whether this is on or off. |
-| **Schedule** | No schedule, Run on time interval, or Run on CRON schedule | No schedule | When scheduled rounds run. With No schedule, rounds start only from **Run AI Technician** and from alerts. |
-| **Time interval** and **Time interval unit** | Whole number and a unit | Empty, seconds | Shown when **Schedule** is Run on time interval. |
-| **Cron schedule** | Text | Empty | Shown when **Schedule** is Run on CRON schedule. |
-| **Round timeout (seconds)** | Whole number, 30 to 3600 | 300 | A round running longer than this stops with a `blocked` finding. |
-| **Alert cooldown (minutes)** | Whole number, 0 to 1440 | 60 | Alert wakes are dropped for this long after a round ends. 0 turns the cooldown off. |
-| **Daily limit** | Whole number, 0 to 1000 | 10 | The most alert and Run AI Technician rounds in one day. Scheduled rounds do not count. |
+<figure markdown>
+![The AI Technician settings dialog on its Settings tab, with the Component identifier, AI technician, Schedule, and Limits groups, and the Instructions and Security tabs beside it](../../images/ai-technician-settings.png)
+<figcaption>AI Technician settings</figcaption>
+</figure>
+
+| Setting | Group | Type | Default | Effect |
+|---|---|---|---|---|
+| **Name** | **Component identifier** | Text | `AI Technician` | The component name. Rules name the technician by this name when they use it as an action. |
+| **Tag tree path** | **Component identifier** | Text | `/` | The parent folder of the component in the tag tree. Refer to [Nest a component in the tag tree](../../Tags/Selecting_Tags/Nest_a_Component_in_the_Tag_Tree.md). |
+| **Enabled** | **AI technician** | On or off | On | When off, the technician drops every wake and runs no rounds. |
+| **Run as** | **AI technician** | Dropdown of enabled users, required | None | The user each round signs in as. Its roles limit what the technician can see. |
+| **Instructions** | **Instructions** | Text, required, full width | An example industrial drive review | Instructions for the technician. Refer to [Write instructions](./Write_Instructions.md). |
+| **Log output** | **AI technician** | On or off | Off | Also writes the round log to the Profinity log. Profinity writes dropped wakes and blocked rounds to its log whether this is on or off. |
+| **Schedule** | **Schedule** | No schedule, Run on time interval, or Run on CRON schedule | No schedule | When scheduled rounds run. With No schedule, rounds start only from **Run AI Technician** and from alerts. |
+| **Time interval** and **Time interval unit** | **Schedule** | Whole number and a unit | Empty, seconds | Shown when **Schedule** is Run on time interval. |
+| **Cron schedule** | **Schedule** | Text | Empty | Shown when **Schedule** is Run on CRON schedule. |
+| **Round timeout (seconds)** | **Limits** | Whole number, 30 to 3600 | `300` | A round running longer than this stops with a `blocked` finding. |
+| **Alert cooldown (minutes)** | **Limits** | Whole number, 0 to 1440 | `60` | The technician drops alert wakes for this long after a round ends. 0 turns the cooldown off. |
+| **Daily limit** | **Limits** | Whole number, 0 to 1000 | `10` | The most alert and Run AI Technician rounds in one day. Scheduled rounds do not count. |
 
 A Quartz cron expression has six or seven fields that start with seconds, so `0 0 0 * * ?` runs at midnight every day.
 [Run scripts](../../Developing_with_Profinity/Scripting/Script_Types/Run_Scripts.md) describes the same format.
@@ -97,9 +104,11 @@ Rules, dashboards, and historians use them like any other tag.
 | `Report` | The round report: the wake, and the AI's visible reply |
 | `FailedRounds` | The number of `blocked` rounds in a row, reset to 0 by an `attention` or `clear` finding |
 
-The technician also publishes `RoundStatusMessage`, which reads `running`, `attention`, `idle`, or `blocked`, and `NextWakeMessage`, which holds the next scheduled round in UTC or `none`.
+The technician also publishes `RoundStatusMessage`, which reads `running`, `attention`, `idle`, or `blocked`.
+Its `NextWakeMessage` tag holds the next scheduled round in UTC or `none`.
 
-Profinity saves the last finding and restores it when Profinity or the profile restarts, so an alert raised from a finding stays raised after a restart.
+Profinity saves the last finding and restores it when Profinity or the profile restarts.
+An alert raised from a finding therefore stays raised after a restart.
 A new technician has no finding, so its findings tags have no value and no findings rule fires until the first round ends.
 
 ## Built-in rules
@@ -129,7 +138,7 @@ Its status pill shows **STATUS**, from `RoundStatusMessage`, and **NEXT**, from 
 The **Findings** panel shows **Outcome**, **Severity**, **Message**, **Woken by**, and **Round time**.
 
 The **Last round** panel shows the round log while a round is running: the round start, each step, the finding, and the round end.
-The log is cleared when the next round starts, and a dropped wake is added to it.
+The next round clears the log, and Profinity adds each dropped wake to it.
 The log is held in memory, so it is empty after Profinity restarts.
 When no round is running, the panel shows the `Report` tag instead, with its line breaks kept.
 A historian that stores text can show that report at a past time, as described in [View a dashboard at a past time](../../How_To_Guides/View_Dashboard_at_a_Past_Time.md).

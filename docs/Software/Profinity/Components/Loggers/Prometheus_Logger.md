@@ -51,14 +51,14 @@ The capture holds the default address settings, an example **Dashboard URL**, an
 
 | Setting | Group | Type | Default | Effect |
 |---|---|---|---|---|
-| **Name** | **Component identifier** | Text | `Prometheus Logger` | The name of the logger, which must be unique in the profile. Required. |
+| **Name** | **Component identifier** | Text | `Prometheus Logger` | The name of the logger, which must be unique in the profile, ignoring capitals. Required. |
 | **Server hostname** | **Connection settings** | Text | `localhost` | The host name or IP address that the address answers on. Refer to [Let another computer read the data](#let-another-computer-read-the-data). |
 | **Server port** | **Connection settings** | Whole number | `7065` | The port of the address, from 1 to 65535. |
 | **Data endpoint URL** | **Connection settings** | Text | `metrics/` | The path of the address, after the host name and port, that serves the data. |
 | **Dashboard URL** | **Connection settings** | Text | Blank | The full address of a Prometheus or Grafana dashboard. When it is set, Profinity shows a link to it. |
 | **Log** | **Logger settings** | Choice | Values only | What is served for each tag. **Values only** serves numbers and true or false, and leaves text tags out. **Values and text** also serves each text tag, as described in [Serve text tags](#serve-text-tags). |
 | **Update interval (seconds)** | **Logger settings** | Time | `10` | The seconds between samples, from 1 to 86400. |
-| **Collections** | **Logger settings** | Choice | None | The [tag collections](../../Tags/Collections/index.md) that are served. The logger needs at least one before it can start. |
+| **Collections** | **Logger settings** | Choice | None | The [tag collections](../../Tags/Collections/index.md) to serve. The logger needs at least one before it can start. |
 | **Auto connect** | **Logger settings** | On or off | On | Starts the logger when the profile loads. When it is off, select **Start Logger** from the component's menu. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
 
 ## Example

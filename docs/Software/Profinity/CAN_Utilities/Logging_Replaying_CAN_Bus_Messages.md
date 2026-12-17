@@ -17,7 +17,7 @@ Once CAN bus messages are coming in to Profinity, you are ready to log.
 
 ## Logging CAN bus messages
 
-To record native CAN bus messages, add a [CAN File Logger or CAN SFTP Logger](../Components/Loggers/CAN_File_and_SFTP_Loggers.md) to the profile as a component.
+To record native CAN bus messages, add a [CAN File Logger](../Components/Loggers/CAN_File_Logger.md) or a [CAN SFTP Logger](../Components/Loggers/CAN_SFTP_Logger.md) to the profile as a component.
 The other loggers record the values of [tags](../Tags/index.md) instead, as compared in [Loggers](../Components/Loggers/index.md).
 
 ## CAN data log replayer
