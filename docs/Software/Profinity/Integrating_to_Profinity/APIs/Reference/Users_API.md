@@ -258,7 +258,7 @@ The reset worked when the response is `200`.
 | `400` with "You cannot reset two-factor authentication for your own account." | The username is the signed-in user's own. | Use **Two-Factor Authentication** in the menu, or ask another administrator. |
 | `400` with "Two-factor reset is not available for service accounts." | The account is a service account. | Service accounts have no authenticator, so there is nothing to reset. |
 | `403` | The site **Sign-in method** is not **Local**, the site does not enforce two-factor authentication, or the licence lacks the **Two-Factor Authentication** feature. | Check the site security settings and the licence. |
-| `404` with "User not found." | No user has that name. | Check the name in **Users & Groups**. |
+| `404` with "User not found." | No user has that name. | Check the name in **Users & Roles**. |
 | `500` | Profinity could not save the change. | Check the Profinity log for the reason. |
 
 ### `POST /api/v2/Users/{username}/Password/Reset`
@@ -295,5 +295,5 @@ The reset worked when the response is `200`.
 |---|---|---|
 | `400` with "You cannot reset the password for your own account." | The username is the signed-in user's own. | Use **Change My Password** in the menu, or ask another administrator. |
 | `403` | The site **Sign-in method** is not **Local**. | Reset the password at the identity provider. |
-| `404` with "User not found." | No user has that name. | Check the name in **Users & Groups**. |
+| `404` with "User not found." | No user has that name. | Check the name in **Users & Roles**. |
 | `500` | Profinity could not save the change. | Check the Profinity log for the reason. |

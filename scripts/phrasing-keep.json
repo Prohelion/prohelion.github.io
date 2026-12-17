@@ -4,7 +4,7 @@
  "- 401 or 403 points to a missing or invalid token, or a user without the **Receive external tags** permission.",
  "- :material-close-circle-outline:{ .edition-icon .edition-icon--no aria-hidden=\"true\" } means it is not included.",
  "- A PLC-5 or SLC controller on EtherNet/IP needs no path. These controllers ignore a path unless it is a route through a Data Highway Plus (DH+) bridge.",
- "- A licence that includes the **Profinity Server** licensed feature, to create that user. Kiosk Mode is available in every edition, but the kiosk user must be a user account, and **Users & Groups** creates user accounts only with that feature. For a Windows desktop installation without a Server licence, refer to [Choosing the kiosk user](../Administration/Kiosk_Mode.md#choosing-the-kiosk-user). [Licensing](../Licensing.md) lists the features of each edition.",
+ "- A licence that includes the **Profinity Server** licensed feature, to create that user. Kiosk Mode is available in every edition, but the kiosk user must be a user account, and **Users & Roles** creates user accounts only with that feature. For a Windows desktop installation without a Server licence, refer to [Choosing the kiosk user](../Administration/Kiosk_Mode.md#choosing-the-kiosk-user). [Licensing](../Licensing.md) lists the features of each edition.",
  "- A tab or accordion that is hidden when its data is not available.",
  "- A tag with no sample or a null value reads as `BadNoData` to the client.",
  "- Do not use optimised block access on data blocks, because optimised blocks cannot be read by absolute address.",

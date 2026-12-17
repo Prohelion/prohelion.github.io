@@ -13,7 +13,7 @@ You need the **Security administration** permission and a licence that includes 
 Roles need that feature on every type of installation.
 
 Refer to [Who can sign in, by installation type](../../Installation/Applying_a_Licence.md#who-can-sign-in) for what each installation signs in with.
-Roles are managed on the **Roles** tab of the **USERS & ROLES** page, which the **Users & Groups** pill on the **ADMIN** page opens.
+Roles are managed on the **Roles** tab of the **USERS & ROLES** page, which the **Users & Roles** pill on the **ADMIN** page opens.
 It is the same page used to [create users](./Manage_Users.md).
 [Roles and permissions](./Roles_and_Permissions.md) lists every permission and what it allows.
 
@@ -44,7 +44,7 @@ A person who has quietly held too much access may never be noticed.
 
 ## Create the role
 
-1. Select **ADMIN** in the side menu, then **Users & Groups**, and open the **Roles** tab.
+1. Select **ADMIN** in the side menu, then **Users & Roles**, and open the **Roles** tab.
 2. Select **ADD ROLE**.
 3. Enter a **Role name**, and a **Description** that says who the role is for, since that description is what the next administrator relies on.
 4. Select each permission the role should include.

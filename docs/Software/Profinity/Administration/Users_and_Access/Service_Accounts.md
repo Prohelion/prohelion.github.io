@@ -16,7 +16,7 @@ Generating a new token ends the old one at once.
 Turning the account off ends its token for good, so after you turn it on again, generate a new token.
 Changing the account's roles keeps the same token, and the account's permissions follow its current roles.
 
-You need the **Security administration** permission and the **Profinity Server** licensed feature, which **Users & Groups** uses.
+You need the **Security administration** permission and the **Profinity Server** licensed feature, which **Users & Roles** uses.
 MCP access also needs the Profinity AI licensed feature, which the Server and Enterprise editions include.
 Refer to [Licensing](../../Licensing.md).
 
@@ -26,7 +26,7 @@ Treat the token like a password: store it in a secrets manager, and give the acc
 
 Turning an existing account into a service account removes its password when you save.
 
-1. Select **ADMIN** in the side menu, then **Users & Groups**.
+1. Select **ADMIN** in the side menu, then **Users & Roles**.
 2. Select **Add user**, or select the row of an existing automation user.
 3. Turn on **Service account**. Profinity hides **Password** and **Require password change on next login**, because a service account has no password.
 4. Under **Token lifetime**, choose how long each token lasts, as described in [Choose how long a token lasts](#choose-how-long-a-token-lasts).
@@ -73,7 +73,7 @@ A shorter lifetime limits how long a leaked token stays useful, and an administr
 Profinity refuses every request that uses an expired token, with a message that gives the date it expired.
 The integration starts working again once you generate a new token and give it to the integration.
 
-The **Users** tab of the **USERS & ROLES** page, which the **Users & Groups** pill on the **ADMIN** page opens, shows each service account's token status in its **STATUS** column, such as "Token expires 2 Mar 2027" or "Token never expires".
+The **Users** tab of the **USERS & ROLES** page, which the **Users & Roles** pill on the **ADMIN** page opens, shows each service account's token status in its **STATUS** column, such as "Token expires 2 Mar 2027" or "Token never expires".
 On the account's **User Actions** tab, the **View Token** description gives the date and time the token was issued and when it expires.
 
 Profinity records a security audit event 14 days before a token expires and another when it expires.

@@ -59,7 +59,7 @@ Profinity does not restrict which roles that user holds, so the user's permissio
 
 Create a dedicated account for the purpose, such as `kiosk-display`, rather than reusing a person's account.
 A dedicated account also makes kiosk access identifiable in the system logs.
-You create users in **Users & Groups**, which needs a Server licence, as described in [Licensing](../Licensing.md).
+You create users in **Users & Roles**, which needs a Server licence, as described in [Licensing](../Licensing.md).
 
 Assign the dedicated account a read-only role built from view permissions only, as described in [Create a role](./Users_and_Access/Create_a_Role.md#which-roles-to-create).
 Never select an administrator or a user holding a high-risk permission such as **Send CAN messages**, because anyone at the display would inherit it.

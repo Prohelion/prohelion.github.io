@@ -38,7 +38,7 @@ A user with the **Security administration** permission can clear another user's 
 
 Reset MFA deletes the user's authenticator and recovery codes and signs them out of every session, and you cannot undo it.
 
-1. Select **ADMIN** in the side menu, then **Users & Groups**.
+1. Select **ADMIN** in the side menu, then **Users & Roles**.
 2. Select the other user's row to open their settings dialog.
 3. Select the **User Actions** tab.
 4. Select **Reset MFA**, then select **Reset MFA** again in the confirmation prompt.

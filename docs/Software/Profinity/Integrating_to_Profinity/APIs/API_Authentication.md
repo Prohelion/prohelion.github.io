@@ -26,7 +26,7 @@ A sign-in token expires and comes with a refresh token, so it suits an interacti
 
 === "Service account"
 
-    1. Get the token from **Generate Token** or **View Token** on the account's **User Actions** tab in **ADMIN > Users & Groups**, as described in [Create a service account](../../Administration/Users_and_Access/Service_Accounts.md#create-a-service-account).
+    1. Get the token from **Generate Token** or **View Token** on the account's **User Actions** tab in **ADMIN > Users & Roles**, as described in [Create a service account](../../Administration/Users_and_Access/Service_Accounts.md#create-a-service-account).
     2. Send the token in each request as an `Authorization: Bearer <token>` header.
 
 === "Username and password"

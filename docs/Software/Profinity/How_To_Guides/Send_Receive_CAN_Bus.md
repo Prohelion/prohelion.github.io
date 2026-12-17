@@ -22,7 +22,7 @@ Before you start, you need:
 
 On a Server or Enterprise installation:
 
-1. Select **ADMIN** in the side menu, then **Users & Groups**.
+1. Select **ADMIN** in the side menu, then **Users & Roles**.
 2. Select your user account.
 3. Check that one of the **Assigned roles** includes **View CAN data**, which allows CAN messages to be received and viewed.
    To send messages, check that an assigned role includes **Send CAN messages**, which also includes **View CAN data**.

@@ -13,7 +13,7 @@ Most of these pages need a permission that engineers and other users do not have
 Give it only to the people who manage the installation.
 
 <figure markdown>
-![The ADMIN page, with a tile for each area: System Configuration, License, Users & Groups, Components & Plugins, Profile, Menu Layout, Change My Password, Logs, Feedback, System Information, and Restart Profinity](../images/admin-page-pills.png)
+![The ADMIN page, with a tile for each area: System Configuration, License, Users & Roles, Components & Plugins, Profile, Menu Layout, Change My Password, Logs, Feedback, System Information, and Restart Profinity](../images/admin-page-pills.png)
 <figcaption>The ADMIN page</figcaption>
 </figure>
 

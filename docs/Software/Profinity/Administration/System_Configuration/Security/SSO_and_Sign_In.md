@@ -91,7 +91,7 @@ Each person needs an account before their first SSO sign-in.
 Linking needs the **Security administration** permission.
 The **External identities (SSO)** field is on the **User Actions** tab of each account while **Sign-in method** is **Sso**, except on service accounts, which keep signing in with their tokens.
 
-1. Select **ADMIN** in the side menu, then **Users & Groups**.
+1. Select **ADMIN** in the side menu, then **Users & Roles**.
 2. Select the user, or create the user as described in [Managing users](../../Users_and_Access/Manage_Users.md).
 3. Open the **User Actions** tab and find **External identities (SSO)**.
 4. Enter `default` as the **Provider ID**. This is the identifier Profinity gives its single identity provider.

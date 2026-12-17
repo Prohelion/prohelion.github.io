@@ -9,11 +9,11 @@ last_reviewed: 2026-10-14
 # Create a user
 
 Create a user account for each person who signs in to Profinity, and give it the roles that match their job.
-You need the **Security administration** permission and the **Profinity Server** licensed feature, which shows **Users & Groups** on the **ADMIN** page and comes with the editions listed in [Licensing](../Licensing.md#features-by-edition).
+You need the **Security administration** permission and the **Profinity Server** licensed feature, which shows **Users & Roles** on the **ADMIN** page and comes with the editions listed in [Licensing](../Licensing.md#features-by-edition).
 
 1. If the person needs a role other than **Administrators**, create it first by following [Create a role](../Administration/Users_and_Access/Create_a_Role.md).
    Only **Administrators** exists on a new installation.
-2. Select **ADMIN > Users & Groups**, then **Add user**, and give the account a username, an initial password, and its roles under **Assigned roles**, as described in [Creating a new user](../Administration/Users_and_Access/Manage_Users.md#creating-a-new-user).
+2. Select **ADMIN > Users & Roles**, then **Add user**, and give the account a username, an initial password, and its roles under **Assigned roles**, as described in [Creating a new user](../Administration/Users_and_Access/Manage_Users.md#creating-a-new-user).
 
 To check that it worked, select **LOGOUT** in the menu, then sign in as the new user with the initial password.
 The new user sees only the pages their roles allow.

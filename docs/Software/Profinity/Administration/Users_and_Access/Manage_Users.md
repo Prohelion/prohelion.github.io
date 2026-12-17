@@ -15,7 +15,7 @@ A role is a named set of permissions such as viewing tags, sending CAN messages,
 Setting up a new person means creating the account and choosing the role that matches their job.
 [Roles and permissions](./Roles_and_Permissions.md) describes the roles and the permissions inside them.
 
-You manage users from the **Users & Groups** pill on the **ADMIN** page.
+You manage users from the **Users & Roles** pill on the **ADMIN** page.
 It opens a page headed **USERS & ROLES**, with a **Users** tab and a **Roles** tab.
 The page needs the **Security administration** permission and a Server licence.
 Refer to [Who can sign in, by installation type](../../Installation/Applying_a_Licence.md#who-can-sign-in) for which installations use user accounts.
@@ -27,7 +27,7 @@ Refer to [Who can sign in, by installation type](../../Installation/Applying_a_L
 
 ## Creating a new user
 
-1. Select **ADMIN** in the side menu, then **Users & Groups**.
+1. Select **ADMIN** in the side menu, then **Users & Roles**.
 2. On the **Users** tab, select **ADD USER**.
 3. Fill in the fields in the table that follows.
 4. Optionally choose one or more roles under **Assigned roles**, then select **ADD USER**. Profinity confirms with the message "Successfully created the user".

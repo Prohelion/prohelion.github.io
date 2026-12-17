@@ -15,7 +15,7 @@ You need:
 
 - An edition with the **AI** licensed feature, which the Server and Enterprise editions include. Refer to [Licensing](../../Licensing.md).
 - The **System administration** permission, to turn the server on.
-- The **Security administration** permission and the **Profinity Server** licensed feature, to create the service account in **Users & Groups**. Refer to [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md).
+- The **Security administration** permission and the **Profinity Server** licensed feature, to create the service account in **Users & Roles**. Refer to [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md).
 
 !!! warning "Turning on the MCP server restarts Profinity"
     Saving the setting restarts Profinity, and the instance is unavailable to everyone until it is running again.
@@ -40,7 +40,7 @@ A [service account](../../Administration/Users_and_Access/Service_Accounts.md) h
 Give the account a role with the **MCP integration**, **View tags**, and **View alerts** permissions.
 The **Administrators** role has all three, and a role with only these three is enough for a tool that reads data.
 
-1. In the side menu, select **ADMIN**, then **Users & Groups**.
+1. In the side menu, select **ADMIN**, then **Users & Roles**.
 2. Select **Add user**.
 3. Enter a name, such as `mcp-service`.
 4. Turn on **Service account**. The **Token lifetime** setting appears.

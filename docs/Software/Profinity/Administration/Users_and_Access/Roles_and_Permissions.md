@@ -29,7 +29,7 @@ A note in the **What it allows** column means that switching the permission on a
 
 | Permission | What it allows |
 |------------|----------------|
-| **Security administration** | Opening **License** and **Users & Groups** to manage users, roles, two-factor authentication, external identity links and session revoking, using **Restart Profinity**, and changing the **Security** settings of components and tag collections |
+| **Security administration** | Opening **License** and **Users & Roles** to manage users, roles, two-factor authentication, external identity links and session revoking, using **Restart Profinity**, and changing the **Security** settings of components and tag collections |
 | **System administration** | Changing **System Configuration**, including single sign-on (SSO), System for Cross-domain Identity Management (SCIM) provisioning, Security Information and Event Management (SIEM) export and the security policy |
 | **Modify profiles** | Creating, changing, and deleting profiles, and opening the **Profile** and **Menu Layout** pills on the **ADMIN** page |
 
@@ -97,11 +97,11 @@ A note in the **What it allows** column means that switching the permission on a
 
 A missing menu entry or admin page means the person's roles lack the matching permission.
 The exceptions are a licence that does not include the feature and an item that is restricted to certain roles.
-Open the person in **Users & Groups**, note their **Assigned roles**, and check those roles for the permission in the following table.
+Open the person in **Users & Roles**, note their **Assigned roles**, and check those roles for the permission in the following table.
 
 | The person cannot see | The role needs |
 |-----------------------|----------------|
-| **Users & Groups** | **Security administration**, and a licence that includes the Profinity Server feature |
+| **Users & Roles** | **Security administration**, and a licence that includes the Profinity Server feature |
 | **System Configuration** | **System administration** |
 | **License** or **Restart Profinity** | **Security administration** |
 | **Profile** or **Menu Layout** | **Modify profiles** |

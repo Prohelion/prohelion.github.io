@@ -16,7 +16,7 @@ ChatGPT runs on the internet, so it cannot open `localhost` or trust a certifica
 Before you start, you need:
 
 - A public HTTPS address for Profinity, with a certificate from a trusted authority. Refer to [HTTPS certificates](../../Administration/System_Configuration/Profinity_Web.md#https-certificates).
-- A service account token with the permissions for the data the GPT reads and for anything it saves. A service account needs **Users & Groups**, which needs a Server licence. Refer to [Service accounts](../../Administration/Users_and_Access/Service_Accounts.md) and [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md).
+- A service account token with the permissions for the data the GPT reads and for anything it saves. A service account needs **Users & Roles**, which needs a Server licence. Refer to [Service accounts](../../Administration/Users_and_Access/Service_Accounts.md) and [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md).
 - `profinity-ai-skills.zip` for your Profinity release, from Prohelion.
 
 A Custom GPT has no shell on your computer.

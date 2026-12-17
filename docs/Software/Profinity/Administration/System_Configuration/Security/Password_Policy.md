@@ -43,7 +43,7 @@ The dialog for changing a password shows the minimum length as the user types.
 A user with the **Security administration** permission can require another user to change their password at the next sign-in.
 You can do this in two ways:
 
-- Enable **Require password change on next login** in the user's settings in **Users & Groups**.
+- Enable **Require password change on next login** in the user's settings in **Users & Roles**.
 - Select **Reset Password** on the user's **User Actions** tab.
 
 **Reset Password** sets the same requirement and signs out the user's active sessions.
