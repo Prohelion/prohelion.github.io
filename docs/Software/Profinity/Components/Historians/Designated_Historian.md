@@ -16,13 +16,14 @@ A new [TAG Local Historian](TAG_Local_Historian.md) has this setting on by defau
 ```mermaid
 flowchart LR
     subgraph Profinity["Profinity"]
-        Tags --> Historian["Designated historian"]
+        Tags --> Collections["Tag collections"]
+        Collections --> Historian["Each historian"]
     end
-    subgraph Store["Database"]
+    subgraph Store["Databases"]
         History["Tag history"]
     end
     Historian --> History
-    History --> Queries["History queries"]
+    History -- "designated historian only" --> Queries["History queries"]
 ```
 <figcaption>Tag history is written by each historian, and long-range history queries are answered from the store of the historian that has Designated tag historian reader enabled</figcaption>
 </figure>

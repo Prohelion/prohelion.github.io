@@ -17,14 +17,13 @@ On a D1000 Gen2 the BMU hardware manages charging, as described in the [D1000 Ge
 ```mermaid
 flowchart LR
     subgraph Profile["Profile"]
-        BMS["Prohelion BMU"] --> Component["Charger component"]
+        BMS["Prohelion BMU"] <--> Component["Charger component"]
+        Adapter["CAN adapter"]
     end
-    subgraph Hardware["Charger"]
-        Charger["TDK, Siglent or Elcon"]
-    end
-    Component --> Charger
+    Component -- "TCP" --> Supply["TDK or Siglent supply"]
+    Component -- "CAN" --> Adapter --> Elcon["Elcon charger"]
 ```
-<figcaption>A Prohelion BMU in the Profile supplies the pack data, and the charger component controls the charger, over TCP for a TDK or Siglent supply and over CAN for an Elcon charger</figcaption>
+<figcaption>A Prohelion BMU in the Profile supplies the pack data to the charger component, which can also engage and disengage the pack when **Control pack** is on, and the charger component controls the charger, over TCP for a TDK or Siglent supply and over CAN through a CAN adapter for an Elcon charger</figcaption>
 </figure>
 
 ## Supported chargers

@@ -26,7 +26,8 @@ flowchart LR
     subgraph Receiving["Receiving instance"]
         Receiver["Tag Relay Receiver"] --> Tags["Read-only tags"]
     end
-    Sender --> Receiver
+    Sender -- "HTTPS" --> Receiver
+    Sender -- "MQTT" --> Broker["MQTT broker"] --> Receiver
 ```
 <figcaption>The Tag Relay Sender in the sending instance sends a snapshot of its tag collections to the Tag Relay Receiver in the receiving instance, directly over HTTPS or through an MQTT broker, and the receiver mounts them as read-only tags</figcaption>
 </figure>

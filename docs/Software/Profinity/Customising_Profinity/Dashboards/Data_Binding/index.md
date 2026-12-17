@@ -121,7 +121,7 @@ Profinity keeps the recent values of each tag in memory, for 60 minutes by defau
 A window that starts within those values is read from memory.
 
 A window that reaches further back takes its older values from the designated historian, which returns them in intervals set by `aggregationWindow`.
-The `aggregationFunction` decides which value represents each interval, and the values in memory are not aggregated.
+The `aggregationFunction` decides which value represents each interval, and Profinity applies the same interval and function to the values in memory.
 
 <figure markdown>
 ```mermaid

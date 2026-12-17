@@ -28,12 +28,13 @@ This list is named `TriggeredTags` in a script and `triggeringTags` in the Webho
 <figure markdown>
 ```mermaid
 flowchart LR
-    Rule["Rule fires"] --> Context["Context: the tags that caused it"]
+    Rule["Rule fires"] --> Context["Context: the in-scope tags that are true"]
     Context --> Log["Profinity Log"]
+    Context --> None["None"]
     Context --> Msg["Email, Slack, Webhook, or MQTT"]
-    Context --> Script["Run On Alert script"]
+    Context --> Script["Rule Action Script"]
 ```
-<figcaption>A rule firing passes the triggering tags to each action attached to it</figcaption>
+<figcaption>A rule firing passes the in-scope tags that are currently true to each action attached to it</figcaption>
 </figure>
 
 ## Action picker

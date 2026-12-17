@@ -16,12 +16,13 @@ For what happens during a round, refer to [How an AI Technician works](./How_AI_
 <figure markdown>
 ```mermaid
 flowchart LR
-    Profile["Profile"] --> Technician["AI Technician"]
+    Wake["Wake"] --> Technician["AI Technician"]
+    Profile["Profile"] --> Technician
     Technician --> Findings["Findings tags"]
     Findings --> Rules["Findings rules"]
     Findings --> Historian["Historian"]
 ```
-<figcaption>The technician reads the profile and publishes findings tags, which the findings rules and a historian use like any other tags</figcaption>
+<figcaption>A wake starts a round, the technician reads the profile and publishes findings tags, which the findings rules and a historian use like any other tags</figcaption>
 </figure>
 
 The minimum configuration is a **Run as** user, usually a [service account](../../Administration/Users_and_Access/Service_Accounts.md#run-an-ai-technician), and your own **Instructions**.

@@ -66,8 +66,10 @@ flowchart LR
     Technician --> Findings["Findings tags"]
     Findings --> Rules["Findings rules"]
     Rules --> Alert["Alert and actions"]
+    Findings --> Dashboard["Dashboard"]
+    Findings --> Historian["Historian"]
 ```
-<figcaption>A schedule, a user, or an alert wakes the technician, the technician publishes its findings tags, and the findings rules raise the alert and run its actions</figcaption>
+<figcaption>A schedule, a user, or an alert wakes the technician, the technician publishes its findings tags, and the findings rules raise the alert and run its actions. A dashboard and a historian use the findings tags too</figcaption>
 </figure>
 
 Built-in rules on the findings tags raise alerts in the [Alerts Log](../../Tags/Alerts.md), next to every other alert, and you add the actions, such as an email or a Slack message.

@@ -48,14 +48,17 @@ flowchart LR
     subgraph Device["Elmar Solar MPPT"]
         MPPT["CAN messages"]
     end
+    Adapter["CAN adapter"]
     subgraph Profile["Profile"]
+        Component["MPPT component"]
         Dashboard["MPPT dashboard"]
         DBC["DBC view"]
     end
-    MPPT --> Dashboard
-    MPPT --> DBC
+    MPPT --> Adapter --> Component
+    Component --> Dashboard
+    Component --> DBC
 ```
-<figcaption>The Elmar Solar MPPT sends CAN messages that the MPPT dashboard in the Profile decodes, and the same raw data is available in the DBC view</figcaption>
+<figcaption>The Elmar Solar MPPT sends CAN messages through a CAN adapter, the MPPT component in the Profile decodes them into tags for the MPPT dashboard, and the same raw data is available in the DBC view</figcaption>
 </figure>
 
 <figure markdown>

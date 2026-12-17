@@ -41,8 +41,10 @@
     --md-mermaid-label-fg-color: var(--md-primary-fg-color);
 }
 
-/* Material loads Mermaid after the page paints, so the raw diagram source shows until it renders. Hide the unrendered block (it is replaced by a div once drawn) but keep its space so the page does not jump. */
-.md-typeset pre.mermaid {
+/* Material loads Mermaid after the page paints, so the raw diagram source shows until it renders. Hide the unrendered block (it is replaced by a div once drawn) but keep its space so the page does not jump.
+   Material removes the "mermaid" class from the block while it waits for the library to load and only restores it just before drawing, so a rule on pre.mermaid alone is off for most of the wait (source shows, then a blank gap, then the image). The second selector matches the same block without the class: a <pre> that is not inside a highlighted code block (div.highlight). */
+.md-typeset pre.mermaid,
+.md-typeset :not(.highlight) > pre:has(> code) {
     visibility: hidden;
 }
 

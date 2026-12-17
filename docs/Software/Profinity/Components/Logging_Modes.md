@@ -19,7 +19,7 @@ flowchart LR
         Tags --> Collections["Tag collections"]
         Collections --> Component["Logger or publisher"]
     end
-    Component --> Destination["File, database, or broker"]
+    Component --> Destination["File, database, broker, or HTTP endpoint"]
 ```
 <figcaption>The logging mode on the logger or publisher selects which samples from the selected tag collections are written or sent</figcaption>
 </figure>

@@ -41,7 +41,7 @@ The script, plugin, and app skills generate code and stop.
 ```mermaid
 flowchart LR
     subgraph Outside["Outside Profinity"]
-        Tool["Your AI tool"] --> Skills["AI Skills"]
+        Tool["Claude Code, Cursor or Codex"] --> Skills["AI Skills"]
     end
     subgraph Instance["Profinity instance"]
         API["REST API"]
@@ -50,7 +50,7 @@ flowchart LR
     Skills --> API
     Skills --> MCP
 ```
-<figcaption>A skill in your AI tool reads live data from the MCP Server and the live schema from the REST API of your Profinity instance. A skill that modifies the instance sends the generated configuration back through the REST API after you approve</figcaption>
+<figcaption>A skill in your AI tool reads live data from the MCP Server and the live schema from the REST API of your Profinity instance. A skill that modifies the instance sends the generated configuration back through the REST API after you approve. ChatGPT cannot use the MCP Server, so it uses the REST API only</figcaption>
 </figure>
 
 ## Use AI Skills instead of AI Chat

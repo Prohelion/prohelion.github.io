@@ -18,9 +18,9 @@ A [CAN adapter](../../CAN_Bus_Protocols/CAN_Bus_Adapters/index.md) connected to 
 <figure markdown>
 ```mermaid
 flowchart LR
-    WaveSculptor --> Adapter["CAN adapter"] --> Dashboard["WaveSculptor dashboard"]
+    WaveSculptor --> Adapter["CAN adapter"] --> Component["WaveSculptor component"] --> Dashboard["WaveSculptor dashboard"]
 ```
-<figcaption>The WaveSculptor sends CAN messages through a CAN adapter, and the WaveSculptor dashboard in the Profile decodes them</figcaption>
+<figcaption>The WaveSculptor sends CAN messages through a CAN adapter, the WaveSculptor component in the Profile decodes them into tags, and the WaveSculptor dashboard shows those tags</figcaption>
 </figure>
 
 The WaveSculptor22 component monitors both the WaveSculptor22 and the WaveSculptor200.

@@ -16,9 +16,9 @@ The BMU sits in the **Battery Management Systems** group of the **AVAILABLE COMP
 <figure markdown>
 ```mermaid
 flowchart LR
-    BMU --> Adapter["CAN adapter"] --> Dashboard["BMU dashboard"]
+    BMU --> Adapter["CAN adapter"] --> Component["BMU component"] --> Dashboard["BMU dashboard"]
 ```
-<figcaption>The BMU, which manages its CMUs, sends CAN messages through a CAN adapter, and the BMU dashboard in the Profile shows the data for the whole BMS</figcaption>
+<figcaption>The BMU, which manages its CMUs, sends CAN messages through a CAN adapter, the BMU component in the Profile decodes them into tags, and the BMU dashboard shows the data for the whole BMS</figcaption>
 </figure>
 
 | Model | Description | Default base address |
