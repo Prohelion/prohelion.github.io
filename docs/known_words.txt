@@ -257,6 +257,7 @@ canpacket
 teamarrow
 analytics
 timeseries
+timerange
 datasets
 config
 datasheet
