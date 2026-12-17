@@ -42,7 +42,8 @@ Choose the installation method that matches your platform, then complete the set
 
     ---
 
-    A container started with Docker Compose or the one-line installer, with pages for ports, updates, and troubleshooting.
+    A container started with Docker Compose or the one-line installer.
+    Its pages cover ports, updates, and troubleshooting.
 
     [:octicons-arrow-right-24: Install Profinity with Docker](Docker/index.md)
 
@@ -52,11 +53,11 @@ Choose the installation method that matches your platform, then complete the set
 
 - [Apply a licence](Applying_a_Licence.md): apply a licence file, check that it has taken effect, and see who can sign in on each installation type.
 - [Run Profinity as a service](./Run_as_a_Service/index.md): start automatically on Linux, macOS, or Windows, with a page for each system.
-- [Environment variables](Environment_Variables.md): set configuration and profile values from the environment, and read the list of variables Profinity reads.
+- [Environment variables](Environment_Variables.md): set configuration and profile values from the environment, and see which variables Profinity reads.
 - [Artefacts directory](Artifacts_Directory.md): where Profinity keeps configuration, profiles, plugins, and logs.
 - [Security guide](Security.md): the controls to put in place for a production deployment.
 
 ## Upgrade from an earlier version
 
-- [Migration from V1 to V2](Upgrading/Migration.md): the differences between the two generations, and the clean installation that moving requires.
+- [Migration from V1 to V2](Upgrading/Migration.md): how the two generations differ, and the clean installation the move needs.
 - [Upgrade from Profinity 2.2](Upgrading/Upgrade_From_2_2.md): back up, install 2.3, apply the licence, and update integrations and dashboards.

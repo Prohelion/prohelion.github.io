@@ -12,7 +12,7 @@ The **Modbus Device** component is a Modbus master.
 It connects to one Modbus slave over Transmission Control Protocol (TCP) or over a serial line using Remote Terminal Unit (RTU) framing.
 
 It polls the coils and registers you list in its point map and publishes each one as a Profinity tag.
-Modbus is used for industrial devices and distributed input/output (I/O).
+Industrial devices and distributed input/output (I/O) use Modbus.
 Profinity acts as a Modbus master only, not as a Modbus slave or server.
 
 <figure markdown>
@@ -36,7 +36,8 @@ You can change the settings later from the component's **Change Settings** menu 
 
 ## Quick start
 
-You need a Modbus TCP slave that this computer can reach over the network, and its IP address. Viewing the dashboard needs you to be signed in and allowed to see the component.
+You need a Modbus TCP slave that this computer can reach over the network, and its IP address.
+To view the dashboard, sign in as a user who can see the component.
 
 1. Select **ADD COMPONENT**, then select **Modbus Device** in the **Industrial Protocols** group.
 2. On the **Communications** tab, leave **Connection mode** as **TCP**, and set **Host** to the IP address of the slave.
@@ -64,10 +65,10 @@ The **Communications** group applies in both modes.
 |---|---|---|---|
 | **Connection mode** | Choice | `TCP` | `TCP` or `RTU`. Selects whether the tab shows the **TCP settings** group or the **Serial settings** group. The profile file holds `Tcp` or `Rtu`. |
 | **Unit ID** | Whole number | `1` | The Modbus unit (slave) address. Between `0` and `255`. |
-| **Poll interval (ms)** | Time | `1000` | How often the point map is read, in milliseconds. Between `50` and `600000`. |
+| **Poll interval (ms)** | Time | `1000` | How often Profinity reads the point map, in milliseconds. Between `50` and `600000`. |
 | **Request timeout (ms)** | Time | `1000` | How long Profinity waits for the slave to answer a request, in milliseconds. Between `50` and `60000`. |
 | **Reconnect delay (ms)** | Time | `2000` | How long Profinity waits between connection attempts, in milliseconds. Between `0` and `600000`. |
-| **Auto connect** | On or off | Off | Connects automatically when the profile is loaded. Off by default, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md#the-auto-connect-switch). |
+| **Auto connect** | On or off | Off | Connects automatically when the profile loads. Off by default, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md#the-auto-connect-switch). |
 
 With **Auto connect** on, Profinity keeps trying to connect when the device is down at start and after a connection is lost, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md). With **Auto connect** off, it connects only after you switch the component on.
 
@@ -96,19 +97,19 @@ If they differ, the slave does not answer.
 The point map lists the coils and registers to read.
 Each row becomes one tag.
 This component has no **Browse** button, because a Modbus device does not publish a register list.
-Folders are described in [Industrial protocol components](Industrial_Protocol_Components.md#point-map).
+For folders, refer to [Industrial protocol components](Industrial_Protocol_Components.md#point-map).
 
 | Column | Type | Default | Description |
 |---|---|---|---|
-| **Name** | Text | None | The name of the tag under the component's `Points` tags. It must be unique in its folder. The same name can be used in another folder. |
+| **Name** | Text | None | The name of the tag under the component's `Points` tags. It must be unique in its folder. Another folder can use the same name. |
 | **Table** | Choice | `HoldingRegister` | The Modbus table to read: `Coil`, `DiscreteInput`, `HoldingRegister` or `InputRegister`. |
 | **Address** | Whole number | `0` | The zero-based protocol address. Register `40001` in a one-based manufacturer's manual is address `0` of the holding registers. |
-| **Data type** | Choice | `Word` | How the value is decoded: `Boolean`, `Word`, `SignedWord`, `Dword`, `SignedDword` or `Real`. |
-| **Scale** | Decimal number | `1` | A factor that reads are multiplied by. Writes are divided by the same factor. |
+| **Data type** | Choice | `Word` | How Profinity decodes the value: `Boolean`, `Word`, `SignedWord`, `Dword`, `SignedDword` or `Real`. |
+| **Scale** | Decimal number | `1` | Profinity multiplies each read by this factor and divides each write by it. |
 | **Writable** | On or off | Off | Allows Profinity to write the value from the tag. |
 | **Unit** | Text | None | An optional unit label for the tag. |
 
-Registers are read as big-endian values.
+Profinity reads registers as big-endian values.
 `Word` and `SignedWord` use one register.
 `Dword`, `SignedDword` and `Real` use two consecutive registers starting at the address, with the first register holding the high word.
 
@@ -121,7 +122,7 @@ For example, a temperature held as tenths of a degree uses a scale of `0.1`.
 A `Coil` or `DiscreteInput` row always reads a single on/off bit, and its **Data type** is not used.
 A `Boolean` row on a `HoldingRegister` or `InputRegister` table reads one register and is true when the register is not zero.
 
-Only the `HoldingRegister` and `Coil` tables can be written.
+Profinity writes only to the `HoldingRegister` and `Coil` tables.
 `DiscreteInput` and `InputRegister` points are always read-only, even if **Writable** is on.
 
 !!! warning "Writing to a device"

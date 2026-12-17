@@ -9,13 +9,13 @@ last_reviewed: 2026-11-04
 # Data binding
 
 Data binding connects a dashboard component to a *tag*.
-A tag is a named value in Profinity, such as a CAN signal, a component property or a derived value.
+A tag is a named value in Profinity, such as a CAN signal, a component property, or a derived value.
 You can browse every tag in the Tag Explorer.
 When the tag changes, the component updates, so a dashboard shows live information through its bindings alone.
 
 This page covers how a binding names a tag, which tags a dashboard can use, and the binding modes.
 For the settings of a binding, refer to the [Binding settings reference](./Binding_Settings_Reference.md).
-For scaling, type conversion and text mapping, refer to [Transform and map values](./Transform_and_Map_Values.md).
+For scaling, type conversion, and text mapping, refer to [Transform and map values](./Transform_and_Map_Values.md).
 
 <figure markdown>
 ```mermaid
@@ -27,8 +27,8 @@ flowchart LR
 
 A binding can show the latest value of a tag, plot a window of its recent history, or show older values from a designated historian.
 The tag is the same in each case, and only the binding settings differ.
-Whatever the origin of the value, Profinity presents it as a tag with an address, a value, a quality flag and a timestamp.
-One binding therefore works the same way for all of them.
+Whatever the origin of the value, Profinity presents it as a tag with an address, a value, a quality flag, and a timestamp.
+One binding therefore works the same way in each case.
 
 ## Understanding tags
 
@@ -39,11 +39,14 @@ For how Profinity builds and maintains the tag tree, refer to [Tag layer](../../
 
 ### Binding source paths
 
-A `source` with no leading `/`, such as `DBC/BusMeasurement/BusVoltage`, is relative to the component that owns the dashboard, so the dashboard keeps working when that component is renamed or moved.
+A `source` with no leading `/`, such as `DBC/BusMeasurement/BusVoltage`, is relative to the component that owns the dashboard.
+The dashboard then keeps working when you rename or move that component.
 A `source` that starts with `/`, such as `/Prohelion BMU/DBC/PackStateOfCharge/SOCPercent`, names a tag of any component, as described in [Absolute and relative dashboard binds](../../../Tags/Selecting_Tags/Tag_Paths.md#absolute-and-relative-dashboard-binds).
 
 A dashboard that has no owning component, such as a home dashboard, names the component in full.
-The path can start with `/`, which is the form the Visual Editor writes, or without it, as in `Prohelion BMU/Properties/StatusColourText` in the Example Profile that ships with Profinity. On a dashboard with no owning component, the first segment must be a component name. A path that starts with `DBC/`, `Properties/` or `Firmware/` does not resolve there.
+The path can start with `/`, which is the form the Visual Editor writes, or without it, as in `Prohelion BMU/Properties/StatusColourText` in the Example Profile that ships with Profinity.
+On a dashboard with no owning component, the first segment must be a component name.
+A path that starts with `DBC/`, `Properties/`, or `Firmware/` does not resolve there.
 If a component is mounted at a nested location in the tag tree, an absolute path includes that location, as described in [Tag paths](../../../Tags/Selecting_Tags/Tag_Paths.md).
 
 Dashboards written before Profinity 2.3 need the changes listed in [Breaking changes in Profinity 2.3](../../../Release_Notes/Breaking_Changes_2_3.md).
@@ -54,7 +57,7 @@ A binding can use any tag in the tree.
 The branch that a tag sits under shows where its value comes from, and these are the tags that dashboards use most often.
 
 A component that reads Controller Area Network (CAN) bus messages publishes each signal in its CAN database (DBC) file as a tag, in the form `DBC/<Message>/<Signal>`.
-DBC tags suit real-time data, sensor readings and status indicators that the DBC file defines.
+DBC tags suit real-time data, sensor readings, and status indicators that the DBC file defines.
 
 - `DBC/BusMeasurement/BusVoltage` is the tag for a signal (`BusVoltage`) of a CAN message (`BusMeasurement`).
 - `DBC/Status/LimitBusCurrent` is the tag for a limit flag signal (`LimitBusCurrent`, set when the bus current setpoint is limiting the motor torque) of a CAN message (`Status`).
@@ -62,18 +65,18 @@ DBC tags suit real-time data, sensor readings and status indicators that the DBC
 
 The `Properties/` branch holds the tags that a component calculates or holds beyond its DBC signals.
 Which tags exist depends on the component, so find them in the Tag Explorer.
-Property tags suit component status, calculated values and data structures that the component defines.
+Property tags suit component status, calculated values, and data structures that the component defines.
 
 - `Properties/StatusColourText` is the status colour of the component.
 - `Properties/BusPower` is the bus power, in watts, that the WaveSculptor22 component calculates as the product of the `BusVoltage` and `BusCurrent` signals. The WaveSculptor22 does not transmit it as a signal.
-- `Properties/PackData/BatteryMilliVolts` is the battery voltage data of a Prohelion Battery Management Unit (BMU) component, where nested names are separated by `/`.
+- `Properties/PackData/BatteryMilliVolts` is the battery voltage data of a Prohelion Battery Management Unit (BMU) component, where `/` separates nested names.
 
 A [derived tag](../../../Tags/Derived_Tags/index.md) is a tag whose value Profinity computes from an expression or a script.
 A dashboard binds to it exactly as it binds to any other tag.
 Use a derived tag when a dashboard needs a value that no device reports, such as a calculated power or a combined status.
 The calculation then lives in one place instead of in every dashboard.
 
-Derived tags suit calculated values that several dashboards, rules, or the API also use.
+Derived tags suit calculated values that other dashboards, rules, or the API also use.
 
 ## Binding modes
 
@@ -84,7 +87,8 @@ Readouts, lamps, and most other components use it, and it is the setting to leav
 
 ### Time series
 
-A chart plots history when its binding sets `seriesMode` to `timeSeries` or `timeSeriesDelta`, and the chart sets the window with `start` and `stop`.
+A chart plots history when its binding sets `seriesMode` to `timeSeries` or `timeSeriesDelta`.
+The chart sets the window with `start` and `stop`.
 The values of `seriesMode` are:
 
 - `timeSeries` plots the values of the tag across the window.
@@ -112,7 +116,7 @@ Every series on the chart shares the one window.
 
 Time values use a relative form, where `-5m` is five minutes before now and `0m` is now.
 Set both `start` and `stop` on the chart to state the history that it shows.
-Time series bindings suit charts, trends and the live history of any numeric tag.
+Time series bindings suit charts, trends, and the live history of any numeric tag.
 
 ### Live and past data
 
@@ -139,7 +143,7 @@ flowchart LR
 
 Only the tags that a historian records have older values, and a window with no designated historian shows only the values in memory.
 Refer to [Designated historian](../../../Components/Historians/Designated_Historian.md) for how to choose the historian.
-Older values need data logging to be configured and enabled for the profile, as described in [How to configure data logging](../../../How_To_Guides/Configure_Data_Logging.md).
+For older values, configure and enable data logging for the profile, as described in [How to configure data logging](../../../How_To_Guides/Configure_Data_Logging.md).
 A binding with a window that reaches further back looks like this:
 
 ```yaml
@@ -159,7 +163,8 @@ dashboard:
                   aggregationFunction: mean
 ```
 
-The chart shows the last hour. The most recent values come from memory, and the older values come from the historian in one-minute intervals, each the mean of the values in that interval.
+The chart shows the last hour.
+The most recent values come from memory, and the older values come from the historian in one-minute intervals, each the mean of the values in that interval.
 Without a designated historian, the same binding shows only the values in memory.
 
 ### Past time on a dashboard
@@ -168,7 +173,7 @@ A dashboard can also show its values at a past time, when the profile has a desi
 Every window then ends at the chosen time, so a chart with a `start` of `-10m` shows the ten minutes before that time.
 Refer to [View a dashboard at a past time](../../../How_To_Guides/View_Dashboard_at_a_Past_Time.md) to choose the time and step through the values.
 
-[Tag layer](../../../Tags/index.md) covers the Tag Explorer, [Derived tags](../../../Tags/Derived_Tags/index.md) and [Create collections, rules, and dashboard bindings from tags](../../../Tags/Create_Collections_Rules_and_Bindings_from_Tags.md), which adds tags to a dashboard from the Tag Explorer.
+[Tag layer](../../../Tags/index.md) covers the Tag Explorer, [Derived tags](../../../Tags/Derived_Tags/index.md), and [Create collections, rules, and dashboard bindings from tags](../../../Tags/Create_Collections_Rules_and_Bindings_from_Tags.md), which adds tags to a dashboard from the Tag Explorer.
 The [Binding settings reference](./Binding_Settings_Reference.md) lists every binding setting.
-[Conditional styling](./Conditional_Styling.md) shows how `visible`, `enabled` and `color` bindings change the look of a component.
+[Conditional styling](./Conditional_Styling.md) shows how `visible`, `enabled`, and `color` bindings change the look of a component.
 The annotated [Motor controller dashboard example](../Motor_Controller_Dashboard_Example.md) shows a complete dashboard.

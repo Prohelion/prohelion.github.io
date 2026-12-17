@@ -8,7 +8,8 @@ last_reviewed: 2026-10-15
 
 # Profinity Mobile
 
-Profinity Mobile is a companion app for iOS and Android that connects to a Profinity server and shows the web interface inside the app, over HTTPS when the server has HTTPS configured.
+Profinity Mobile is a companion app for iOS and Android that connects to a Profinity server and shows the web interface inside the app.
+It uses HTTPS when the server has HTTPS configured.
 User Datagram Protocol (UDP) heartbeat discovery lets phones on the same local area network (LAN) find servers without typing URLs.
 
 <figure markdown>
@@ -28,7 +29,7 @@ flowchart LR
 ## Install the app
 
 Prohelion does not publish the app in the public app stores.
-A customer who is not an OEM contacts Prohelion through the [Prohelion contact page](https://prohelion.com/contact/) and is given the mobile kit.
+A customer who is not an OEM asks Prohelion for the mobile kit through the [Prohelion contact page](https://prohelion.com/contact/).
 Prohelion supplies the Profinity Mobile source code.
 The organisation that distributes it builds and signs its own iOS and Android binaries, as described in [OEM white-label mobile builds](OEM_White_Label.md).
 

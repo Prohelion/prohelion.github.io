@@ -10,7 +10,8 @@ last_reviewed: 2026-11-12
 
 The Profinity Setup Wizard installs Profinity as a Windows desktop application.
 The application signs in automatically and runs without a licence or a web browser.
-For Linux and macOS, refer to [Install Profinity on Linux and macOS](./Linux_and_macOS_Installation.md), and for containers, refer to [Install Profinity with Docker](./Docker/index.md).
+For Linux and macOS, refer to [Install Profinity on Linux and macOS](./Linux_and_macOS_Installation.md).
+For containers, refer to [Install Profinity with Docker](./Docker/index.md).
 To upgrade from Profinity 2.2, refer to [Upgrade from Profinity 2.2](./Upgrading/Upgrade_From_2_2.md) before installing.
 
 The installer requires an account with administrator rights, because it installs Profinity for all users of the computer.
@@ -32,13 +33,15 @@ To stop Profinity, select **Close** at the top right of the window.
 
 ## Open Profinity in a web browser
 
-A Windows installation is normally used through the desktop window.
-A browser is needed for other users to sign in with their own accounts, or to open Profinity from another computer.
-Both require a Server licence: user accounts are a Server feature, and the desktop application serves its web interface to the local machine only until a Server licence is applied.
+A Windows installation normally runs in the desktop window.
+Use a browser for other users to sign in with their own accounts, or to open Profinity from another computer.
+Both need a Server licence.
+User accounts are a Server feature, and the desktop application serves its web interface to the local machine only until you apply a Server licence.
 
 1. Apply a Server licence and restart Profinity, as described in [Apply a licence](./Applying_a_Licence.md).
 2. In a browser, open `http://localhost:18080`.
-   This is the default address. The current address is shown in the Profinity Web panel of [System configuration](../Administration/System_Configuration/Profinity_Web.md), under **ADMIN** in the side menu.
+   This is the default address.
+   The Profinity Web panel of [System configuration](../Administration/System_Configuration/Profinity_Web.md), under **ADMIN** in the side menu, shows the current address.
    The Profinity sign-in page appears.
 3. Sign in as `admin` with the password `password`.
    Profinity requires a new password at first sign-in.

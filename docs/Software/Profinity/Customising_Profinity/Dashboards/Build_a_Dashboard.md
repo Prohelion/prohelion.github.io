@@ -10,10 +10,10 @@ last_reviewed: 2026-10-28
 
 Use these steps to build or change a dashboard in the Visual Editor, bind its elements to tags and save it.
 You need the **Modify dashboards** permission, which an administrator grants in a role as described in [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md).
-The **Edit Dashboard** icon is shown only to users with that permission.
+Only users with that permission see the **Edit Dashboard** icon.
 
-Many dashboard values are bound to a tag, so familiarity with the [Tag Explorer](../../Tags/index.md) helps.
-A basic understanding of YAML syntax is needed only when you use the **YAML** tab or read the examples in this guide.
+You bind many dashboard values to a tag, so familiarity with the [Tag Explorer](../../Tags/index.md) helps.
+You need a basic understanding of YAML syntax only when you use the **YAML** tab or read the examples in this guide.
 For the parts of the editor, refer to the [Visual Editor reference](./Visual_Editor.md).
 
 ## Open the Visual Editor
@@ -32,7 +32,7 @@ The editor opens in **DESIGN** mode, which is the Visual Editor.
 
 1. In the dashboard tree, select the container to add into, such as a row, group, or pill. Leave the dashboard root selected to add at the top level.
 2. Select **Add**. The **Add component** window lists the element types that the selection can hold. A row offers the content elements, such as **Readouts**, **Lamp**, **Chart**, and **Action**, while the dashboard root offers only **Title bar**, **Row**, **Accordion**, and **Footer**.
-3. Choose a type. The new element appears in the tree as the first child of the selected container, and it is selected. With the dashboard root selected, it appears at the top of the dashboard.
+3. Choose a type. The new element appears in the tree as the first child of the selected container, and the editor selects it. With the dashboard root selected, it appears at the top of the dashboard.
 4. Drag the new element in the tree to its final position. The tree shows a drop position only where the dashboard schema permits one.
 5. In the **Inspector**, set the properties of the element.
 
@@ -49,10 +49,10 @@ To delete an element:
 
 1. In the dashboard tree, select the trash (**Delete**) icon on the row of the element.
    The root row has no **Delete** icon.
-2. Confirm the deletion in the **Delete element** dialog by selecting **Delete**. The dialog states how many nested elements are removed with it.
+2. Confirm the deletion in the **Delete element** dialog by selecting **Delete**. The dialog states how many nested elements the deletion removes.
 
 The element and its nested elements disappear from the tree.
-The deletion takes effect when you save, so to undo it, close the editor without saving and confirm that the changes are discarded.
+The deletion takes effect when you save, so to undo it, close the editor without saving and discard the changes when asked.
 
 ## Bind an element to a tag
 
@@ -62,7 +62,7 @@ A single-value element such as a readout or lamp binds one tag, and a chart bind
 1. Select the element in the tree, such as a readout, a lamp or a chart.
 2. In the **Binding** section of the inspector, select **Add binding** for each property that the data drives.
 3. Choose the tag from the tag tree, which is the same tree as the Tag Explorer.
-4. Optional: in the **Conversion** section of the binding, set how the value is converted, such as its type (`toType`), or a gain and offset that scale a number.
+4. Optional: in the **Conversion** section of the binding, set how the binding converts the value, such as its type (`toType`), or a gain and offset that scale a number.
 
 The binding appears in the **Binding** section, naming the tag you chose.
 For how a binding names a tag and the modes it supports, refer to [Data binding](./Data_Binding/index.md).
@@ -82,7 +82,7 @@ Elements show live alert indicators when their bound tags have active rule alert
 
 The editor checks the dashboard against the dashboard schema as you edit.
 When an element breaks the schema, a red banner appears above the dashboard tree and the element carries an **Invalid** badge.
-For one element, the banner shows the path and the schema message, such as `/dashboard/items/0/row: must NOT have additional properties`, and for several it gives the number of elements with problems.
+For one element, the banner shows the path and the schema message, such as `/dashboard/items/0/row: must NOT have additional properties`, and for more than one it gives the number of elements with problems.
 
 <figure markdown>
 ![The Visual Editor with a red banner above the dashboard tree that reads /dashboard/items/0/row: must NOT have additional properties, a VIEW button in the banner, and an Invalid badge on the Row element in the tree.](../../images/dashboard-schema-validation-issues.png)
@@ -94,12 +94,14 @@ For one element, the banner shows the path and the schema message, such as `/das
 3. When the banner has gone, select **SAVE**.
 4. Close the editor, and check that the dashboard shows your elements with live values from their tags.
 
-**SAVE** stores the dashboard only once every schema error is fixed, so a saved dashboard always matches the schema, and Profinity also refuses an invalid dashboard sent through the API.
+**SAVE** stores the dashboard only once you have fixed every schema error, so a saved dashboard always matches the schema.
+Profinity also refuses an invalid dashboard sent through the API.
 Closing the editor with unsaved changes asks for confirmation before it discards them.
 
 ## Copy a dashboard as a template
 
-Every dashboard in Profinity uses this dashboard system, so the YAML of an existing dashboard is a useful starting point alongside the examples in the [Component reference](./Component_Reference/index.md) and the [Motor controller dashboard example](./Motor_Controller_Dashboard_Example.md).
+Every dashboard in Profinity uses this dashboard system, so the YAML of an existing dashboard is a useful starting point.
+The examples in the [Component reference](./Component_Reference/index.md) and the [Motor controller dashboard example](./Motor_Controller_Dashboard_Example.md) are good starting points too.
 
 If the target already has a dashboard, **SAVE** replaces it.
 Profinity keeps the replaced dashboard as a safety copy, with `.bak` added to the file name, as described in [The safety copy](../../Administration/System_Configuration/Invalid_Configuration_Files.md#the-safety-copy), but the next save replaces that copy.

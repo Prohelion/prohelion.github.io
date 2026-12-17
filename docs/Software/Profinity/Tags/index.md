@@ -11,7 +11,8 @@ last_reviewed: 2026-10-20
 The tag layer is Profinity's catalogue of live and configured tag values.
 It is the foundation for **TAG EXPLORER**, [collections](Collections/index.md), [rules](Rules/index.md), and [alerts](./Alerts.md), which are new in Profinity 2.3.
 
-Open **TAG EXPLORER** from **TAG UTILITIES** in the side menu to browse the tag tree, switch to table views where available, and inspect the data quality indicator on each tag.
+Open **TAG EXPLORER** from **TAG UTILITIES** in the side menu to browse the tag tree.
+There you can switch to table views where available and inspect the data quality indicator on each tag.
 This needs the **View tags** permission.
 Stale quality has its own icon, separate from the rule alert triangle.
 The **TAG UTILITIES** group in the side menu also appears for users with the **View tags** permission.
@@ -31,7 +32,7 @@ Each page in these groups covers one job.
 ## Select, group, and derive tags
 
 - [Selecting tags](Selecting_Tags/index.md): how a tag's path in the tree and the expression language work together to pick tags.
-- [Tag paths](Selecting_Tags/Tag_Paths.md): how a tag path is written, where a relative path starts, what a path can contain, how capitals are compared, and how nesting a component affects scopes and binds.
+- [Tag paths](Selecting_Tags/Tag_Paths.md): how to write a tag path, where a relative path starts, what a path can contain, how Profinity compares capitals, and how nesting a component affects scopes and binds.
 - [Nest a component in the tag tree](Selecting_Tags/Nest_a_Component_in_the_Tag_Tree.md): mount a component inside a folder of the tag tree.
 - [Tag expressions](Selecting_Tags/Tag_Expressions.md): the expression language shared by collections, rules, and derived tags.
 - [Tag collections](Collections/index.md): group tags with a membership expression. Open **COLLECTIONS** under **TAG UTILITIES** to open an editor window, which requires **View tag collections**.
@@ -44,7 +45,7 @@ Each page in these groups covers one job.
 
 - [Tag rules](Rules/index.md): evaluate tags and raise alerts. Open **RULES & ACTIONS** under **TAG UTILITIES** to open an editor window, which requires **View tag rules**.
 - [Create a rule](Rules/Create_a_Rule.md): raise an alert when the maximum cell temperature of a battery goes above a limit.
-- [Rule settings](Rules/Rule_Settings.md): look up how a rule is evaluated, published, and permitted.
+- [Rule settings](Rules/Rule_Settings.md): look up how Profinity evaluates and publishes a rule, and the permissions rules need.
 - [Complete rules.yaml example](Rules/Rules_YAML_Example.md): read a full rules file with its main settings explained.
 - [Rule actions](Rules/Actions/index.md): choose what a rule does when it fires.
 - [Email and Slack rule actions](Rules/Actions/Email_and_Slack_Rule_Actions.md): settings for the Email and Slack notification actions.
@@ -62,4 +63,4 @@ Integrations can work with tags, tag collections, tag rules, and alerts through 
 The Swagger page, the interactive API page on your Profinity instance, lists every endpoint and the parameters it accepts.
 The older data endpoint under `/api/v2/Data` is removed.
 For new integrations, use `GET /api/v2/Tags` for values, `POST /api/v2/TagQuerySet` to query tags, and the [Tag history API](../Integrating_to_Profinity/APIs/Reference/Tags/Tag_History_API.md) for history.
-All endpoints require the appropriate permissions, which are listed in [Roles and permissions](../Administration/Users_and_Access/Roles_and_Permissions.md).
+[Roles and permissions](../Administration/Users_and_Access/Roles_and_Permissions.md) lists the permissions each endpoint requires.

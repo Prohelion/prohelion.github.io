@@ -13,10 +13,10 @@ The user orbits and zooms the view.
 The component overlays regions, icons, buttons, data values, points, and annotation lines at positions in the space of the model.
 
 It is the three-dimensional counterpart of the [Image](Image.md) component, and uses the same overlay structure.
-The action invocation, layer, icon source, display type and annotation line parameters are shared with the [Image](Image.md) component.
-They are described on [Overlay elements](Overlay_Elements.md).
+The [Image](Image.md) component shares the action invocation, layer, icon source, display type, and annotation line parameters.
+[Overlay elements](Overlay_Elements.md) describes them.
 
-Use a model component for vehicle, battery pack and machine views in which components are located in three dimensions, and for interactive models with live data labels.
+Use a model component for vehicle, battery pack, and machine views that place components in three dimensions, and for interactive models with live data labels.
 Use the [Image](Image.md) component for a flat diagram.
 
 ## Model files
@@ -33,12 +33,12 @@ A model that uses external textures needs those texture files stored beside the 
 | `id` | string | No | None | Set as the `id` attribute of the model container |
 | `class` | string | No | None | Cascading Style Sheets (CSS) class added to the model container |
 | `label` | string | No | None | Not used by the web interface |
-| `models` | array | Yes | None | One or more model files, loaded into one shared coordinate space. At least one model is required. Refer to [Model entry parameters](#model-entry-parameters) |
+| `models` | array | Yes | None | One or more model files, loaded into one shared coordinate space. List at least one model. Refer to [Model entry parameters](#model-entry-parameters) |
 | `upAxis` | string | No | `Y` | Up axis of the model, `Y` or `Z`. Use `Z` for models exported from computer-aided design (CAD) tools that use Z as the up axis |
 | `cameraPosition` | array of number | No | `[5, 5, 5]` | Initial camera position as `[x, y, z]` |
 | `cameraTarget` | array of number | No | `[0, 0, 0]` | Point that the camera looks at and orbits around, as `[x, y, z]` |
 | `fov` | number | No | `50` | Vertical field of view of the camera in degrees |
-| `layers` | array | No | None | Named layers for visibility toggles. The layer parameters are described in [Layers](Overlay_Elements.md#layers) |
+| `layers` | array | No | None | Named layers for visibility toggles. Refer to [Layers](Overlay_Elements.md#layers) |
 | `regions` | array | No | None | Clickable spheres. Refer to [Region parameters](#region-parameters) |
 | `icons` | array | No | None | Icons anchored in model space. Refer to [Icon parameters](#icon-parameters) |
 | `buttons` | array | No | None | Buttons anchored in model space. Refer to [Button parameters](#button-parameters) |
@@ -52,10 +52,10 @@ A model that uses external textures needs those texture files stored beside the 
 
 ### Coordinates
 
-Every overlay position is given as `x`, `y` and `z` in model space, which uses the same units and axes as the loaded model files.
+Give every overlay position as `x`, `y`, and `z` in model space, which uses the same units and axes as the loaded model files.
 Each coordinate is a plain number.
-Give every overlay element `x`, `y` and `z`. The Visual Editor does not save a dashboard in which an element lacks one of them.
-In a dashboard file that is already stored, a missing or non-numeric coordinate is read as `0`.
+Give every overlay element `x`, `y`, and `z`. The Visual Editor saves a dashboard only when every element has all three.
+In a dashboard file that is already stored, the web interface reads a missing or non-numeric coordinate as `0`.
 
 Positions are not percentages, which is the difference from an [Image](Image.md) component.
 Multiple models share the same space.
@@ -68,8 +68,8 @@ Each item in `models` has:
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `model` | string | Yes | None | Filename of the model in the `/Profile/Models` directory (GLB, GLTF, STL, or OBJ). If the file is missing or cannot be loaded, the component shows "Error loading 3D model" instead |
-| `layer` | string | No | None | Identifier of a layer. The model is hidden when that layer is switched off |
+| `model` | string | Yes | None | Filename of the model in the `/Profile/Models` directory (GLB, GLTF, STL, or OBJ). If the file is missing or fails to load, the component shows "Error loading 3D model" instead |
+| `layer` | string | No | None | Identifier of a layer. Switching that layer off hides the model |
 
 ### Region parameters
 

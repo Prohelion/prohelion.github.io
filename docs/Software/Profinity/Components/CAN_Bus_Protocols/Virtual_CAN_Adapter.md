@@ -8,13 +8,14 @@ last_reviewed: 2026-10-14
 
 # Prohelion Virtual CAN Bus Adapter
 
-The Prohelion Virtual CAN Bus Adapter is added to a [Profile](../../Getting_Started/Profiles.md) as the **Prohelion Virtual CAN to Ethernet Bridge** component. It is in the **Adapters** group.
+You add the Prohelion Virtual CAN Bus Adapter to a [Profile](../../Getting_Started/Profiles.md) as the **Prohelion Virtual CAN to Ethernet Bridge** component.
+It is in the **Adapters** group.
 It relays Controller Area Network (CAN) traffic between the other CAN adapters in the Profile and any client that connects to it.
 To those clients, it looks like a Tritium or Prohelion [CAN to Ethernet bridge](../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/index.md).
-Use it to run tools that were developed for the Tritium and Prohelion bridges, such as the bridge configuration and firmware tools, when no physical bridge is present.
+Use it to run tools built for the Tritium and Prohelion bridges, such as the bridge configuration and firmware tools, when no physical bridge is present.
 
 In the Virtual Adapter topology, a client connects to the Virtual Adapter, which works together with a Peak USB adapter to reach the physical CAN network.
-Traffic is routed in both directions.
+Traffic flows in both directions.
 
 <figure markdown>
 ![Virtual Adapter topology: a client connects to the Virtual Adapter, which relays to a Peak USB adapter on the CAN network](../../images/VirtualAdapter.png)

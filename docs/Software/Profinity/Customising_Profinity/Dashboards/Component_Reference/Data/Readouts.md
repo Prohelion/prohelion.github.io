@@ -8,14 +8,15 @@ last_reviewed: 2026-10-14
 
 # Readouts component
 
-Readouts display numerical or text values with units and precision, and they are the primary way to show sensor data, measurements, and other numerical information from the system.
+Readouts display numerical or text values with units and precision.
+They are the primary way to show sensor data, measurements, and other numerical information from the system.
 
 <figure markdown>
 ![Rows of motor readouts, each a label beside a boxed value, such as BEMF Vq and CURRENT Iq.](../../images/readouts.png)
 <figcaption>Readouts component showing numerical and text value displays</figcaption>
 </figure>
 
-Use readouts for sensor readings, measurements, text information and other real-time values.
+Use readouts for sensor readings, measurements, text information, and other real-time values.
 Use a [Chart](Charts.md) when the trend matters more than the latest value, and a [Table](Tables.md) for a large set of related values.
 
 ## Parameters
@@ -23,9 +24,9 @@ Use a [Chart](Charts.md) when the trend matters more than the latest value, and 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
 | `class` | string | No | None | CSS class added to the `readouts` element |
-| `items` | array | Yes | None | Array of readout items. Each item is displayed as one readout |
+| `items` | array | Yes | None | Array of readout items. Each item becomes one readout |
 
-`id` is accepted but has no effect.
+Profinity accepts `id` but ignores it.
 
 ### Readout parameters
 
@@ -33,17 +34,17 @@ Each item in `items` must contain a `readout` object with:
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `label` | string | Yes | None | Caption of the readout. The caption can be bound with the `label` target, and it is underlined when `action` is set |
-| `value` | number or string | No | None | Static value. The value is formatted with `unit` and `precision`. When no data is available, the readout shows `--` and is dimmed |
-| `unit` | string | No | None | Unit appended after a numeric value. The unit can be bound with the `unit` target |
+| `label` | string | Yes | None | Caption of the readout. Bind it with the `label` target. Setting `action` underlines the caption |
+| `value` | number or string | No | None | Static value. The readout formats the value with `unit` and `precision`. When no data is available, the readout shows `--` and is dimmed |
+| `unit` | string | No | None | Unit appended after a numeric value. Bind it with the `unit` target |
 | `precision` | number | No | None | Number of decimal places for numeric values. When not set, a number shows every decimal place it has, such as 12.5 |
 | `width` | integer | No | `1` | Number of columns that the readout spans, from `1` to `4`. A value greater than `1` displays the readout as a wide readout |
-| `enabled` | boolean | No | `true` | When `false`, the readout is displayed in the disabled style and remains visible. The state can be bound with the `enabled` target |
-| `visible` | boolean | No | `true` | When `false`, the readout is hidden. The state can be bound with the `visible` target |
-| `bind` | array | No | None | [Data binding](../../Data_Binding/index.md). The `value`, `label`, `unit`, `enabled` and `visible` targets are handled |
-| `action` | string | No | None | Underlines the caption. Clicking the readout does not run an action |
+| `enabled` | boolean | No | `true` | When `false`, the readout shows the disabled style and stays visible. Bind it with the `enabled` target |
+| `visible` | boolean | No | `true` | When `false`, Profinity hides the readout. Bind it with the `visible` target |
+| `bind` | array | No | None | [Data binding](../../Data_Binding/index.md). The readout handles the `value`, `label`, `unit`, `enabled`, and `visible` targets |
+| `action` | string | No | None | Underlines the caption. Selecting the readout does not run an action |
 
-When `unit` is omitted and the bound tag defines a unit in its metadata, the web interface fills in that unit.
+When the readout has no `unit` and the bound tag defines a unit in its metadata, the web interface fills in that unit.
 
 ## Example
 

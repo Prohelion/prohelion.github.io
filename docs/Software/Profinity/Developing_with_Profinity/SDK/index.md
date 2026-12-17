@@ -13,7 +13,7 @@ The kit includes worked examples and documentation that goes further than these 
 These pages explain what the SDK can do.
 For a copy of the SDK, or for more information, [contact Prohelion](https://www.prohelion.com/contact-us/).
 
-The SDK is the set of frameworks for extending Profinity with code that is written outside a running instance, then installed into Profinity.
+The SDK is the set of frameworks for extending Profinity with code that you write outside a running instance and then install into Profinity.
 It covers plugins, Custom Components, and scripts.
 
 The SDK is an add-on to the Desktop, Server, or Enterprise edition.
@@ -28,7 +28,8 @@ Refer to [Developing Plugins](./Developing_Plugins.md).
 
 ## Custom Component framework
 
-The Custom Component framework describes a device with files: a dashboard, scripts, actions, and an optional CAN database and settings maps, with no compiling.
+The Custom Component framework describes a device with files and needs no compiling.
+The files are a dashboard, scripts, actions, and an optional CAN database and settings maps.
 The kit includes the tool that checks those files and packs them into a bundle for a profile.
 Refer to [Custom Components](../Custom_Components/index.md) and [Component Pack CLI](Component_Pack_CLI.md).
 
@@ -36,7 +37,7 @@ Refer to [Custom Components](../Custom_Components/index.md) and [Component Pack 
 
 The script framework runs automation inside a profile, in C#, Python, or Lua.
 A script can react to a tag, a CAN message, a rule, or a schedule, run as a service, and write results back to tags.
-The kit includes the tool that creates a script from a template and runs it against a simulated Profinity, before the finished script is copied into a profile.
+The kit includes the tool that creates a script from a template and runs it against a simulated Profinity, before you copy the finished script into a profile.
 
 Refer to [Test a script outside Profinity](./Test_a_Script.md) and [profinity-script reference](./Profinity_Script_Reference.md).
 What a script can do inside a profile is on [Scripting](../Scripting/index.md).

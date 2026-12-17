@@ -8,8 +8,9 @@ last_reviewed: 2026-11-04
 
 # Titlebar component
 The titlebar is the header bar of a dashboard, with a status lamp and a toolbar of menu items.
-The menu items provide dashboard identification, status information, navigation, component-specific actions and settings dialogs.
-When the profile has a designated historian, the titlebar also shows the **Live** and **View at a time** control, which switches the dashboard between live values and values from an earlier time.
+The menu items provide dashboard identification, status information, navigation, component-specific actions, and settings dialogs.
+When the profile has a designated historian, the titlebar also shows the **Live** and **View at a time** control.
+The control switches the dashboard between live values and values from an earlier time.
 Refer to [View a dashboard at a past time](../../../../How_To_Guides/View_Dashboard_at_a_Past_Time.md) for how to use it.
 
 <figure markdown>
@@ -17,7 +18,7 @@ Refer to [View a dashboard at a past time](../../../../How_To_Guides/View_Dashbo
 <figcaption>Dashboard titlebar component showing a status lamp and a menu toolbar</figcaption>
 </figure>
 
-Use the titlebar for dashboard identification, a status indicator, navigation links, component-specific actions and settings dialogs.
+Use the titlebar for dashboard identification, a status indicator, navigation links, component-specific actions, and settings dialogs.
 The `menu` of a titlebar can hold a `modal` item that opens a dialog.
 
 ## Parameters
@@ -26,35 +27,38 @@ The `menu` of a titlebar can hold a `modal` item that opens a dialog.
 |-----------|------|----------|---------|-------------|
 | `class` | string | No | None | CSS class added to the titlebar element |
 | `lamp` | object | No | None | Status lamp shown in the left group of the titlebar. Refer to [Lamp component](../Data/Lamp.md) |
-| `menu` | object | No | None | Menu whose items are shown as icons in the toolbar at the right of the titlebar |
-| `showTitlebar` | boolean | No | `true` | When `false`, the titlebar background, the hamburger menu button and the lamp are hidden, and the toolbar remains visible on a transparent background |
-| `showActions` | boolean | No | `true` | When `false`, the toolbar of menu items is hidden |
+| `menu` | object | No | None | Menu whose items appear as icons in the toolbar at the right of the titlebar |
+| `showTitlebar` | boolean | No | `true` | When `false`, the titlebar hides its background, the hamburger menu button, and the lamp, and keeps the toolbar visible on a transparent background |
+| `showActions` | boolean | No | `true` | When `false`, the titlebar hides its toolbar of menu items |
 
-`id` is accepted but has no effect.
+Profinity accepts `id` but ignores it.
 
-When both `showTitlebar` and `showActions` are `false`, the titlebar is hidden and takes no space.
+When both `showTitlebar` and `showActions` are `false`, Profinity hides the titlebar and it takes no space.
 
 ## Titlebar menu
 
-The titlebar displays every item of its `menu` as an icon with the item caption hidden, except `toggle` items, which show as a switch. Each item type behaves as follows.
+The titlebar displays every item of its `menu` as an icon with the item caption hidden.
+The exception is `toggle` items, which show as a switch.
+Each item type behaves as follows.
 
 | Item type | Behaviour in the titlebar |
 |-----------|---------------------------|
-| `menuitem` | Icon link that navigates to the `navigate` target when clicked. A `lamp` on the item is displayed beside the icon |
-| `action` | Icon button that runs the action when clicked |
-| `toggle` | Switch that runs the action when clicked |
-| `modal` | Icon that opens a dialog when clicked: a settings dialog, an editor, the Change Password dialog, the Two-Factor Authentication dialog or the Profinity AI chat |
+| `menuitem` | Icon link that navigates to the `navigate` target when selected. A `lamp` on the item appears beside the icon |
+| `action` | Icon button that runs the action when selected |
+| `toggle` | Switch that runs the action when selected |
+| `modal` | Icon that opens a dialog when selected: a settings dialog, an editor, the Change Password dialog, the Two-Factor Authentication dialog, or the Profinity AI chat |
 | `logo` | Displayed in the same way as a `menuitem`, as an icon link to the `navigate` target |
-| `submenu` | Icon that expands its child `items` inline in the toolbar when clicked. The `location` parameter is not used |
+| `submenu` | Icon that expands its child `items` inline in the toolbar when selected. The `location` parameter is not used |
 
-A titlebar menu usually contains `menuitem`, `action`, `toggle` and `modal` items.
-The `logo` and `submenu` types suit the side menu, which displays `menuitem`, `modal`, `logo` and `submenu` entries and does not display `action` or `toggle` entries.
+Use `menuitem`, `action`, `toggle`, and `modal` items in a titlebar menu.
+The `logo` and `submenu` types suit the side menu.
+The side menu displays `menuitem`, `modal`, `logo`, and `submenu` entries, and leaves out `action` and `toggle` entries.
 
 ## Example
 
 Enter the example in the **YAML** tab of the dashboard editor, as described in [Build a dashboard](../../Build_a_Dashboard.md).
 
-This example shows a titlebar with a lamp for the Prohelion BMU component, a navigation menu item and a settings dialog.
+This example shows a titlebar with a lamp for the Prohelion BMU component, a navigation menu item, and a settings dialog.
 
 ``` yaml
 dashboard:

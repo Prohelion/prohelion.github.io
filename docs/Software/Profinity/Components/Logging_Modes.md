@@ -48,7 +48,7 @@ A tag updates once a second with the same reading, and the **Update interval (se
 ## When to use each mode
 
 **Snapshot** is the usual choice for a periodic record of the current state of a collection: dashboards, long-term historians, and routine file logs.
-A shorter update interval increases how often that full state is written.
+A shorter update interval writes that full state more often.
 
 **On change** suits a history of real movement: when a value moved, when quality changed, and when a tag first gained a sample.
 Quiet periods add no further rows.
@@ -59,15 +59,15 @@ Routine logging and publishing use **Snapshot** or **On change**.
 
 ## How the update interval applies
 
-In **Snapshot** mode the interval is how often the current value of each member is read and written or sent.
-In **On change** and **Everything** modes the interval is how often pending samples are flushed to the file, database, or destination.
+In **Snapshot** mode the component reads the current value of each member once on each interval, and writes or sends it.
+In **On change** and **Everything** modes the component flushes pending samples to the file, database, or destination once on each interval.
 The setting appears as **Update interval (seconds)** on the component pages that offer **Logging mode**.
 
 ## What each destination holds for a tag
 
 A tag can hold a number, true or false, text, a date, an identifier, or a list of values.
 Profinity keeps the kind of value, so a history or a payload gives back what was saved and does not turn every tag into a number.
-A list is held as JSON text, such as `[0,500,1000]`.
+Profinity holds a list as JSON text, such as `[0,500,1000]`.
 
 | Destination | A number, or true or false | Text, a date, an identifier, or a list |
 |---|---|---|

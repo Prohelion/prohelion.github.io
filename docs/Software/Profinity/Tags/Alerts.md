@@ -20,7 +20,7 @@ Select **ALL ALERTS** in the side menu to open the Alerts Log, which shows the p
 
 The **Active** tab shows rule alerts currently firing, and the **History** tab shows a paginated history, newest first.
 Both tabs show the time, the component, the rule, the level, the status, and an actions column.
-On the **Active** tab the time is labelled **Active Time**, which is when the current episode began.
+On the **Active** tab the time column is **Active Time**, the time the current episode began.
 
 Each row has a **More info** button that opens a detail dialog.
 The dialog shows the alert's message with its formatting, and the tag, time, and status.
@@ -31,8 +31,8 @@ It then shows these items from the rule, when the rule defines them:
 - The `description`, which supports Markdown.
 - Any `moreInformation` links under **DOCUMENTATION**.
 
-Both tabs can be filtered by level.
-The **Active** tab can also be filtered by acknowledgement status, and the **History** tab has a date range.
+Both tabs have a level filter.
+The **Active** tab also has an acknowledgement status filter, and the **History** tab has a date range.
 Tables show 25, 50, 75, or 100 rows per page, and 25 by default.
 
 <figure markdown>
@@ -52,11 +52,11 @@ The Alerts Log and the alert indicators combine the active rule state with that 
 
 The valid levels, from least to most severe, are `Trace`, `Debug`, `Info`, `Warning`, `Error` and `Fatal`.
 Level names are not case-sensitive.
-`Information` is accepted as `Info` and `Warn` as `Warning`, and a rule with no level is treated as `Info`.
+Profinity reads `Information` as `Info` and `Warn` as `Warning`, and treats a rule with no level as `Info`.
 An unrecognised level on a rule, threshold step, or `triggerLevel` skips that rule, and the log names it. The other rules in the file still load.
 
 Correct the spelling and save again.
-The same names are used as the `triggerLevel` of an action configured on a parent rule file or group.
+The `triggerLevel` of an action configured on a parent rule file or group uses the same names.
 
 A script reads the level from the `RuleLevel` property of its context object, as a string such as `Warning`.
 The Webhook and MQTT JSON message has no level field, so add `{RuleLevel}` to the rule message if a receiver needs it.
@@ -71,7 +71,7 @@ The web client polls active alerts every four seconds and shows a triangle for W
 - The triangle sits at the bottom right of a [dashboard](../Customising_Profinity/Dashboards/index.md) widget, beside a tag in Tag Explorer, on a side-menu item, and on an image or 3D hotspot.
 - Trace, Debug, Info, and an alert with no level do not show a triangle.
   Those alerts still appear in the Alerts Log.
-- Where several alerts apply at once, the triangle follows the highest of those levels.
+- Where more than one alert applies at once, the triangle follows the highest of those levels.
 - The side menu highlights **ALL ALERTS** while any alert is active.
 
 Hovering over an indicator shows a summary of the alert.
@@ -102,10 +102,11 @@ It does not clear the alert.
 - No Email, Slack, Webhook, Message Queuing Telemetry Transport (MQTT), script, or log action runs.
 - The alert stays active and visible, with a silence badge.
 - The silence lasts one hour, and a silence expired entry then appears in the history.
-- Actions that would have run during the hour are skipped, not queued or replayed. Actions run again only the next time the rule fires or clears.
-- The silence lasts the full hour even if the alert clears first, so clear actions inside the hour are skipped as well.
+- Profinity skips any action due during the hour.
+  Actions run again only the next time the rule fires or clears.
+- The silence lasts the full hour even if the alert clears first, so Profinity also skips clear actions inside the hour.
 - A new occurrence of the same alert inside the hour is still silenced.
 
-How a rule is evaluated, including the **Dwell seconds**, **Clear value (deadband)** and **Evaluation tick (seconds)** settings, is described under [Rule settings](Rules/Rule_Settings.md#dwell-and-deadband).
-The expression language is described in [Tag expressions](Selecting_Tags/Tag_Expressions.md), and the actions a rule runs are described in [Tag rules](Rules/index.md) and [Rule actions](Rules/Actions/index.md).
+[Rule settings](Rules/Rule_Settings.md#dwell-and-deadband) describes how Profinity evaluates a rule, including the **Dwell seconds**, **Clear value (deadband)**, and **Evaluation tick (seconds)** settings.
+[Tag expressions](Selecting_Tags/Tag_Expressions.md) describes the expression language, and [Tag rules](Rules/index.md) and [Rule actions](Rules/Actions/index.md) describe the actions a rule runs.
 For the rest of the tag layer, refer to [Tag layer](index.md), [Tag collections](Collections/index.md), and [Roles and permissions](../Administration/Users_and_Access/Roles_and_Permissions.md).

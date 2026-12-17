@@ -9,7 +9,7 @@ last_reviewed: 2026-11-19
 # Authenticate to the Profinity REST API
 
 Get a Bearer token for the Profinity Representational State Transfer (REST) API, from a service account or a username and password sign-in, and send it with each request.
-Use an account that is dedicated to the client and holds only the permissions the client needs.
+Give the client its own account, holding only the permissions the client needs.
 For a guided first call, refer to [Make your first API call](First_API_Call.md).
 
 ## What you need

@@ -22,12 +22,13 @@ The resource disappears from these places:
 - The tag collections picker
 
 A restricted component keeps running.
-Rules, scripts, loggers, CAN, and relay traffic for a hidden component are unaffected.
+Component security does not affect rules, scripts, loggers, CAN, or relay traffic for a hidden component.
 This is a visibility control for users and APIs, not component isolation.
 
 Only a user with the **Security administration** permission can see or change these settings.
-**Modify components** and **Modify tag collections** control editing of the resource itself, but neither permission gives access to its **Security** tab or panel.
-[Roles and permissions](../Roles_and_Permissions.md) explains how permissions and roles are assigned generally.
+**Modify components** and **Modify tag collections** control editing of the resource itself.
+Neither permission gives access to its **Security** tab or panel.
+[Roles and permissions](../Roles_and_Permissions.md) explains how to assign permissions and roles in general.
 
 To restrict a component or a collection, follow [Restrict a component or collection](./Restrict_a_Component_or_Collection.md).
 
@@ -38,23 +39,26 @@ Each component and each collection carries its own security policy, made up of t
 | Field | Type | Description | Default |
 |-------|----|-------------|---------|
 | **Mode** | Choice | **All** shows the resource to every user with the underlying view permission. **Restricted** shows it only to users with one of the **Allowed roles**. | **All** |
-| **Allowed roles** | Choice | The roles permitted to see the resource when **Mode** is **Restricted**. A user needs only one of them. The list is ignored when **Mode** is **All**. | Empty |
+| **Allowed roles** | Choice | The roles permitted to see the resource when **Mode** is **Restricted**. A user needs only one of them. Profinity ignores the list when **Mode** is **All**. | Empty |
 
 A component or collection with no security policy behaves as **Mode** **All**.
 
 ## Who bypasses a restriction
 
 Two groups always see a restricted component or collection, regardless of role assignment.
-A user with **Security administration** sees it, and so does a user with **Modify profiles**, so that engineers configuring a profile's layout are never locked out of their own work.
+A user with **Security administration** sees it, and so does a user with **Modify profiles**.
+Engineers who configure a profile's layout therefore always see their own work.
 
-A service account is treated the same as an interactive user, so it must be assigned one of the allowed roles to see a restricted resource.
+Profinity treats a service account the same as an interactive user.
+To see a restricted resource, a service account needs one of the allowed roles.
 The same visibility filter applies whether it calls the web interface's APIs or an MCP tool.
 
 ## The built-in (All Tags) collection
 
-**(All Tags)** is a reserved collection that cannot be deleted, and its name and members cannot be changed.
+**(All Tags)** is a reserved collection.
+You cannot delete it or change its name or members.
 It has the same **Security** panel as any custom collection, and a user with **Security administration** can restrict it the same way.
-A custom collection cannot be created with the ID `All`, because that ID is reserved.
+You cannot create a custom collection with the ID `All`, because Profinity reserves that ID.
 Profinity rejects the save with `400 Bad Request` and the message Collection id 'All' is reserved.
 
 When **(All Tags)** has no security policy it is visible to every user with **View tags**.
@@ -89,8 +93,9 @@ A profile pack built on a different site can therefore name a role that does not
 A user with **Security administration** sees these names as unresolved, read-only entries in the **Security** tab or panel, with helper text naming the missing role.
 
 Uploading a profile pack with unresolved grants also shows a summary warning.
-An unresolved role name never grants access. Use the trash-can button beside it in the **Allowed roles** list, whose tooltip reads **Remove item**, or add a role that exists on the site.
-Profile packs are described in [Profiles](../../Profiles.md).
+An unresolved role name never grants access.
+Use the trash-can button beside it in the **Allowed roles** list, whose tooltip reads **Remove item**, or add a role that exists on the site.
+[Profiles](../../Profiles.md) describes profile packs.
 
 ## What stays unaffected
 
@@ -98,12 +103,12 @@ A hidden component keeps running.
 Rule evaluation, the collection members that rules use, and the tree that relays send are not filtered, because the restrictions apply only to what users and the API see.
 
 A direct API request for a hidden component, collection, or tag path returns `404 Not Found` and not `403 Forbidden`.
-A caller gets the same response for a resource that does not exist as for one that is hidden from them.
+A caller gets the same response for a resource that does not exist as for one that Profinity hides from them.
 List responses, the tag catalogue, tag queries including historian queries, alerts, and MCP tool results omit hidden items silently.
 
-The CAN utilities and the script log are not filtered by component security.
+Component security does not filter the CAN utilities or the script log.
 The Collections editor lists every collection, including restricted ones, to any user with **View tag collections**.
-For users and the API, only the tag collections picker and the collection's members are filtered.
+For users and the API, Profinity filters only the tag collections picker and the collection's members.
 
 ## Related documentation
 

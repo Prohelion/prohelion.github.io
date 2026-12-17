@@ -9,7 +9,7 @@ last_reviewed: 2026-11-10
 # Rule scripts
 
 A rule script is a **CSharp Rule Action Script**, **Python Rule Action Script** or **Lua Rule Action Script** component, which a [tag rule](../../../Tags/Rules/index.md) runs as one of its actions.
-You add one from the **Rule Actions** group, next to the Email, Slack, Webhook and MQTT actions, and its **Script mode** is always **Run on alert**.
+You add one from the **Rule Actions** group, next to the Email, Slack, Webhook, and MQTT actions, and its **Script mode** is always **Run on alert**.
 The rule passes the details of the alert to the method the script implements.
 
 A rule runs the script only with both the **Scripting** and **Tag Rule Actions** licensed features, which the Server and Enterprise editions include.
@@ -148,7 +148,8 @@ When you create a script component, its editor starts with a template that alrea
 
 !!! warning "Running the script by hand does not call this method"
     Only a rule that fires calls `OnAlert` or `on_alert`, and the **Run Script** action, **Run on demand**, and a schedule do not.
-    To test the method, make the rule's condition true, for example by lowering its threshold for a while, or by replaying a log that holds the alert, as described in [How to replay CAN bus logs](../../../How_To_Guides/Replay_CAN_Logs.md).
+    To test the method, make the rule's condition true.
+    For example, lower its threshold for a while, or replay a log that holds the alert, as described in [How to replay CAN bus logs](../../../How_To_Guides/Replay_CAN_Logs.md).
 
 In **Run on alert** mode the script is idle until a rule runs it, so it has no start or stop.
 Between firings its status reads **Not Run** or **Run N times**, and the status shows **Running** while `OnAlert` or `on_alert` is executing.
@@ -159,7 +160,7 @@ The component's menu in this mode is **Edit Script** only.
 
 If the alert method is still running when the rule fires again, **Trigger overlap** decides what happens, as described under [Script settings](./index.md#script-settings).
 
-A threshold rule can start several of those firings in one evaluation.
+A threshold rule can start more than one of those firings in one evaluation.
 Moving up runs the actions of each step it enters, from the lower step to the higher one.
 Moving down runs the [clear actions](../../../Tags/Rules/Actions/index.md#actions-inherited-down-the-rule-tree) of each step it leaves, starting at the step it was on and stopping before the step it lands on.
 

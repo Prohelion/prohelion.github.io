@@ -9,15 +9,16 @@ last_reviewed: 2026-10-28
 # Roles and permissions
 
 Profinity decides what each person can see and do through **roles**.
-A role is a named list of things that people holding it are allowed to do, such as viewing tags, sending CAN messages, or editing profiles.
-Each user is given one or more roles when the account is set up.
+A role is a named list of things that people holding it can do, such as viewing tags, sending CAN messages, or editing profiles.
+Each user gets one or more roles when you set up the account.
 
 A person who holds two roles can do everything either role allows.
 You can give a single user an extra permission only through a role, so to find out who can do something, check only the roles.
 
 Refer to [Create a role](./Create_a_Role.md) to create a role, give it to a person, and choose which roles your site needs.
 This page lists every permission and helps you work out why someone cannot see something they expect to.
-You need the **Security administration** permission and a licence that includes the Profinity Server licensed feature, which the Server and Enterprise editions include, to manage roles.
+To manage roles, you need the **Security administration** permission and a licence that includes the Profinity Server licensed feature.
+The Server and Enterprise editions include that feature.
 
 ## What each permission allows
 
@@ -115,7 +116,7 @@ If the permission is present and the person still cannot see a particular compon
 Check its allowed roles as described in [Component and collection security](./Component_And_Collection_Security/index.md).
 
 Profinity has no single administrator permission.
-Someone who needs broad access is given the **Administrators** role, or a role with the specific permissions they need.
+Give someone who needs broad access the **Administrators** role, or a role with the specific permissions they need.
 
 ## Related documentation
 

@@ -28,7 +28,8 @@ Start with the [Quick start guide](../Getting_Started/Quick_Start.md) if Profini
 
 ## Log and publish data
 
-- [How to configure data logging](./Configure_Data_Logging.md): choose a destination for files, InfluxDB, Prometheus, Message Queuing Telemetry Transport (MQTT), or a webhook, add the logger or publisher, start it, and check that data is flowing.
+- [How to configure data logging](./Configure_Data_Logging.md): choose a destination, such as files, InfluxDB, Prometheus, Message Queuing Telemetry Transport (MQTT), or a webhook.
+  Add the logger or publisher, start it, and check that data is flowing.
 - [How to log data to InfluxDB](./Log_Data_to_InfluxDB.md): prepare InfluxDB Cloud or a self-hosted server, connect the InfluxDB v2 Historian, and check data arrives.
 
 ## Configure and deploy

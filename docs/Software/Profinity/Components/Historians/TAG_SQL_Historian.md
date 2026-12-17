@@ -9,7 +9,7 @@ last_reviewed: 2026-11-22
 # TAG SQL Historian
 
 The **TAG SQL Historian** writes the values of the tags in the [collections](../../Tags/Collections/index.md) you select to a table in a Structured Query Language (SQL) database.
-It also allows that history to be read back through the APIs.
+You can also read that history back through the APIs.
 It sits in the **Historians** category.
 Use it when the history needs to live in a database that you already operate and query with ordinary SQL tools, rather than in a time-series database such as [InfluxDB](InfluxDB_Historians.md).
 
@@ -57,7 +57,7 @@ The capture holds a masked connection string, an example **Table name**, and a s
 | Setting | Type | Default | Purpose |
 |---|---|---|---|
 | **Database provider** | Choice | SQLite | The SQL engine to connect to: **SQLite**, **SQL server / Azure SQL**, **PostgreSQL**, **MySQL** or **Oracle**. |
-| **Connection string** | Secret | None | The connection string for the chosen database provider, in that provider's own format. Required. Profinity encrypts it in the profile file when the profile is saved, unless it is an environment variable reference. |
+| **Connection string** | Secret | None | The connection string for the chosen database provider, in that provider's own format. Required. Profinity encrypts it in the profile file when it saves the profile, unless it is an environment variable reference. |
 | **Table name** | Text | `TagChangeLog` | The table the historian writes rows to. Use letters, digits, and underscores only, and do not start with a digit. |
 | **Auto create table** | On or off | On | Creates the table when the historian starts, if it does not already exist. |
 
@@ -66,7 +66,7 @@ The capture holds a masked connection string, an example **Table name**, and a s
 | Setting | Type | Default | Purpose |
 |---|---|---|---|
 | **Update interval (seconds)** | Time | 10 | The seconds between writes to the database, from 1 to 86400. Refer to [Logging modes](../Logging_Modes.md) for how each mode uses it. |
-| **Collections** | Choice | None | One or more [tag collections](../../Tags/Collections/index.md) whose tags are recorded. The picker shows display names (and group path); the profile stores the collection id. At least one collection must be configured before the component starts. |
+| **Collections** | Choice | None | One or more [tag collections](../../Tags/Collections/index.md) to record. The picker shows display names (and group path); the profile stores the collection id. The component needs at least one collection before it can start. |
 | **Auto connect** | On or off | On | Starts the historian when the profile loads. When off, start it with **Start Logger**. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
 | **Logging mode** | Choice | `Snapshot` | Sets what is written on each interval: `Snapshot`, `On Change` or `Everything`. Refer to [Logging modes](../Logging_Modes.md) for what each mode writes. |
 
@@ -74,7 +74,7 @@ The capture holds a masked connection string, an example **Table name**, and a s
 
 | Setting | Type | Default | Purpose |
 |---|---|---|---|
-| **Designated tag historian reader** | On or off | Off | Makes this historian the store that long-range history queries are read from. Enable it on one component only. Refer to [Designated historian](Designated_Historian.md). |
+| **Designated tag historian reader** | On or off | Off | Makes this historian the store that answers long-range history queries. Enable it on one component only. Refer to [Designated historian](Designated_Historian.md). |
 
 ## Table layout
 
@@ -84,13 +84,13 @@ A tag that is Unavailable or Bad is written with its quality and an empty value,
 A tag that holds text, a date, an identifier, or a list is stored as text, with its kind in `ValueType`, and a list is JSON text such as `[0,500,1000]`.
 For what every destination holds for each kind of tag, refer to [What each destination holds for a tag](../Logging_Modes.md#what-each-destination-holds-for-a-tag).
 
-When **Auto create table** is enabled, the historian creates a table with these columns.
+With **Auto create table** on, the historian creates a table with these columns.
 The names are the same on every provider.
 
 | Column | Contents |
 |---|---|
 | `Id` | An automatically generated row identifier. |
-| `RecvTime` | The time the value was received. |
+| `RecvTime` | The time Profinity received the value. |
 | `TagId` | The path of the tag. |
 | `ValueType` | The data type of the value. |
 | `Value` | The recorded value. |

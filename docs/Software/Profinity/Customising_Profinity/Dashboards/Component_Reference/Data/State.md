@@ -8,25 +8,26 @@ last_reviewed: 2026-10-14
 
 # State component
 
-A state component displays the current state of a system as a [Mermaid flowchart](https://mermaid.js.org/syntax/flowchart.html), which shows the states, the transitions between them and the active state.
+A state component displays the current state of a system as a [Mermaid flowchart](https://mermaid.js.org/syntax/flowchart.html).
+The flowchart shows the states, the transitions between them, and the active state.
 
 <figure markdown>
 ![A state machine flowchart in which the active state is highlighted](../../images/state.png)
 <figcaption>State component showing state machine visualisation with Mermaid flowchart</figcaption>
 </figure>
 
-Use a state component to show a state machine, a process flow or the status of a complex system as a diagram.
-Use a [Caption](Caption.md) or a [Lamp](Lamp.md) when only the name or the health of the current state needs to be shown.
+Use a state component to show a state machine, a process flow, or the status of a complex system as a diagram.
+Use a [Caption](Caption.md) or a [Lamp](Lamp.md) when you need to show only the name or the health of the current state.
 
 ## Parameters
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `model` | string | Yes | None | Mermaid flowchart definition that lists the states and the transitions between them. Until a model is set, the component shows that no model is available |
+| `model` | string | Yes | None | Mermaid flowchart definition that lists the states and the transitions between them. Until you set a model, the component shows that no model is available |
 | `value` | string | No | None | Identifier of the active state, which the diagram highlights. The identifier must match a node identifier in `model`, for example `IDLE` for the node `IDLE(Idle)` |
-| `bind` | array | No | None | [Data binding](../../Data_Binding/index.md). Bind a tag to the `value` target to drive the highlighted state. Only the `value` target is handled |
+| `bind` | array | No | None | [Data binding](../../Data_Binding/index.md). Bind a tag to the `value` target to drive the highlighted state. The component handles only the `value` target |
 
-`id`, `class`, `label`, `enabled`, and `visible` are accepted but have no effect.
+Profinity accepts `id`, `class`, `label`, `enabled`, and `visible` but ignores them.
 
 ## Example
 

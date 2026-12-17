@@ -20,8 +20,8 @@ Each entry gives a one-sentence meaning and links to the page that explains it i
 | Collection | A named group of tags chosen by a membership expression. Refer to [Tag collections](../Tags/Collections/index.md). |
 | Component | A device, protocol adapter, logger, or other item that you add to a profile. Refer to [How to add a component to your profile](../How_To_Guides/Add_Component_to_Profile.md). |
 | Dashboard | A screen of readouts, charts, and controls that shows component data. Refer to [Profinity dashboard development guide](../Customising_Profinity/Dashboards/index.md). |
-| Derived tag | A tag whose value is calculated from other tags with an expression. Refer to [Derived tags](../Tags/Derived_Tags/index.md). |
-| Home dashboard | The dashboard that replaces the standard home page when **Custom home dashboard** is enabled for a profile. Refer to [Profile Dashboard](../Administration/Profile_Dashboard.md). |
+| Derived tag | A tag whose value an expression calculates from other tags. Refer to [Derived tags](../Tags/Derived_Tags/index.md). |
+| Home dashboard | The dashboard that replaces the standard home page when a profile turns on **Custom home dashboard**. Refer to [Profile Dashboard](../Administration/Profile_Dashboard.md). |
 | Pill | A labelled selector on the **ADMIN** page, such as **Profile** or **License**. |
 | Profile | The saved configuration of a system: its components, dashboards, and settings. Refer to [Profinity profiles](Profiles.md). |
 | Rule | A condition on tags that raises an alert when it holds. Refer to [Tag rules](../Tags/Rules/index.md). |
@@ -41,7 +41,7 @@ Each entry gives a one-sentence meaning and links to the page that explains it i
 | DBC | The CAN database file format that describes the messages and signals on a CAN bus. Refer to [CAN bus DBC](../CAN_Utilities/CAN_Bus_DBC.md). |
 | DLL | Dynamic-link library, the compiled file format of a C# plugin. Refer to [Developing Plugins](../Developing_with_Profinity/SDK/Developing_Plugins.md). |
 | MCP | Model Context Protocol, the standard that lets AI tools connect to Profinity. Refer to [MCP Server](../Profinity_AI/MCP_Server/index.md). |
-| MFA | Multi-factor authentication, a sign-in that needs more than a password. The sign-in screen labels the code field MFA, and the feature is called Two-factor authentication. Refer to [Two-factor authentication](../Administration/System_Configuration/Security/Two_Factor_Authentication/index.md). |
+| MFA | Multi-factor authentication, a sign-in that needs more than a password. The sign-in screen labels the code field MFA, and the feature name is Two-factor authentication. Refer to [Two-factor authentication](../Administration/System_Configuration/Security/Two_Factor_Authentication/index.md). |
 | MPPT | Maximum Power Point Tracker, a solar charge controller. Refer to [Elmar Solar MPPT](../Components/MPPT/Elmar_Solar_MPPT.md). |
 | MQTT | Message Queuing Telemetry Transport, a messaging protocol for sending data through a broker. Refer to [Publishers and Subscribers](../Components/Publishers_and_Subscribers/index.md). |
 | OPC UA | Open Platform Communications Unified Architecture, an industrial data protocol. Refer to [OPC UA Client](../Components/Industrial_Protocols/OPC_UA_Client.md). |

@@ -11,7 +11,7 @@ last_reviewed: 2026-11-09
 The ThingsBoard Logger publishes the values of selected [tag collections](../../Tags/Collections/index.md) from a Profile to a device in ThingsBoard.
 In Snapshot mode it sends the current value of each member at each Update interval (seconds).
 In On change and Everything modes, the Update interval sets the flush timing.
-It appears under **Loggers** in **ADD COMPONENT** after the ThingsBoard Logger plugin is installed.
+It appears under **Loggers** in **ADD COMPONENT** after you install the ThingsBoard Logger plugin.
 A Profile holds only one.
 
 The logger needs the Data Relay licensed feature.
@@ -74,7 +74,7 @@ The capture holds an example device ID, a masked access token, and a selected co
 | **Collections** | **Logger settings** | Choice | None | The tag collections to send. At least one is required. |
 | **Auto connect** | **Logger settings** | On or off | On | Starts sending when the Profile loads. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
 
-A collection must be selected before the component can start.
+The component needs a collection before it can start.
 It connects out from the Profinity server to the ThingsBoard server in the **Server URL** setting, so the firewall or network must allow that outbound connection. ThingsBoard Cloud uses port 8883 with TLS and port 1883 without it.
 No inbound port is needed.
 
@@ -82,16 +82,16 @@ No inbound port is needed.
 
 ## Troubleshooting
 
-The component can be saved only with an access token and a device ID.
+To save the component, enter an access token and a device ID.
 
 | What you see | Cause | What to do |
 |---|---|---|
 | The message "You must provide a device access token." | The access token is empty. | Enter the access token. |
 | The message "You must provide a device ID." | The device ID is empty. | Enter the device ID. |
 | ThingsBoard Logger is not in **ADD COMPONENT** | The plugin is not installed, or Data Relay is not licensed. | Install the plugin and check the licence for the Profile. |
-| No data reaches ThingsBoard after the component is added | The token and device ID do not match the device in ThingsBoard. | Check the token and device ID against the device in ThingsBoard. |
-| No data reaches ThingsBoard after the component is added | No collection is selected. | Select at least one collection. |
-| No data reaches ThingsBoard after the component is added | Outbound traffic on port 1883, or on 8883 with TLS, is blocked. | Allow outbound traffic on the port you use. |
+| No data reaches ThingsBoard after you add the component | The token and device ID do not match the device in ThingsBoard. | Check the token and device ID against the device in ThingsBoard. |
+| No data reaches ThingsBoard after you add the component | No collection is selected. | Select at least one collection. |
+| No data reaches ThingsBoard after you add the component | Outbound traffic on port 1883, or on 8883 with TLS, is blocked. | Allow outbound traffic on the port you use. |
 
 Then read the Profinity logs for the connection error.
 For the shared settings of MQTT components, refer to [MQTT Publisher](../Publishers_and_Subscribers/MQTT_Publisher.md).

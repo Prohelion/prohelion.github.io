@@ -11,7 +11,7 @@ last_reviewed: 2026-11-02
 The **OPC UA Client** connects to a remote Open Platform Communications Unified Architecture (OPC UA) server and polls the nodes you list into Profinity tags.
 Use it to bring values from a programmable logic controller (PLC), a supervisory control and data acquisition (SCADA) system or another OPC UA server into Profinity.
 Add one client for each server you want to read.
-The OPC UA plugin also provides the [OPC UA Server](OPC_UA_Server.md), and the two components can be used on their own or together.
+The OPC UA plugin also provides the [OPC UA Server](OPC_UA_Server.md), and you can use the two components on their own or together.
 
 For a Siemens S7-1200 or S7-1500, the OPC UA Client against the PLC's built-in OPC UA server lets you read symbolic tags by name, which the [S7](S7.md) component cannot do.
 
@@ -59,12 +59,12 @@ Every other setting is in the **Communications** group of the **Communications**
 | **Endpoint URL** | Text | `opc.tcp://127.0.0.1:4840` | The address of the server. Required, and must start with `opc.tcp://`. |
 | **Use security** | On or off | Off | When off, the client connects without message security. Turn it on to connect to an endpoint that uses security (message signing or encryption). When the server offers no such endpoint, the connection fails with the message "No OPC UA endpoint was selected for" and the address, and Profinity does not fall back to an unsecured connection. |
 | **Username** | Text | Empty | An optional user name. Leave it empty to connect anonymously. |
-| **Password** | Secret | Empty | The password for the user name. It is stored encrypted. |
+| **Password** | Secret | Empty | The password for the user name. Profinity stores it encrypted. |
 | **Trust all server certificates** | On or off | Off | Skips validation of the server's certificate. Turn it on only when connecting to a trusted endpoint that uses a self-signed certificate. |
-| **Poll interval (ms)** | Whole number (ms) | `1000` | How often the node map is read, in milliseconds. Between `50` and `600000`. |
+| **Poll interval (ms)** | Whole number (ms) | `1000` | How often Profinity reads the node map, in milliseconds. Between `50` and `600000`. |
 | **Request timeout (ms)** | Whole number (ms) | `5000` | How long Profinity waits for the server to answer a request, in milliseconds. Between `50` and `60000`. |
 | **Reconnect delay (ms)** | Whole number (ms) | `2000` | How long Profinity waits between connection attempts, in milliseconds. Between `0` and `600000`. |
-| **Auto connect** | On or off | Off | Connects to the server automatically when the profile is loaded, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md#the-auto-connect-switch). |
+| **Auto connect** | On or off | Off | Connects to the server automatically when the profile loads, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md#the-auto-connect-switch). |
 
 With **Auto connect** on, Profinity keeps trying to connect when the server is down at start and after a connection is lost, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md). With **Auto connect** off, it connects only after you switch the component on.
 
@@ -77,7 +77,7 @@ With **Auto connect** on, Profinity keeps trying to connect when the server is d
 The point map lists the OPC UA nodes to read.
 Each row becomes one tag.
 
-Folders and **Browse** are described in [Industrial protocol components](Industrial_Protocol_Components.md#point-map).
+For folders and **Browse**, refer to [Industrial protocol components](Industrial_Protocol_Components.md#point-map).
 Browse the server once the client is connected:
 
 1. Select **SAVE**.
@@ -86,7 +86,7 @@ Browse the server once the client is connected:
 
 | Column | Type | Default | Description |
 |---|---|---|---|
-| **Name** | Text | Empty | The name of the tag under the component's `Points` tags. It must be unique in its folder. The same name can be used in another folder. |
+| **Name** | Text | Empty | The name of the tag under the component's `Points` tags. It must be unique in its folder. Another folder can use the same name. |
 | **NodeId** | Text | Empty | The identifier of the node on the server, for example `ns=2;s=Temp`. Required for every named point. |
 | **Writable** | On or off | Off | Allows Profinity to write the node from the tag. Nodes stay read-only unless you turn this on. |
 | **Unit** | Text | Empty | An optional unit label for the tag. |

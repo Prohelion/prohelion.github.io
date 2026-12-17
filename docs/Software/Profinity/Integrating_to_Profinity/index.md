@@ -20,7 +20,8 @@ AI agents connect through the [MCP server](../Profinity_AI/MCP_Server/index.md).
 ## APIs
 
 Profinity provides REST interfaces to integrate with and extend its functionality.
-The APIs are secured with Bearer tokens and use JSON, so custom applications can be built on them, or existing applications extended with them.
+The APIs use Bearer tokens for security and exchange JSON.
+You can build custom applications on them, or extend existing applications with them.
 They expose both real-time and historical data.
 They connect Profinity to other systems, to custom dashboards, and to new applications built on Profinity's data.
 
@@ -35,7 +36,7 @@ The setup guides and the [MCP tool reference](../Profinity_AI/MCP_Server/Tool_Re
 ## Other ways to move data
 
 APIs and MCP are for systems that call Profinity.
-Data can also be pushed out of or into a Profinity instance without a custom client.
+Profinity can also send data out, or bring it in, without a custom client.
 
 The [MQTT Publisher](../Components/Publishers_and_Subscribers/MQTT_Publisher.md) and [Webhook Publisher](../Components/Publishers_and_Subscribers/Webhook_Publisher.md) components send tag values to other systems.
 The [MQTT Subscriber](../Components/Publishers_and_Subscribers/MQTT_Subscriber/index.md) component brings values in.
@@ -43,13 +44,14 @@ The [MQTT Subscriber](../Components/Publishers_and_Subscribers/MQTT_Subscriber/i
 
 ## Scripting vs APIs
 
-Profinity also offer scripting to extend its capabilities to meet the requirements of an application, more information on [Scripting](../Developing_with_Profinity/Scripting/index.md) can be found in that section of the documentation.
+Profinity also offers scripting to extend its capabilities for an application.
+The [Scripting](../Developing_with_Profinity/Scripting/index.md) section of the documentation has more information.
 
 | Scripting | APIs |
 |-----------|------|
-| Scripts support C#, Python, and Lua | Any programming language that can call REST APIs and JSON can be used |
-| Scripts are built in to Profinity and run inside it | API clients run outside Profinity, in a custom environment, app, or cloud, and can be distributed |
-| Scripts can be developed quickly to solve simple problems | Applications can be as rich and complex as required and still use Profinity |
+| Scripts support C#, Python, and Lua | Clients can use any programming language that calls REST APIs and handles JSON |
+| Scripts live in Profinity and run inside it | API clients run outside Profinity, in a custom environment, app, or cloud, and you can distribute them |
+| You can write scripts quickly to solve simple problems | Applications can be as rich and complex as required and still use Profinity |
 | Scripts can run without a user interface, on a schedule or triggered by CAN | The application supplies its own logic for how it uses the API |
 
 ## Plugins and developing in Profinity directly

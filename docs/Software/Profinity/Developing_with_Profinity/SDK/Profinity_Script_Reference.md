@@ -8,7 +8,8 @@ last_reviewed: 2026-10-20
 
 # profinity-script reference
 
-This page lists the templates, the `sim.yaml` scenario keys, the limits of the simulator, and the error messages for `profinity-script`, the tool in the Profinity SDK that runs a script on a simulated Profinity.
+`profinity-script` is the tool in the Profinity SDK that runs a script on a simulated Profinity.
+This page lists its templates, the `sim.yaml` scenario keys, the limits of the simulator, and its error messages.
 To create and run a script, refer to [Test a script outside Profinity](./Test_a_Script.md).
 
 ## Templates
@@ -26,12 +27,12 @@ The table is in the order `profinity-script new` prints.
 | `service` | Python, Lua, and C# | `on_start`, then `run`, then `on_stop`. |
 | `firmware-load` | Python | A runnable script that sends a CAN packet and waits for the reply under `onSend`. |
 | `rule-context` | Python | `on_alert` with the rule ID in `sim.yaml`. |
-| `prompt` | Python | A runnable script whose confirm prompt is answered from `sim.yaml`. |
+| `prompt` | Python | A runnable script whose confirm prompt takes its answer from `sim.yaml`. |
 
 In `runnable` mode, Python scripts and Lua scripts run from the top, and C# scripts call `Run`.
 If `on_start` returns false, the simulator stops and does not call `run` or `on_stop`.
 If `run` returns false, the cycle loop stops and `on_stop` still runs.
-`serviceCycles` in `sim.yaml` is how many times `run` is called, and the default is 1.
+`serviceCycles` in `sim.yaml` sets how many times the simulator calls `run`, and the default is 1.
 
 The simulator does not call `on_pause` or `on_continue`.
 The function or method for each mode is the one Profinity calls.

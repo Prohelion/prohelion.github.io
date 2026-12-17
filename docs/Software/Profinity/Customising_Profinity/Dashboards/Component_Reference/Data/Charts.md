@@ -29,20 +29,20 @@ Use [Readouts](Readouts.md) when only the latest value matters, and a [Table](Ta
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
 | `id` | string | No | None | Optional identifier of the chart. The value is not displayed |
-| `type` | string | Yes | None | Chart type, one of `bar`, `line`, `radar`, `doughnut`, `pie`, `polarArea`, `bubble` or `scatter`. Refer to [Chart types](#chart-types) for details |
+| `type` | string | Yes | None | Chart type, one of `bar`, `line`, `radar`, `doughnut`, `pie`, `polarArea`, `bubble`, or `scatter`. Refer to [Chart types](#chart-types) for details |
 | `value` | object or array | No | None | Static chart data, or a starting shape for a chart whose live series come from `bind` |
-| `start` | string | Line charts and charts with a time series | `-10m` | Start of the one time window that every series on the chart shares, relative to now, such as `-10m`, or an ISO 8601 instant. Pie, doughnut, radar and polar area charts do not accept it |
+| `start` | string | Line charts and charts with a time series | `-10m` | Start of the one time window that every series on the chart shares, relative to now, such as `-10m`, or an ISO 8601 instant. Pie, doughnut, radar, and polar area charts do not accept it |
 | `stop` | string | No | `0m` | End of the shared time window, where `0m` is now |
-| `legend` | boolean | No | Depends on chart type | Whether to show the legend. The default is `true` for `line`, `pie`, `doughnut` and `polarArea` charts, and `false` for `bar`, `radar`, `bubble` and `scatter` charts. A `line` chart with more than one series always shows its legend, and `legend: false` does not hide it. On the other chart types, set `legend` to `false` to hide it |
-| `refreshInterval` | number | No | None | Automatic refresh interval in milliseconds. The web interface honours values of `1000` and above. A smaller value is ignored, and the chart uses its live data bindings instead |
-| `min` | number | No | None | Fixed lower bound of the value axis. The bound is calculated from the data when omitted |
-| `max` | number | No | None | Fixed upper bound of the value axis. The bound is calculated from the data when omitted |
+| `legend` | boolean | No | Depends on chart type | Whether to show the legend. The default is `true` for `line`, `pie`, `doughnut`, and `polarArea` charts, and `false` for `bar`, `radar`, `bubble`, and `scatter` charts. A `line` chart with more than one series always shows its legend, and `legend: false` does not hide it. On the other chart types, set `legend` to `false` to hide it |
+| `refreshInterval` | number | No | None | Automatic refresh interval in milliseconds. The web interface honours values of `1000` and above. The chart ignores a smaller value and uses its live data bindings instead |
+| `min` | number | No | None | Fixed lower bound of the value axis. When omitted, the chart calculates the bound from the data |
+| `max` | number | No | None | Fixed upper bound of the value axis. When omitted, the chart calculates the bound from the data |
 | `label` | string | No | None | Title displayed above the chart |
 | `bind` | array | No | None | Tag and time-series bindings that supply the chart data. Use the `value` target |
 
-`class`, `showControls`, `enabled`, and `visible` are accepted but have no effect.
+Profinity accepts `class`, `showControls`, `enabled`, and `visible` but ignores them.
 
-Most chart types take static data as `labels` and `datasets`, and a `bubble`, `scatter` or `radar` chart takes datasets only.
+Most chart types take static data as `labels` and `datasets`, and a `bubble`, `scatter`, or `radar` chart takes datasets only.
 A chart with a `refreshInterval` of `1000` or more polls for its data instead of using the live data feed.
 
 ### Chart binding options
@@ -51,13 +51,13 @@ A chart binding accepts two chart-only properties, as well as the common binding
 
 | Property | Type | Default | Description |
 |----------|------|---------|-------------|
-| `seriesType` | string | Chart type | Overrides the chart `type` for one series with `line`, `bar` or `scatter` |
+| `seriesType` | string | Chart type | Overrides the chart `type` for one series with `line`, `bar`, or `scatter` |
 | `stackScale` | boolean | `false` | When `true`, the series gets its own value axis in a stack of axes |
 
-The same reference describes `seriesMode`, `start`, `stop`, `aggregationWindow` and `aggregationFunction`.
+The same reference describes `seriesMode`, `start`, `stop`, `aggregationWindow`, and `aggregationFunction`.
 A `seriesMode` of `timeSeriesDelta` plots the differences between successive samples.
 Set `start` and `stop` on the chart, not on a binding, so that every series shares one window.
-The [Visual Editor](../../Visual_Editor.md) sets `-10m` and `0m` on the chart when you choose a series mode and the chart has no window yet. A window that you have already set is kept, and clearing the series mode clears the window.
+The [Visual Editor](../../Visual_Editor.md) sets `-10m` and `0m` on the chart when you choose a series mode and the chart has no window yet. The editor keeps a window that you have already set, and clearing the series mode clears the window.
 Older values that a window reaches back to come from the [designated historian](../../../../Components/Historians/Designated_Historian.md), as described in [Live and past data](../../Data_Binding/index.md#live-and-past-data).
 
 ## Chart types

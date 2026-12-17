@@ -8,12 +8,13 @@ last_reviewed: 2026-10-15
 
 # Nest a component in the tag tree
 
-By default each component mounts at the root of the tag tree under its own name, and the **Tag tree path** setting nests its tags under a parent folder instead.
+By default each component mounts at the root of the tag tree under its own name.
+The **Tag tree path** setting nests its tags under a parent folder instead.
 To see what nesting does to scopes and dashboard binds, refer to [Tag paths](Tag_Paths.md).
 
 Editing the **Tag tree path** needs **Modify components**.
 
-If the component is already deployed, read [Change the path on a deployed component](#change-the-path-on-a-deployed-component) and back up the files it names before you start.
+If the component is already deployed, first read [Change the path on a deployed component](#change-the-path-on-a-deployed-component) and back up the files it names.
 
 To nest a component:
 
@@ -36,14 +37,17 @@ Every mount point must be unique.
 ## Change the path on a deployed component
 
 !!! warning "Moving a component breaks absolute binds in other dashboards"
-    Absolute binds in other components' dashboards stop resolving when the component they reference is moved, and Profinity does not update them.
+    Absolute binds in other components' dashboards stop resolving when you move the component they reference, and Profinity does not update them.
 
-Before you change the path, copy the `rules.yaml` and `collections.yaml` files, and every dashboard file, from the profile folder, which is the folder named after the profile inside the `profiles` folder of the [artefacts directory](../../Installation/Artifacts_Directory.md), to a safe place. The profile folder is `profiles/<profile name>` in the artefacts directory, and each file sits in its own subfolder: `rules`, `collections` or `dashboards`.
+Before you change the path, copy the `rules.yaml` and `collections.yaml` files, and every dashboard file, from the profile folder to a safe place.
+The profile folder is `profiles/<profile name>` in the [artefacts directory](../../Installation/Artifacts_Directory.md), and each file sits in its own subfolder: `rules`, `collections`, or `dashboards`.
 Profinity also keeps one safety copy, `<file>.bak`, beside each of these files it updates, holding the version before the latest save.
 A later save replaces that safety copy, so your own copy is the reliable one.
 
-Renaming or moving a deployed component updates the [rules](../Rules/index.md) and [collections](../Collections/index.md) that refer to it, and the home dashboard's `source:` bindings. Rule actions that name the component update only when it sits at the root of the Tag tree; otherwise update them by hand in the rules visual editor or in `rules.yaml`.
-Only paths that refer to the moved component are updated, and an unrelated branch with the same name is left alone.
+Renaming or moving a deployed component updates the [rules](../Rules/index.md) and [collections](../Collections/index.md) that refer to it, and the home dashboard's `source:` bindings.
+Rule actions that name the component update only when it sits at the root of the Tag tree.
+For a nested component, update them by hand in the rules visual editor or in `rules.yaml`.
+Profinity updates only paths that refer to the moved component, and leaves an unrelated branch with the same name alone.
 The same updates appear in `rules.yaml` and `collections.yaml` for anyone who edits those files directly.
 Relative binds inside the moved component's own dashboard are unaffected.
 Setting the **Tag tree path**, or the name, back to its earlier value applies the same update in reverse, so references that Profinity updated return to their original paths.
@@ -54,9 +58,10 @@ This includes binds that use the `[TimeSeries]` and `[TimeSeries_Delta]` source 
 [Tag paths](Tag_Paths.md#absolute-and-relative-dashboard-binds) explains the two forms.
 Before relocating a component that other dashboards reference by absolute path, search those dashboards for its old path and update any matching `source:` values by hand.
 
-History recorded by the [TAG SQL Historian](../../Components/Historians/TAG_SQL_Historian.md) under the old path is not migrated, so a trend from it spanning the move shows a break at that point.
+The [TAG SQL Historian](../../Components/Historians/TAG_SQL_Historian.md) keeps history recorded under the old path at that path, so a trend from it spanning the move shows a break at that point.
 The InfluxDB historians and loggers and the Prometheus logger identify a tag by its component, message, and signal, not by its path.
-Moving a component therefore keeps its existing history in them, because a tag's series is set by its component and its path within that component, not by its position in the tag tree.
-Renaming a component does, in every historian and logger, because the component name is part of how history is identified.
+Moving a component therefore keeps its existing history in them.
+A tag's series there depends on its component and its path within that component, not on its position in the tag tree.
+Renaming a component causes that break in every historian and logger, because each one uses the component name to identify history.
 
 Next, refer to [Tag collections](../Collections/index.md) to select the tags of a nested component.

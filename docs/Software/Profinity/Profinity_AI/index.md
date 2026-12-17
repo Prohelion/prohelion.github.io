@@ -9,7 +9,8 @@ last_reviewed: 2026-10-27
 # Profinity AI
 
 Profinity AI gives AI the context of a running Profinity system, so it can work across devices rather than one signal at a time.
-AI Chat, AI Technician and the built-in Model Context Protocol (MCP) server require the **AI** licensed feature, included in the **Server** and **Enterprise** editions, as listed in [Licensing](../Licensing.md).
+AI Chat, AI Technician, and the built-in Model Context Protocol (MCP) server require the **AI** licensed feature.
+The **Server** and **Enterprise** editions include it, as listed in [Licensing](../Licensing.md).
 
 - [How Profinity AI uses your profile](./How_Profinity_AI_Works.md): what Profinity AI can see and how it reaches a diagnosis.
 
@@ -35,7 +36,8 @@ AI Chat, AI Technician and the built-in Model Context Protocol (MCP) server requ
 
     ---
 
-    A toolkit for your own AI tool (Claude Code, Cursor, Codex, ChatGPT) for building dashboards, rules, collections, scripts, plugins, derived tags, and example apps from the schema that your running instance reports.
+    A toolkit for your own AI tool (Claude Code, Cursor, Codex, or ChatGPT).
+    It builds dashboards, rules, collections, scripts, plugins, derived tags, and example apps from the schema that your running instance reports.
 
     [:octicons-arrow-right-24: AI Skills](./AI_Skills/index.md)
 
@@ -43,7 +45,8 @@ AI Chat, AI Technician and the built-in Model Context Protocol (MCP) server requ
 
     ---
 
-    The read-only connection to live data in your instance. AI Chat uses it inside Profinity, and Claude Code, Cursor, and Codex connect to it from your computer.
+    The read-only connection to live data in your instance.
+    AI Chat uses it inside Profinity, and Claude Code, Cursor, and Codex connect to it from your computer.
 
     [:octicons-arrow-right-24: MCP Server](./MCP_Server/index.md)
 

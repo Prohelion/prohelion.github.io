@@ -9,7 +9,7 @@ last_reviewed: 2026-10-14
 # CAN bus DBC
 
 A DBC file (CAN database) describes the CAN messages on a bus.
-A DBC file breaks CAN data down into Messages and Signals, the building blocks of a DBC file, so you can understand the data more clearly.
+A DBC file breaks CAN data down into Messages and Signals, the building blocks of a DBC file, so the data is easier to read.
 For the moment, Profinity provides a DBC Viewer.
 The DBC Viewer takes a DBC file and shows the CAN bus traffic travelling through Profinity as Messages and Signals.
 
@@ -42,7 +42,7 @@ Refer to [Using a Custom Component](../Components/Custom_Components/Using_a_Cust
 
 The DBC Viewer filters messages and signals by Component, Message, Signal, Value, and Unit, so that the view shows only the CAN bus traffic of interest.
 Leaving a filter empty shows every result for that column.
-Filters on several columns apply together.
+Filters on more than one column apply together.
 The global search box filters across all columns at once.
 
 ### Text filters

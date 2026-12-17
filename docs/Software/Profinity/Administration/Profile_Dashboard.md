@@ -9,12 +9,12 @@ last_reviewed: 2026-11-09
 # Profile Dashboard
 
 A Profile Dashboard is a custom home page that replaces the standard Profinity home page whenever a [profile](./Profiles.md) is active.
-It is built in the dashboard [visual editor](../Customising_Profinity/Dashboards/Visual_Editor.md) and stored as a YAML file in the profile.
+You build it in the dashboard [visual editor](../Customising_Profinity/Dashboards/Visual_Editor.md), and Profinity stores it as a YAML file in the profile.
 It uses the same dashboard system as [Custom Components](../Developing_with_Profinity/Custom_Components/index.md) dashboards, so the same dashboard components, data bindings, and features are available.
 
 The difference is scope.
 A Profile Dashboard is always shown as the home page, such as a system overview or a control interface.
-A Component Dashboard is reached through its component in the side menu, and a Custom Component dashboard is one of these.
+You reach a Component Dashboard through its component in the side menu, and a Custom Component dashboard is one of these.
 
 Editing the profile settings needs the **Modify profiles** permission.
 Editing the dashboard itself needs **Modify dashboards**.
@@ -41,8 +41,8 @@ To use your own layout, open the **Home** tab, drag a `.yaml` file onto **Dashbo
 It opens in the visual editor like any other dashboard.
 Once configured, the Profile Dashboard is the home page whenever the profile is active.
 
-Profile Dashboards are stored in the profile's `dashboards` directory.
-The file is included when the profile is exported or shared.
+Profinity stores Profile Dashboards in the profile's `dashboards` directory.
+Exporting or sharing the profile includes the file.
 
 A dashboard built in the visual editor meets the file requirements automatically.
 A dashboard uploaded or edited by hand has three requirements:
@@ -52,7 +52,7 @@ A dashboard uploaded or edited by hand has three requirements:
 - It must have the `.yaml` extension.
 
 Profinity checks an uploaded dashboard when you upload it.
-If the dashboard does not load, Profinity refuses the upload and reports the reason, and the dashboard you already have is left as it is.
+If the dashboard does not load, Profinity refuses the upload and reports the reason, and the dashboard you already have stays as it is.
 When a valid upload replaces a dashboard, Profinity keeps the file it replaced as `<file>.bak` in the same folder, for example `dashboard.yaml.bak`.
 
 Refer to the [Profinity dashboard development guide](../Customising_Profinity/Dashboards/index.md).
@@ -68,7 +68,7 @@ To remove a Profile Dashboard:
 
 1. If you may need the dashboard again, copy its YAML file to a safe place.
    The file is in the `dashboards` folder of the profile directory, as described in [Profile folders](./Profile_Folders.md).
-   Its name is shown in **Dashboard YAML file (optional)** in the profile settings.
+   **Dashboard YAML file (optional)** in the profile settings shows its name.
 2. Open the profile settings, clear **Custom home dashboard**, and save.
 
 The standard Profinity home page is then shown when the profile is active.

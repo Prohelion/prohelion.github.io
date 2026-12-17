@@ -8,11 +8,12 @@ last_reviewed: 2026-10-14
 
 # Extensions Web
 
-Profinity can run a second, separate web server that serves custom applications and provides access to the same APIs that Profinity itself uses for all functionality.
+Profinity can run a second, separate web server.
+It serves custom applications and gives access to the same APIs that Profinity itself uses for all functionality.
 You configure this second server on the **Extensions web** tab.
 
-It is disabled by default and needs a Server licence (Server or Enterprise edition).
-Only with a Server licence is the **Extensions web** tab shown, and only with a Server licence can the second web server be enabled.
+It is off by default and needs a Server licence (Server or Enterprise edition).
+Profinity shows the **Extensions web** tab, and lets you turn on the second web server, only with a Server licence.
 With a Server licence, the address options work as they do on the **Web** tab, so you can use 0.0.0.0 or a specific address.
 
 Saving changes on any System Configuration tab restarts Profinity.
@@ -31,6 +32,6 @@ The tab has these additional options:
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-|`Enable Profinity Web Server` | On or off | Off | Starts the second web server, so that extensions can be served on their own ports. |
+|`Enable Profinity Web Server` | On or off | Off | Starts the second web server, which serves extensions on their own ports. |
 |`Enable Profinity API` | On or off | Off | Makes the Profinity API available through the second web server. |
-|`Enable Swagger on API` | On or off | Off | Shows the [Swagger UI](https://swagger.io/tools/swagger-ui/), an interactive API page on your Profinity instance. It can be enabled only when the Profinity API is enabled. |
+|`Enable Swagger on API` | On or off | Off | Shows the [Swagger UI](https://swagger.io/tools/swagger-ui/), an interactive API page on your Profinity instance. You can turn it on only when the Profinity API is on. |

@@ -51,7 +51,8 @@ To move an existing installation to a newer image, refer to [Update the Profinit
             - $HOME/Prohelion:/var/lib/prohelion/profinity:rw
     ```
 
-3. On Linux, create the data directory and give the container user ownership of it, because the container runs as the non-root `app` user (ID 1654) and Docker otherwise creates the directory owned by `root`:
+3. On Linux, create the data directory and give the container user ownership of it.
+   The container runs as the non-root `app` user (ID 1654), and Docker otherwise creates the directory owned by `root`.
 
     ```bash
     mkdir -p "$HOME/Prohelion"
@@ -64,7 +65,9 @@ To move an existing installation to a newer image, refer to [Update the Profinit
 In the second address, replace `<your-ip-address>` with the address of the machine that runs Docker.
 The sign-in page opens, as described under [Sign in](#sign-in).
 
-The compose file publishes ports `18080`, `18443`, and `4876`, and mounts `$HOME/Prohelion` at the default artefacts directory, `/var/lib/prohelion/profinity`. The `$HOME` path is the Unix home folder, so the mount applies to Linux and macOS hosts. This page does not give a host folder for Windows.
+The compose file publishes ports `18080`, `18443`, and `4876`, and mounts `$HOME/Prohelion` at the default artefacts directory, `/var/lib/prohelion/profinity`.
+The `$HOME` path is the Unix home folder, so the mount applies to Linux and macOS hosts.
+This page does not give a host folder for Windows.
 For what each port does and what the data directory holds, refer to [Docker ports and data directory](./Docker_Ports_and_Data_Directory.md).
 To check where Profinity stores its files, open a shell in the running container with `docker compose exec profinity bash`, and run `ls -la /var/lib/prohelion/profinity/`.
 The listing includes the `config`, `profiles`, and `logs` folders.
@@ -73,7 +76,8 @@ The listing includes the `config`, `profiles`, and `logs` folders.
 
 Run these commands from the directory that holds the `docker-compose.yml` file.
 The Docker service starts the container on boot, not Profinity.
-The `restart: always` line in the compose file restarts the container whenever Docker starts, so Docker must start on boot. Refer to the Docker documentation for how to set this on your host.
+The `restart: always` line in the compose file restarts the container whenever Docker starts, so Docker must start on boot.
+Refer to the Docker documentation for how to set this on your host.
 
 | Command | Effect |
 |---------|--------|
@@ -111,7 +115,7 @@ SocketCAN is the Linux kernel's CAN interface, which Profinity can read natively
 To use the host's SocketCAN interfaces, run the container on the host network.
 
 On a Linux host, remove the `#` from the `network_mode: host` line in the `docker-compose.yml` file from the installation steps, then run `docker compose up -d` again.
-The container then sees the host's CAN interfaces, and components that use UDP broadcasting can be discovered.
+The container then sees the host's CAN interfaces, and Profinity can discover components that use UDP broadcasting.
 
 With host networking, Docker ignores the `ports` entries, because the container uses the host's ports directly.
 Host networking is also what [Profinity Mobile](../../Mobile/index.md) server discovery needs, because UDP broadcasts do not leave a Docker bridge network.

@@ -16,7 +16,7 @@ You need a Windows desktop instance of Profinity and a CAN to Ethernet bridge, o
 
 !!! warning "WaveSculptor configuration tools run on Windows only"
     The WaveSculptor configuration and firmware tools (**Setup and Config**, wsConfig and **Update Firmware**) are available only on Windows, and only to the user of the Profinity desktop application.
-    A Docker, Linux, or macOS installation has no **Setup and Config** button, so the WaveSculptor must be connected to a Windows desktop instance during the update.
+    A Docker, Linux, or macOS installation has no **Setup and Config** button, so connect the WaveSculptor to a Windows desktop instance for the update.
 
 !!! warning "A CAN to Ethernet bridge is required"
     The configuration tools need a Prohelion or Tritium [CAN to Ethernet Bridge](../../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/index.md) on the same CAN bus as the WaveSculptor and the same local network as the PC.
@@ -42,12 +42,12 @@ The factory default CAN bus data rate for all Prohelion devices is 500 kbit/s.
 
 The configuration worked when all three steps complete and wsConfig opens.
 
-The PhasorSense, ParamExtract, and ImExtract tools are covered in the [configuration software documentation](../../../../../Motor_Controllers/Config_Software/index.md).
-The procedure for [setting up a motor](../../../../../Motor_Controllers/Config_Software/Set_Up_a_Motor.md) is covered there too.
+The [configuration software documentation](../../../../../Motor_Controllers/Config_Software/index.md) covers the PhasorSense, ParamExtract, and ImExtract tools.
+It also covers the procedure for [setting up a motor](../../../../../Motor_Controllers/Config_Software/Set_Up_a_Motor.md).
 
 ## Flash the WaveSculptor firmware
 
-Flash the firmware once the configuration has been updated.
+Flash the firmware once you have updated the configuration.
 It needs the same Windows desktop instance and the same CAN to Ethernet bridge or Virtual CAN Adapter as the configuration tool.
 A flash replaces the firmware on the WaveSculptor and cannot be undone from Profinity.
 The configuration stays on the WaveSculptor through a flash, and Profinity keeps no copy. Saving it to the PC first, as in step 3 of the configuration procedure, gives you a copy to restore.
@@ -65,4 +65,4 @@ The configuration stays on the WaveSculptor through a flash, and Profinity keeps
 | wsConfig does not open. | The sequence stopped before the third step. | See the [Profinity log](../../../Administration/Logs_Config.md), which records that the operation did not run successfully. |
 | The sequence stops at **Check Suitable Available Network**. | No suitable network is available. | Check that the bridge and the PC are on the same local network. |
 | The sequence stops at **Set Active**. | The profile has no Tritium or Prohelion CAN bridge, or Virtual CAN Bus Adapter, that Profinity can reach over TCP. A Virtual CAN Bus Adapter also needs another CAN adapter in the profile. | Add the missing adapter to the profile, and check that it is reachable from this computer. |
-| The dashboard shows no data after the firmware loader finishes. | Profinity receives no CAN traffic from the WaveSculptor within **Milliseconds valid**, so the connection is treated as lost. | Use the checks on [WaveSculptor motor controller](index.md). |
+| The dashboard shows no data after the firmware loader finishes. | Profinity receives no CAN traffic from the WaveSculptor within **Milliseconds valid**, so it treats the connection as lost. | Use the checks on [WaveSculptor motor controller](index.md). |

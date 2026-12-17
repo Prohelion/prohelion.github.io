@@ -9,7 +9,8 @@ last_reviewed: 2026-10-14
 # Profinity profiles
 
 A profile holds the configuration of your system.
-Any component that you add becomes part of the active profile, and Profinity keeps the configuration of each device after it shuts down.
+Any component that you add becomes part of the active profile.
+Profinity keeps the configuration of each device after it shuts down.
 Profinity tracks your profiles and loads the most recently used one each time it starts.
 
 Each profile keeps its own set of components, dashboards, and settings.
@@ -17,7 +18,7 @@ Each profile keeps its own set of components, dashboards, and settings.
 ## Managing profiles
 
 To manage profiles, select **ADMIN** in the side menu, then the **Profile** pill.
-The profile list shows every profile, and each row can be viewed, edited, or deleted.
+The profile list shows every profile, and you can view, edit, or delete each one from its row.
 
 - **ACTIVATE** on a row makes that profile the active profile. Use it to switch between system configurations or to test different setups.
 - **Add profile** creates a new profile.

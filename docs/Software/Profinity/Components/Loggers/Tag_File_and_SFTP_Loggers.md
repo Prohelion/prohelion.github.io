@@ -11,10 +11,10 @@ last_reviewed: 2026-11-22
 The **TAG File Logger** and the **TAG SFTP Logger** write the values of the [tags](../../Tags/index.md) in selected [tag collections](../../Tags/Collections/index.md) to a file as comma-separated values (CSV) or JSON Lines.
 The TAG File Logger writes the file to the local file system of the machine running Profinity.
 The TAG SFTP Logger transmits it to a remote Secure Shell (SSH) File Transfer Protocol (SFTP) server.
-Each is added to a [Profile](../../Getting_Started/Profiles.md) as its own component under **Loggers** and is included in every edition.
+You add each to a [Profile](../../Getting_Started/Profiles.md) as its own component under **Loggers**, and every edition includes both.
 
 A logger only writes data out for later retrieval, so history that Profinity must read back belongs in a [historian](../Historians/index.md).
-CSV and JSON Lines files under `tag_logs/` are meant to be opened or shipped as files.
+CSV and JSON Lines files under `tag_logs/` are for opening or shipping as files.
 Queryable history on the host belongs in the [TAG Local Historian](../Historians/TAG_Local_Historian.md) under `tag_history/`, or in another historian you designate.
 
 <figure markdown>
@@ -49,7 +49,7 @@ This quick start covers the **TAG File Logger**. The TAG SFTP Logger also needs 
 ## Settings
 
 Both loggers log the values of the tags in the collections selected in **Collections**.
-Every sample is written with its quality.
+They write every sample with its quality.
 A Stale tag keeps its last value, and a tag that is Unavailable or Bad is written with its quality and an empty value.
 A tag that holds text, a date, an identifier, or a list is written as text, with its kind in `ValueType`, and a list is JSON text such as `[0,500,1000]`.
 For what every destination holds for each kind of tag, refer to [What each destination holds for a tag](../Logging_Modes.md#what-each-destination-holds-for-a-tag).
@@ -69,8 +69,8 @@ The **Logger settings** group holds the settings in the following table, in this
 
 | Setting | Type | Default | Purpose |
 |---|---|---|---|
-| **Update interval (seconds)** | Time | 10 | The seconds between writes. The value must be between 1 and 86400. A value outside this range is refused, and the dialog shows "The field IntervalSec must be between 1 and 86400." Refer to [Logging modes](../Logging_Modes.md) for how each mode uses it. |
-| **Collections** | Choice | None | One or more [tag collections](../../Tags/Collections/index.md) whose member values are logged. The picker shows display names (and group path); the profile stores the collection id. At least one collection must be configured before the logger starts. |
+| **Update interval (seconds)** | Time | 10 | The seconds between writes. The value must be between 1 and 86400. The dialog refuses a value outside this range and shows "The field IntervalSec must be between 1 and 86400." Refer to [Logging modes](../Logging_Modes.md) for how each mode uses it. |
+| **Collections** | Choice | None | One or more [tag collections](../../Tags/Collections/index.md) to log. The picker shows display names (and group path); the profile stores the collection id. The logger needs at least one collection before it can start. |
 | **Auto connect** | On or off | On | Starts the logger when the profile loads. When it is off, select **Start Logger** from the component's menu. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
 | **Logging mode** | Choice | **Snapshot** | **Snapshot**, **On change** or **Everything**. Refer to [Logging modes](../Logging_Modes.md) for what each mode writes. |
 | **File format** | Choice | **CSV** | **CSV** or **JSON lines**. Refer to [File formats](#file-formats). |

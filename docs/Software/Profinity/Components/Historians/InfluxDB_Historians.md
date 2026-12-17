@@ -67,16 +67,16 @@ The capture shows the v2 historian with example connection values, a masked toke
 
 | Setting | Group | Type | Default | Purpose |
 |---|---|---|---|---|
-| **InfluxDB bucket** | **Connection settings** | Text | None | InfluxDB v2 Historian only. The InfluxDB bucket that the data is stored in. Required. |
+| **InfluxDB bucket** | **Connection settings** | Text | None | InfluxDB v2 Historian only. The InfluxDB bucket that holds the data. Required. |
 | **Influx server URL** | **Connection settings** | Text | `http://localhost:8086/` | The endpoint URL that InfluxDB is running on. |
 | **Dashboard URL** | **Connection settings** | Text | Blank | The URL of the InfluxDB dashboard. Optional, and leaving it blank shows no dashboard link. |
 | **InfluxDB health check** | **Connection settings** | On or off | On | Checks the health of the InfluxDB server when the component connects and about every 30 seconds while it runs. Turn it off for InfluxDB Cloud, and refer to the InfluxDB documentation for what Cloud supports. |
 | **InfluxDB token** | **Connection settings** | Secret | None | The security token of the InfluxDB user that Profinity connects as. Required, and stored encrypted. |
 | **InfluxDB organisation** | **Connection settings** | Text | None | InfluxDB v2 Historian only. The InfluxDB organisation that owns the bucket. Required. |
-| **InfluxDB database** | **Connection settings** | Text | None | InfluxDB v3 Historian only. The InfluxDB v3 database that the data is stored in. Required. |
+| **InfluxDB database** | **Connection settings** | Text | None | InfluxDB v3 Historian only. The InfluxDB v3 database that holds the data. Required. |
 | **Logging mode** | **Logger settings** | Choice | **Snapshot** | Sets what is sent on each interval: **Snapshot**, **On change** or **Everything**. Refer to [Logging modes](../Logging_Modes.md). |
 | **Update interval (seconds)** | **Logger settings** | Time | 10 | How often data is sent, from 1 to 86400 seconds. |
-| **Collections** | **Logger settings** | Choice | None | One or more [tag collections](../../Tags/Collections/index.md) whose tags are recorded. The picker shows display names (and group path); the profile stores the collection id. At least one collection must be configured before the component starts. |
+| **Collections** | **Logger settings** | Choice | None | One or more [tag collections](../../Tags/Collections/index.md) to record. The picker shows display names (and group path); the profile stores the collection id. The component needs at least one collection before it can start. |
 | **Auto connect** | **Logger settings** | On or off | On | Starts the historian when the profile loads. When off, start it with **Start Logger**. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
 | **Designated tag historian reader** | **Data storage** | On or off | Off | Makes this historian the one that dashboards and integrations read older tag history from. Turn it on for exactly one historian in the profile. Refer to [Designated historian](Designated_Historian.md). |
 

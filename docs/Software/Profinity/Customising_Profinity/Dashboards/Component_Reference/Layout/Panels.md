@@ -7,7 +7,7 @@ last_reviewed: 2026-10-14
 ---
 
 # Panels component
-A panels component is a grid that lays out several [panel](Panel.md) containers, where each panel holds its own content and data visualisations.
+A panels component is a grid that lays out [panel](Panel.md) containers, where each panel holds its own content and data visualisations.
 The panels sit side by side and wrap onto the next line when the row has no room left.
 
 <figure markdown>
@@ -17,7 +17,7 @@ The panels sit side by side and wrap onto the next line when the row has no room
 
 ## When to use
 
-Use panels to divide a section of a dashboard into several titled areas that each show a different data view.
+Use panels to divide a section of a dashboard into titled areas that each show a different data view.
 Use a [Row](Row.md) or a [Group](Group.md) when the components need no titles or panel frames.
 
 ## Parameters
@@ -29,7 +29,7 @@ Use a [Row](Row.md) or a [Group](Group.md) when the components need no titles or
 | `minHeight` | string | No | None | Minimum height in CSS format. The grid grows with its content and stays at or above this value. The value sets a floor only, so the grid is as tall as its content or this value, whichever is taller |
 | `items` | array | Yes | None | Array of objects that each contain a single `panel`. The grid displays the panels in the order listed |
 
-`id` is accepted but has no effect.
+Profinity accepts `id` but ignores it.
 
 ## Example
 

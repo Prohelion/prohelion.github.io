@@ -13,7 +13,7 @@ Sparkplug B is an MQTT payload format for industrial data.
 It is the inbound counterpart to the [MQTT Publisher](../MQTT_Publisher.md), which only sends, and it sits in the **Publishers & Subscribers** category.
 
 Use it to bring the data of an external Sparkplug edge node, or of a supervisory control and data acquisition (SCADA) or industrial Internet of Things (IoT) platform, into Profinity as ordinary tags.
-The tags can be shown on a [dashboard](../../../Customising_Profinity/Dashboards/index.md), logged, used in a rule, or read by a script.
+A [dashboard](../../../Customising_Profinity/Dashboards/index.md), a logger, a rule, or a script can use the tags.
 
 <figure markdown>
 ```mermaid
@@ -60,10 +60,10 @@ The capture holds example values, including a **Topic filter** narrowed to one g
 | Setting | Type | Required | Default | Purpose |
 |---|---|---|---|---|
 | **Server URL** | Text | Yes | None | The broker's connection URL, for example `mqtt://broker.example.com` or `mqtts://broker.example.com`. Use `mqtts://` to enable Transport Layer Security (TLS). |
-| **Broker port** | Whole number | No | `1883` | The broker's port, from 1 to 65535. Defaults to `1883`. A port in the **Server URL** takes precedence. With an `mqtts://` URL that has no port, leaving this at `1883` connects on `8883`, and any other value is used as entered. |
+| **Broker port** | Whole number | No | `1883` | The broker's port, from 1 to 65535. Defaults to `1883`. A port in the **Server URL** takes precedence. With an `mqtts://` URL that has no port, leaving this at `1883` connects on `8883`, and Profinity uses any other value as entered. |
 | **Auto connect** | On or off | No | On | Connects to the broker when the profile loads. On by default. Refer to [Connections and reconnecting](../../Connections_and_Reconnecting.md). |
 | **Trust all server certificates** | On or off | No | Off | Disables TLS server certificate validation. Enable only when connecting to a trusted broker that uses a self-signed certificate. |
-| **Username** / **Password** | Text and Secret | No | None | Credentials for broker authentication, when the broker requires them. The password is stored encrypted. |
+| **Username** / **Password** | Text and Secret | No | None | Credentials for broker authentication, when the broker requires them. Profinity stores the password encrypted. |
 | **Client ID** | Text | No | Empty | The MQTT client ID. Leave blank to generate one. |
 
 ### Sparkplug group
@@ -77,7 +77,7 @@ The capture holds example values, including a **Topic filter** narrowed to one g
 
 | Setting | Type | Required | Default | Purpose |
 |---|---|---|---|---|
-| **Tag path prefix** | Text | Yes | None | The profile subtree that subscribed metrics are written under, for example `External`. The subscriber owns this subtree, so do not create tags beneath it from any other component or script. Refer to [Tag paths](../../../Tags/Selecting_Tags/Tag_Paths.md) for the path rules. |
+| **Tag path prefix** | Text | Yes | None | The profile subtree that the subscriber writes subscribed metrics under, for example `External`. The subscriber owns this subtree, so do not create tags beneath it from any other component or script. Refer to [Tag paths](../../../Tags/Selecting_Tags/Tag_Paths.md) for the path rules. |
 
 ## Example
 

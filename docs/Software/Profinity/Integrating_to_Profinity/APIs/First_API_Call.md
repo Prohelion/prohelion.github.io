@@ -8,7 +8,8 @@ last_reviewed: 2026-11-11
 
 # Make your first API call
 
-In this tutorial you sign in to the Profinity Representational State Transfer (REST) API from a command line, and use the token it returns to read the latest value of a tag.
+In this tutorial you sign in to the Profinity Representational State Transfer (REST) API from a command line.
+You then use the token it returns to read the latest value of a tag.
 At the end you have a token and a JSON response that holds the tag's current value.
 
 ## What you need
@@ -94,7 +95,7 @@ If the response holds a `token`, you have signed in.
     }
     ```
 
-`fullTagId` is the path you asked for, `utcTimestamp` is when the sample was taken, and `value` is the reading.
+`fullTagId` is the path you asked for, `utcTimestamp` is the time of the sample, and `value` is the reading.
 `quality` is `Good` when the value is current, and `Stale` when the value is older than Profinity allows for a current value.
 If the response shows your tag's value, the call worked.
 

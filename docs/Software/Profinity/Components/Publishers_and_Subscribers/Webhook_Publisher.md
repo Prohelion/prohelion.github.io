@@ -35,7 +35,7 @@ These steps publish one collection to a web service with no authentication.
 3. Under **Collections**, add a collection and choose it by name.
 4. Select **ADD COMPONENT** to add the publisher.
 
-The publisher needs at least one collection to be selected, and every selected collection must exist in the profile, before it can start.
+The publisher needs at least one selected collection, and every selected collection must exist in the profile, before it can start.
 With **Auto connect** on, which is the default, it starts when the profile loads, and its status shows **On**.
 
 The publisher does not test the receiver when it starts, so **On** shows only that it is running.
@@ -56,7 +56,7 @@ The capture holds an example **Destination URL**, masked because it is a secret,
 
 | Setting | Type | Default | Required | Purpose |
 |---|---|---|---|---|
-| **Destination URL** | Secret | Empty | Yes | The HTTP or HTTPS address the publisher POSTs to on each publish. It is stored encrypted and masked on screen, because webhook URLs often embed an access token. A save without it fails with "You must provide a webhook destination URL." |
+| **Destination URL** | Secret | Empty | Yes | The HTTP or HTTPS address the publisher POSTs to on each publish. Profinity stores it encrypted and masks it on screen, because webhook URLs often embed an access token. A save without it fails with "You must provide a webhook destination URL." |
 | **Authentication** | Choice | **None** | No | **None**, **Bearer token**, **API key header** or **Basic auth**. Defaults to **None**. Refer to [Authentication](#authentication). |
 
 ### Logger settings {#logger-settings}
@@ -71,16 +71,16 @@ The capture holds an example **Destination URL**, masked because it is a secret,
 ## Authentication
 
 The Webhook Publisher adds the selected credential as a header on every request.
-Selecting a mode shows its credential fields, and each field is required for that mode.
+Selecting a mode shows its credential fields, and the mode requires each of them.
 
 | Mode | Fields | Behaviour |
 |---|---|---|
-| **None** | None | No authentication header is added. |
+| **None** | None | Adds no authentication header. |
 | **Bearer token** | **Bearer token** | Adds `Authorization: Bearer <token>`. |
 | **API key header** | **API key header name**, **API key header value** | Adds a header with the configured name and value, for example `X-Api-Key: <value>`. |
 | **Basic auth** | **Basic auth username**, **Basic auth password** | Adds `Authorization: Basic <base64(username:password)>`. |
 
-Whichever mode you choose, the credential is stored encrypted and masked on screen.
+Whichever mode you choose, Profinity stores the credential encrypted and masks it on screen.
 
 !!! warning "Destination addresses are not restricted"
     Anyone who can edit the profile can point a Webhook Publisher at any address the Profinity server can reach, including internal services. Restrict profile editing accordingly.

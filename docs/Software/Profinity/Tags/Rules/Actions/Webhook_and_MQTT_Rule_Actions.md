@@ -19,7 +19,7 @@ The message is JSON with these properties:
 - `triggerTagId` is the tag whose change caused this firing.
 - `message` is the alert message with its [tokens](index.md#messages-and-tokens) filled in, as plain text. It is empty when the rule has no message.
 - `transition` is one of `EnteredTrue`, `EnteredFalse`, `EnteredStep`, `ExitedStep`, or `Updated`.
-  `Updated` is used when **On update** re-runs the actions because the value changed while the alert stayed true.
+  A rule sends `Updated` when **On update** re-runs the actions because the value changed while the alert stayed true.
 - `triggeringTags` holds the same tags that a script receives as `TriggeredTags`, but each row carries `tagId`, `value`, and `quality` only.
 - `relatedTags` holds one row per related-tag alias on the rule, each with `alias`, `path`, `value`, and `quality`.
   The array is empty when the rule has no related tags.

@@ -9,7 +9,8 @@ last_reviewed: 2026-11-10
 # Investigate alerts with an AI Technician
 
 An [AI Technician](./AI_Technician.md) can be a [rule action](../../Tags/Rules/Actions/index.md), so an alert on a device starts a round.
-The device alert is raised straight away, and the technician's finding follows as a second alert from its own **Findings message** rule when the round ends.
+The device rule raises its alert straight away.
+When the round ends, the technician's finding follows as a second alert from its own **Findings message** rule.
 
 ## Before you start
 
@@ -26,14 +27,15 @@ The device alert is raised straight away, and the technician's finding follows a
    Do not add it to the clear actions, because the technician starts a round each time it runs, including when an alert clears.
 4. Save the rules.
 
-The technician is told which alert woke it: the rule, the level, the tag, its value, and the alert message.
-For a rule that watches many tags, it is given up to 20 of the tags that were true when the rule fired, and how many there were in all.
+Profinity tells the technician which alert woke it: the rule, the level, the tag, its value, and the alert message.
+For a rule that watches many tags, Profinity gives it up to 20 of the tags that were true when the rule fired, and how many there were in all.
 The round report starts with the rule, transition, and tag that woke it.
 
 ## Example
 
-This example raises a Warning when the motor temperature passes 80 °C and wakes `MotorTechnician`, and raises an Error above 95 °C without waking it again.
-It is written in the same form as the [Complete rules.yaml example](../../Tags/Rules/Rules_YAML_Example.md).
+This example raises a Warning when the motor temperature passes 80 °C, and wakes `MotorTechnician`.
+Above 95 °C it raises an Error without waking the technician again.
+It follows the same form as the [Complete rules.yaml example](../../Tags/Rules/Rules_YAML_Example.md).
 
 ```yaml
 version: "2.3"

@@ -8,8 +8,9 @@ last_reviewed: 2026-10-14
 
 # HTML component
 
-An HTML component displays custom HTML, including images from `/Profile/Images`, or instead shows an OpenStreetMap view that follows a Global Positioning System (GPS) position.
-The component sanitises the HTML before it is displayed, so scripts and form controls are removed.
+An HTML component displays custom HTML, including images from `/Profile/Images`.
+It can instead show an OpenStreetMap view that follows a Global Positioning System (GPS) position.
+The component sanitises the HTML before displaying it, removing scripts and form controls.
 
 <figure markdown>
 ![A blue callout box headed "Example Profile" with a short description and a link to the example CAN log.](../../images/html.png)
@@ -27,9 +28,9 @@ Use [Readouts](../Data/Readouts.md), [Tables](../Data/Tables.md), and similar co
 | `content` | string | Yes | None | HTML snippet to display. Refer to [Allowed HTML](#allowed-html) for the tags and attributes that survive sanitising |
 | `map` | object | No | None | Switches the component to a map view that follows a GPS position. Refer to [Map parameters](#map-parameters) |
 
-`id` is accepted but has no effect.
+Profinity accepts `id` but ignores it.
 
-The content is not displayed when `map` is set with both position sources.
+When `map` sets both position sources, the component shows the map instead of the content.
 
 ### Allowed tags and attributes {#allowed-html}
 
@@ -53,20 +54,21 @@ Refer to a content file as `/Profile/Content/{filename}`.
 
 ### Map parameters
 
-When both `latSource` and `lonSource` are set, the component shows an OpenStreetMap view centred on the position, with a marker, instead of `content`.
-The map is loaded from `openstreetmap.org`, so the browser that displays the dashboard needs internet access.
+When `map` has both `latSource` and `lonSource`, the component shows an OpenStreetMap view centred on the position, with a marker, instead of `content`.
+The component loads the map from `openstreetmap.org`, so the browser that displays the dashboard needs internet access.
 When a position source has no data, the map keeps its last position, shown at 60% opacity and 40% greyscale.
 Until the first position arrives, the component shows nothing.
-Set `content` to an empty string when `map` is used, because `content` is required.
+Set `content` to an empty string when you use `map`, because the component requires `content`.
 
 Each position source is a full tag path that names the component, as in the map example.
-Profinity expands relative `DBC/` (from the CAN database, or DBC, file) and `Properties/` paths only for the `source` of a binding, so a relative path does not work in a position source.
+Profinity expands relative `DBC/` (from the CAN database, or DBC, file) and `Properties/` paths only for the `source` of a binding.
+A relative path does not work in a position source.
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
 | `latSource` | string | Yes | None | Full tag path of the latitude, which starts with the name of the component |
 | `lonSource` | string | Yes | None | Full tag path of the longitude, which starts with the name of the component |
-| `fixSource` | string | No | None | Full tag path of the GPS fix quality. The map is faded and greyed when the fix value is missing or is not greater than `0` |
+| `fixSource` | string | No | None | Full tag path of the GPS fix quality. The map fades and turns grey when the fix value is missing or is `0` or less |
 | `zoom` | integer | No | `14` | OpenStreetMap zoom level |
 
 ## Example

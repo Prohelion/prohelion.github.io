@@ -9,7 +9,8 @@ last_reviewed: 2026-10-15
 # Install Profinity on Linux and macOS
 
 Install Profinity on Linux or macOS with the bootstrap installer, or from a downloaded archive.
-For Windows, refer to [Install Profinity on Windows](./Windows_Installation.md), and for containers, refer to [Install Profinity with Docker](./Docker/index.md).
+For Windows, refer to [Install Profinity on Windows](./Windows_Installation.md).
+For containers, refer to [Install Profinity with Docker](./Docker/index.md).
 
 | Method | Use when | Result |
 |--------|----------|--------|
@@ -45,7 +46,7 @@ The host needs internet access, or a local archive as described under [Installer
    The log ends with a `Now listening on` line that gives the address to open, as in the sample output on [Install Profinity from an archive](./Linux_and_macOS_Archive_Installation.md).
    To start Profinity as a service instead, refer to [Run Profinity as a service](./Run_as_a_Service/index.md).
 
-The installer can also be piped straight into the shell with `curl -fsSL https://github.com/Prohelion/Profinity/releases/latest/download/install.sh | sudo bash`.
+You can also pipe the installer straight into the shell with `curl -fsSL https://github.com/Prohelion/Profinity/releases/latest/download/install.sh | sudo bash`.
 
 !!! warning "Avoid this on production hosts"
     That trusts the network transport only and cannot verify the checksum, so avoid it on production hosts.
@@ -57,7 +58,7 @@ The installer can also be piped straight into the shell with `curl -fsSL https:/
 | `--install-dir <path>` | Text | `/opt/profinity` | Install into a different location than `/opt/profinity` |
 | `--version <x.y.z>` | Text | The latest release | Install a specific GitHub release, given as `x.y.z` or `vx.y.z`, instead of the latest. Ignored with `--channel`. |
 | `--channel <name>` | Text | GitHub releases | Download from a Prohelion file server channel instead of GitHub. Prohelion supplies the channel name and the installer address |
-| `--package <archive>` | File upload | None | Install from a local `.tar.gz` or `.zip` in place of a download, for hosts without internet access. The checksum step is skipped for a local package |
+| `--package <archive>` | File upload | None | Install from a local `.tar.gz` or `.zip` in place of a download, for hosts without internet access. The installer skips the checksum step for a local package |
 | `--no-systemd` | On or off | Off | File-only install: skip the service user, artefacts directory, and systemd unit |
 | `--dry-run` | On or off | Off | Print the planned actions without changing the system |
 

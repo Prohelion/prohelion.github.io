@@ -18,18 +18,18 @@ A map with no fields fails with `Settings map contains no field definitions.`
 The [Component Pack CLI](../SDK/Component_Pack_CLI.md) (`profinity-component-pack validate`) reports the same failure as `Failed to parse firmware_map.yaml:` followed by that message.
 
 Refer to [Custom Component files](Files.md).
-The scripts that load and save the values are named in `firmware.yaml`.
+`firmware.yaml` names the scripts that load and save the values.
 Refer to [Firmware actions](Firmware_Actions.md).
 
 A file that uses a flat `config` map instead of `sections` is also read.
-Those fields are shown on a **Firmware Settings** tab, in a group named **Firmware**.
+Profinity shows those fields on a **Firmware Settings** tab, in a group named **Firmware**.
 
 ## Scale
 
 A script receives a field by its id only, so keep device addresses in the load and save scripts.
 
 `scale` multiplies `default` to give the number shown on the firmware page.
-`min` and `max` are checked against that number, so write them in the units the user types.
+Profinity checks `min` and `max` against that number, so write them in the units the user types.
 The other field keys are on [Settings](Settings.md).
 
 This is a complete map for a battery management system (BMS).

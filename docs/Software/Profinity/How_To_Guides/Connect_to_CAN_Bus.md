@@ -24,7 +24,8 @@ You need:
 Peak Universal Serial Bus (USB) adapters work on Windows and Linux.
 These steps are for Windows.
 
-1. Install the Peak drivers from PEAK-System before you start Profinity. As of November 2026, the drivers are on the [PEAK-System website](https://www.peak-system.com/).
+1. Install the Peak drivers from PEAK-System before you start Profinity.
+   As of November 2026, the drivers are on the [PEAK-System website](https://www.peak-system.com/).
 2. Open PCAN-View, the Peak monitoring tool, and check that the adapter receives traffic.
 3. On Windows, confirm that the adapter appears in Device Manager.
 
@@ -33,15 +34,18 @@ On Linux, a Peak adapter appears as a SocketCAN interface, so follow the SocketC
 ### CANdapter
 
 1. Plug the Ewert Energy CANdapter into a USB port.
-2. Note its serial port, such as `COM3` in Device Manager on Windows or `/dev/ttyUSB0` on Linux and macOS. You choose it in **Candapter COM port** when you add the adapter.
+2. Note its serial port, such as `COM3` in Device Manager on Windows or `/dev/ttyUSB0` on Linux and macOS.
+   You choose it in **Candapter COM port** when you add the adapter.
 
 ### SocketCAN
 
 The SocketCAN adapter is available on Linux and Docker installations only, and it needs SocketCAN enabled in the kernel.
 
-1. For remote SocketCAN, install socketcand, and allow User Datagram Protocol (UDP) port 42000 for discovery and the socketcand Transmission Control Protocol (TCP) port, 29536 by default, through the firewall.
-2. Run `ip link show` and check that the CAN interface, such as `can0`, is listed.
-3. Set the bit rate of the interface in the operating system, because Profinity uses the bit rate the interface already has. Replace `<interface>` with the interface name and `<bit rate>` with the bit rate of the bus, such as `500000`:
+1. For remote SocketCAN, install socketcand.
+   Allow User Datagram Protocol (UDP) port 42000 for discovery, and the socketcand Transmission Control Protocol (TCP) port, 29536 by default, through the firewall.
+2. Run `ip link show` and check that the output lists the CAN interface, such as `can0`.
+3. Set the bit rate of the interface in the operating system, because Profinity uses the bit rate the interface already has.
+   Replace `<interface>` with the interface name and `<bit rate>` with the bit rate of the bus, such as `500000`:
 
     ```bash
     sudo ip link set <interface> up type can bitrate <bit rate>
@@ -49,7 +53,7 @@ The SocketCAN adapter is available on Linux and Docker installations only, and i
 
 ### CAN to Ethernet bridges
 
-1. Power the bridge with 9 to 30 V direct current (DC), 13.8 V nominal, on pin 9 of its 9-pin D-subminiature (DB9) CAN connector, which is where the bridge takes its power from.
+1. Power the bridge with 9 to 30 V direct current (DC), 13.8 V nominal, on pin 9 of its 9-pin D-subminiature (DB9) CAN connector.
 2. Allow UDP and TCP port 4876 through the firewall.
    On Windows, the Profinity installer adds this rule.
 3. Place the PC and the bridge on the same subnet, ideally with a static Internet Protocol (IP) address on the bridge (refer to [Supported Network Setups](../../../Solar_Car_Racing/CAN_Ethernet_Bridge/Supported_Network_Setups.md)).
@@ -65,9 +69,12 @@ The SocketCAN adapter is available on Linux and Docker installations only, and i
 
 ## Add the adapter in Profinity
 
-1. Select **ADD COMPONENT** in the side menu. The **ADD COMPONENT** page lists any adapters that Profinity discovered, above the component groups.
-2. Select the discovered adapter. If it is not listed, select the adapter type and enter its settings, which [CAN bus adapter settings](../Components/CAN_Bus_Protocols/CAN_Bus_Adapters/CAN_Bus_Adapter_Settings.md) lists for each adapter.
-3. Select **ADD COMPONENT** in the settings dialog. The adapter appears in the side menu.
+1. Select **ADD COMPONENT** in the side menu.
+   The **ADD COMPONENT** page lists any adapters that Profinity discovered, above the component groups.
+2. Select the discovered adapter.
+   If it is not listed, select the adapter type and enter its settings, which [CAN bus adapter settings](../Components/CAN_Bus_Protocols/CAN_Bus_Adapters/CAN_Bus_Adapter_Settings.md) lists for each adapter.
+3. Select **ADD COMPONENT** in the settings dialog.
+   The adapter appears in the side menu.
 
 ## Connect the adapter and check for traffic
 
@@ -80,8 +87,10 @@ The adapter dashboard has a connection switch in its title bar, which reads **OF
 
 1. Select the adapter in the side menu.
 2. If **Auto connect** is off, turn on the switch in the title bar of the adapter dashboard, and wait for the adapter to connect.
-3. Check the status indicator next to the adapter in the side menu. A green indicator means the adapter is connected and data is arriving, and amber means it is connected with no data, as [Adapter status](../Components/CAN_Bus_Protocols/CAN_Bus_Adapters/CAN_Bus_Adapter_Troubleshooting.md#adapter-status) explains.
-4. Select **CAN UTILITIES** in the side menu, then **SEND & RECEIVED CAN**, and check that messages appear in the CAN Activity panel. A user with only the **View CAN data** permission sees **RECEIVED CAN** instead.
+3. Check the status indicator next to the adapter in the side menu.
+   A green indicator means the adapter is connected and data is arriving, and amber means it is connected with no data, as [Adapter status](../Components/CAN_Bus_Protocols/CAN_Bus_Adapters/CAN_Bus_Adapter_Troubleshooting.md#adapter-status) explains.
+4. Select **CAN UTILITIES** in the side menu, then **SEND & RECEIVED CAN**, and check that messages appear in the CAN Activity panel.
+   A user with only the **View CAN data** permission sees **RECEIVED CAN** instead.
 
 | What you see | Cause | What to do |
 |---|---|---|

@@ -18,7 +18,7 @@ The example pack rebrands Profinity for a fictional company called Acme Monitor.
 It holds `theme.yaml`, `acme-logo.svg`, `acme-login.svg`, and `acme-favicon.svg`, and you can upload it as it stands to try a theme.
 
 !!! info "Themes need a licence, and distributing a themed Profinity needs an agreement"
-    Themes and branding are included in the Desktop, Server, and Enterprise editions.
+    The Desktop, Server, and Enterprise editions include themes and branding.
     An unlicensed instance keeps its theme files but shows the default Profinity appearance.
     You can change the theme for your own use with a licensed instance.
     To distribute a themed Profinity, you need a licence agreement with Prohelion, so contact Prohelion before you ship.
@@ -101,7 +101,7 @@ Each asset is a single file name, such as `acme-logo.svg`, with no folder.
 In a theme pack the file sits beside `theme.yaml`, and on the Profinity host it sits in the `assets` folder described in [Set the theme on the host](#set-the-theme-on-the-host).
 
 Colours are hex values in the six-digit form such as `"#E07A3F"`.
-The three-digit form such as `"#abc"` is expanded to `"#AABBCC"`.
+Profinity expands the three-digit form, such as `"#abc"`, to `"#AABBCC"`.
 The eight-digit form with transparency, such as `"#E07A3F80"`, is also accepted, but the lighter and darker shades that Profinity calculates from it are solid.
 A key you leave out keeps its built-in colour.
 
@@ -160,7 +160,7 @@ This is the same place an uploaded pack goes, so the two routes change the same 
 
 Profinity reads `theme.yaml` again whenever the file changes, so an edit on the host applies with no restart.
 A missing `theme.yaml` leaves the built-in theme in place.
-A `theme.yaml` with errors is reported in the Logs, and Profinity uses the built-in theme until it is fixed.
+Profinity reports a `theme.yaml` with errors in the Logs, and uses the built-in theme until you fix the file.
 A later upload or restore deletes any logo file in `assets` that the new theme does not name, after copying it to the backup.
 
 The settings that control the rest of the system are in [System Configuration](../../Administration/System_Configuration/index.md).

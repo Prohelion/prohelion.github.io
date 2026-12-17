@@ -97,7 +97,7 @@ The save worked when the response is `{ "message": "Dashboard successfully saved
 
 | What you see | Cause | What to do |
 |---|---|---|
-| `400` | The body is empty, cannot be parsed, or fails the dashboard schema. | Correct the part the message names, checking it against `GET /api/v2/UI/schema`. |
+| `400` | The body is empty, Profinity cannot parse it, or it fails the dashboard schema. | Correct the part the message names, checking it against `GET /api/v2/UI/schema`. |
 
 ### `PUT /api/v2/UI/Component/{component}`
 
@@ -136,5 +136,5 @@ The save worked when the response is `{ "message": "Dashboard successfully saved
 
 | What you see | Cause | What to do |
 |---|---|---|
-| `400` | The body is empty, cannot be parsed, or fails the dashboard schema. | Correct the part the message names, checking it against `GET /api/v2/UI/schema`. |
+| `400` | The body is empty, Profinity cannot parse it, or it fails the dashboard schema. | Correct the part the message names, checking it against `GET /api/v2/UI/schema`. |
 | `404` | No component in the profile has that name. | Add the component first, with the [Active profile API](Active_Profile_API.md#components). |

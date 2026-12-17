@@ -15,7 +15,7 @@ The header of each tab carries a status lamp and a caption.
 <figcaption>Tabs with header lamps</figcaption>
 </figure>
 
-Use tabs to organise several data views, to separate different types of information and to build a multi-page interface within a single dashboard.
+Use tabs to organise data into views, to separate different types of information, and to build a multi-page interface within a single dashboard.
 Use an [Accordion](../Layout/Accordion.md) when sections should expand and collapse in place on one page.
 
 ## Parameters
@@ -25,7 +25,7 @@ Use an [Accordion](../Layout/Accordion.md) when sections should expand and colla
 | `class` | string | No | None | CSS class added to the `tabs` element |
 | `items` | array | Yes | None | Array of objects that each contain a single `tab`, which together form the tab strip |
 
-`id` is accepted but has no effect.
+Profinity accepts `id` but ignores it.
 
 A tabs component with one tab displays the tab as the active tab and hides the switching control.
 
@@ -35,13 +35,13 @@ Each item in `items` must contain a `tab` object with:
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `enabled` | boolean | No | `true` | When `false`, the tab header is displayed in the disabled style. The state can be bound with the `enabled` target |
-| `visible` | boolean | No | `true` | When `false`, the tab header is hidden. The state can be bound with the `visible` target, and a tab whose bound data is unavailable is hidden |
-| `bind` | array | No | None | [Data binding](../../Data_Binding/index.md) for the tab. The `enabled` and `visible` targets are handled |
-| `header` | array | Yes | None | Content of the tab label in the tab strip. Each item must be an object that contains a `lamp`, which is displayed as the status lamp and caption of the tab. Refer to [Lamp component](../Data/Lamp.md) |
+| `enabled` | boolean | No | `true` | When `false`, the tab header uses the disabled style. Bind it with the `enabled` target |
+| `visible` | boolean | No | `true` | When `false`, Profinity hides the tab header. Bind it with the `visible` target. Profinity also hides a tab whose bound data is unavailable |
+| `bind` | array | No | None | [Data binding](../../Data_Binding/index.md) for the tab. The tab handles the `enabled` and `visible` targets |
+| `header` | array | Yes | None | Content of the tab label in the tab strip. Each item must be an object that contains a `lamp`, which forms the status lamp and caption of the tab. Refer to [Lamp component](../Data/Lamp.md) |
 | `items` | array | Yes | None | Content shown when the tab is active. Each item must be an object that contains a [`panels`](../Layout/Panels.md) grid |
 
-`id` and `class` are accepted but have no effect.
+Profinity accepts `id` and `class` but ignores them.
 
 ## Example
 

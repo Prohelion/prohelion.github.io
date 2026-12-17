@@ -25,7 +25,7 @@ On 64-bit Windows it is `C:\Windows\SysWOW64\config\systemprofile\AppData\Local\
 
 1. Search for cmd, right-click it, and select **Run as administrator**.
 2. Run the install command.
-    To install under a user account, give the name of the account the service will run as:
+    To install under a user account, give the name of the account the service runs as:
 
     ```bat
     ProfinityService.cmd install [Username to install under]
@@ -53,11 +53,13 @@ Profinity does not move existing data when `PROFINITY_HOME` is set, so move it y
 
 The current folder stays as it is, so removing the variable returns Profinity to it.
 
-Until a Server licence is applied, the service serves its web interface to the local machine only, on `127.0.0.1`.
+Until you apply a Server licence, the service serves its web interface to the local machine only, on `127.0.0.1`.
 With a Server licence applied under **ADMIN > License**, it uses the address set under [Profinity Web](../../Administration/System_Configuration/Profinity_Web.md), so other machines can sign in.
 
-A service has no application window. Without a Server licence, the browser sign-in page has no account to sign in with, so copy the licence file into the artefacts directory, as described in [Apply a licence](../Applying_a_Licence.md#apply-a-licence-without-the-web-interface), before you rely on remote access.
-Both routes are described in [Apply a licence](../Applying_a_Licence.md).
+A service has no application window.
+Without a Server licence, the browser sign-in page has no account to sign in with.
+Before you rely on remote access, copy the licence file into the artefacts directory, as described in [Apply a licence](../Applying_a_Licence.md#apply-a-licence-without-the-web-interface).
+[Apply a licence](../Applying_a_Licence.md) describes both routes.
 Expect Profinity to restart when you apply the licence.
 For the accounts that can sign in, refer to [Who can sign in, by installation type](../Applying_a_Licence.md#who-can-sign-in).
 

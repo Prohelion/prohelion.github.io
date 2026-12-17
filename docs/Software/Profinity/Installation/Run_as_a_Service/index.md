@@ -8,12 +8,13 @@ last_reviewed: 2026-10-15
 
 # Run Profinity as a service
 
-Run Profinity as a service to start it automatically on boot and restart it if it fails, which suits production environments where uptime matters.
+Run Profinity as a service to start it automatically on boot and restart it if it fails.
+A service suits production environments where uptime matters.
 Install Profinity first, using the page for your platform: [Install Profinity on Windows](../Windows_Installation.md), [Install Profinity on Linux and macOS](../Linux_and_macOS_Installation.md), or [Install Profinity with Docker](../Docker/index.md).
 In Docker, configure Docker to start the container on boot instead, as described in [Start and stop Profinity](../Docker/index.md#start-and-stop-profinity).
 
 As of Profinity V2, Profinity runs in server mode on Docker, macOS, and Linux (x86-64 and 64-bit Advanced RISC Machine (ARM), plus 32-bit ARM on Linux).
-On Windows the service runs the desktop application, and becomes a server when a Server licence is applied.
+On Windows the service runs the desktop application, and becomes a server when you apply a Server licence.
 In server mode the user interface is available only through a browser.
 Representational State Transfer (REST) APIs serve it, and those APIs are also available to [custom applications](../../Customising_Profinity/Hosting/index.md) hosted on the Profinity Server.
 

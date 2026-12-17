@@ -17,16 +17,16 @@ The script can read and write other tags with [Tags](../Script_Operations/Tags.m
 
 ## Settings {#choosing-what-to-watch}
 
-Scripting must be enabled in [Application config](../../../Administration/System_Configuration/Application_Config.md) first, as every script type requires it.
-A Tag Change script is a **CSharp Script**, **Python Script** or **Lua Script** component with **Script mode** set to **Run on tag change**.
-Its tags to watch are set in the **Tag change settings** category:
+Enable scripting in [Application config](../../../Administration/System_Configuration/Application_Config.md) first, as every script type requires it.
+A Tag Change script is a **CSharp Script**, **Python Script**, or **Lua Script** component with **Script mode** set to **Run on tag change**.
+Set its tags to watch in the **Tag change settings** category.
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
 | **Tag paths** | List of full tag paths | Empty | Explicit full tag paths to watch. |
-| **Collections** | List of tag collections | Empty | Tag [Collections](../../../Tags/Collections/index.md) to watch. Members are resolved from the profile collections file, `collections.yaml`. Refer to [Collections](../../../Tags/Collections/index.md). |
+| **Collections** | List of tag collections | Empty | Tag [Collections](../../../Tags/Collections/index.md) to watch. Profinity resolves members from the profile collections file, `collections.yaml`. Refer to [Collections](../../../Tags/Collections/index.md). |
 
-The script watches the union of the two lists, and at least one tag path or collection is required.
+The script watches the union of the two lists, and it needs at least one tag path or collection.
 
 ## The method and its arguments
 
@@ -81,14 +81,14 @@ Profinity offers the matching template when you create a script of that type. To
 !!! warning "One call per tag"
     The `sample` argument is only the tag that changed.
     Reading any other tag returns its live value at that moment, not the value published together with this change.
-    A frame, a payload, or several tags written as one update are already separate changes before the method runs.
+    A frame, a payload, or a group of tags written as one update are already separate changes before the method runs.
     Sibling tags are therefore not guaranteed to be consistent with each other.
 
 To read the tag that fired, including its quality and timestamp, pass its tag ID back to [`Profinity.Tags`](../Script_Operations/Tags.md) with a leading `/`, which is the root of the tag tree.
 
 In C# and Python, write `Profinity.Tags.GetSample("/" + tagId)`.
 In Lua, write `Profinity.Tags:GetSample('/' .. tagId)`.
-Without the `/`, the id is treated as relative to the script's host component.
+Without the `/`, Profinity treats the id as relative to the script's host component.
 
 ## Publishing a computed tag
 

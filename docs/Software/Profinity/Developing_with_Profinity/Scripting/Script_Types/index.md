@@ -41,8 +41,9 @@ A [Custom Component](../../Custom_Components/index.md) main script is a service 
 | [Rule Script](./Rule_Scripts.md) | Run on alert, on a Rule Action Script | Notifications and side effects beyond the built-in rule actions. The script runs when a rule names it as an action. |
 
 Use a Service Script for continuous monitoring or real-time responses, and a Run Script for one-off or manual tasks.
-Keep a Receive, Tag Change or Rule Script handler short, because a new event that arrives while it is still running is handled according to **Trigger overlap**.
-A threshold rule can start several of those events in one evaluation, so a rule script that must run the action for every step, including the step the value lands on, uses **Queue**, as described under [Trigger overlap](./Rule_Scripts.md#trigger-overlap).
+Keep a Receive, Tag Change, or Rule Script handler short, because **Trigger overlap** decides what happens to a new event that arrives while it is still running.
+A threshold rule can start more than one of those events in one evaluation.
+A rule script that must run the action for every step, including the step the value lands on, uses **Queue**, as described under [Trigger overlap](./Rule_Scripts.md#trigger-overlap).
 
 ## Custom Component scripts
 
@@ -54,11 +55,11 @@ A Custom Component script is a file named on the component.
 | Main script | [Service scripts](./Service_Scripts.md), started by **Auto start main script** or **Connect / Disconnect** |
 | `toggle` in `actions.yaml` | Service script |
 | `button` in `actions.yaml` | Once, when the user chooses the menu item |
-| `loadScript` in `firmware.yaml` | Once, when firmware is loaded |
-| `saveScript` in `firmware.yaml` | Once, when firmware is saved |
+| `loadScript` in `firmware.yaml` | Once, on a firmware load |
+| `saveScript` in `firmware.yaml` | Once, on a firmware save |
 | An entry under `actions` in `firmware.yaml` | Once, with an action context |
 
-`Profinity.Action` is set only for an entry under `actions`.
+Profinity sets `Profinity.Action` only for an entry under `actions`.
 Which values each script reads or writes is on [Component and firmware settings](../Script_Operations/Settings.md).
 
 For the settings map layout, refer to [Settings](../../Custom_Components/Settings.md).
@@ -82,10 +83,10 @@ The schedule, receive, and tag change settings appear only for the mode that use
 | **Auto start script** | On or off | Off | All | Starts the script automatically when the component loads: it starts a service, receiver, or watcher, runs an On Demand script once, and arms a scheduled script. Off by default |
 | **Log script output** | On or off | Off | All | Writes the script's console output to the script log. Off by default |
 | **Trigger overlap** | Choice | Drop | Run on receipt of CAN message, Run on tag change, Run on alert | What happens to an event that arrives while the handler is still running. **Drop** (the default) discards it, and **Queue** keeps a short backlog and runs it afterwards |
-| **Queue depth** | Whole number | 8 | Trigger overlap set to **Queue** | How many events may wait, from 1 to 100, with a default of 8. Further events are dropped |
+| **Queue depth** | Whole number | 8 | Trigger overlap set to **Queue** | How many events may wait, from 1 to 100, with a default of 8. Profinity drops further events |
 | **Time interval** and **Time interval unit** | Time and Choice | Empty, and Seconds | Run on time interval | How often the script runs, in seconds, minutes, hours, or days |
 | **Cron schedule** | Text | Empty | Run on CRON schedule | The cron expression that decides when the script runs, as described in [Run scripts](./Run_Scripts.md) |
-| **Maximum run time (seconds)** | Time (seconds) | Empty (no limit) | All | The time one run may take before it is cancelled. Blank means no limit. Trigger handlers stop only when the script checks `Profinity.ScriptCancelled` |
+| **Maximum run time (seconds)** | Time (seconds) | Empty (no limit) | All | The time one run may take before Profinity cancels it. Blank means no limit. Trigger handlers stop only when the script checks `Profinity.ScriptCancelled` |
 | **Base address**, **Address range** and **Milliseconds valid** | Whole number and Time (ms) | 0, 0 and 5000 | Run on receipt of CAN message | The CAN addresses the script receives, as unsigned 32-bit numbers in hexadecimal, and how long traffic from the device counts as valid |
 | **Tag paths** and **Collections** | Text | Empty | Run on tag change | The tags and tag collections that trigger the script |
 
@@ -102,14 +103,15 @@ Review a script whenever Profinity performs badly while that script is running.
 
 Keep each script short, release anything it opens when the script stops, and set **Maximum run time (seconds)** on any script that could stall.
 A Tag Change, Receive, or Rule Script handler stops at **Maximum run time (seconds)** only when the script checks `Profinity.ScriptCancelled`, so check it regularly in a long handler.
-Write a failure to the error output, which always reaches the Profinity log, so that a failed scheduled run can be traced afterwards. Refer to [Console](../Script_Operations/Console.md) for the call in each language.
+Write a failure to the error output, which always reaches the Profinity log, so that you can trace a failed scheduled run afterwards.
+Refer to [Console](../Script_Operations/Console.md) for the call in each language.
 
-Switch **Log script output** on while the script is being developed.
-For event-driven scripts, use **Queue** with a small **Queue depth** when no event may be lost and **Drop** when only the newest state matters.
+Switch **Log script output** on while you develop the script.
+For event-driven scripts, use **Queue** with a small **Queue depth** when every event matters, and **Drop** when only the newest state matters.
 
 State follows the same rule.
 Use `State` for values that belong to one script.
-Use `GlobalState` only for values that several scripts share.
+Use `GlobalState` only for values that more than one script shares.
 
 Remove a value once nothing needs it.
 Refer to [State](../Script_Operations/State.md) for how each scope behaves.

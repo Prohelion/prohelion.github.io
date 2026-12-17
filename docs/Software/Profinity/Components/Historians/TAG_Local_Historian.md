@@ -56,7 +56,7 @@ The capture has a collection selected and example values in **Update interval (s
 | Setting | Group | Type | Default | Effect |
 |---|---|---|---|---|
 | **Update interval (seconds)** | **Logger settings** | Whole number | `10` | The seconds between writes, from 1 to 86400. |
-| **Collections** | **Logger settings** | Choice | None | The [tag collections](../../Tags/Collections/index.md) whose tags are recorded. The picker shows each collection's display name, and the profile stores its `id`. |
+| **Collections** | **Logger settings** | Choice | None | The [tag collections](../../Tags/Collections/index.md) to record. The picker shows each collection's display name, and the profile stores its `id`. |
 | **Auto connect** | **Logger settings** | On or off | On | Starts the historian when the profile loads. When it is off, start the historian with **Start Logger** from its menu. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
 | **Logging mode** | **Logger settings** | Choice | `Snapshot` | What is written on each interval: `Snapshot`, `On Change`, or `Everything`. Refer to [Logging modes](../Logging_Modes.md). |
 | **Retention (days)** | **Data storage** | Whole number | `30` | After each write, Profinity deletes samples older than this many days. |

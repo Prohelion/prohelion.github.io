@@ -9,7 +9,9 @@ last_reviewed: 2026-11-10
 # Complete rules.yaml example
 
 The [rules visual editor](index.md#rules-visual-editor) writes rules to a file, and you can also edit the file directly.
-The file is `rules.yaml` by default, in the `rules` folder of the profile directory, `profiles/<profile>/rules/`, under the [artefacts directory](../../Installation/Artifacts_Directory.md#default-locations), and Profinity reloads it when it changes.
+The file is `rules.yaml` by default, in the `rules` folder of the profile directory, `profiles/<profile>/rules/`.
+That folder is under the [artefacts directory](../../Installation/Artifacts_Directory.md#default-locations).
+Profinity reloads the file when it changes.
 This page shows one file that uses most rule settings.
 It does not show `dwellMinutes`, a step-level `expression`, or rule state publishing, which [Rule settings](Rule_Settings.md) and the text below describe.
 The file has:

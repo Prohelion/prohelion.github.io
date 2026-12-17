@@ -7,7 +7,8 @@ last_reviewed: 2026-10-14
 ---
 
 # Accordion component
-An accordion is a set of collapsible sections that the user expands and collapses as needed, which keeps a dashboard uncluttered.
+An accordion is a set of collapsible sections that the user expands and collapses as needed.
+It keeps a dashboard uncluttered.
 
 <figure markdown>
 ![A dark accordion header reading SYSTEM DETAILS with a downward chevron beneath it.](../../images/accordion.png)
@@ -26,11 +27,11 @@ Use [Tabs](../Interactive/Tabs.md) when the user switches between whole views, b
 | `class` | string | No | None | CSS class added to the accordion element |
 | `label` | string | Yes | None | Caption of the button that expands and collapses the section |
 | `defaultExpanded` | boolean | No | `false` | Whether the accordion starts expanded when the dashboard loads. The user can collapse or expand it either way. An accordion that omits the parameter starts collapsed |
-| `visible` | boolean | No | `true` | When `false`, or when bound to `false`, the whole accordion is hidden |
+| `visible` | boolean | No | `true` | When `false`, or when bound to `false`, Profinity hides the whole accordion |
 | `bind` | array | No | None | [Data binding](../../Data_Binding/index.md). The `visible` target shows and hides the accordion |
 | `items` | array | Yes | None | Accordion sections, where each item must be an object that contains a `row` |
 
-`id` is accepted but has no effect.
+Profinity accepts `id` but ignores it.
 
 A `row` does not accept `visible` or `bind`.
 To show and hide content inside an accordion, bind `visible` on the accordion itself or on a component inside the row.
@@ -59,7 +60,7 @@ dashboard:
                           value: "1.4.2"
 ```
 
-Control accordion visibility based on system state or conditions.
+This example shows or hides the accordion from a bound setting.
 
 ``` yaml
 dashboard:
@@ -81,7 +82,7 @@ dashboard:
                           value: "Enabled"
 ```
 
-Accordions can be nested within other accordions for hierarchical organisation.
+An accordion can hold other accordions, to build a hierarchy.
 
 ``` yaml
 dashboard:
@@ -119,7 +120,8 @@ dashboard:
                                       value: "Required"
 ```
 
-To show content inside an accordion only under certain conditions, place the visibility binding on a component inside the row, such as the readout in this example.
+To show content inside an accordion only under certain conditions, bind `visible` on a component inside the row.
+This example binds the readout.
 
 ``` yaml
 dashboard:

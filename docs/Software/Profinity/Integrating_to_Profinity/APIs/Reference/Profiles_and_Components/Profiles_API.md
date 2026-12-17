@@ -108,7 +108,7 @@ The delete worked when the response is `204`, and the profile no longer appears 
 |---|---|---|
 | `400` with "You cannot work on the Active Profile with these APIs" | The profile is the active profile, whatever the case of the name you send. | Activate another profile, then delete this one. |
 | `400` with "Pass only the profile name, not a path" | The name has a path in it, or ends in `.yaml`. | Send only the profile name, as `GET /api/v2/Profiles` shows it. |
-| `404` | No profile of that name exists, or its folder could not be deleted. | Check the name against `GET /api/v2/Profiles`. If the name is right, check the Profinity log for the reason. |
+| `404` | No profile of that name exists, or Profinity could not delete its folder. | Check the name against `GET /api/v2/Profiles`. If the name is right, check the Profinity log for the reason. |
 
 ## Profile settings format
 
@@ -125,7 +125,7 @@ The create and save endpoints take a JSON array with an object for each setting 
 | `src` | Text | None | The `id` of the field to set, taken from a settings response. Required. |
 | `val` | The type of the field | None | The value to save, such as text for `SETTINGS.Name`. Required. |
 
-A value that fails the checks for its field returns `422`, with each field's message in `errors`, and nothing is saved.
+A value that fails the checks for its field returns `422`, with each field's message in `errors`, and Profinity saves nothing.
 
 ## Profile creation and settings
 
@@ -255,7 +255,7 @@ The body is the array in the [settings format](#profile-settings-format), and it
 The request needs an `If-Match` header that holds the revision from the `ETag` header of `GET /api/v2/Profiles/{profile}/Settings`, sent as it arrived.
 A new value for `SETTINGS.Name` renames the profile, and renaming the active profile reloads it, so its components restart briefly.
 A name that differs from the profile's own name only in case changes its spelling.
-Names are the same whatever their case, so a name that matches another profile in any case is refused.
+Names are the same whatever their case, so Profinity refuses a name that matches another profile in any case.
 
 === "macOS or Linux"
 

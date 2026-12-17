@@ -11,15 +11,15 @@ last_reviewed: 2026-11-10
 A [tag rule](../index.md) watches the tags in its scope and, when its condition changes, records an alert and runs the actions attached to it.
 With **On update** on, it also runs those actions when the value changes while the alert stays true.
 Profinity 2.3 has two built-in actions, **Profinity Log** and **None**.
-It also offers the Email, Slack, Webhook, and Message Queuing Telemetry Transport (MQTT) actions as components, and the CSharp, Python and Lua [Rule Action Script](../../../Developing_with_Profinity/Scripting/Script_Types/Rule_Scripts.md) components.
+It also offers the Email, Slack, Webhook, and Message Queuing Telemetry Transport (MQTT) actions as components, and the CSharp, Python, and Lua [Rule Action Script](../../../Developing_with_Profinity/Scripting/Script_Types/Rule_Scripts.md) components.
 
 Every action receives the list of tags in the rule's scope that are currently evaluating true.
-This list is named `TriggeredTags` in a script and `triggeringTags` in the Webhook and MQTT JSON message.
+A script receives this list as `TriggeredTags`, and the Webhook and MQTT JSON message carries it as `triggeringTags`.
 
 !!! info "Licence required"
-    Rules, the [Alerts Log](../../Alerts.md) and the built-in actions **Profinity Log** and **None** work on every edition.
+    Rules, the [Alerts Log](../../Alerts.md), and the built-in actions **Profinity Log** and **None** work on every edition.
     The Email, Slack, Webhook, and MQTT actions need the **Tag Rule Actions** licensed feature, included in the **Server** and **Enterprise** editions.
-    A Rule Action Script needs both **Tag Rule Actions** and **Scripting**. **Scripting** is included in the **Desktop**, **Server** and **Enterprise** editions, so only the **Server** and **Enterprise** editions have both.
+    A Rule Action Script needs both **Tag Rule Actions** and **Scripting**. The **Desktop**, **Server**, and **Enterprise** editions include **Scripting**, so only the **Server** and **Enterprise** editions have both.
 
     Without **Tag Rule Actions** the rule still evaluates and the alert is still recorded.
     Only the licensed actions are skipped.
@@ -44,28 +44,28 @@ The picker lists:
 
 - **Profinity Log**, which writes a message to the Profinity log at the action's `level` and otherwise the rule's level.
 - **None**, which records the alert in the Alerts Log only and rejects `message`, `level`, and `tagId`.
-- Every Email, Slack, Webhook, and MQTT action that has been added to the profile, listed by the name of its component.
-- Every **CSharp Rule Action Script**, **Python Rule Action Script** or **Lua Rule Action Script** component, as described in [Rule scripts](../../../Developing_with_Profinity/Scripting/Script_Types/Rule_Scripts.md).
+- Every Email, Slack, Webhook, and MQTT action that you have added to the profile, listed by the name of its component.
+- Every **CSharp Rule Action Script**, **Python Rule Action Script**, or **Lua Rule Action Script** component, as described in [Rule scripts](../../../Developing_with_Profinity/Scripting/Script_Types/Rule_Scripts.md).
 - Every **AI Technician** in the profile, listed by the name of its component, which starts a review each time the action runs, as described in [Investigate alerts with an AI Technician](../../../Profinity_AI/AI_Technicians/Investigate_Alerts_with_an_AI_Technician.md).
 
-In YAML the two built-in actions are written `ProfinityLog` and `None`.
+In YAML, write the two built-in actions as `ProfinityLog` and `None`.
 
 ### Making an action available
 
-An Email, Slack, Webhook, MQTT or Rule Action Script action appears in the picker once it exists as a component.
+An Email, Slack, Webhook, MQTT, or Rule Action Script action appears in the picker once it exists as a component.
 To add one:
 
 1. [Add a new component](../../../How_To_Guides/Add_Component_to_Profile.md) from the **Rule Actions** group.
-2. Choose **Email Rule Action**, **Slack Rule Action**, **Webhook Rule Action**, **MQTT Rule Action**, or one of **CSharp Rule Action Script**, **Python Rule Action Script** and **Lua Rule Action Script**.
+2. Choose **Email Rule Action**, **Slack Rule Action**, **Webhook Rule Action**, **MQTT Rule Action**, or one of **CSharp Rule Action Script**, **Python Rule Action Script**, and **Lua Rule Action Script**.
 3. Give the component a name.
 4. Fill in its settings.
 
 A rule can then select the action from the picker.
 The component's name becomes the action id in the picker and in `rules.yaml`.
-A component named `OpsSlack` is written `action: OpsSlack`. Renaming a component at the root of the Tag tree also updates the rule actions that name it. For a component under a Tag tree path, update each rule that names it by hand.
+For a component named `OpsSlack`, write `action: OpsSlack`. Renaming a component at the root of the Tag tree also updates the rule actions that name it. For a component under a Tag tree path, update each rule that names it by hand.
 
-Several components of the same type, for example one Slack action per channel, can exist side by side.
-The settings of each action are described in [Email and Slack rule actions](Email_and_Slack_Rule_Actions.md) and [Webhook and MQTT rule actions](Webhook_and_MQTT_Rule_Actions.md).
+More than one component of the same type, for example one Slack action per channel, can exist side by side.
+[Email and Slack rule actions](Email_and_Slack_Rule_Actions.md) and [Webhook and MQTT rule actions](Webhook_and_MQTT_Rule_Actions.md) describe the settings of each action.
 
 ## Actions inherited down the rule tree
 
@@ -88,7 +88,7 @@ For a group it is the group `id`.
 Each parent can list a given action name only once.
 A rule with `thresholds` cannot also have rule-level `actions` or `clearActions`, so its actions go on the steps.
 
-An action entry may be a bare name or an object. An object takes `action`, and optionally `message`, `level`, `tagId` and `value`. A parent action also takes `triggerLevel`, and a Rule Action Script action takes `parameters`.
+An action entry may be a bare name or an object. An object takes `action`, and optionally `message`, `level`, `tagId`, and `value`. A parent action also takes `triggerLevel`, and a Rule Action Script action takes `parameters`.
 
 - `message` replaces the text sent for this rule.
 - `level` sets the level that **Profinity Log** writes at.
@@ -100,7 +100,7 @@ Each value is either a literal (`string`, `number`, or `boolean`) or a tag varia
 When the rule fires, string literals expand the [message tokens](#messages-and-tokens), and each tag variable becomes that tag's current value.
 A missing tag yields no value for that name; the script still runs.
 
-Parameter names are chosen by the script author.
+The script author chooses the parameter names.
 **Profinity Log**, **None**, Email, Slack, Webhook, and MQTT reject `parameters`.
 
 ```yaml

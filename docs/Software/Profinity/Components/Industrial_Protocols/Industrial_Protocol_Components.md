@@ -53,18 +53,18 @@ Once the map has folders, a tree of the folders under **Points** appears beside 
 
 A point can sit directly under **Points**, or inside a folder.
 Its tag path is the component name, then `Points`, then any folders, then the point name.
-The same point name can be used in different folders.
+Different folders can use the same point name.
 A name must be unique among the points in one folder.
 A folder or point name is one part of a tag path, so it cannot be blank, `meta`, `.` or `..`, or contain `/` or `\`.
-Spaces at the start or end of a name are removed.
+Profinity removes spaces at the start or end of a name.
 Capitals matter, so `Speed` and `speed` are two different points.
-A folder with no points in it is allowed.
-When you save the component settings, Profinity checks the table and lists each point that needs fixing, such as a repeated name, a name that cannot be used, or an address with no name.
+A folder can be empty.
+When you save the component settings, Profinity checks the table and lists each point that needs fixing, such as a repeated name, an invalid name, or an address with no name.
 
 **New folder** and **New point** add rows by hand.
 **Remove** deletes the points you tick in the table.
 Double-click a point to edit it.
-Added and removed points need the component settings saved before they are polled.
+Added and removed points take effect when you save the component settings.
 
 **Browse** is the same action on every protocol that publishes a point list.
 The component plugs that list into this tab.
@@ -84,13 +84,14 @@ A PLC-5 or SLC has no symbol list, so **Browse** stays unavailable and you type 
 Opening **Browse** does not add points and does not read their values.
 Select a device folder or point, then **Add**, to copy it into the folder that is open in your map.
 
-A selected folder is copied with the folders inside it.
-A point whose address is already in the map is skipped.
+**Add** copies a selected folder with the folders inside it.
+**Add** skips a point whose address is already in the map.
 If the point name is already used in the destination folder, Profinity adds a number to the new name.
 
 ## How polled values behave
 
 Once polled, a value from any of these protocols behaves the same as a tag from a CAN device.
-It can be shown on a [dashboard](../../Customising_Profinity/Dashboards/index.md) that you build, included in a [collection](../../Tags/Collections/index.md), watched by a rule, or read by a [script](../../Developing_with_Profinity/Scripting/index.md).
-The dashboard each component shows for itself is described on its own page, and viewing it needs the **Security administration** permission, which is set under [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md).
+A [dashboard](../../Customising_Profinity/Dashboards/index.md) that you build can show it, a [collection](../../Tags/Collections/index.md) can include it, a rule can watch it, and a [script](../../Developing_with_Profinity/Scripting/index.md) can read it.
+Each component's own page describes the dashboard that the component shows for itself.
+Viewing that dashboard needs the **Security administration** permission, as described in [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md).
 The polling components of all five plugins connect, retry, and log failures in the way described in [Connections and reconnecting](../Connections_and_Reconnecting.md).

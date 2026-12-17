@@ -20,14 +20,15 @@ Three things start a round:
 - An alert from a tag rule on another device that names the technician as one of its [rule actions](../../Tags/Rules/Actions/index.md).
 
 A technician runs one round at a time.
-A wake that arrives while a round is running is dropped.
+The technician drops a wake that arrives while a round is running.
 To have that wake reviewed, start another round once the current one ends.
 The next section lists the other limits that drop a wake.
 
 ## From a device rule to an alert
 
 A technician never raises an alert itself.
-It publishes its finding on its own **Findings** tags, and the built-in rules on those tags raise the alert and run any actions you add, in the same way as any other rule.
+It publishes its finding on its own **Findings** tags.
+The built-in rules on those tags raise the alert and run any actions you add, in the same way as any other rule.
 
 <figure markdown>
 ```mermaid
@@ -40,8 +41,9 @@ flowchart LR
 <figcaption>A device rule wakes the technician, the technician publishes its findings tags, and the findings rules raise the alert and run their actions</figcaption>
 </figure>
 
-Keeping alerts in rules means the findings appear in the Alerts Log beside every other alert, use the same alert levels, and run the actions you already use, such as an email or a Slack message.
-It also means the device rule fires straight away, and the technician's view arrives later as a second alert when the round ends.
+Because rules raise the alerts, the findings appear in the Alerts Log beside every other alert and use the same alert levels.
+They also run the actions you already use, such as an email or a Slack message.
+The device rule fires straight away, and the technician's view arrives later as a second alert when the round ends.
 
 Each finding has one of three outcomes:
 
@@ -51,7 +53,8 @@ Each finding has one of three outcomes:
 | `clear` | Nothing to report | 0, so the findings alert clears |
 | `blocked` | The round could not finish, for example the provider did not answer | Unchanged from the last finding |
 
-A blocked round leaves the last severity in place, so one failed round does not clear an alert that is still valid. If no finding exists yet, a blocked round publishes no severity value.
+A blocked round leaves the last severity in place, so one failed round does not clear an alert that is still valid.
+If no finding exists yet, a blocked round publishes no severity value.
 Three blocked rounds in a row raise the **Technician not working** alert instead.
 
 Two attention findings with different messages each send, even when they share a severity.
@@ -82,9 +85,9 @@ Each limit is a setting on the technician, described on [AI Technician](./AI_Tec
 
 | Limit | Applies to | Effect |
 |-------|------------|--------|
-| One round at a time | Every wake | A wake during a round is dropped. |
-| **Alert cooldown (minutes)** | Alert wakes | An alert within this time of the end of the last round is dropped. |
-| **Daily limit** | Alert and Run AI Technician wakes | Once this many rounds have run today, on the clock of the computer that runs Profinity, further wakes are dropped until midnight. |
+| One round at a time | Every wake | The technician drops a wake that arrives during a round. |
+| **Alert cooldown (minutes)** | Alert wakes | The technician drops an alert that arrives within this time of the end of the last round. |
+| **Daily limit** | Alert and Run AI Technician wakes | Once this many rounds have run today, the technician drops further wakes until midnight on the clock of the computer that runs Profinity. |
 | Own findings | Alert wakes | A rule on the technician's own findings tags cannot wake it, so a finding never starts another round. |
 
 Scheduled rounds ignore the cooldown and the daily limit, so a daily review always runs unless a round is already in progress.

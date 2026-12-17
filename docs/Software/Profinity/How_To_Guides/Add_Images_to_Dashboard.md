@@ -9,12 +9,15 @@ last_reviewed: 2026-10-14
 # How to add images to your dashboard
 
 Add custom images to your dashboards by placing them in the `images` folder of the profile directory, which Profinity serves at `/Profile/Images`.
-You need access to the `images` folder of your [profile's](../Getting_Started/Profiles.md) directory, image files in a supported format (SVG, PNG, JPG, WEBP, or GIF), and a dashboard to edit. Editing the dashboard needs the **Modify dashboards** permission, as described in [Roles and permissions](../Administration/Users_and_Access/Roles_and_Permissions.md).
+You need access to the `images` folder of your [profile's](../Getting_Started/Profiles.md) directory, image files in a supported format (SVG, PNG, JPG, WEBP, or GIF), and a dashboard to edit.
+Editing the dashboard needs the **Modify dashboards** permission, as described in [Roles and permissions](../Administration/Users_and_Access/Roles_and_Permissions.md).
 
 ## Place the image file
 
-Each profile has its own directory, which is `profiles/<profile name>` inside the [artefacts directory](../Installation/Artifacts_Directory.md#default-locations), so the images for a profile named `Example Profile` are in `<artefacts directory>/profiles/Example Profile/images`.
-On Docker, copy the image into the profile images folder, `profiles/<profile name>/images`, in the artefacts directory. With the compose file in [Docker ports and data directory](../Installation/Docker/Docker_Ports_and_Data_Directory.md), that is `$HOME/Prohelion/profiles/<profile name>/images` on the host.
+Each profile has its own directory, `profiles/<profile name>`, inside the [artefacts directory](../Installation/Artifacts_Directory.md#default-locations).
+For a profile named `Example Profile`, the images are in `<artefacts directory>/profiles/Example Profile/images`.
+On Docker, copy the image into the profile images folder, `profiles/<profile name>/images`, in the artefacts directory.
+With the compose file in [Docker ports and data directory](../Installation/Docker/Docker_Ports_and_Data_Directory.md), that is `$HOME/Prohelion/profiles/<profile name>/images` on the host.
 
 To place the file:
 
@@ -33,7 +36,8 @@ The folder then looks like this:
     └── custom-banner.jpg
 ```
 
-Profinity serves the folder of the active profile when a browser requests a file, so a new image does not need a restart.
+Profinity serves the folder of the active profile when a browser requests a file.
+A new image shows without a restart.
 
 ## Reference the image in a component
 
@@ -67,7 +71,7 @@ Save the dashboard, and the image appears in it.
 
 | What you see | Cause | What to do |
 |---|---|---|
-| The image area stays empty | The filename in the dashboard differs from the file in the `images` folder, because the match is case-sensitive; the file format is not one of SVG, PNG, JPG, WEBP, or GIF; or the file is in a folder other than the active profile's `images` folder. | Correct the name, convert the file or move it, and save again. |
+| The image area stays empty | The filename in the dashboard differs from the file in the `images` folder, and the match is case-sensitive. The file may also be in another format, or in a folder other than the active profile's `images` folder. | Correct the name, convert the file or move it, and save again. |
 
 ## Image format recommendations
 

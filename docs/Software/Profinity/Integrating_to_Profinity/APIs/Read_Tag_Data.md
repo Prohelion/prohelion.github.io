@@ -41,13 +41,17 @@ Profinity keeps the set for 15 minutes after the last poll, so poll more often t
 
 ## Binding settings
 
-Each binding needs only `source`, the full path of the tag, and Profinity skips a binding whose `source` is empty.
-A binding without `start` or `stop` returns the latest value, and the second binding in step 1 shows a window with aggregation.
-The window and aggregation settings have the same meaning as in a dashboard binding, and aggregation applies only to the older values from the historian.
+Each binding needs only `source`, the full path of the tag.
+Profinity skips a binding whose `source` is empty.
+A binding without `start` or `stop` returns the latest value.
+The second binding in step 1 shows a window with aggregation.
+The window and aggregation settings mean the same as in a dashboard binding.
+Aggregation applies only to the older values from the historian.
 For the type, default, and allowed values of each setting, refer to [Binding settings reference](../../Customising_Profinity/Dashboards/Data_Binding/Binding_Settings_Reference.md#mode).
 
 To choose the set's name yourself, add `srcSetId` to the body.
-Profinity then uses that name and replaces any set that already has it, and without `srcSetId` it names the set for you.
+Profinity then uses that name and replaces any set that already has it.
+Without `srcSetId`, Profinity names the set for you.
 
 ## Read the latest value of one item
 
@@ -61,7 +65,7 @@ It needs the **View DBC definitions** permission.
 | What you see | Cause | What to do |
 |---|---|---|
 | A binding returns an error that names `store`, `timeRangeStart`, or `timeRangeStop` | The binding uses settings that Profinity 2.3 replaced. | Remove `store`, and rename `timeRangeStart` to `start` and `timeRangeStop` to `stop`. |
-| A poll of the delta endpoint returns `400` with "Invalid source set." | The set expired, or `srcSetId` is mistyped. | Send the request in step 1 again, and poll with the new `srcSetId`. |
+| A poll of the delta endpoint returns `400` with "Invalid source set." | The set expired, or the `srcSetId` has a typo. | Send the request in step 1 again, and poll with the new `srcSetId`. |
 | A binding with a window returns no older values | No historian has **Designated tag historian reader** on, or more than one has. | Turn it on for exactly one historian in the profile. |
 | `403` | The user does not have the **View tags** permission. | Give the user a role with **View tags**. |
 

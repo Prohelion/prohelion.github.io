@@ -15,7 +15,8 @@ The [Send / receive CAN bus messages](../CAN_Utilities/Send_Receive_CAN_Bus_Mess
 Before you start, you need:
 
 - Profinity running, with an active [profile](../Getting_Started/Profiles.md) that has the adapter configured.
-- A [CAN bus adapter](../Components/CAN_Bus_Protocols/CAN_Bus_Adapters/index.md) connected and active. To set one up, refer to [How to connect to CAN bus](./Connect_to_CAN_Bus.md).
+- A [CAN bus adapter](../Components/CAN_Bus_Protocols/CAN_Bus_Adapters/index.md) connected and active.
+  To set one up, refer to [How to connect to CAN bus](./Connect_to_CAN_Bus.md).
 - A [role](../Administration/Users_and_Access/Roles_and_Permissions.md) that includes the **View CAN data** permission to receive and view CAN messages, and the **Send CAN messages** permission to send them.
 
 ## Check user permissions
@@ -24,7 +25,7 @@ On a Server or Enterprise installation:
 
 1. Select **ADMIN** in the side menu, then **Users & Roles**.
 2. Select your user account.
-3. Check that one of the **Assigned roles** includes **View CAN data**, which allows CAN messages to be received and viewed.
+3. Check that one of the **Assigned roles** includes **View CAN data**, which lets the user receive and view CAN messages.
    To send messages, check that an assigned role includes **Send CAN messages**, which also includes **View CAN data**.
 4. Change the roles if needed, and select **Save**.
 
@@ -37,7 +38,7 @@ Select **CAN UTILITIES** in the side menu, then **SEND & RECEIVED CAN**.
 The **SEND & RECEIVED CAN** window opens, and its CAN Activity panel lists the CAN messages that Profinity receives from its connected CAN adapters, or from a replayed log.
 If the badge beside the heading reads **No CAN Adapters Are Connected**, connect an adapter as described in [How to connect to CAN bus](./Connect_to_CAN_Bus.md), because sending also needs at least one connected adapter.
 Select a message to see its details.
-The columns, the **Spaced data** and **Heatmap** toggles, and the sort and filter options are described in [Receive CAN packets](../CAN_Utilities/Send_Receive_CAN_Bus_Messages.md#receive-can-packets).
+[Receive CAN packets](../CAN_Utilities/Send_Receive_CAN_Bus_Messages.md#receive-can-packets) describes the columns, the **Spaced data** and **Heatmap** toggles, and the sort and filter options.
 
 ## Send a CAN packet
 
@@ -47,7 +48,7 @@ The columns, the **Spaced data** and **Heatmap** toggles, and the sort and filte
     Check what is connected to the bus, and what the packet's CAN ID and data mean, before you send it.
     Be especially careful with a scheduled packet, which keeps sending until you delete it.
 
-A packet can be sent once, or saved so that Profinity adds it to the **SAVED CAN PACKETS** list and continues to send it in the background.
+You can send a packet once, or save it so that Profinity adds it to the **SAVED CAN PACKETS** list and continues to send it in the background.
 To send a packet:
 
 1. Select **Add schedule**, the **+** icon beside the **SAVED CAN PACKETS** heading at the bottom of the screen.
@@ -76,9 +77,10 @@ To send a packet:
 ## Manage saved packets
 
 The **SAVED CAN PACKETS** list at the bottom of the screen shows every saved packet.
-Profinity saves each packet with the profile, so the saved packets are restored after you change profile or restart Profinity.
+Profinity saves each packet with the profile, and restores the saved packets after you change profile or restart Profinity.
 A packet with an interval starts sending when you save it, and it keeps sending after the user signs out.
-Packets do not start automatically after a profile change or a restart of Profinity. To restart a stopped packet, open it in the **SAVED CAN PACKETS** list and select **START**.
+Packets do not start automatically after a profile change or a restart of Profinity.
+To restart a stopped packet, open it in the **SAVED CAN PACKETS** list and select **START**.
 
 <figure markdown>
 ![The CAN ACTIVITY table of received traffic and, below it, the SAVED CAN PACKETS table with the Add schedule button beside its heading and a saved packet showing its CAN ID, Data, Interval, Name, Count, and Loop status, with SEND, EDIT, and DELETE buttons](../images/saved-can-packets-list.png)
@@ -86,7 +88,8 @@ Packets do not start automatically after a profile change or a restart of Profin
 </figure>
 
 To stop a packet, select it in the **SAVED CAN PACKETS** list, then select **DELETE** or press the **Delete** key.
-This removes the packet from the schedule, and Profinity does not keep a copy, so a deleted packet cannot be restored. To use it again, create the packet again.
+This removes the packet from the schedule, and Profinity does not keep a copy, so you cannot restore a deleted packet.
+To use it again, create the packet again.
 To change a packet, select it, then select **EDIT** or double-click it.
 Change the settings, and select **SAVE**.
 
@@ -97,8 +100,8 @@ Also check that the CAN ID, data format, and CAN bus bit rate match what the net
 
 | What you see | Cause | What to do |
 |---|---|---|
-| A saved packet never appears in the CAN Activity panel. | Usually one of these: (1) the adapter is disconnected, so its status indicator is not green; (2) the signed-in user lacks the **Send CAN messages** permission; (3) the CAN ID is invalid; (4) no interval is set, so the packet waits for a manual send. | Work through the causes in that order. Then select the packet and select **SEND**, to confirm that it transmits before you rely on the schedule. |
-| A packet that was sent is missing from the CAN Activity panel. | A filter usually hides it. The adapter may also be receiving no traffic back, or the CAN bus bit rate may differ from the network. | Clear the filters, check that the adapter is receiving traffic, and check the bit rate in the adapter's settings (for example **Candapter BaudRate** or **PCAN BaudRate**; a Tritium bridge uses **Bit rate (kbps)** in its firmware settings). |
-| The data differs from what was entered. | The byte order or the data format is usually wrong. | Check that the **Endian** setting matches your system. Check the conversion between bytes and integers. Review the raw data to confirm the values. |
+| A saved packet never appears in the CAN Activity panel. | One of these common causes. (1) The adapter is disconnected, so its status indicator is not green. (2) The signed-in user lacks the **Send CAN messages** permission. (3) The CAN ID is invalid. (4) No interval is set, so the packet waits for a manual send. | Work through the causes in that order. Then select the packet and select **SEND**, to confirm that it transmits before you rely on the schedule. |
+| A sent packet is missing from the CAN Activity panel. | The most common cause is a filter that hides it. The adapter may also be receiving no traffic back, or the CAN bus bit rate may differ from the network. | Clear the filters, and check that the adapter is receiving traffic. Check the bit rate in the adapter's settings, such as **Candapter BaudRate** or **PCAN BaudRate**. A Tritium bridge uses **Bit rate (kbps)** in its firmware settings. |
+| The data differs from what you entered. | The most common cause is a wrong byte order or data format. | Check that the **Endian** setting matches your system. Check the conversion between bytes and integers. Review the raw data to confirm the values. |
 
 For every option of the schedule editor, refer to [Send / receive CAN bus messages](../CAN_Utilities/Send_Receive_CAN_Bus_Messages.md).

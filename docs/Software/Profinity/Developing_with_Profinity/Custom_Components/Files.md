@@ -15,12 +15,13 @@ Each file on a [Custom Component](index.md) is optional while the component live
 <figcaption>Custom Component settings with pack files and scripts</figcaption>
 </figure>
 
-The **Pack files** tab of the component's settings groups the uploads into **Device**, **Presentation**, **Behaviour**, **Maps**, and **Firmware**, and every tab and field is described in [Settings](../../Components/Custom_Components/Using_a_Custom_Component.md#settings).
+The **Pack files** tab of the component's settings groups the uploads into **Device**, **Presentation**, **Behaviour**, **Maps**, and **Firmware**.
+[Settings](../../Components/Custom_Components/Using_a_Custom_Component.md#settings) describes every tab and field.
 
 `component_metadata.yaml` is not an upload.
 You create it by hand in the component folder, and the pack requires it.
-None of these files is required for the component to run in a profile.
-If no dashboard is uploaded, Profinity writes a starter dashboard named after the component.
+The component runs in a profile without any of these files.
+If you upload no dashboard, Profinity writes a starter dashboard named after the component.
 
 | File | Upload field | Required to pack | Role |
 |------|--------------|------------------|------|

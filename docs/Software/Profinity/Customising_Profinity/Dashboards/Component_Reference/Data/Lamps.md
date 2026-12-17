@@ -16,16 +16,16 @@ Lamps are a grid of status indicators that use colour and on or off state to com
 </figure>
 
 Use lamps for status indicators, error and warning displays, and a quick overview of system state.
-Use a single [Lamp](Lamp.md) for one indicator beside other components, and [Readouts](Readouts.md) when the value itself must be read.
+Use a single [Lamp](Lamp.md) for one indicator beside other components, and [Readouts](Readouts.md) when the user must read the value itself.
 
 ## Parameters
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
 | `class` | string | No | None | CSS class added to the `lamp-grid` element |
-| `items` | array | Yes | None | Array of lamp groups. Each group is displayed as one column |
+| `items` | array | Yes | None | Array of lamp groups. Each group forms one column |
 
-`id` is accepted but has no effect.
+Profinity accepts `id` but ignores it.
 
 ### Lamp group parameters
 
@@ -35,7 +35,7 @@ Each item in `items` must contain a `lampgroup` object with:
 |-----------|------|----------|---------|-------------|
 | `items` | array | Yes | None | Array of lamps. The column width scales automatically with the number of lamps |
 
-`id` and `class` are accepted but have no effect.
+Profinity accepts `id` and `class` but ignores them.
 
 Each item in the lamp group's `items` must contain a `lamp` object.
 The [Lamp component](Lamp.md) page describes the lamp parameters, the colour names and the [display rules](Lamp.md#display-rules) that a lamp follows.

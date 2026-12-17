@@ -10,7 +10,7 @@ last_reviewed: 2026-10-29
 
 The Profinity Model Context Protocol (MCP) server lets an AI tool read live data from one Profinity instance.
 The server answers questions about components, tag values, tag history, and alerts, and has no tool that changes Profinity data.
-The AI tool sees only what its account is allowed to see.
+The AI tool sees only what its account has permission to see.
 
 [AI Chat](../AI_Chat.md) uses this server inside Profinity.
 Claude Code, Cursor, and Codex connect to it from your computer.
@@ -28,7 +28,8 @@ Prepare the instance once, then connect the tool you use:
 2. [Trust the HTTPS certificate](Trust_HTTPS_Certificate.md): needed only when the tool uses an `https://` address.
 3. The guide for your tool: [Claude Code](Connect_Claude_Code.md), [Codex](Connect_Codex.md), or [Cursor](Connect_Cursor.md).
 
-ChatGPT cannot reach a private MCP server, so use a Custom GPT and the REST API instead. The [AI Skills reference](../AI_Skills/AI_Skills_Reference.md) gives the reasons.
+ChatGPT cannot reach a private MCP server, so use a Custom GPT and the REST API instead.
+The [AI Skills reference](../AI_Skills/AI_Skills_Reference.md) gives the reasons.
 To use ChatGPT with Profinity, refer to [Connect ChatGPT to Profinity](../AI_Skills/Connect_ChatGPT.md).
 
 ## What the server returns

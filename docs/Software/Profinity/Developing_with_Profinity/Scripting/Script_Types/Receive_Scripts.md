@@ -9,8 +9,8 @@ last_reviewed: 2026-10-14
 # Receive scripts
 
 Receive scripts handle incoming CAN (Controller Area Network) messages in real time.
-A script in Run on receipt of CAN message mode runs automatically when a matching CAN packet is received, and gets the packet as an argument.
-This suits CAN bus monitoring, protocol implementation, and any case where an immediate response to a CAN message is needed.
+A script in Run on receipt of CAN message mode runs automatically when a matching CAN packet arrives, and gets the packet as an argument.
+This suits CAN bus monitoring, protocol implementation, and any case that needs an immediate response to a CAN message.
 The script implements a `Receive` method (C#) or a `receive` function (Python and Lua).
 
 ## Settings
@@ -20,8 +20,8 @@ Three settings decide which packets reach the script.
 | Setting | Type | Default | Meaning |
 |---------|---|---------|---------|
 | **Base address** | Hexadecimal number | `0x0` | The base CAN address of the device, entered in hexadecimal. |
-| **Address range** | Hexadecimal number | `0x0` | The number of addresses above Base address that the script receives, entered in hexadecimal. A packet is received when its CAN ID is from Base address to Base address plus Address range, inclusive, so 0 receives only the Base address. |
-| **Milliseconds valid** | Time | 5000 | How long traffic from the device counts as valid before the connection is assumed lost. The range is -1 to 60000, and -1 means traffic never expires. |
+| **Address range** | Hexadecimal number | `0x0` | The number of addresses above Base address that the script receives, entered in hexadecimal. The script receives a packet when its CAN ID is from Base address to Base address plus Address range, inclusive, so 0 receives only the Base address. |
+| **Milliseconds valid** | Time | 5000 | How long traffic from the device counts as valid before Profinity assumes the connection is lost. The range is -1 to 60000, and -1 means traffic never expires. |
 
 <figure markdown>
 ![The script editor for a Python Run On Receipt script, showing the Python receive template with its comments and the receive function](../../../images/python_run_on_receipt_script.png)
@@ -65,7 +65,11 @@ It implements the `Receive` handler, reads the CAN ID of the incoming packet in 
 
 ## Behaviour
 
-A Receive script runs for each matching CAN packet, which on a busy bus can mean many invocations per second. If a run is still going when the next packet arrives, **Trigger overlap** decides: **Drop**, the default, discards the packet, and **Queue** keeps up to **Queue depth** packets (from 1 to 100, default 8) and runs them in order after the current run.
+A Receive script runs for each matching CAN packet.
+On a busy bus that can mean many invocations per second.
+If a run is still going when the next packet arrives, **Trigger overlap** decides what happens.
+**Drop**, the default, discards the packet.
+**Queue** keeps up to **Queue depth** packets (from 1 to 100, default 8) and runs them in order after the current run.
 Keep the `Receive` or `receive` handler short, because a slow handler delays other work.
 Avoid blocking calls such as `time.sleep` in Python and `Thread.Sleep` in C#, and avoid long calculations, locks, and slow input or output.
 

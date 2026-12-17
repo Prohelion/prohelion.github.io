@@ -44,15 +44,15 @@ The **CAN ACTIVITY** table has these columns:
 | **Direction** | Incoming or outgoing |
 | **Data** | The message data bytes |
 | **Flags** | A short code for the frame, or blank: `E` for an extended identifier, `R` for a remote frame, `FD` for CAN FD, and `BRS` for a bit-rate switch. More than one can appear, separated by spaces. |
-| **Count** | The number of times the message was seen |
-| **CycleTime [ms]** | Milliseconds since the previous frame with the same CAN ID in the same direction. Received and sent frames are timed separately. The first frame of an ID shows 0. It is not a time of day. |
+| **Count** | The number of times the message has appeared |
+| **CycleTime [ms]** | Milliseconds since the previous frame with the same CAN ID in the same direction. Profinity times received and sent frames separately. The first frame of an ID shows 0. It is not a time of day. |
 
 Select the **CAN ACTIVITY** table headers to filter or sort by CAN ID, Direction, Data, **Flags**, Count or **CycleTime [ms]**.
 
 Two toggle buttons sit at the top of the window:
 
 - The **Spaced data** button, which has a column-insert icon, breaks the CAN traffic data into individual hex bytes to make it easier to read.
-- The **Heatmap** button, which has a heat map icon, colours each byte by how often it changes. Bytes that change value frequently show in warmer colours, and bytes that stay relatively constant show in cooler colours.
+- The **Heatmap** button, which has a heat map icon, colours each byte by how often it changes. Bytes that change value frequently show in warmer colours, and bytes that rarely change show in cooler colours.
 
 Both options are on by default, and you can switch them off.
 
@@ -70,7 +70,8 @@ This includes the WaveSculptor, which sends its data fields least significant by
 </figure>
 
 The schedule editor transmits messages back on to the CAN bus network from Profinity.
-In this tool you can set the CAN ID and endian (the CAN ID defaults to `0x400`, and the endianness to Little Endian), and the values for either Bytes, Int16, Int32, Floats, or the raw packet data.
+In this tool you set the CAN ID and endian, and the values for either Bytes, Int16, Int32, Floats, or the raw packet data.
+The CAN ID defaults to `0x400`, and the endianness to Little Endian.
 When you change one of these values, the raw data updates to match.
 When you change the raw data, the values update to match.
 
@@ -79,7 +80,7 @@ A repeating interval is a whole number of milliseconds from 1 to 4,294,967,295.
 **Interval [ms]** is blank by default, and blank or 0 sends the packet once only.
 
 When **Interval [ms]** is blank or 0, the primary button reads **SEND** and sends the packet once.
-When it is above 0, the button reads **START**, and the schedule must be saved first.
+When it is above 0, the button reads **START**, and you must save the schedule first.
 The editor shows "Value must be an integer greater or equal to zero" or "Value must not exceed 4,294,967,295 milliseconds (maximum for uint)" beside the field when the value is not valid.
 
 For step-by-step guidance, refer to [How to send and receive CAN bus messages](../How_To_Guides/Send_Receive_CAN_Bus.md) and [How to connect to CAN bus](../How_To_Guides/Connect_to_CAN_Bus.md).

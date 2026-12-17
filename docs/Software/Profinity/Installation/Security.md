@@ -25,15 +25,17 @@ The [checklist](#production-deployment-checklist) at the end summarises the step
 
 ## HTTPS configuration
 
-HTTPS is on by default, but Profinity also listens on HTTP. When Profinity is accessed over a network, turn on **Redirect all HTTP traffic to HTTPS** so that all communication uses HTTPS.
-Without it, usernames, passwords, API tokens, and system data can be intercepted.
+HTTPS is on by default, but Profinity also listens on HTTP.
+When you access Profinity over a network, turn on **Redirect all HTTP traffic to HTTPS** so that all communication uses HTTPS.
+Without it, an attacker can intercept usernames, passwords, API tokens, and system data.
 
 Profinity supports HTTPS configuration through the [Profinity Web](../Administration/System_Configuration/Profinity_Web.md#https-certificates) settings.
 Use a certificate from the Windows Certificate Store for a Windows deployment, or a `.pfx` or `.p12` certificate file for a cross-platform deployment.
 
 For production, turn on **Redirect all HTTP traffic to HTTPS** so that every connection uses encryption.
 Use certificates from a trusted Certificate Authority (CA), and plan certificate renewal so that an expiry does not interrupt the service.
-Binding HTTP to localhost only, with the **IP address for HTTP** setting on the [Profinity Web](../Administration/System_Configuration/Profinity_Web.md) page, and requiring HTTPS for remote access keeps credentials off the network.
+Bind HTTP to localhost only, with the **IP address for HTTP** setting on the [Profinity Web](../Administration/System_Configuration/Profinity_Web.md) page, and require HTTPS for remote access.
+This keeps credentials off the network.
 
 [Profinity Mobile](../Mobile/index.md) connects over the local network, so keep the HTTPS port reachable from the networks that phones use.
 For the certificate steps, refer to [Profinity Web](../Administration/System_Configuration/Profinity_Web.md#https-certificates).
@@ -41,14 +43,15 @@ For the certificate steps, refer to [Profinity Web](../Administration/System_Con
 ## Docker security
 
 The Profinity image runs as the non-root `app` user, so a container already runs without root privileges.
-Keep it that way, and make sure the host directory mounted at `/var/lib/prohelion/profinity` is writable by that user.
+Keep it that way, and make sure the host directory mounted at `/var/lib/prohelion/profinity` is one that user can write to.
 Set CPU and memory limits on the container to prevent resource exhaustion.
 Use Docker networks to isolate Profinity from other services, and use only official Profinity images from Prohelion repositories.
 
 Apply these controls:
 
 - Give mounted volumes that hold profiles, configurations, or logs file system permissions that match their sensitivity.
-- Keep the `config` folder writable. Profinity saves `config.yaml` and `security.yaml` when settings, users or roles change.
+- Keep the `config` folder writable.
+  Profinity saves `config.yaml` and `security.yaml` when settings, users, or roles change.
 - Encrypt backups of sensitive data and keep them in a secured location.
 - Publish only the ports you need to the host, and restrict access to them with a host firewall.
 - Place a reverse proxy in front of Profinity for production deployments.
@@ -61,8 +64,9 @@ For deployment details, refer to [Install Profinity with Docker](./Docker/index.
 Restrict read access to that folder to the account that runs Profinity.
 Include `security.yaml` in encrypted backups, and never commit a file that contains real keys to source control.
 
-In a Docker container, `security.yaml` and its keys are written to the container's own storage when `PROFINITY_HOME` does not match a mounted volume.
-Replacing the image then regenerates the keys and resets Profinity to the default administrator account, so mount a volume at the default artefacts directory, `/var/lib/prohelion/profinity`, and do not set `PROFINITY_HOME` for a normal installation.
+In a Docker container, Profinity writes `security.yaml` and its keys to the container's own storage when `PROFINITY_HOME` does not match a mounted volume.
+Replacing the image then regenerates the keys and resets Profinity to the default administrator account.
+To avoid this, mount a volume at the default artefacts directory, `/var/lib/prohelion/profinity`, and do not set `PROFINITY_HOME` for a normal installation.
 
 ## Scripting security
 
@@ -112,7 +116,8 @@ Profinity offers these sign-in and session controls:
 - Security Information and Event Management (SIEM) export
 - Service accounts with long-lived tokens
 
-Two-factor authentication needs the Server or Enterprise edition, and SSO and System for Cross-domain Identity Management (SCIM) need the Enterprise edition.
+Two-factor authentication needs the Server or Enterprise edition.
+SSO and System for Cross-domain Identity Management (SCIM) need the Enterprise edition.
 Refer to [SSO and sign-in method](../Administration/System_Configuration/Security/SSO_and_Sign_In.md), [Two-factor authentication](../Administration/System_Configuration/Security/Two_Factor_Authentication/index.md), [SCIM and SIEM](../Administration/System_Configuration/Security/SCIM_and_SIEM.md), and [Service accounts](../Administration/Users_and_Access/Service_Accounts.md).
 
 ### Security roles
@@ -130,7 +135,8 @@ Refer to [Managing users](../Administration/Users_and_Access/Manage_Users.md) fo
 
 Anyone at a kiosk display acts as the kiosk user, so choose a dedicated user with view permissions only, as described in [Kiosk Mode](../Administration/Kiosk_Mode.md#choosing-the-kiosk-user).
 Monitor kiosk access through the `SECURITY|` login entries in the Profinity logs.
-Secure the device physically, because Kiosk Mode bypasses the login page, and in production isolate it on its own network segment.
+Secure the device physically, because Kiosk Mode bypasses the login page.
+In production, isolate it on its own network segment.
 
 ## Production deployment checklist
 
@@ -141,13 +147,13 @@ Before deploying Profinity in a production environment:
 - [ ] Create individual user accounts and assign minimum permissions.
 - [ ] Apply a licence with the Profinity Server feature if you need remote access, users, or roles.
 - [ ] Restrict read access to `security.yaml` and encrypt backups of it.
-- [ ] Review and audit all active scripts, and disable scripting unless it is required.
+- [ ] Review and audit all active scripts, and disable scripting unless you need it.
 - [ ] Configure firewall rules to restrict access to Profinity ports.
 - [ ] Review the logs on a schedule and forward them to your monitoring system.
 - [ ] Back up configurations and profiles on a schedule, and test a restore.
 - [ ] Write down the security configuration and who may change it.
 - [ ] If using Docker, mount a volume at `/var/lib/prohelion/profinity` and follow the [Docker security](#docker-security) guidance.
-- [ ] Review Kiosk Mode and disable it unless it is needed.
+- [ ] Review Kiosk Mode and disable it unless you need it.
 
 ## Related documentation
 

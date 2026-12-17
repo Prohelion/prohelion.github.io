@@ -68,7 +68,7 @@ It always shows you the payload before it saves.
 
 Your own tool does not get the documentation lookup that AI Chat has built in.
 Point it at [docs.prohelion.com](https://docs.prohelion.com) if you want it to cite the manuals.
-It sees only what your sign-in is permitted to see.
+It sees only what your account has permission to see.
 Your messages go to whichever provider that tool uses, so check that provider against the data-handling rules of your organisation.
 
 ## Developing with Profinity

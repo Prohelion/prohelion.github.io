@@ -8,7 +8,7 @@ last_reviewed: 2026-10-20
 
 # Test a script outside Profinity
 
-`profinity-script` creates a script on a developer machine and runs it against a simulated Profinity, before the script file is copied into a profile.
+`profinity-script` creates a script on a developer machine and runs it against a simulated Profinity, before you copy the script file into a profile.
 The tool ships in the [Profinity SDK](index.md) download, in its `profinity-script` folder, and not with the Profinity install.
 This page calls the downloaded SDK the kit.
 
@@ -90,7 +90,7 @@ Profinity runs the copied file.
 
 | What you see | Cause | What to do |
 |---|---|---|
-| The command does not start and reports an error from .NET | The .NET 10 runtime that the tool was built for is not installed. | Install that runtime, as described in [Create a runnable script](#create-a-runnable-script), then run the command again. |
+| The command does not start and reports an error from .NET | The .NET 10 runtime that the tool targets is not installed. | Install that runtime, as described in [Create a runnable script](#create-a-runnable-script), then run the command again. |
 | The command fails, or the simulator cannot cover a call the script makes | - | Refer to the [errors](./Profinity_Script_Reference.md#errors) and the [limits of the simulator](./Profinity_Script_Reference.md#limits-of-the-simulator) in the profinity-script reference. |
 
 For what a script can do in a profile, refer to [Profinity Scripting](../Scripting/index.md).

@@ -29,7 +29,7 @@ Each Custom Component script uses one or both objects.
 | `button` in `actions.yaml` | `ComponentSettings` |
 | `loadScript` in `firmware.yaml` | Reads `ComponentSettings`, writes `FirmwareSettings` |
 | `saveScript` in `firmware.yaml` | Reads `FirmwareSettings` and `ComponentSettings` |
-| An entry under `actions` in `firmware.yaml` | Either object, and `Profinity.Action` is set |
+| An entry under `actions` in `firmware.yaml` | Either object, and Profinity sets `Profinity.Action` |
 
 When each script runs is on [Script types](../Script_Types/index.md#custom-component-scripts).
 
@@ -38,7 +38,7 @@ It then calls `FirmwareSettings.SetValue` once for each field it read from the d
 Those values are what the firmware page shows after a successful load.
 
 A save script reads the same fields with `FirmwareSettings.GetValue` and sends them to the device.
-`Profinity.Action` is set only for an entry under `actions`.
+Profinity sets `Profinity.Action` only for an entry under `actions`.
 
 A load or save script reports success the same way as a Run script.
 In C#, `Run()` returns true or false.
@@ -99,7 +99,9 @@ Values convert to the type of the field. `RebaseAddress` takes a whole number.
 | `SetValue` or `TrySetValue` on a numeric property given text that is not a number | The .NET conversion message, for example: `The input string is not in a correct format.` |
 
 `profinity-script sim` runs the script on a simulated component.
-In `sim.yaml`, which sits in the same folder as the script, list the bare field identifiers, without the `SETTINGS.` or `FIRMWARE.` prefix, under `componentFields` and `firmwareFields` as YAML lists so `SetValue` can save them, and `GetValue` returns a value only after one has been saved.
+In `sim.yaml`, which sits in the same folder as the script, list the bare field identifiers under `componentFields` and `firmwareFields` as YAML lists, so `SetValue` can save them.
+Leave off the `SETTINGS.` or `FIRMWARE.` prefix.
+`GetValue` returns a value only after a script saves one.
 The rest of that file is on [profinity-script reference](../../SDK/Profinity_Script_Reference.md).
 Without those entries, `SetValue` reports an unknown field.
 
@@ -107,7 +109,7 @@ Without those entries, `SetValue` reports an unknown field.
 
 The example shows the settings calls in a firmware load script.
 It writes a fixed value for `currentShuntRating`, where a real load script writes the value it read from the device.
-The device communication is left out.
+The example leaves out the device communication.
 
 `comPort` is a field in the `settings_map.yaml` example on [Settings](../../Custom_Components/Settings.md), and `currentShuntRating` is a field in the `firmware_map.yaml` example on [Firmware maps](../../Custom_Components/Firmware_Maps.md).
 A script uses the field identifiers from its own map files.

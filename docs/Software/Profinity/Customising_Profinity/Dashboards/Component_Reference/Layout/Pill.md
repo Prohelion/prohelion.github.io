@@ -7,7 +7,7 @@ last_reviewed: 2026-10-14
 ---
 
 # Pill component
-A pill is a compact status display that shows several related values, arranged in groups, beside an icon at the left.
+A pill is a compact status display that shows related values, arranged in groups, beside an icon at the left.
 It suits component status and key metrics.
 
 <figure markdown>
@@ -15,7 +15,7 @@ It suits component status and key metrics.
 <figcaption>The battery pill on the Prohelion BMU dashboard in the Example Profile, with an icon and groups of values. The YAML example on this page builds a motor controller pill in the same way</figcaption>
 </figure>
 
-Use a pill for component status and key metrics, where several related values sit beside one icon.
+Use a pill for component status and key metrics, where related values sit beside one icon.
 Use [Readouts](../Data/Readouts.md) when the values need no icon or grouping.
 
 ## Parameters
@@ -24,19 +24,19 @@ Use [Readouts](../Data/Readouts.md) when the values need no icon or grouping.
 |-----------|------|----------|---------|-------------|
 | `class` | string | No | None | CSS class added to the pill element |
 | `title` | string | No | None | Heading at the top of the pill, before the icon and groups |
-| `icon` | object | No | None | Icon shown at the left of the pill. When omitted, the icon area is left empty |
+| `icon` | object | No | None | Icon shown at the left of the pill. Without it, the icon area stays empty |
 | `items` | array | Yes | None | Array of pill groups, laid out horizontally in order |
 
-`id` is accepted but has no effect.
+Profinity accepts `id` but ignores it.
 
 ### Icon parameters
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
 | `image` | string | No | None | Icon name such as `BatteryCharging`, an icon filename such as `nav_battery_active.svg`, or an image filename from the `/Profile/images` directory. Refer to [Icon component](../Content/Icon.md) for the icon names |
-| `recess` | boolean | No | `false` | When `true`, the icon is displayed in a recessed frame at a larger size |
+| `recess` | boolean | No | `false` | When `true`, the icon appears in a recessed frame at a larger size |
 | `value` | number | No | None | State of the icon between `0` and `1`. The value only affects icons that change with state, and has no visible effect on an icon drawn from `image` |
-| `bind` | array | No | None | Data binding for the icon. Only the `value` target is handled |
+| `bind` | array | No | None | Data binding for the icon. The icon handles only the `value` target |
 
 ### Pill group parameters
 
@@ -46,7 +46,7 @@ Each item in the pill's `items` must contain a `pillgroup` object with:
 |-----------|------|----------|---------|-------------|
 | `items` | array | Yes | None | Array of value items |
 
-`id` and `class` are accepted but have no effect.
+Profinity accepts `id` and `class` but ignores them.
 
 ### Pill item parameters
 
@@ -54,18 +54,18 @@ Each item in the pill group's `items` must contain a `value` object, which is a 
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `label` | string | No | None | Caption shown beside the value. The caption can be bound with the `label` target |
-| `value` | number or string | No | None | Static value. When no data is available, the pill shows `--` and the item is displayed as stale |
-| `unit` | string | No | None | Unit appended after a numeric value. The unit can be bound with the `unit` target |
+| `label` | string | No | None | Caption shown beside the value. Bind it with the `label` target |
+| `value` | number or string | No | None | Static value. When no data is available, the pill shows `--` and displays the item as stale |
+| `unit` | string | No | None | Unit appended after a numeric value. Bind it with the `unit` target |
 | `precision` | number | No | None | Number of decimal places for numeric values |
-| `dotColor` | string | No | None | Shows a status dot beside the value. Use `success`, `warning` or `error` for the dashboard theme colours, or any CSS colour value |
-| `hyperlink` | string | No | None | When set, the value is displayed as a link. A path that starts with `Profile/` resolves against the Profinity server |
+| `dotColor` | string | No | None | Shows a status dot beside the value. Use `success`, `warning`, or `error` for the dashboard theme colours, or any CSS colour value |
+| `hyperlink` | string | No | None | When set, the item shows the value as a link. A path that starts with `Profile/` resolves against the Profinity server |
 | `openHyperLinkInNewWindow` | boolean | No | `false` | When `true` and `hyperlink` is set, the link opens in a new browser tab. The parameter takes effect only when `hyperlink` is set |
-| `bind` | array | No | None | [Data binding](../../Data_Binding/index.md) for the item. The `value`, `label` and `unit` targets are handled, and `enabled` and `visible` bindings are ignored |
+| `bind` | array | No | None | [Data binding](../../Data_Binding/index.md) for the item. The item handles the `value`, `label`, and `unit` targets, and ignores `enabled` and `visible` bindings |
 
-`enabled` and `visible` are accepted but have no effect, because pill items are always displayed normally.
+Profinity accepts `enabled` and `visible` but ignores them, because pill items always display normally.
 
-The status dot is hidden when `hyperlink` is set.
+Setting `hyperlink` hides the status dot.
 Give the item a `label` as well as a `dotColor`, because colour alone does not state the status.
 
 ## Example

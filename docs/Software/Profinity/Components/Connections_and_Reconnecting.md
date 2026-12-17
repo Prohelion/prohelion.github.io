@@ -8,7 +8,7 @@ last_reviewed: 2026-10-28
 
 # Connections and reconnecting
 
-Every component that holds a connection behaves the same way when it starts, when the other end is missing, and when a connection is lost.
+Every component that holds a connection behaves the same way when it starts, when the other end is missing, and when a connection drops.
 This covers these components:
 
 - The Message Queuing Telemetry Transport (MQTT) Publisher and Subscriber.
@@ -26,7 +26,7 @@ A CAN bus adapter adds a warning when the bus is quiet, as described under [Stat
 
 Every one of these components except the Elcon charger has the same **Auto connect** setting.
 The Elcon charger has no **Auto connect** setting, because it communicates over CAN and has no connection step.
-**Auto connect** decides only whether the connection is made when the profile loads.
+**Auto connect** decides only whether the component connects when the profile loads.
 After that the component is a switch that you turn on with **Connect** (or **Start**) and off with **Disconnect** (or **Stop**).
 
 - With **Auto connect** on, the component connects when the profile loads.
@@ -52,12 +52,12 @@ The TDK and Siglent power supplies have an **Auto reconnect** setting, which is 
 With it off, they make one attempt, report a failure and do not connect later.
 Every other component, and these power supplies with **Auto reconnect** on, connects by itself when the broker, device, server, or database appears, and the status changes to **On**.
 
-This includes a login that is rejected.
+This includes a rejected login.
 Profinity keeps trying and shows the reason, so fixing the credentials in the settings needs no restart.
 
 ## Recovering from a lost connection
 
-If a connection is lost while the component is running, it goes to **Error** and tries again in the same way.
+If a connection drops while the component is running, it goes to **Error** and tries again in the same way.
 The log records the first connection failure of an outage at error level and the later attempts at debug level, so a long outage does not fill the log.
 When the connection returns, the log records that it reconnected.
 
@@ -65,9 +65,9 @@ When the connection returns, the log records that it reconnected.
 
 A component can be connected and still fail to read a value, write a point or send a message.
 Profinity reports that once for each outage.
-The first failure is written to the [Logs](../Administration/Logs_Config.md) as a warning that names what failed and why.
+Profinity writes the first failure to the [Logs](../Administration/Logs_Config.md) as a warning that names what failed and why.
 
-Later failures during the same outage are logged at debug level only, and the first success afterwards is logged at information level as the component working again.
+The log records later failures during the same outage at debug level only, and the first success afterwards at information level as the component working again.
 The first success is the first poll in which every point reads correctly.
 A long outage does not fill the log, and a new outage warns again.
 This also applies to a poll that fails as a whole.
@@ -98,11 +98,11 @@ A stopped component never reconnects by itself.
 | **On** | The connection is up. |
 | **Error** | The component is running but cannot reach what it connects to. Check the [Logs](../Administration/Logs_Config.md) for the reason. |
 
-A logger or historian shows **On** as soon as it is started, and changes to **Error** if it cannot reach its server.
+A logger or historian shows **On** as soon as it starts, and changes to **Error** if it cannot reach its server.
 
 A CAN bus adapter connects and retries in the same way, and adds a warning for a quiet bus.
 While it is stopped, or still making its first connection attempt, it shows **Off**.
-When a connection it was asked to make fails or is lost, it shows **Error** and keeps retrying.
+When a connection it was asked to make fails or drops, it shows **Error** and keeps retrying.
 Once connected, it shows **On** while CAN frames are arriving.
 
 A Tritium bridge heartbeat is a CAN frame, so a bridge that is only sending heartbeats stays **On**.

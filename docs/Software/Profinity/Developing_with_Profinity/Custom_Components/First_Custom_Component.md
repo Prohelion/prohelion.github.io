@@ -117,7 +117,8 @@ A [main script](Main_Script.md) is a long-running service that publishes tags fo
 
 2. Copy the `scripts` folder from the unzipped pack into the Hello folder under `components` in the active profile, so that `scripts/hello.py` resolves.
    The profile sits in the `profiles` folder of the [Artefacts directory](../../Installation/Artifacts_Directory.md).
-   The folder exists once the DBC file has been uploaded earlier in this tutorial. If it does not exist, create a folder named `Hello` in the `components` folder first.
+   The folder exists because you uploaded the DBC file earlier in this tutorial.
+   If it does not exist, create a folder named `Hello` in the `components` folder first.
 3. Open the settings from the three bar icon.
 4. Select the **Scripts** tab.
 5. Set **Main script (optional)** to `scripts/hello.py`.
@@ -199,7 +200,7 @@ The **Hello** menu includes **Connect / Disconnect**.
 ## Add firmware
 
 A [firmware map](Firmware_Maps.md) adds firmware fields on the component.
-The load and save scripts are named in `firmware.yaml`.
+`firmware.yaml` names the load and save scripts.
 Refer to [Firmware actions](Firmware_Actions.md).
 
 This example uses a firmware map and firmware scripts.
@@ -266,4 +267,4 @@ On **Firmware Utilities**, select **LOAD SETTINGS**.
 - Replay CAN traffic so **TEMPERATURE** shows a value, as described in [How to replay CAN bus logs](../../How_To_Guides/Replay_CAN_Logs.md).
 - Pack the folder so another installation can add it by name.
   The downloaded pack already includes `settings_map.yaml` and `component_metadata.yaml`.
-  `component_metadata.yaml` is described in [Component metadata](Component_Metadata.md), and the commands are on [Component Pack CLI](../SDK/Component_Pack_CLI.md).
+  [Component metadata](Component_Metadata.md) describes `component_metadata.yaml`, and [Component Pack CLI](../SDK/Component_Pack_CLI.md) lists the commands.

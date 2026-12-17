@@ -8,8 +8,9 @@ last_reviewed: 2026-10-14
 
 # Customising Profinity
 
-Profinity can be tailored to a deployment without application code.
-Dashboards show the system in the terms your users know, a theme applies branding, and a hosted web application runs alongside Profinity.
+You can tailor Profinity to a deployment without writing application code.
+Dashboards show the system in the terms your users know.
+A theme applies branding, and a hosted web application runs alongside Profinity.
 White-label mobile builds let an original equipment manufacturer (OEM) ship a branded app.
 
 - [Dashboards](./Dashboards/index.md) builds user interfaces that show live data from Profinity tags in the [Visual Editor](./Dashboards/Build_a_Dashboard.md), with YAML behind it as a fallback.

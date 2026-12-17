@@ -29,7 +29,7 @@ Use these links to go to a section.
 
 !!! warning "A sent CAN packet commands live equipment"
     A packet sent or scheduled through these endpoints goes out on the live CAN bus through every connected adapter, and every device on the bus acts on it.
-    A wrong CAN ID or data byte can start a motor or change a controller setpoint, and a scheduled packet keeps sending until it is stopped or removed.
+    A wrong CAN ID or data byte can start a motor or change a controller setpoint, and a scheduled packet keeps sending until someone stops or removes it.
     Give the **Send CAN messages** permission only to the users and applications that need it, and test a client against a bus with no live equipment on it first.
 
 An endpoint that takes a CAN ID in its path or query accepts it in hex with a `0x` prefix, such as `0x501`, or as a decimal number, such as `1281`.
@@ -92,7 +92,7 @@ It needs the **View CAN data** permission, and returns `200`.
 
 Replace `<token>` with a token for a user who holds **View CAN data**, and use the address that users type to reach Profinity in place of `http://localhost:18080`.
 The call worked when the response has a `received` object and a `sent` object.
-Both are empty when no packet has been received or sent yet.
+Both are empty until Profinity receives or sends a packet.
 
 This endpoint has no errors of its own beyond sign-in and permission.
 
@@ -207,7 +207,8 @@ It needs the **Send CAN messages** permission, and returns `200` with `true` whe
 | `rtr` | True or false, in the query | `false` | Sends a remote frame. |
 
 To send eight data bytes with one CAN ID, for example a command to a motor controller, run the command for your operating system.
-The command transmits on the live bus, so run it against a bus with no live equipment on it, or with a CAN ID that no device on the bus uses.
+The command transmits on the live bus.
+Run it against a bus with no live equipment on it, or with a CAN ID that no device on the bus uses.
 
 === "macOS or Linux"
 
@@ -259,7 +260,8 @@ It needs the **Send CAN messages** permission, and returns `200` with `true` whe
 | `brs` | True or false, in the query | `false` | Sets the bit rate switch flag of a CAN FD frame. |
 | `rtr` | True or false, in the query | `false` | Sends a remote frame. |
 
-The command transmits on the live bus, so run it against a bus with no live equipment on it, or with a CAN ID that no device on the bus uses.
+The command transmits on the live bus.
+Run it against a bus with no live equipment on it, or with a CAN ID that no device on the bus uses.
 
 === "macOS or Linux"
 
@@ -296,7 +298,8 @@ The call worked when the response is `true`.
 Sends one packet described by a [packet object](#packet-object) in the JSON body.
 It needs the **Send CAN messages** permission, and returns `200` with `true` when at least one adapter sent the packet and `false` when none did.
 
-The command transmits on the live bus, so run it against a bus with no live equipment on it, or with a CAN ID that no device on the bus uses.
+The command transmits on the live bus.
+Run it against a bus with no live equipment on it, or with a CAN ID that no device on the bus uses.
 
 === "macOS or Linux"
 
@@ -343,7 +346,7 @@ Each scheduled packet has a schedule ID, which is the `{id}` in these endpoints 
 | GET | `/api/v2/CAN/Scheduled` | **View CAN data** | Lists every scheduled packet, keyed by schedule ID. |
 | POST | `/api/v2/CAN/Scheduled` | **Send CAN messages** | Adds a packet to the schedule and returns its schedule ID. With an interval above 0, Profinity starts sending it straight away. |
 | POST | `/api/v2/CAN/Scheduled/{id}` | **Send CAN messages** | Replaces the packet and interval of a scheduled packet, and returns its schedule ID. With an interval above 0, Profinity sends the new packet on the new interval. |
-| DELETE | `/api/v2/CAN/Scheduled/{id}` | **Send CAN messages** | Removes the packet from the schedule, which stops it. Returns `true` when it was removed. |
+| DELETE | `/api/v2/CAN/Scheduled/{id}` | **Send CAN messages** | Removes the packet from the schedule, which stops it. Returns `true` when it removes the packet. |
 | POST | `/api/v2/CAN/Scheduled/Start/{id}` | **Send CAN messages** | Starts sending the packet on its interval, or sends it once when its interval is 0. Starting a packet that is already running sends it once more straight away, and it keeps running on its interval. |
 | POST | `/api/v2/CAN/Scheduled/Stop/{id}` | **Send CAN messages** | Stops sending the packet and keeps it in the schedule. |
 | POST | `/api/v2/CAN/Scheduled/Send/{id}` | **Send CAN messages** | Sends the packet once and leaves it running or stopped as it was. |
@@ -390,7 +393,7 @@ It needs the **View CAN data** permission, and returns `200`.
 
 Replace `<token>` with a token for a user who holds **View CAN data**, and use the address that users type to reach Profinity in place of `http://localhost:18080`.
 The call worked when the response is a JSON object with one entry for each scheduled packet.
-The object is empty when nothing is scheduled.
+The object is empty when the schedule holds no packets.
 
 This endpoint has no errors of its own beyond sign-in and permission.
 
@@ -401,7 +404,8 @@ It needs the **Send CAN messages** permission, and returns `200` with the schedu
 With an interval above 0, Profinity starts sending the packet straight away.
 
 To send a packet every 100 ms, run the command for your operating system.
-Profinity starts sending on the live bus as soon as the command runs, so run it against a bus with no live equipment on it, or with a CAN ID that no device on the bus uses.
+Profinity starts sending on the live bus as soon as the command runs.
+Run it against a bus with no live equipment on it, or with a CAN ID that no device on the bus uses.
 
 === "macOS or Linux"
 
@@ -491,7 +495,7 @@ The update worked when the response is the schedule ID you sent.
 
 | What you see | Cause | What to do |
 |---|---|---|
-| `400` | The body is empty or is not valid JSON, a query value is not a whole number of 0 or more, or no scheduled packet has that ID (the message is "Failed to update the scheduled Packet"). | Check the ID against `GET /api/v2/CAN/Scheduled`, and send a JSON [packet object](#packet-object). |
+| `400` | The body is empty or is not valid JSON, or a query value is not a whole number of 0 or more. An ID that matches no scheduled packet also returns `400`, with the message "Failed to update the scheduled Packet". | Check the ID against `GET /api/v2/CAN/Scheduled`, and send a JSON [packet object](#packet-object). |
 
 ### `DELETE /api/v2/CAN/Scheduled/{id}`
 
@@ -529,7 +533,8 @@ Starting a packet that is already running sends it once more straight away, and 
 It needs the **Send CAN messages** permission, and returns `200` with `true` when Profinity started or sent the packet.
 It returns `false` when no scheduled packet has that ID, or when a send found no adapter able to send the packet.
 
-The packet goes out on the live bus, so run the command against a bus with no live equipment on it, or with a CAN ID that no device on the bus uses.
+The packet goes out on the live bus.
+Run the command against a bus with no live equipment on it, or with a CAN ID that no device on the bus uses.
 
 === "macOS or Linux"
 
@@ -590,7 +595,8 @@ Sends the packet once and leaves it running or stopped as it was.
 It needs the **Send CAN messages** permission, and returns `200` with `true` when at least one adapter sent the packet.
 It returns `false` when no scheduled packet has that ID, or when no adapter sent the packet.
 
-The packet goes out on the live bus, so run the command against a bus with no live equipment on it, or with a CAN ID that no device on the bus uses.
+The packet goes out on the live bus.
+Run the command against a bus with no live equipment on it, or with a CAN ID that no device on the bus uses.
 
 === "macOS or Linux"
 
@@ -642,7 +648,7 @@ The list is empty when the folder holds no files.
 |-------|------|---------|
 | `fileName` | Text | The file name, including its extension. Send it as `{logName}` to replay the file. |
 | `length` | Whole number | The size of the file in bytes. |
-| `creationTime` | Date and time | When the file was created. |
+| `creationTime` | Date and time | The creation time of the file. |
 | `isReplaying` | True or false | `true` for the file that is replaying now. |
 | `percentage` | Number | How far the replay of this file has got, from `0` to `1`, and `0` for a file that is not replaying. |
 

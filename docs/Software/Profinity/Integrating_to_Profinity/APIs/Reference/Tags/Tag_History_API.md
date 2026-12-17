@@ -24,7 +24,7 @@ They need the **Historians** licensed feature, described in [Licensing](../../..
 
 | Method | Endpoint | Permission | Purpose |
 |---|---|---|---|
-| GET | `/api/v2/Tags/History/Status` | **View tags** | Reports whether history can be read for the active profile. |
+| GET | `/api/v2/Tags/History/Status` | **View tags** | Reports whether Profinity can read history for the active profile. |
 | POST | `/api/v2/Tags/History/Range` | **View tags** | Returns the earliest and latest stored sample times for a set of tags. |
 | POST | `/api/v2/Tags/History/Samples` | **View tags** | Returns stored samples for a set of tags between two times, one for each step. |
 
@@ -32,7 +32,7 @@ They need the **Historians** licensed feature, described in [Licensing](../../..
 
 ### `GET /api/v2/Tags/History/Status`
 
-Reports whether history can be read for the active profile.
+Reports whether Profinity can read history for the active profile.
 It needs the **View tags** permission, and returns `200` with `available`, and when `available` is `false`, a `reason`.
 The `reason` is one of "Historians feature is not licensed.", "No designated tag historian is configured.", "Designated tag historian does not support sample reads.", or "Multiple designated tag historians are configured; exactly one is required."
 
@@ -53,7 +53,7 @@ The `reason` is one of "Historians feature is not licensed.", "No designated tag
     PowerShell shows the response as a list of fields rather than as JSON, with the same field names.
 
 Replace `<token>` with a Bearer token for a user with the **View tags** permission, and use the address that users type to reach Profinity in place of `http://localhost:18080`.
-The call worked when the response is `{ "available": true }`, or `{ "available": false, "reason": "No designated tag historian is configured." }` when history cannot be read.
+The call worked when the response is `{ "available": true }`, or `{ "available": false, "reason": "No designated tag historian is configured." }` when Profinity cannot read history.
 
 This endpoint has no errors of its own beyond sign-in and permission.
 
@@ -70,7 +70,7 @@ It needs the **View tags** permission, and returns `200` with `hasSamples`, and 
 
 | Field | Type | Default | Effect |
 |---|---|---|---|
-| `tagIds` | List of text | Required | The full paths of the tags to read. At least one is required. |
+| `tagIds` | List of text | Required | The full paths of the tags to read. List at least one. |
 
 === "macOS or Linux"
 
@@ -125,7 +125,7 @@ Each sample has `value`, `utcTimestamp`, `quality`, and `reason`, and a `message
 
 | Field | Type | Default | Effect |
 |---|---|---|---|
-| `tagIds` | List of text | Required | The full paths of the tags to read. At least one is required. |
+| `tagIds` | List of text | Required | The full paths of the tags to read. List at least one. |
 | `start` | Text | Required | The start of the window, as a time relative to `asOf` such as `-1h`, or an ISO 8601 instant such as `2026-11-19T01:00:00Z`. Relative times use the units `s`, `m`, `h`, `d`, `w`, and `y`. |
 | `stop` | Text | Required | The end of the window, in the same form as `start`, or `now()`. It must be at or after `start`. |
 | `stepSeconds` | Integer | Required | The length of each step in seconds, at least 1. |

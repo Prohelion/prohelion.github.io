@@ -8,7 +8,7 @@ last_reviewed: 2026-10-14
 
 # DBC
 
-The CAN bus database (DBC) functionality in Profinity provides tools for reading signals defined in DBC files that are loaded by the components in a profile.
+The CAN bus database (DBC) functionality in Profinity lets a script read signals defined in the DBC files that the components in a profile load.
 These files define the structure of CAN messages, including signals, message IDs, and data formats.
 A script does not load or parse a DBC file itself.
 
@@ -54,14 +54,15 @@ The method takes these parameters.
 ### Return value
 
 Returns a `DbcSignal` object containing the signal definition.
-The method throws an `ArgumentException` when the component, message, or signal cannot be found.
+The method throws an `ArgumentException` when it cannot find the component, message, or signal.
 A script that could reference a missing name wraps the call in `try`/`catch` (C#), `try`/`except` (Python) or `pcall` (Lua).
 
 ### Value property
 
 The most important property of the returned `DbcSignal` object is `Value`, which returns the current physical value of the signal.
 `Value` is `NaN` (not a number) when no valid value is available.
-That happens when no packet has been received for the message, when the last packet is older than the Milliseconds valid period, or when the signal is not present in the packet.
+That happens when no packet has arrived for the message, or when the packet does not contain the signal.
+It also happens when the last packet is older than the Milliseconds valid period.
 
 The DBC validity period is the Milliseconds valid setting of the device that sends the message. It defaults to 5000 ms on battery and charger components. A Receive script Milliseconds valid setting does not change it.
 The C# example holds statements for the body of a script method. Profinity adds common `using` directives such as `System`, and the script supplies its own class, as in the [Rule scripts](../Script_Types/Rule_Scripts.md#example) example.

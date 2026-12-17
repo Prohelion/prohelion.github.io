@@ -45,7 +45,7 @@ For the token header, refer to [Authenticate to the Profinity REST API](../../In
 | The action reports a certificate error | The certificate is self-signed, or does not name the public host | Select a certificate from a trusted authority on the **Web** tab. Trusting the generated certificate on your computer has no effect on ChatGPT |
 | The action returns 401 | The token is incomplete, or **Generate Token** has replaced it | Paste the current token into the action authentication |
 | The action returns 403 | The account lacks the permission for that call | Add the permission to one of the account's roles |
-| The script or plugin skill stops after printing commands | A Custom GPT cannot run commands | Run the commands on a computer where the Profinity tools are installed, or use Claude Code, Codex, or Cursor |
+| The script or plugin skill stops after printing commands | A Custom GPT cannot run commands | Run the commands on a computer that has the Profinity tools, or use Claude Code, Codex, or Cursor |
 
 When the Custom GPT can read the instance, ask it for the dashboard, rule, or collection you want to build.
 Refer to [AI Skills](index.md).

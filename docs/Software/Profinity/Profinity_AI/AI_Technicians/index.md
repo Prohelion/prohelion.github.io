@@ -9,24 +9,27 @@ last_reviewed: 2026-11-12
 # AI Technician
 
 An AI Technician does the checking that a service technician would otherwise do in the field.
-It reviews a device the way an experienced technician would, by reading its recent history and comparing nearby tags, and it tells you whether the device needs attention.
+It reviews a device the way an experienced technician would, by reading its recent history and comparing nearby tags.
+Then it tells you whether the device needs attention.
 
 This changes how servicing works.
-Without an AI Technician, a service technician checks each device, whether or not anything is wrong, and problems that build slowly are found on the next visit.
-With one, [Profinity AI](../index.md) checks the device regularly, on a schedule or when an alert fires, and your service technician is called automatically only when it finds something.
+Without an AI Technician, a service technician checks every device on each visit, healthy or not, and finds a problem that builds slowly only on the next visit.
+With one, [Profinity AI](../index.md) checks the device regularly, on a schedule or when an alert fires, and alerts your service technician only when it finds something.
 The visit changes from a routine inspection to a response to a specific finding.
 
 An AI Technician is a component.
 You write its instructions once, as you would brief a new technician, and it publishes each answer as tags.
 Your [tag rules](../../Tags/Rules/index.md) turn an answer into an alert and send it to the people who respond, in the same way they handle any other tag.
 
-A profile often has several AI Technicians, each with its own instructions and schedule.
+A profile can have more than one AI Technician, each with its own instructions and schedule.
 One might review the motor temperatures every night, a second might look into pump alerts as they happen, and a third might check the cooling system once a week.
-Each one covers a different problem, the way a site would have different technicians for different equipment, and each has its own limits and its own findings.
+Each one covers a different problem, the way a site has different technicians for different equipment.
+Each has its own limits and its own findings.
 
 Each answer is either `clear` or `attention`.
 An `attention` answer carries a severity, from Trace to Fatal, and a short message such as "Motor temperature has risen 6 °C over 24 hours and is still climbing".
-The technician only reads, so it never changes a device. What happens next is up to your rules.
+The technician only reads, so it never changes a device.
+What happens next is up to your rules.
 
 An AI Technician needs the **AI** licensed feature, which is part of the **Server** and **Enterprise** editions, as listed in [Licensing](../../Licensing.md).
 
@@ -48,14 +51,14 @@ Normally an engineer opens the history, compares the nearby tags, and scrolls ba
 A technician woken by the alert does that work first, and its assessment arrives as a second alert when the round ends.
 The engineer starts with an answer, such as "third time this week, each after a long climb in temperature", and decides what to do next.
 
-The instructions are written down, so every round applies the same checks, whoever is on shift.
+You write the instructions down once, so every round applies the same checks, whoever is on shift.
 An experienced engineer's checklist becomes something the technician runs every night.
 
 To ask a question yourself, in your own words, use [AI Chat](../AI_Chat.md).
 
 ## How an AI Technician works
 
-Each review is called a *round*, and a schedule, a user, or an alert on another device can start one.
+Each review is a *round*, and a schedule, a user, or an alert on another device can start one.
 During a round, Profinity AI follows your instructions and reads the profile through the read-only tools of the [MCP Server](../MCP_Server/index.md), signed in as the user named in **Run as**.
 The round ends with `attention`, `clear`, or `blocked`, and the technician writes its answer to tags under its **Findings** branch.
 
@@ -72,7 +75,8 @@ flowchart LR
 <figcaption>A schedule, a user, or an alert wakes the technician, the technician publishes its findings tags, and the findings rules raise the alert and run its actions. A dashboard and a historian use the findings tags too</figcaption>
 </figure>
 
-Built-in rules on the findings tags raise alerts in the [Alerts Log](../../Tags/Alerts.md), next to every other alert, and you add the actions, such as an email or a Slack message.
+Built-in rules on the findings tags raise alerts in the [Alerts Log](../../Tags/Alerts.md), next to every other alert.
+You add the actions, such as an email or a Slack message.
 A dashboard shows the latest finding, and a historian that stores text keeps each one.
 [How an AI Technician works](./How_AI_Technicians_Work.md) goes through rounds, wakes, outcomes, and limits in detail.
 
@@ -81,7 +85,8 @@ A dashboard shows the latest finding, and a historian that stores text keeps eac
 A technician runs as a user, usually a [service account](../../Administration/Users_and_Access/Service_Accounts.md#run-an-ai-technician) with read-only roles.
 Its tools only read, so the profile stays exactly as it was.
 
-Each technician runs one round at a time and has a cooldown and a daily limit, so a burst of alerts starts one review, not fifty, as described in [Limits that keep AI reviews rare](./How_AI_Technicians_Work.md#limits-that-keep-ai-reviews-rare).
+Each technician runs one round at a time and has a cooldown and a daily limit.
+A burst of alerts therefore starts one review, not fifty, as described in [Limits that keep AI reviews rare](./How_AI_Technicians_Work.md#limits-that-keep-ai-reviews-rare).
 A failed round keeps the previous severity, so a valid alert stays raised.
 Every technician uses the one AI provider and model set for the instance.
 

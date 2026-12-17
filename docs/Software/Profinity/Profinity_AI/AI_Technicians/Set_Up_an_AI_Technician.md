@@ -49,19 +49,20 @@ Each round signs in as a service account, so the account's roles decide what the
 If **Outcome** reads `blocked`, **Message** gives the reason.
 Refer to [Troubleshooting](./AI_Technician.md#troubleshooting) on the component page.
 
-Each press of Run AI Technician counts towards **Daily limit**, which is in the **Limits** group of the technician's settings, so once that many presses and alert rounds have run today, further presses are dropped until midnight in the machine's local time.
+Each press of Run AI Technician counts towards **Daily limit**, in the **Limits** group of the technician's settings.
+Once that many presses and alert rounds have run today, the technician drops further presses until midnight in the machine's local time.
 
 ## Schedule the review
 
 1. On the **Settings** tab, set **Schedule** to **Run on CRON schedule**.
 2. Set **Cron schedule** to a Quartz cron expression, such as `0 0 0 * * ?` for midnight every day.
-   For a repeating gap instead, set **Schedule** to **Run on time interval**, set **Time interval** to a whole number of at least 1, and set **Time interval unit** to **Seconds**, **Minutes**, **Hours** or **Days**.
+   For a repeating gap instead, set **Schedule** to **Run on time interval**, set **Time interval** to a whole number of at least 1, and set **Time interval unit** to **Seconds**, **Minutes**, **Hours**, or **Days**.
 3. Save, and check that the dashboard **NEXT** shows the next round in UTC.
 
 ## Send the findings on
 
 The technician ships rules on its findings tags, with no actions attached.
-To be told about a finding, add an action to **Findings message** with **Edit Rules** on the technician, such as an email.
+To receive a finding, add an action such as an email to **Findings message** with **Edit Rules** on the technician.
 That rule sends again when a new attention finding has different text, even at the same severity.
 Refer to [Built-in rules](./AI_Technician.md#built-in-rules) on the component page, and to [Rule actions](../../Tags/Rules/Actions/index.md) for the actions available.
 

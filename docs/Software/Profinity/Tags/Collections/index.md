@@ -39,7 +39,9 @@ A collection selects tags with a [membership expression](#membership-expression)
 Give each collection a display name, which you can change at any time.
 Rules refer to a collection by its identifier, which stays the same when you rename it, so rules keep working after a rename.
 
-The YAML is `collections.yaml` by default, in the `collections` folder of the profile directory, which is inside the [artefacts directory](../../Installation/Artifacts_Directory.md#default-locations), and Profinity reloads it when it changes.
+The YAML is `collections.yaml` by default, in the `collections` folder of the profile directory.
+The profile directory is inside the [artefacts directory](../../Installation/Artifacts_Directory.md#default-locations).
+Profinity reloads the file when it changes.
 Do not change an `id` in the YAML.
 Profinity treats a changed `id` as a different collection, and rules that use the old `id` stop resolving.
 
@@ -49,14 +51,15 @@ The profile still stores the collection identifier.
 You can add one or more named collections, or the built-in **(All Tags)** collection on its own.
 
 The **Scope prefix**, shown under **Binding**, limits a collection to the tags beneath a path in the tag tree.
-A scope on a collection is added to the scope of its group.
+Profinity adds a collection's scope to the scope of its group.
 For example, a group scoped to `Vehicles/Car1` and a collection scoped to `Battery` together cover `Vehicles/Car1/Battery`.
 To ignore the group's scope, start the collection's scope with `/`.
 
 ### Saving and security
 
-A collection needs a display name and an expression before it can be saved.
-A user who holds the **Security administration** permission can also limit who sees a collection, by choosing **Restricted** and listing the roles that are allowed to use it.
+A collection needs a display name and an expression before you can save it.
+A user who holds the **Security administration** permission can also limit who sees a collection.
+To do so, choose **Restricted** and list the roles that may use it.
 The built-in **(All Tags)** collection is read-only.
 
 ## Membership expression

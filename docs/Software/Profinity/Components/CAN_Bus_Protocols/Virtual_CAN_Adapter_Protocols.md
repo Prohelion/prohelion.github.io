@@ -9,7 +9,7 @@ last_reviewed: 2026-10-14
 # Virtual CAN adapter protocol and client support
 
 The Virtual CAN Bridge in Profinity speaks both the V1 and V2 Tritium and Prohelion bridge protocols, and it accepts several clients at once.
-These two abilities let it replace a physical CAN to Ethernet bridge in cases where that bridge is limited by its firmware version or by its single TCP connection.
+These two abilities let it replace a physical CAN to Ethernet bridge in cases where its firmware version or its single TCP connection limits that bridge.
 To add the adapter and set it up, refer to [Prohelion Virtual CAN Bus Adapter](Virtual_CAN_Adapter.md).
 
 ## Multi-protocol support

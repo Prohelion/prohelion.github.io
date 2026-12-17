@@ -10,7 +10,7 @@ last_reviewed: 2026-11-22
 
 The **MQTT Publisher** sends the current values of one or more profile [tag collections](../../Tags/Collections/index.md) to a Message Queuing Telemetry Transport (MQTT) broker.
 It publishes either on a fixed interval or whenever a member tag's value changes.
-Any system subscribed to the broker receives the data as it is published.
+Any system subscribed to the broker receives the data as the publisher sends it.
 
 A publisher pushes to a subscriber that is listening now, whereas a [logger](../Loggers/index.md) writes to a file or database for later retrieval.
 To bring data from an external source into Profinity instead, use the [MQTT Subscriber](MQTT_Subscriber/index.md).
@@ -47,7 +47,7 @@ These steps publish one collection as JSON.
 5. Under **Collections**, add a collection and choose it by name.
 6. Save the settings.
 
-The publisher needs at least one collection to be selected, and every selected collection must exist in the profile, before it can start.
+The publisher needs at least one selected collection, and every selected collection must exist in the profile, before it can start.
 With **Auto connect** on, which is the default, it starts when the profile loads, and its status shows **On** while it is running.
 To check that it works, subscribe to the topic on your broker.
 The data arrives in the form shown in [Payload formats](#payload-formats).
@@ -68,10 +68,10 @@ The capture has **Payload** set to **JSON**, so the **Sparkplug** group is hidde
 |---|---|---|---|---|
 | **Server URL** | Text | Yes | None | The broker's connection URL, for example `mqtt://broker.example.com:1883`. Use `mqtt` for a plain connection and `mqtts` for a connection that uses Transport Layer Security (TLS). |
 | **Trust all server certificates** | On or off | No | Off | Disables Transport Layer Security (TLS) server certificate validation for this connection. Enable only when connecting to a trusted broker using a self-signed certificate. |
-| **Username** / **Password** | Text and Secret | No | None | Credentials for broker authentication, when the broker requires them. The password is stored encrypted and can be left empty for username-only authentication. |
+| **Username** / **Password** | Text and Secret | No | None | Credentials for broker authentication, when the broker requires them. Profinity stores the password encrypted. Leave it empty for username-only authentication. |
 | **Device ID** | Text | Yes | None | The MQTT client ID this publisher connects with. It must be unique among the clients connected to the broker. It is also used as the **Edge node ID** when that field is empty. |
 | **Payload** | Choice | No | **JSON** | **JSON** or **Sparkplug B**, an MQTT payload format for industrial data. Defaults to **JSON**. Refer to [Payload formats](#payload-formats). |
-| **Destination topic** | Text | Yes, for JSON | None | The topic the flat JSON payload is published to, for example `profinity/site1/tags`. Shown only when **Payload** is **JSON**. A save without it fails with "You must provide a destination topic." |
+| **Destination topic** | Text | Yes, for JSON | None | The topic the publisher sends the flat JSON payload to, for example `profinity/site1/tags`. Shown only when **Payload** is **JSON**. A save without it fails with "You must provide a destination topic." |
 
 The URL sets the connection:
 

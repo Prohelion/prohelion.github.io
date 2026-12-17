@@ -9,7 +9,8 @@ last_reviewed: 2026-10-20
 # Run scripts
 
 Run scripts are the general-purpose script type: they run when a user starts them or on a schedule, which suits data collection, testing, and system configuration.
-A Run script can use the CAN bus, CAN database (DBC), State, Console, and Tags operations, can write to the console, and can stop early when it checks `Profinity.ScriptCancelled`, as shown in [Cooperative cancellation](./Service_Scripts.md#cooperative-cancellation).
+A Run script can use the CAN bus, CAN database (DBC), State, Console, and Tags operations, and can write to the console.
+It can also stop early when it checks `Profinity.ScriptCancelled`, as shown in [Cooperative cancellation](./Service_Scripts.md#cooperative-cancellation).
 
 A [Custom Component](../../Custom_Components/index.md) firmware load script, firmware save script, menu button and firmware action also run once.
 Refer to [Custom Component scripts](./index.md#custom-component-scripts).
@@ -31,9 +32,10 @@ The scheduled modes use these settings.
 | **Time interval** | Time | None | The interval between runs in **Run on time interval** mode, for example every 5 minutes or every hour. |
 | **Time interval unit** | Choice | Seconds | The unit of the interval: Seconds, Minutes, Hours, or Days. |
 | **Cron schedule** | Text | None | A Quartz cron expression for **Run on CRON schedule** mode. |
-| **Auto start script** | On or off | Off | When on, a scheduled script starts by itself. Otherwise it is started with **Start Scheduled Script** and stopped with **Stop Scheduled Script**. |
+| **Auto start script** | On or off | Off | When on, a scheduled script starts by itself. Otherwise you start it with **Start Scheduled Script** and stop it with **Stop Scheduled Script**. |
 
-A Quartz expression has six or seven fields that start with seconds, which differs from a standard five-field cron expression, so `0 0 6 ? * MON-FRI` runs the script at 06:00 on every weekday.
+A Quartz expression has six or seven fields that start with seconds, unlike a standard five-field cron expression.
+For example, `0 0 6 ? * MON-FRI` runs the script at 06:00 on every weekday.
 
 <figure markdown>
 ![The script editor for a Python Run Script, showing the Python run template with the RunMe function](../../../images/python_run_script.png)
@@ -87,6 +89,7 @@ The interfaces used by the C# sample are available to a script by default, so th
 
 In C# the `Run()` method returns a boolean, where `true` reports success and `false` reports failure.
 Python and Lua Run scripts have no return value: the script file runs from the top, so the sample defines a function and then calls it.
-A Python or Lua script reports failure by raising an error (or, in Python, by calling `sys.exit()` with a non-zero exit code, where `sys.exit(0)` is treated as success). A failure appears in the script's log, and in the Profinity log at the Error level whether or not **Log script output** is on.
+A Python or Lua script reports failure by raising an error (or, in Python, by calling `sys.exit()` with a non-zero exit code, where `sys.exit(0)` counts as success).
+A failure appears in the script's log, and in the Profinity log at the Error level whether **Log script output** is on or off.
 
 Python scripts run on [IronPython](https://ironpython.net/) with Python 3 syntax, as described on [Supported Languages](../Supported_Languages/index.md).

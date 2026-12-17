@@ -25,7 +25,8 @@ To build a plugin yourself, refer to [Developing Plugins](../Developing_with_Pro
 ## Install a plugin
 
 You need a plugin package, a `.nupkg` or `.zip` file from the plugin's author.
-Plugins that ship with Profinity are listed alongside the ones you install. They are enabled by default, so step 3 applies only to a shipped plugin that has been disabled.
+The **INSTALLED PLUGINS** table lists the plugins that ship with Profinity alongside the ones you install.
+Shipped plugins are enabled by default, so step 3 applies only to a shipped plugin that someone has disabled.
 
 1. Select **ADMIN** in the side menu and open the **Components & Plugins** pill.
 2. In the **UPLOAD PLUGIN (.ZIP OR .NUPKG)** panel, select **browse** in the **Plugin archive** drop area, or drag the package onto it.
@@ -39,9 +40,9 @@ It may contain only letters, digits, hyphens, and underscores.
 
 | What you see | Cause | What to do |
 |---|---|---|
-| "You must provide a plugin archive (.zip or .nupkg)." is shown when you upload | No file is chosen | Choose the correct file, and upload it again. |
-| "Plugin archive must use a .zip or .nupkg extension." is shown when you upload | The file has any other extension | Rename the package or choose the correct file, and upload it again. |
-| The plugin's components do not appear in the **COMPONENT CATALOG** table after you upload or enable it | The plugin is disabled, the licence does not include custom plugins, or the plugin failed to load. | A restart is not normally needed, as Profinity loads an uploaded or enabled plugin straight away. If the components still do not appear, restart Profinity from the **Restart Profinity** pill on the **ADMIN** page, which interrupts active sessions. |
+| Profinity shows "You must provide a plugin archive (.zip or .nupkg)." when you upload | No file is chosen | Choose the correct file, and upload it again. |
+| Profinity shows "Plugin archive must use a .zip or .nupkg extension." when you upload | The file has any other extension | Rename the package or choose the correct file, and upload it again. |
+| The plugin's components do not appear in the **COMPONENT CATALOG** table after you upload or enable it | The plugin is disabled, the licence does not include custom plugins, or the plugin failed to load. | Profinity loads an uploaded or enabled plugin straight away, so a restart is not normally needed. If the components still do not appear, restart Profinity from the **Restart Profinity** pill on the **ADMIN** page, which interrupts active sessions. |
 
 
 ## Disable or remove a plugin
@@ -60,7 +61,7 @@ The registry of installed plugins is `config/plugins.yaml`.
 Both are inside the [artefacts directory](../Installation/Artifacts_Directory.md), which gives the location for each operating system.
 
 Both names are lowercase, which matters on Linux where the file system is case-sensitive.
-Plugins that ship with Profinity are loaded from `plugins/core` under the Profinity install folder.
+Profinity loads the plugins that ship with it from `plugins/core` under the Profinity install folder.
 
 For the industrial protocol components, refer to [Industrial protocols](../Components/Industrial_Protocols/index.md).
 It covers BACnet, EtherNet/IP, Modbus, Open Platform Communications Unified Architecture (OPC UA), and S7.

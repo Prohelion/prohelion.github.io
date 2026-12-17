@@ -24,7 +24,8 @@ Before you install for Claude Code, Cursor, or Codex, finish [Prepare Profinity 
 - [Connect Claude Code to Profinity](../MCP_Server/Connect_Claude_Code.md)
 - [Connect Codex to Profinity](../MCP_Server/Connect_Codex.md)
 
-Without that connection, the skills can still use the REST API for schema and saves when the instance is reachable, but reading live tag and alert data needs Model Context Protocol (MCP).
+Without that connection, the skills still use the REST API for schema and saves when they can reach the instance.
+Reading live tag and alert data needs the Model Context Protocol (MCP) connection.
 
 ## Install the agent skills
 

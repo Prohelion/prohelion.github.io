@@ -18,7 +18,7 @@ The folder is at:
 - Linux: `~/.local/share/Prohelion/Profinity/opcua_pki`
 
 The folder follows the home folder of the account that runs Profinity, not the `PROFINITY_HOME` environment variable (see [Environment variables](../../Installation/Environment_Variables.md)) or the `/var/lib/prohelion/profinity` data folder.
-In Docker it therefore sits inside the container rather than in the data volume, and the certificates are created again if the container is recreated.
+In Docker it therefore sits inside the container rather than in the data volume, and Profinity creates the certificates again if the container is recreated.
 For a LocalSystem service on 64-bit Windows, the folder is under `C:\Windows\System32\config\systemprofile\AppData\Local\Prohelion\Profinity\opcua_pki`. The 32-bit (x86) build uses `C:\Windows\SysWOW64\config\systemprofile\AppData\Local\Prohelion\Profinity\opcua_pki`.
 
 To trust a certificate explicitly, rather than trusting all, place it in `trusted`.
@@ -28,4 +28,4 @@ A connection that fails on a certificate leaves the refused certificate there. T
 The `own` folder holds Profinity's own certificate and private key, which the library creates automatically. The `issuer` folder holds the CA certificates that validate the chain of a peer's certificate. Add a CA certificate there only when the peer's certificate is CA-signed.
 
 The **Trust all server certificates** setting of the OPC UA Client and the **Trust all client certificates** setting of the OPC UA Server skip certificate validation instead.
-They are described on the [OPC UA Client](OPC_UA_Client.md) and [OPC UA Server](OPC_UA_Server.md) pages.
+The [OPC UA Client](OPC_UA_Client.md) and [OPC UA Server](OPC_UA_Server.md) pages describe them.

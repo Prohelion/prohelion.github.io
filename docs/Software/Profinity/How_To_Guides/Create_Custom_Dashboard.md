@@ -9,7 +9,7 @@ last_reviewed: 2026-10-20
 # How to create a custom dashboard
 
 Create your first custom dashboard in the dashboard visual editor.
-No YAML knowledge is needed.
+You can build it without writing YAML.
 
 A custom dashboard can belong to either of two component types:
 
@@ -23,8 +23,9 @@ Both start from the same template dashboard and use the same editor, so the step
 
 - One of the following components in your profile:
     - A Dashboard Component (refer to [Add a Dashboard Component](../Components/Dashboard/Dashboard_Component.md#add-a-dashboard-component)), plus at least one other component that publishes the tags to show
-    - A Custom Component (refer to [Using a Custom Component](../Components/Custom_Components/Using_a_Custom_Component.md#add-a-custom-component)) with a CAN database (DBC) file attached, because a signal has a tag to bind only when a DBC file is attached
-- The **Modify dashboards** permission, which allows dashboards to be edited
+    - A Custom Component (refer to [Using a Custom Component](../Components/Custom_Components/Using_a_Custom_Component.md#add-a-custom-component)) with a CAN database (DBC) file attached.
+      A signal has a tag to bind only when a DBC file is attached.
+- The **Modify dashboards** permission, which lets you edit dashboards
 
 To practise with only a recorded log, load the Example Profile and replay `example_log.csv`, as described in the [Quick start guide](../Getting_Started/Quick_Start.md).
 Add a Dashboard Component and bind to a tag such as `/Prohelion BMU/DBC/PackStateOfCharge/SOCPercent`, where `Prohelion BMU` is the name of the BMU component in the Example Profile.

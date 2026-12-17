@@ -8,13 +8,15 @@ last_reviewed: 2026-11-20
 
 # Users API
 
-The Users API, the Users group in Swagger, signs a client in with a username and password, renews its token, and lets an administrator reset another user's password or authenticator.
+The Users API, the Users group in Swagger, signs a client in with a username and password and renews its token.
+It also lets an administrator reset another user's password or authenticator.
 
 Refer to [Authenticate to the Profinity REST API](../API_Authentication.md) for how to get and pass a token.
 
 A `401` means the request has no valid token.
 A `403` means the token's user lacks the permission in the **Permission** column.
-A `403` also comes back from every endpoint on this page except sign-in, two-factor sign-in, and password change while a server installation runs in restricted mode, because its licence is missing or has expired.
+A `403` also comes back while a server installation runs in restricted mode, because its licence is missing or has expired.
+This applies to every endpoint on this page except sign-in, two-factor sign-in, and password change.
 The message names the licence state, and [Licensing](../../../Licensing.md#when-a-licence-is-missing-or-has-expired) explains how to leave restricted mode.
 Each endpoint below lists only its other errors.
 
@@ -24,7 +26,8 @@ Refer to [Fix 401 and 403 responses](../API_Authentication.md#fix-401-and-403-re
 
 The sign-in endpoints share these responses.
 A successful sign-in returns a `token` and a `refreshToken`.
-A user who must complete two-factor authentication or change a password first receives a short-lived `preAuthToken` instead, which works only on the sign-in endpoints, as described in [Sign-in responses](../API_Authentication.md#sign-in-responses).
+A user who must complete two-factor authentication or change a password first receives a short-lived `preAuthToken` instead.
+It works only on the sign-in endpoints, as described in [Sign-in responses](../API_Authentication.md#sign-in-responses).
 
 ## Sign-in
 
@@ -180,7 +183,7 @@ With a service account token, the endpoint returns the same token and no `refres
 
 | Field | Type | Default | Effect |
 |-------|------|---------|--------|
-| `X-Refresh-Token` | Text, header | None | The `refreshToken` from the sign-in or the last refresh. Send it on every refresh. Without it the token is renewed but the old refresh token is not retired. |
+| `X-Refresh-Token` | Text, header | None | The `refreshToken` from the sign-in or the last refresh. Send it on every refresh. Without it, Profinity renews the token and leaves the old refresh token active. |
 
 === "macOS or Linux"
 
@@ -210,7 +213,7 @@ The renewal worked when the response holds a new `token` and `refreshToken`.
 
 | What you see | Cause | What to do |
 |---|---|---|
-| `401` | The refresh token was already used or is not valid, the user no longer exists, or the token is a kiosk token and kiosk mode is no longer valid for the active profile. | Sign in again. |
+| `401` | The refresh token was already used or is not valid, or the user no longer exists. A kiosk token also returns `401` when kiosk mode is no longer valid for the active profile. | Sign in again. |
 
 ## Account resets
 

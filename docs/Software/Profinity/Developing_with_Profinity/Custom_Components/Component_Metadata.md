@@ -9,11 +9,12 @@ last_reviewed: 2026-10-20
 # Component metadata
 
 `component_metadata.yaml` names a [Custom Component](index.md) in the catalogue and binds the files in the folder.
-It is written in the component folder; it is not an upload on the settings dialog.
+You write it in the component folder, and the settings dialog has no upload for it.
 
 A pack also needs `settings_map.yaml`, `firmware_map.yaml`, and `actions.yaml`.
 Refer to [Custom Component files](Files.md).
-The [Component Pack CLI](../SDK/Component_Pack_CLI.md) in the [Profinity SDK](../SDK/index.md) validates that folder and writes the bundle as a `.zip` or a `.nupkg`, a NuGet package file.
+The [Component Pack CLI](../SDK/Component_Pack_CLI.md) in the [Profinity SDK](../SDK/index.md) validates that folder.
+It writes the bundle as a `.zip` or a `.nupkg`, a NuGet package file.
 
 | Key | Meaning |
 |-----|---------|
@@ -31,7 +32,7 @@ The [Component Pack CLI](../SDK/Component_Pack_CLI.md) in the [Profinity SDK](..
 | `dashboardFile` | Dashboard file name |
 | `rebaseDbc` | Same as **Rebase DBC** on the component. Boolean, default `false`. `true` rebases the CAN IDs in the DBC file to `rebaseAddress` |
 | `rebaseAddress` | Same as **Rebase address** on the component. Number, default empty. The address to rebase to, with a `0x` prefix for hex |
-| `deviceIdFilter` | Hex device ID, such as `0x1000`, default empty (any device). Firmware whose device ID differs is refused |
+| `deviceIdFilter` | Hex device ID, such as `0x1000`, default empty (any device). Profinity refuses firmware whose device ID differs |
 
 ```yaml
 version: "2.3"
@@ -51,6 +52,7 @@ dashboardFile: hello.yaml
 That file is the metadata from the [Hello component pack](First_Custom_Component.md).
 After an administrator uploads the bundle under **ADMIN** > **Components & Plugins**, **ADD COMPONENT** lists the `name` from this file.
 
-Refer to [Install and manage plugins](../../Administration/Install_and_Manage_Plugins.md) for the upload screen, and to [Using a Custom Component](../../Components/Custom_Components/Using_a_Custom_Component.md) for the instance that results.
+Refer to [Install and manage plugins](../../Administration/Install_and_Manage_Plugins.md) for the upload screen.
+[Using a Custom Component](../../Components/Custom_Components/Using_a_Custom_Component.md) covers the instance that results.
 A compiled plugin is a different bundle.
 Refer to [Developing Plugins](../SDK/Developing_Plugins.md).

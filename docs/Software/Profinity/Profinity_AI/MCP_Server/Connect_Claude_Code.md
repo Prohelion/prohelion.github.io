@@ -30,7 +30,7 @@ In a terminal where `PROFINITY_TOKEN` is set, run the command for your operating
     ```
 
 Replace the address with the one you chose in [Choose the MCP server address](Prepare_Profinity.md#choose-the-mcp-server-address).
-The command prints `Added ...` when the configuration is saved.
+The command prints `Added ...` when it saves the configuration.
 
 Unlike Cursor and Codex, Claude Code saves a copy of the token in its own configuration when you add the server.
 After you generate a new token, remove the server with `claude mcp remove profinity --scope user`, then run the add command again.
@@ -41,7 +41,9 @@ Running the add command a second time without removing the server reports that `
 Skip this section for an `http://` address.
 For an `https://` address, export the public certificate and trust it in the operating system, as described in [Trust the HTTPS certificate](Trust_HTTPS_Certificate.md).
 
-As of November 2026, Claude Code trusts the bundled Mozilla certificates and the operating system's certificate store; an npm install needs Node.js 22.15 or later for the operating system store, and an older Node.js uses only the bundled set plus `NODE_EXTRA_CA_CERTS`.
+As of November 2026, Claude Code trusts the bundled Mozilla certificates and the operating system's certificate store.
+An npm install needs Node.js 22.15 or later to use the operating system store.
+An older Node.js uses only the bundled set plus `NODE_EXTRA_CA_CERTS`.
 Refer to [Claude Code network configuration](https://code.claude.com/docs/en/network-config) for the current behaviour.
 For the native install, and an npm install on Node.js 22.15 or later, trusting the exported certificate in the operating system is enough.
 
@@ -53,7 +55,8 @@ export NODE_EXTRA_CA_CERTS="$HOME/profinity.pem"
 ```
 
 The path is where the export command wrote `profinity.pem`.
-A copy of Claude Code that is already running keeps the certificates it started with, so quit it and start it again from that terminal.
+A copy of Claude Code that is already running keeps the certificates it started with.
+Quit it and start it again from that terminal.
 The address has to use a name on the certificate, as listed in [The certificate Profinity generates](Trust_HTTPS_Certificate.md#the-certificate-profinity-generates).
 
 ## Confirm Claude Code can read data

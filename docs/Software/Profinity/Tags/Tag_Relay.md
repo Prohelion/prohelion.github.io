@@ -9,7 +9,8 @@ last_reviewed: 2026-11-01
 # Tag relay
 
 Tag relay shares live tag data between two Profinity instances.
-One instance runs as a sender and publishes the [tag collections](Collections/index.md) it is set to export, either as periodic full snapshots or as On Change deltas between full snapshots.
+One instance runs as a sender and publishes the [tag collections](Collections/index.md) you set it to export.
+It sends them either as periodic full snapshots or as On Change deltas between full snapshots.
 Another instance runs as a receiver and ingests that data as remote, read-only tags.
 The tags sit under a prefix that identifies where they came from.
 
@@ -26,7 +27,8 @@ A sender exports every tag that belongs to its selected collections, so create a
 </figure>
 
 Tag relay works only between Profinity instances, and it does not use Sparkplug, a Message Queuing Telemetry Transport (MQTT) payload format for industrial data.
-If the other end is a third-party Sparkplug B source, such as an edge gateway or a third-party Supervisory Control and Data Acquisition (SCADA) platform, use the [MQTT Subscriber](../Components/Publishers_and_Subscribers/MQTT_Subscriber/index.md) instead.
+If the other end is a third-party Sparkplug B source, use the [MQTT Subscriber](../Components/Publishers_and_Subscribers/MQTT_Subscriber/index.md) instead.
+Examples of such sources are an edge gateway or a third-party Supervisory Control and Data Acquisition (SCADA) platform.
 Refer to that page for the reverse comparison.
 
 ## How it works
@@ -46,7 +48,7 @@ Tags outside the selected collections are never sent.
 A [Tag Relay Receiver](../Components/Tag_Relays/Tag_Relay_Receiver.md) component connects to one or more senders.
 It mounts each sender's tags under a prefix that identifies that site, for example `SiteA/…`.
 A single receiving instance can then ingest many senders without their tag trees colliding.
-A sender is reached over HTTPS with a JSON Web Token (JWT) or over MQTT, and the choice is made per sender.
+The receiver reaches each sender over HTTPS with a JSON Web Token (JWT) or over MQTT, and you choose the transport per sender.
 
 Relayed tags on the receiver are read-only, so the receiving instance cannot write back to a site through relay.
 Local tags, [collections](Collections/index.md), [rules](Rules/index.md), and [alerts](./Alerts.md) on the receiver can reference relayed tags the same way they reference any other tag.
@@ -55,14 +57,14 @@ Local tags, [collections](Collections/index.md), [rules](Rules/index.md), and [a
 
 The receiver checks a whole snapshot against its live tag tree before it changes anything.
 A single collision rejects the entire snapshot, so nothing is partially applied.
-A snapshot is rejected whole, leaving every tag as it was, when any item in it meets one of these conditions:
+The receiver rejects the whole snapshot, leaving every tag as it was, when any item in it meets one of these conditions:
 
-- The path is already occupied by a tag that did not come from relay, such as a local device tag, a script register or a [derived tag](Derived_Tags/index.md).
+- The path is already occupied by a tag that did not come from relay, such as a local device tag, a script register, or a [derived tag](Derived_Tags/index.md).
 - A tag that came from relay already exists as a leaf where the snapshot needs a branch, or as a branch where the snapshot needs a leaf.
 - The snapshot itself asks for both a branch and a leaf at the same path.
 
-A relayed leaf that already exists where the snapshot carries a leaf is not a collision, and its sample is updated.
-A path occupied by a tag that did not come from relay always causes the whole snapshot to be rejected.
+A relayed leaf that already exists where the snapshot carries a leaf is not a collision, and the receiver updates its sample.
+A path occupied by a tag that did not come from relay always makes the receiver reject the whole snapshot.
 
 When the tags from one sender stop updating, refer to [Tag Relay Receiver troubleshooting](../Components/Tag_Relays/Tag_Relay_Receiver.md#troubleshooting), which matches each response and log message to its fix.
 

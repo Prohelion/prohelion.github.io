@@ -14,7 +14,8 @@ Skip this page when you use the HTTP address on the same computer as Profinity.
 Accepting the certificate warning in a browser trusts the certificate in that browser only.
 Another application, such as an AI tool, needs the certificate trusted in the operating system, or given to it as a file.
 The guides for [Claude Code](Connect_Claude_Code.md), [Codex](Connect_Codex.md), and [Cursor](Connect_Cursor.md) give the steps for each tool.
-Claude Code needs an extra step on some installs. Refer to [Connect Claude Code to Profinity](Connect_Claude_Code.md#trust-the-certificate) for it.
+Claude Code needs an extra step on some installs.
+Refer to [Connect Claude Code to Profinity](Connect_Claude_Code.md#trust-the-certificate) for it.
 
 ## Before you begin
 
@@ -38,7 +39,7 @@ The certificate names `localhost`, the computer's host name, `127.0.0.1`, `::1`,
 The host in the MCP address has to be one of these names.
 An address with any other name gets a certificate error, even when the operating system trusts the certificate.
 
-The default `certificates` folder depends on how Profinity is installed:
+The default `certificates` folder depends on how you installed Profinity:
 
 | System | Default `certificates` folder |
 |--------|-------------------------------|
@@ -140,7 +141,7 @@ The command prints `401` and no certificate error, which means the computer trus
 |--------------|-------|------------|
 | The AI tool still reports a certificate error after step 3 | The tool was open when the operating system began to trust the certificate | Quit the tool, start it again, and repeat the check in [Check it worked](#check-it-worked) |
 | The check still reports a certificate error after step 3 | The operating system did not trust the certificate | Repeat step 3 |
-| The certificate error names a different host name or address | The address uses a name missing from the certificate, or the certificate was created before the host name or address changed | Use a name from [The certificate Profinity generates](#the-certificate-profinity-generates), or [create a new certificate](#create-a-new-certificate-after-a-host-name-or-address-changes) |
+| The certificate error names a different host name or address | The address uses a name missing from the certificate, or Profinity created the certificate before the host name or address changed | Use a name from [The certificate Profinity generates](#the-certificate-profinity-generates), or [create a new certificate](#create-a-new-certificate-after-a-host-name-or-address-changes) |
 | The certificate error says that no name matches, even for `localhost` | The certificate came from an older installation and names no host | [Create a new certificate](#create-a-new-certificate-after-a-host-name-or-address-changes) |
 | The `openssl` command prints an error, or `profinity.pem` is empty | The path is wrong, or the file has a password | Check the folder against the table in [The certificate Profinity generates](#the-certificate-profinity-generates), and for a file with a password use the command in [Export a certificate you supplied](#export-a-certificate-you-supplied) |
 | PowerShell reports an error when it opens the file | The path is wrong, or the file has a password | Check the folder against the table in [The certificate Profinity generates](#the-certificate-profinity-generates), and for a file with a password use the commands in [Export a certificate you supplied](#export-a-certificate-you-supplied) |
@@ -173,10 +174,10 @@ To keep the old certificate, copy it in step 2, before you delete it:
 4. Start Profinity.
    Profinity creates a new `profinity_generated.pfx`, with a new key, for the host name and addresses it finds as HTTPS starts.
 5. On the computer that runs the AI tool, repeat steps 1 to 5 of [Export and trust the certificate](#export-and-trust-the-certificate).
-   When two certificates named Profinity are listed, choose the one with the later expiry date, which is the new one.
+   When the operating system lists two certificates named Profinity, choose the one with the later expiry date, which is the new one.
    The check in [Check it worked](#check-it-worked) prints `401` with the new address.
 
-Once the new certificate is trusted, you can remove the old one, which has the earlier expiry date, from the operating system.
+Once the operating system trusts the new certificate, you can remove the old one, which has the earlier expiry date, from the operating system.
 
 Next, connect your tool:
 

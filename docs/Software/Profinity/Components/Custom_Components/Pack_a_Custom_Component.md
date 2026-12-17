@@ -8,7 +8,7 @@ last_reviewed: 2026-10-20
 
 # Pack a Custom Component for other installations
 
-As of Profinity 2.3, a Custom Component that works in one profile can be packed and installed on other Profinity systems.
+As of Profinity 2.3, you can pack a Custom Component that works in one profile and install it on other Profinity systems.
 The pack is a bundle of the component's own files (CAN database (DBC), dashboard, scripts, and maps), not a compiled DLL plugin.
 
 You need:
@@ -28,7 +28,7 @@ Run `profinity-component-pack` on Windows, macOS or Linux. The commands are the 
    Refer to [Component Pack CLI](../../Developing_with_Profinity/SDK/Component_Pack_CLI.md) for the commands and flags.
 3. On the other installation, an administrator selects **ADMIN**, then **Components & Plugins**, and uses the **UPLOAD PLUGIN (.ZIP OR .NUPKG)** panel to upload the `.zip` or `.nupkg` package. The package then appears as a row in the **INSTALLED PLUGINS** table on that page.
 4. Open the profile and select **ADD COMPONENT**.
-   The component is listed under the name that `component_metadata.yaml` gives it.
+   The component appears under the name that `component_metadata.yaml` gives it.
 
 In the **INSTALLED PLUGINS** table, **Loaded** shows **Yes** for each package that Profinity has loaded.
 **In profile** shows **Yes** when the active profile uses one of the package's components, and **No** when it does not.
@@ -38,13 +38,13 @@ In the **INSTALLED PLUGINS** table, **Loaded** shows **Yes** for each package th
 <figcaption>Installed plugins on the Components & Plugins page</figcaption>
 </figure>
 
-When the component is added, it behaves as described in [Using a Custom Component](Using_a_Custom_Component.md).
+Once you add the component, it behaves as described in [Using a Custom Component](Using_a_Custom_Component.md).
 
 ## Troubleshooting
 
 | What you see | Cause | What to do |
 |---|---|---|
-| "Plugin archive must use a .zip or .nupkg extension." when you upload the package | The package file was saved with a different extension | Run `pack` again with an `--output` path that ends in `.zip` or `.nupkg`, then upload the new file. |
+| "Plugin archive must use a .zip or .nupkg extension." when you upload the package | The package file has a different extension | Run `pack` again with an `--output` path that ends in `.zip` or `.nupkg`, then upload the new file. |
 | `profinity-component-pack validate` reports a problem | The component folder has a problem, and the tool reports the first one it finds | Fix the problem that it names, then run `validate` again until it reports none. |
 | `Component directory does not exist:` followed by a path | The `--component-dir` path does not point to a folder | Give the path to the component folder, then run `validate` again. |
 | `Missing required file: component_metadata.yaml`, or the same message for `settings_map.yaml`, `firmware_map.yaml`, or `actions.yaml` | The component folder is missing a file that the pack needs | Add the file named in the message, then run `validate` again. |

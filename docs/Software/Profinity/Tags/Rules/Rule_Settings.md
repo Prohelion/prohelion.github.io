@@ -39,12 +39,14 @@ Dwell and deadband stop an alert flickering on and off.
 
 ## On update
 
-When **On update** is on, the rule runs its true actions again each time the watched value changes while the alert stays tripped, or while a threshold rule stays on the same step.
+When **On update** is on, the rule runs its true actions again each time the watched value changes while the alert stays tripped.
+The same applies while a threshold rule stays on the same step.
 The Alerts Log records each of these as an `Updated` transition.
 The change that first trips the rule, and a change to another threshold step, run the usual trip and clear actions only.
 
 A value that is the same as the last one sent does not send again.
-A throttle, a silence that a user sets with **Silence alert for 1 hour** on the alert in the [Alerts Log](../Alerts.md), or the licence check can each hold back a send, and the next change that is allowed then sends.
+A throttle, a silence that a user sets with **Silence alert for 1 hour** on the alert in the [Alerts Log](../Alerts.md), or the licence check can each hold back a send.
+The next permitted change then sends.
 A rule with a dwell sends updates only after it has tripped.
 
 After Profinity restarts, it restores each active alert and treats the current value as already sent, so the rule sends again when the value next changes.
@@ -75,7 +77,8 @@ Each link has a `description` and an `https://` `url`, and the Alerts Log detail
 ## Unreadable tags
 
 A tag is unreadable while it has no value, for example while its device is offline.
-With the default `hold`, a rule keeps its state while its tag is unreadable, so an active alert stays active and a clear alert stays clear until the tag can be read again.
+With the default `hold`, a rule keeps its state while its tag is unreadable.
+An active alert stays active and a clear alert stays clear until the tag is readable again.
 A short dropout therefore leaves the alert as it was.
 
 A rule that alerts on a lost reading, such as `!tag.HasValue`, needs `evaluate`, because with `hold` it never runs while the tag is unreadable and so cannot trip.

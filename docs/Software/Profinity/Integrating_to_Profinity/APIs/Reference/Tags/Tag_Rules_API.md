@@ -70,7 +70,7 @@ The call worked when the response is a JSON rules document.
 | What you see | Cause | What to do |
 |---|---|---|
 | `400` with "Unable to access active profile." | No profile is loaded. | Load a profile, then repeat the request. |
-| `400` with "Profile rules document could not be parsed" | The profile's rules file exists but cannot be read as a rules document. | Fix the file named in the message. |
+| `400` with "Profile rules document could not be parsed" | The profile's rules file exists, but Profinity cannot read it as a rules document. | Fix the file named in the message. |
 
 ### `PUT /api/v2/Tags/Rules`
 
@@ -116,7 +116,7 @@ The save worked when the response is `{ "message": "Rules successfully saved" }`
 |---|---|---|
 | `400` with "You must provide a rules payload." or "Rules payload could not be parsed" | The body is missing, is not JSON, or is not a rules document. | Send the rules document as JSON, in the shape that `GET /api/v2/Tags/Rules` returns. |
 | `400` with "Unable to access active profile." | No profile is loaded. | Load a profile, then repeat the request. |
-| `400` with the reason | The document fails a check, such as a rule that names a collection or action that does not exist. Nothing is saved. | Correct the part the message names. |
+| `400` with the reason | The document fails a check, such as a rule that names a collection or action that does not exist. Profinity saves nothing. | Correct the part the message names. |
 | `400` with "Failed to update profile metadata for rules save." | The first save wrote the rules file but could not name it in the profile. | Set the **Profile rules YAML file (optional)** setting to `rules.yaml`, then save again. |
 
 ### `GET /api/v2/Tags/Rules/Component/{componentName}`
@@ -155,7 +155,7 @@ The call worked when the response is a JSON rules document.
 |---|---|---|
 | `400` with "Unable to access active profile." | No profile is loaded. | Load a profile, then repeat the request. |
 | `400` with "No component named '…' was found." | The active profile has no component with that name. | Check the name against the side menu. |
-| `400` with "Component rules document could not be parsed" | The component's rules file, or its default rules, cannot be read as a rules document. | Fix the file named in the message. |
+| `400` with "Component rules document could not be parsed" | Profinity cannot read the component's rules file, or its default rules, as a rules document. | Fix the file named in the message. |
 | `404` | Component security hides the component from the caller. | Ask an administrator for access to the component. |
 | `404` with "Component rules file was not found." | The component has no rules file and ships no default rules. | Save a rules document for the component first, if it has a rules file setting. |
 
@@ -206,5 +206,5 @@ The save worked when the response is `{ "message": "Rules successfully saved" }`
 | `400` with "Unable to access active profile." | No profile is loaded. | Load a profile, then repeat the request. |
 | `400` with "No component named '…' was found." | The active profile has no component with that name. | Check the name against the side menu. |
 | `400` with "Component '…' does not have a rules file configured." | The component has no rules file setting, so there is nowhere to save the rules. | Use a component that has a rules file. |
-| `400` with the reason | The document fails a check, such as a rule that names a collection or action that does not exist. Nothing is saved. | Correct the part the message names. |
+| `400` with the reason | The document fails a check, such as a rule that names a collection or action that does not exist. Profinity saves nothing. | Correct the part the message names. |
 | `404` | Component security hides the component from the caller. | Ask an administrator for access to the component. |

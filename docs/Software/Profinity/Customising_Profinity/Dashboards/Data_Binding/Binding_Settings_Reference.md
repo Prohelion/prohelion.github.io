@@ -9,7 +9,7 @@ last_reviewed: 2026-11-04
 # Binding settings reference
 
 A binding is an object in the `bind` list of a component.
-A `bind` list can hold several bindings, one for each property that the data drives.
+A `bind` list can hold one binding for each property that the data drives.
 This page is a lookup table of every binding setting, and each group links to the page that explains it.
 
 ```yaml
@@ -30,7 +30,8 @@ dashboard:
 ## Source and target
 
 The schema requires only `source`, and every other setting is optional.
-The `target` names the property that the value updates, so set it on every binding that is meant to change what a component shows.
+The `target` names the property that the value updates.
+Set it on every binding that is meant to change what a component shows.
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
@@ -43,7 +44,7 @@ These settings change the value before the component shows it, and [Transform an
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
-| `toType` | string | None | Data type conversion (`number`, `string`, `boolean` or `string\|number`). Not set means no conversion, and the value passes through unless the component sets its own type for that target. A lamp `enabled` target is always read as a boolean. |
+| `toType` | string | None | Data type conversion (`number`, `string`, `boolean`, or `string\|number`). Not set means no conversion, and the value passes through unless the component sets its own type for that target. A lamp `enabled` target is always read as a boolean. |
 | `gain` | number | None | Multiplicative scaling factor, applied before `offset`. Not set means no scaling (1) |
 | `offset` | number | None | Additive offset, applied after `gain`. Not set means no offset (0) |
 | `invert` | boolean | None | Flips a boolean. For a number, gives `1` for `0` and `0` for any other number. It has an effect only when `toType` is set. Not set means not inverted |
@@ -62,7 +63,7 @@ These settings decide whether the binding reads the latest value or a window of 
 | `aggregationFunction` | string | `max` | How each interval is reduced for the older values from the designated historian: `max` (the default), `mean`, `min`, `last`, `first`, `sum`, or `count` |
 
 Profinity reads the recent part of a window from memory, and the older part from the designated historian, as described in [Live and past data](./index.md#live-and-past-data).
-Aggregation applies only to the values from the historian, and values from memory are not aggregated.
+Aggregation applies only to the values from the historian.
 
 ## Chart only
 

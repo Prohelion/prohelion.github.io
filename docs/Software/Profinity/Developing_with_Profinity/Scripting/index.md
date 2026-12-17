@@ -24,9 +24,9 @@ Profinity scripting automates tasks, processes CAN messages and creates custom o
 
 !!! warning "Profinity scripts execute with the same security permissions as Profinity itself"
     Profinity Scripting runs inside the Profinity engine, so any script executes with the same operating system security permissions as Profinity itself.
-    An administrator must review what each script does before it is enabled.
+    An administrator must review what each script does before enabling it.
 
-To keep the Profinity environment secure, scripting is disabled until it is explicitly enabled.
+To keep the Profinity environment secure, scripting is off by default.
 To enable Profinity Scripting, open [Application config](../../Administration/System_Configuration/Application_Config.md) and turn on **Enable C# scripting**, **Enable Python scripting**, or **Enable Lua scripting** for the language you use.
 
 <figure markdown>
@@ -42,14 +42,15 @@ Profinity has five script types, which between them cover seven values of the **
 - [Receive scripts](./Script_Types/Receive_Scripts.md) handle incoming CAN messages, in the Run on receipt of CAN message mode.
 - [Service scripts](./Script_Types/Service_Scripts.md) run continuously, in the Run as service mode.
 - [Tag change scripts](./Script_Types/Tag_Change_Scripts.md) react when a watched tag changes, in the Run on tag change mode.
-- [Rule scripts](./Script_Types/Rule_Scripts.md) handle a rule firing. You add one as a CSharp, Python or Lua **Rule Action Script** from the **Rule Actions** group, and it always runs in the Run on alert mode.
+- [Rule scripts](./Script_Types/Rule_Scripts.md) handle a rule firing.
+  You add one as a CSharp, Python, or Lua **Rule Action Script** from the **Rule Actions** group, and it always runs in the Run on alert mode.
 
 For each mode and when to use it, refer to [Script types](./Script_Types/index.md).
 For the rule actions that call a rule script, refer to [Rule actions](../../Tags/Rules/Actions/index.md).
 
 ## Supported languages
 
-A script can be written in C#, Python or Lua, and each language supports the same set of script types (Run, Receive, Service, Tag Change and Rule Script).
+You can write a script in C#, Python, or Lua, and each language supports the same set of script types (Run, Receive, Service, Tag Change, and Rule Script).
 C# suits complex, type-safe operations, Python suits data handling and quick edits, and Lua suits lightweight scripts.
 Refer to [Supported Languages](./Supported_Languages/index.md) for the comparison.
 
@@ -69,7 +70,7 @@ For more detail on each, refer to [Supported operations](./Script_Operations/ind
 
 ## Next steps
 
-- To write and test a script on a developer machine before it is copied into a profile, refer to [Test a script outside Profinity](../SDK/Test_a_Script.md).
+- To write and test a script on a developer machine before you copy it into a profile, refer to [Test a script outside Profinity](../SDK/Test_a_Script.md).
 - To choose a language, refer to [Supported Languages](./Supported_Languages/index.md).
 - To choose a script style, refer to [Script types](./Script_Types/index.md).
 - For what a script can do, refer to [Supported operations](./Script_Operations/index.md).

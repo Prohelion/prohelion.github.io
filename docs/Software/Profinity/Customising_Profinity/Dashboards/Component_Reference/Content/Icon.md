@@ -16,22 +16,25 @@ An icon is a single graphic that displays an icon from the [Carbon icon library]
 </figure>
 
 Use an icon to display a graphic, a status indicator, or another visual element.
-Use [Actions](../Interactive/Actions.md) when the icon must be a button, and the `image` parameter of the component that holds it, such as an action or a [Pill](../Layout/Pill.md) `icon`, when an icon is needed inside another component.
+Use [Actions](../Interactive/Actions.md) when the icon must be a button.
+To put an icon inside another component, use that component's own parameter, such as `image` on an action or `icon` on a [Pill](../Layout/Pill.md).
 
 ## Parameters
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `class` | string | No | None | Rarely needed. The value is used only when `image` fails to resolve to an icon, and it is not a general styling class |
+| `class` | string | No | None | Rarely needed. The component uses the value only when `image` fails to resolve to an icon, and it is not a general styling class |
 | `image` | string | Yes | None | Icon name such as `BatteryCharging`, or the filename of an image in the `/Profile/Images` directory. Older names such as `nav_motorcontrollers_active.svg` still resolve, and map to the Carbon icon `SysProvision` |
-| `recess` | boolean | No | `false` | When `true`, the icon is displayed in a recessed (inset) frame at a larger size |
-| `bind` | array | No | None | Data binding. Only the `value` target is handled, and the value is limited to the range `0` to `1`. The value has no visible effect on an icon that is drawn from `image` |
+| `recess` | boolean | No | `false` | When `true`, the icon appears in a recessed (inset) frame at a larger size |
+| `bind` | array | No | None | Data binding. The component handles only the `value` target, and limits the value to the range `0` to `1`. The value has no visible effect on an icon drawn from `image` |
 
-`id`, `label`, `enabled`, and `visible` are accepted but have no effect.
+Profinity accepts `id`, `label`, `enabled`, and `visible` but ignores them.
 
-A bound value is limited to the range `0` to `1`. A value below 0 is treated as 0, and a value above 1 as 1, after any gain and offset are applied.
+The component limits a bound value to the range `0` to `1` after it applies any gain and offset.
+A value below 0 becomes 0, and a value above 1 becomes 1.
 
-A name that matches no known icon is loaded as an image file, so a misspelt icon name does not show the icon. The icon control in the inspector shows **Choose Icon** and lists the Carbon icon names and the images stored in the profile.
+The component loads a name that matches no known icon as an image file, so a misspelt icon name does not show the icon.
+The icon control in the inspector shows **Choose Icon** and lists the Carbon icon names and the images stored in the profile.
 
 ## Example
 

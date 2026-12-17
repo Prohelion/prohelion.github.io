@@ -10,7 +10,7 @@ last_reviewed: 2026-10-14
 
 A lamp is a single status indicator: a coloured dot with an optional caption.
 Its colour and its on or off state show the system status.
-The same lamp definition is used in these places:
+The same lamp definition works in these places:
 
 - Inside [Lamps](Lamps.md) groups.
 - In the header of a [Tab](../Interactive/Tabs.md).
@@ -21,7 +21,7 @@ The same lamp definition is used in these places:
 A panel accepts a [Lamps](Lamps.md) grid, not a single lamp.
 
 Use a lamp for a single status indicator beside other components, and for titlebar and tab header status.
-Use [Lamps](Lamps.md) for a set of related indicators, and [Readouts](Readouts.md) when the value itself must be read.
+Use [Lamps](Lamps.md) for a set of related indicators, and [Readouts](Readouts.md) when the user must read the value itself.
 
 <figure markdown>
 ![A single green lamp with the label CMU POWER](../../images/lamp.png)
@@ -32,15 +32,15 @@ Use [Lamps](Lamps.md) for a set of related indicators, and [Readouts](Readouts.m
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `color` | string | Yes | None | Colour of the lit lamp, one of `red`, `green`, `amber`, `grey`, `on`, `off`, `disabled` or `unknown`. The colour can be bound with the `color` target. Refer to [Colour names](#colour-names) |
+| `color` | string | Yes | None | Colour of the lit lamp, one of `red`, `green`, `amber`, `grey`, `on`, `off`, `disabled`, or `unknown`. Bind the `color` target to drive the colour from data. Refer to [Colour names](#colour-names) |
 | `value` | number | No | `0` | On or off state. `0` shows the lamp as off (grey) and any other number lights the lamp in its colour. Bind the `value` target to drive the state from data |
-| `label` | string | No | None | Caption shown beside the lamp. The caption can be bound with the `label` target |
-| `enabled` | boolean | No | `true` | When `false`, the lamp is displayed in the disabled style and the caption is dimmed. Bind the `enabled` target to drive the state from data |
-| `bind` | array | No | None | [Data binding](../../Data_Binding/index.md). The `value`, `enabled`, `color` and `label` targets are handled. A binding that omits `target` binds `value` |
+| `label` | string | No | None | Caption shown beside the lamp. Bind the `label` target to drive the caption from data |
+| `enabled` | boolean | No | `true` | When `false`, the lamp shows the disabled style and dims its caption. Bind the `enabled` target to drive the state from data |
+| `bind` | array | No | None | [Data binding](../../Data_Binding/index.md). The lamp handles the `value`, `enabled`, `color`, and `label` targets. A binding that omits `target` binds `value` |
 
-`id`, `class`, and `visible` are accepted but have no effect.
+Profinity accepts `id`, `class`, and `visible` but ignores them.
 
-A boolean binding is converted to `1` or `0`.
+A boolean binding becomes `1` or `0`.
 Each `[-]` sequence in a `label` becomes a soft hyphen, so that long words can break at that point.
 
 ### Colour names
@@ -54,7 +54,7 @@ Each `[-]` sequence in a `label` becomes a soft hyphen, so that long words can b
 | `disabled` | Pale lamp in the disabled style |
 | `off` | Recessed lamp with an inset border, without a colour fill of its own |
 | `on` | Colourless when lit, because it has no colour fill of its own |
-| `unknown` | The lamp indicator is not drawn and only the caption is shown |
+| `unknown` | Only the caption shows, with no lamp indicator |
 
 ## Example
 

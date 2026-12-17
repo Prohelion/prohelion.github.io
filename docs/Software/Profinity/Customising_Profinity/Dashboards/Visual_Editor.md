@@ -9,7 +9,7 @@ last_reviewed: 2026-10-28
 # Visual Editor reference
 
 The *Visual Editor*, shown on the **DESIGN** tab, is the primary way to build and change a dashboard, through visual controls rather than YAML.
-The **YAML** tab is a fallback for anything the Visual Editor does not cover, and the reference format when a dashboard is shared or reviewed.
+The **YAML** tab is a fallback for anything the Visual Editor does not cover, and the reference format for sharing or reviewing a dashboard.
 For the steps, refer to [Build a dashboard in the Visual Editor](./Build_a_Dashboard.md).
 
 ## Editor layout
@@ -19,23 +19,24 @@ For the steps, refer to [Build a dashboard in the Visual Editor](./Build_a_Dashb
 | **Dashboard tree** | Shows every element, nested as it is in the dashboard. |
 | **Inspector** | Shows the properties of the selected element. |
 | Error banner | Appears above the dashboard tree when the dashboard does not match the dashboard schema. |
-| **Footer buttons** | **NEW FROM TEMPLATE**, **RELOAD** and **SAVE**, and **DELETE** for a home dashboard. |
+| **Footer buttons** | **NEW FROM TEMPLATE**, **RELOAD**, and **SAVE**, plus **DELETE** for a home dashboard. |
 
 ## Dashboard tree
 
 - **Search dashboard** finds an element by name or type.
-- **Add** inserts a new element as the first child of the selected container, or at the top of the dashboard when the root is selected. It is unavailable when the selected element cannot hold other elements.
+- **Add** inserts a new element as the first child of the selected container, or at the top of the dashboard when you select the root. It is unavailable when the selected element cannot hold other elements.
 - Dragging an element reorders it within its parent, or moves it onto another container. The tree allows only drops that the dashboard schema permits.
-- The **Delete** icon on an element removes it. A confirmation lists how many nested elements are removed with it.
+- The **Delete** icon on an element removes it. A confirmation lists how many nested elements it removes as well.
 
 ## Inspector
 
 The inspector shows the properties of the selected element.
-Each property uses the control that suits it, such as a drop-down for fixed choices, a checkbox for on/off values, shown with the field's own name, and pickers for icons and action IDs.
+Each property uses the control that suits it.
+Fixed choices use a drop-down, on/off values use a checkbox labelled with the field's own name, and icons and action IDs use pickers.
 A property that the Visual Editor cannot edit shows a hint to use the **YAML** tab.
 An element that can show live data has a **Binding** section, as described in [Build a dashboard in the Visual Editor](./Build_a_Dashboard.md#bind-an-element-to-a-tag).
 
-With nothing selected, the inspector shows the dashboard switches, all of which are on by default:
+With nothing selected, the inspector shows the dashboard switches, which are all on by default.
 
 | Switch | Effect |
 |--------|--------|
@@ -48,17 +49,17 @@ With nothing selected, the inspector shows the dashboard switches, all of which 
 | Button | Effect |
 |--------|--------|
 | **NEW FROM TEMPLATE** | Replaces the contents of the editor with the template after a confirmation prompt. The saved dashboard changes only when you select **SAVE**. |
-| **RELOAD** | Loads the saved dashboard again and discards the changes made since it was saved. |
-| **SAVE** | Stores the dashboard. While the error banner shows, it is refused with the message "This dashboard cannot be saved until the schema validation issues are fixed." |
-| **DELETE** | A red button that appears only when you edit an existing home dashboard. It asks for confirmation, then removes the dashboard file, clears it from the profile settings and returns to the home page. Component dashboards do not offer it. |
+| **RELOAD** | Loads the saved dashboard again and discards the changes made since the last save. |
+| **SAVE** | Stores the dashboard. While the error banner shows, the editor refuses it with the message "This dashboard cannot be saved until the schema validation issues are fixed." |
+| **DELETE** | A red button that appears only when you edit an existing home dashboard. It asks for confirmation, then removes the dashboard file, clears it from the profile settings, and returns to the home page. Component dashboards do not offer it. |
 
 For the template, refer to [Where dashboards are used](./Where_Dashboards_Are_Used.md#starter-template).
 
 ## Schema validation errors
 
-The editor checks the dashboard against the dashboard schema while it is edited, and shows a red banner above the dashboard tree when anything does not match.
+The editor checks the dashboard against the dashboard schema as you edit it, and shows a red banner above the dashboard tree when anything does not match.
 When one element has one problem, the banner gives its path and the reason, such as `/dashboard/items/0/row: must NOT have additional properties`.
-When there are more, the banner says how many elements have problems that must be fixed before saving.
+When there are more, the banner says how many elements have problems to fix before saving.
 **View** on the banner selects the first affected element.
 
 Each affected element shows an **Invalid** badge in the tree, and hovering over the badge shows the problem.
@@ -76,6 +77,7 @@ Use the **YAML** tab in these cases:
 - To repair a dashboard that the Visual Editor cannot open.
 
 Switching tabs keeps the changes made.
-Switching to **DESIGN** needs valid YAML, and if the YAML cannot be parsed the editor shows an error and stays on the **YAML** tab.
+Switching to **DESIGN** needs valid YAML.
+If the editor cannot parse the YAML, it shows an error and stays on the **YAML** tab.
 To copy a dashboard as a starting point, refer to [Copy a dashboard as a template](./Build_a_Dashboard.md#copy-a-dashboard-as-a-template).
 For the YAML structure, refer to [Core elements](./Core_Elements.md).

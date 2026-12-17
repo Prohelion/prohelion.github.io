@@ -15,18 +15,19 @@ Profinity does not need Prohelion hardware to run.
 An archive installation needs no installer.
 To have Profinity start on boot, configure the extracted files as a service by following [Run Profinity as a service](./Run_as_a_Service/index.md).
 
-A separate archive is published for each supported host architecture.
+Prohelion publishes a separate archive for each supported host architecture.
 Select the archive that matches the host operating system and CPU architecture.
 
 | Host | Archive | Format | .NET runtime |
 |------|---------|--------|--------------|
-| Linux, x86_64 / amd64 | `Profinity-Linux-x64.tar.gz` | tar.gz | Bundled, so no separate install is needed |
-| Linux, ARM64 (aarch64, 64-bit ARM) | `Profinity-Linux-arm64.tar.gz` | tar.gz | Bundled, so no separate install is needed |
+| Linux, x86_64 / amd64 | `Profinity-Linux-x64.tar.gz` | tar.gz | Bundled, so it needs no separate install |
+| Linux, ARM64 (aarch64, 64-bit ARM) | `Profinity-Linux-arm64.tar.gz` | tar.gz | Bundled, so it needs no separate install |
 | Linux, 32-bit ARM (ARMv6 / ARMv7) | `Profinity-Linux-arm.tar.gz` | tar.gz | Bundled. The host also needs the system ICU (International Components for Unicode) library |
 | macOS (any architecture), or any other unsupported architecture | `Profinity-Portable.zip` | zip | Not bundled. Needs the .NET 10 ASP.NET Core runtime, which `profinity.sh` installs automatically if it is missing |
 
 The Linux archives are self-contained.
-The macOS and portable archive needs the .NET 10 ASP.NET Core runtime, which `profinity.sh` downloads and verifies the first time Profinity starts, if the host has internet access.
+The macOS and portable archive needs the .NET 10 ASP.NET Core runtime.
+If the host has internet access, `profinity.sh` downloads and verifies the runtime the first time Profinity starts.
 To install the runtime yourself, or to prepare a host without internet access, download it from Microsoft.
 
 [Download ASP.NET Core 10 :material-download:](https://dotnet.microsoft.com/en-us/download/dotnet/10.0){ .md-button }
@@ -102,7 +103,7 @@ On Linux, create the artefacts directory and set its ownership before the first 
 | What you see | Cause | What to do |
 |--------------|-------|------------|
 | `./profinity.sh` reports `Permission denied`. | The archive tool did not keep the executable bit. | Run `chmod +x profinity.sh` and start it again. |
-| On the macOS and portable archive, the .NET runtime is not downloaded on the first start. | The host does not have internet access. | Install the ASP.NET Core 10 runtime from Microsoft before you start Profinity, and run `./profinity.sh --check-only` to confirm. |
+| On the macOS and portable archive, `profinity.sh` does not download the .NET runtime on the first start. | The host does not have internet access. | Install the ASP.NET Core 10 runtime from Microsoft before you start Profinity, and run `./profinity.sh --check-only` to confirm. |
 | On Linux, Profinity cannot write to `/var/lib/prohelion`. | The account that runs Profinity does not own the artefacts directory. | Refer to [Troubleshooting](./Linux_and_macOS_Installation.md#troubleshooting). |
 
 Next, [apply a licence](./Applying_a_Licence.md) to the installation.

@@ -16,7 +16,7 @@ The components fall into four categories:
 - Content components show fixed content or direct the user elsewhere.
 - Interactive components provide interaction and control.
 
-A fifth group, image and model components, is listed at the end of the component table.
+The last rows of the component table cover a fifth group, image and model components.
 
 ## How to use this reference
 
@@ -31,9 +31,9 @@ The [Image](Images_and_Models/Image.md) and [3D model](Images_and_Models/Model.m
 The overlay tables that they share are on [Overlay elements](Images_and_Models/Overlay_Elements.md).
 
 The Parameters tables list every parameter that Profinity accepts on a component.
-Each entry gives the type, whether the parameter is required, the default value and a description that includes the allowed values.
-A parameter that is accepted but has no effect is named in a sentence under the table, and can be omitted.
-A dashboard that contains a parameter the page does not list at all is rejected when it is saved.
+Each entry gives the type, whether the parameter is required, the default value, and a description that includes the allowed values.
+A sentence under the table names each parameter that has no effect, and you can leave such a parameter out.
+When you save a dashboard, Profinity rejects it if it contains a parameter the page does not list.
 
 The `bind` parameter takes an array of binding objects on every component that lists it.
 The [Data binding](../Data_Binding/index.md) page describes the binding properties and the targets that each component handles.
@@ -57,7 +57,7 @@ The [Data binding](../Data_Binding/index.md) page describes the binding properti
 | Data | [State](Data/State.md) | State machine diagram |
 | Data | [Tables](Data/Tables.md) | Tabular data display |
 | Data | [Caption](Data/Caption.md) | Bound text caption |
-| Data | [Message](Data/Message.md) | One-line message with an icon, title and text, coloured by level |
+| Data | [Message](Data/Message.md) | One-line message with an icon, title, and text, coloured by level |
 | Content | [Icon](Content/Icon.md) | Single icon |
 | Content | [HTML](Content/HTML.md) | Custom HTML content or a map that follows a position |
 | Content | [Redirect](Content/Redirect.md) | Immediate navigation to another location |
@@ -71,7 +71,9 @@ The [Data binding](../Data_Binding/index.md) page describes the binding properti
 ## Nesting rules
 
 Some components accept only particular components in their `items`.
-A [Panels](Layout/Panels.md) component holds `panel` entries, and a [Panel](Layout/Panel.md) holds a chart, lamps, state, group, readouts, table, HTML, redirect, caption, or message component, so any other component goes inside a `group`.
+A [Panels](Layout/Panels.md) component holds `panel` entries.
+A [Panel](Layout/Panel.md) holds a chart, lamps, state, group, readouts, table, HTML, redirect, caption, or message component.
+Any other component goes inside a `group`.
 A [Tab](Interactive/Tabs.md) holds `panels` entries in its `items`, and an [Accordion](Layout/Accordion.md) holds `row` entries.
 
 ## Next steps

@@ -33,14 +33,15 @@ Before you start, you need:
 
 ## Add a script component and set its mode
 
-A script is a component in your profile, and the language is set by which script component you add.
+A script is a component in your profile, and the script component you add sets the language.
 This guide uses a run script, which starts on demand from the menu.
 [Script types](../Developing_with_Profinity/Scripting/Script_Types/index.md) describes the other modes and the settings each one adds, and [Run scripts](../Developing_with_Profinity/Scripting/Script_Types/Run_Scripts.md) covers the time interval and cron schedule modes.
 
 1. Select **ADD COMPONENT** (refer to [How to add a component to your profile](Add_Component_to_Profile.md)).
 2. Select the **Python Script** component.
    The script component settings and the script editor open together.
-3. Set the component name, and add a description if wanted. If the script file name is empty when the settings are checked, Profinity sets it to the component name plus `.py`.
+3. Set the component name, and add a description if wanted.
+   If the script file name is empty when Profinity checks the settings, Profinity sets it to the component name plus `.py`.
 4. Set **Script mode** to **Run on demand**.
 5. Enable **Log script output**, which is off by default, so that the script's output appears in the Profinity log.
 

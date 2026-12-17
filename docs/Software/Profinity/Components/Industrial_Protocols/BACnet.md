@@ -9,7 +9,7 @@ last_reviewed: 2026-11-11
 # BACnet
 
 The **BACnet Device** component reads one Building Automation and Control Networks (BACnet) device over an Internet Protocol (IP) network and publishes the objects you choose as Profinity tags.
-BACnet is used for building automation and for heating, ventilation, and air conditioning (HVAC) systems.
+Building automation and heating, ventilation, and air conditioning (HVAC) systems use BACnet.
 The component sits in the **Industrial Protocols** group.
 
 <figure markdown>
@@ -71,7 +71,7 @@ Every other setting is in the **Communications** group of the **Communications**
 
 Every BACnet device holds a Device object, which records its identity, including its instance number.
 Each time Profinity connects, and again after a read fails, it reads the Device object at the **Remote host** and compares its instance number with **Device instance**.
-Profinity reads the device only while the two match, so a changed address never leads to another device being read.
+Profinity reads the device only while the two match, so a changed address never leads it to read another device.
 
 ## Point map
 
@@ -81,7 +81,7 @@ For folders and **Browse**, refer to [Industrial protocol components](Industrial
 
 | Column | Type | Default | Description |
 |---|---|---|---|
-| **Name** | Text | None | The name of the tag in the component's **Points** folder. It must be unique in its folder, and the same name can be used in another folder. |
+| **Name** | Text | None | The name of the tag in the component's **Points** folder. It must be unique in its folder, and another folder can use the same name. |
 | **Object type** | Choice | `AnalogValue` | The type of BACnet object: `AnalogInput`, `AnalogOutput`, `AnalogValue`, `BinaryInput`, `BinaryOutput` or `BinaryValue`. |
 | **Instance** | Whole number | `0` | The instance number of the object in the device. |
 | **Writable** | On or off | Off | Lets Profinity write the tag value to the object. |

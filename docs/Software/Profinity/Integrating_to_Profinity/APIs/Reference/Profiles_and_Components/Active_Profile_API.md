@@ -8,7 +8,8 @@ last_reviewed: 2026-11-20
 
 # Active profile API
 
-The Active profile API, the ActiveProfile group in Swagger, works on the profile that Profinity is running: it switches the active profile, returns its configuration and images, lists the component types, adds, configures, and removes [components](../../../../Components/index.md), and uploads their files.
+The Active profile API, the ActiveProfile group in Swagger, works on the profile that Profinity is running.
+It switches the active profile, returns its configuration and images, lists the component types, adds, configures, and removes [components](../../../../Components/index.md), and uploads their files.
 
 Refer to [Authenticate to the Profinity REST API](../../API_Authentication.md) for how to get and pass a token.
 
@@ -106,7 +107,7 @@ The switch worked when the response is `true`.
 | `400` with "To change the profile, pass just the profile name, no path or .yaml extension" | `{profileName}` holds a path or ends in `.yaml`. | Send the profile name alone, as the profile list shows it. |
 | `400` | The profile needs a later release of Profinity, or uses a component whose plugin is missing or failed to load. | Upgrade Profinity, or install the plugin. Refer to [Install and manage plugins](../../../../Administration/Install_and_Manage_Plugins.md). |
 | `404` | No profile has that name. | Use a `name` from the profile list. |
-| `500` | The profile could not be loaded for another reason. | Check the logs, then switch again. |
+| `500` | Profinity could not load the profile for another reason. | Check the logs, then switch again. |
 
 ### `GET /api/v2/ActiveProfile/Config`
 

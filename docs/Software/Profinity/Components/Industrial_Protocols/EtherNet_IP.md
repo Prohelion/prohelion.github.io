@@ -65,10 +65,10 @@ Every other setting is in the **Communications** group of the **Communications**
 | **Gateway** | Text | `127.0.0.1` | The IP address of the PLC, or of the gateway module that the PLC sits behind. Required. |
 | **CIP path** | Text | `1,0` | The route to the PLC's central processing unit (CPU), as comma-separated values. |
 | **PLC kind** | Choice | `ControlLogix` | The family of PLC: `ControlLogix`, `CompactLogix`, `Micro800`, `PLC-5` or `SLC`. |
-| **Poll interval (ms)** | Time | `1000` | How often the point map is read, in milliseconds. Between `50` and `600000`. |
+| **Poll interval (ms)** | Time | `1000` | How often Profinity reads the point map, in milliseconds. Between `50` and `600000`. |
 | **Request timeout (ms)** | Time | `1000` | How long Profinity waits for the PLC to answer a request, in milliseconds. Between `50` and `60000`. |
 | **Reconnect delay (ms)** | Time | `2000` | How long Profinity waits between connection attempts, in milliseconds. Between `0` and `600000`. |
-| **Auto connect** | On or off | Off | Connects to the PLC automatically when the profile is loaded. Off by default, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md#the-auto-connect-switch). |
+| **Auto connect** | On or off | Off | Connects to the PLC automatically when the profile loads. Off by default, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md#the-auto-connect-switch). |
 
 Profinity sends the **CIP path** to the PLC as you enter it:
 
@@ -85,15 +85,15 @@ With **Auto connect** on, Profinity keeps trying to connect when the PLC is down
 The point map lists the PLC tags to read.
 Each row becomes one tag.
 
-Folders and **Browse** are described in [Industrial protocol components](Industrial_Protocol_Components.md#point-map).
+For folders and **Browse**, refer to [Industrial protocol components](Industrial_Protocol_Components.md#point-map).
 On a ControlLogix, CompactLogix or Micro800 controller, select **SAVE** in the component settings, then wait until the PLC is connected before **Browse** lists its tags.
 A PLC-5 or SLC has no symbol list, so type the file address, for example `N7:0`.
 
 | Column | Description |
 |---|---|
-| **Name** | The name of the tag under the component's `Points` tags. It must be unique in its folder. The same name can be used in another folder. |
+| **Name** | The name of the tag under the component's `Points` tags. It must be unique in its folder. Another folder can use the same name. |
 | **PLC tag** | The tag name in the PLC. Required for every named point. For ControlLogix, CompactLogix and Micro800 this is the Logix tag name. For PLC-5 and SLC it is the file and element, for example `N7:0`. |
-| **Data type** | How the value is read: `Boolean`, `Word`, `SignedWord`, `Dword` (the default), `SignedDword` or `Real`. |
+| **Data type** | How Profinity reads the value: `Boolean`, `Word`, `SignedWord`, `Dword` (the default), `SignedDword` or `Real`. |
 | **Writable** | Allows Profinity to write the PLC tag from the Profinity tag. Off by default. |
 | **Unit** | An optional unit label for the tag. |
 
@@ -110,7 +110,7 @@ Choose a data type that matches the PLC tag's type, otherwise the value is misre
 Each row reads one element of the size given for its data type.
 
 !!! warning "Writing to a PLC"
-    A write can change the controlled process, so turn **Writable** on only for tags that must be set from Profinity.
+    A write can change the controlled process, so turn **Writable** on only for tags that Profinity must set.
 
 ## Example
 

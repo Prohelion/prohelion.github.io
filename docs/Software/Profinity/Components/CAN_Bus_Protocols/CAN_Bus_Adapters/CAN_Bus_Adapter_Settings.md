@@ -8,11 +8,11 @@ last_reviewed: 2026-10-20
 
 # CAN bus adapter settings
 
-These are the parameters that Profinity asks for when a [CAN bus adapter](index.md) is added manually.
+These are the parameters that Profinity asks for when you add a [CAN bus adapter](index.md) manually.
 
 ## Adapter manual configuration
 
-An adapter is added to a Profile in the same way as any other component, as described in [Add a component to a profile](../../../How_To_Guides/Add_Component_to_Profile.md).
+You add an adapter to a Profile in the same way as any other component, as described in [Add a component to a profile](../../../How_To_Guides/Add_Component_to_Profile.md).
 When you add the adapter manually, Profinity prompts for the parameters on this page. Auto Discovery sets them from the discovered adapter.
 The **Change Settings** button on the adapter dashboard changes them later.
 
@@ -52,7 +52,7 @@ The following capture has `TCP` chosen, so it shows the forwarding fields and hi
 
 UDP uses the multicast group 239.255.60.60 on port 4876, so several clients can share one bridge.
 TCP connects to the IP address of the bridge on port 4876, and a physical bridge accepts only one TCP connection.
-The forwarding range is described in [CAN-TCP Bridging](../../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/Ethernet_Interface/CAN_TCP_Bridging.md).
+[CAN-TCP Bridging](../../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/Ethernet_Interface/CAN_TCP_Bridging.md) describes the forwarding range.
 
 Auto Discovery sets the **Tritium protocol version** to match the bridge firmware.
 A profile can hold only one Tritium or Virtual adapter for each bus number.
@@ -62,7 +62,7 @@ Give every bridge a unique bus number unless you are joining two buses deliberat
 Refer to [Network Topologies](../../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/User_Manual/Network_Topologies.md).
 
 The bridge holds the CAN bit rate (default 500 kbit/s), so this adapter has no bit rate parameter.
-The bit rate, static IP address, and bus number of the bridge itself are set in the bridge firmware, as described in [CAN Bridge Configuration](../../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/User_Manual/Bridge_Configuration.md).
+You set the bit rate, static IP address, and bus number of the bridge itself in the bridge firmware, as described in [CAN Bridge Configuration](../../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/User_Manual/Bridge_Configuration.md).
 
 ### SocketCANd
 

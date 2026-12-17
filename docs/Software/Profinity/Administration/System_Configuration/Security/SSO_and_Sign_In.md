@@ -52,7 +52,7 @@ When **Sign-in method** is **Sso**, the **SSO** group holds the values taken fro
 | **Authority URL (IdP issuer)** | URL (`http` or `https`) | Empty | Required. The issuer URL from the identity provider's metadata. This is the issuer, not the address of the provider's login page. |
 | **Client ID** | Text | Empty | Required. The application (client) identifier from the identity provider's app registration. |
 | **Client secret** | Text, masked | Empty | The confidential client secret from the app registration. Leave it empty only when the identity provider allows public clients without a secret. |
-| **Redirect URIs (ACS URL)** | Comma-separated URLs | Empty | Required for sign-in. A comma-separated allow list of Profinity callback addresses. It must include the callback address, or sign-in stops with `InvalidRedirectUri` before the identity provider is contacted. |
+| **Redirect URIs (ACS URL)** | Comma-separated URLs | Empty | Required for sign-in. A comma-separated allow list of Profinity callback addresses. It must include the callback address, or sign-in stops with `InvalidRedirectUri` before Profinity contacts the identity provider. |
 | **End session endpoint (IdP logout URL)** | URL (`http` or `https`) | Empty | The identity provider's logout URL, used to end the identity provider session when the user signs out. When empty, Profinity discovers it from the authority metadata. |
 | **Post-logout redirect URI (SP return URL)** | URL (`http` or `https`) | Empty | The Profinity address the identity provider returns the user to after logout. When empty, the user returns to the login page. |
 | **Group claim name** | Text | `groups` | The name of the claim that carries group or role membership from the identity provider. |
@@ -72,15 +72,15 @@ Profinity refuses to save **Sso** while **Authority URL (IdP issuer)** is empty,
 ## What users see at sign-in
 
 When **Sign-in method** is **Local**, the login page shows the username and password fields.
-When it is **Sso** and the provider is configured, the login page shows a **Sign in with** button carrying the **Display name**, and no password form is shown.
+When it is **Sso** and the provider is set up, the login page shows a **Sign in with** button carrying the **Display name** in place of the password form.
 
-If sign-in does not complete, no session is created, and the login page shows one of these messages.
+If sign-in does not complete, Profinity does not create a session, and the login page shows one of these messages.
 
 | What you see | Cause | What to do |
 |---|---|---|
 | `SSO login failed: TokenExchangeFailed` | The identity provider requires a secret and **Client secret** is empty. | Enter the **Client secret** from the app registration. |
 | `SSO login failed: InvalidRedirectUri` | The callback address is not in **Redirect URIs (ACS URL)**. | Add `https://<your-host>/api/v2/Auth/External/Callback` to **Redirect URIs (ACS URL)**. |
-| `SSO login failed: MetadataUnavailable` | The **Authority URL (IdP issuer)** is the login page address, or the identity provider cannot be reached. | Enter the issuer URL from the identity provider's metadata. |
+| `SSO login failed: MetadataUnavailable` | The **Authority URL (IdP issuer)** is the login page address, or Profinity cannot reach the identity provider. | Enter the issuer URL from the identity provider's metadata. |
 | An error page from the identity provider | The callback address is not registered with the identity provider. | Register the callback address in the identity provider. |
 | `SSO login failed: ExternalUserNotLinked` | The user has no external identity link, or their Profinity account is disabled. | Link the user as described in [Linking SSO users to Profinity accounts](#linking-sso-users-to-profinity-accounts), or enable the account. |
 
@@ -102,13 +102,16 @@ The **External identities (SSO)** field is on the **User Actions** tab of each a
 To check, ask the person to sign in with the **Sign in with** button.
 A person whose sign-in succeeds at the identity provider but who has no link, or whose Profinity account is disabled, returns to the login page with an error.
 Profinity records a failed sign-in in the Profinity log when the person has no external identity link or their account is disabled.
-Administrators read it from the **Logs** pill on the **ADMIN** page, and when security information and event management (SIEM) export is on, the same events go to the SIEM collector, as described in [SCIM and SIEM](./SCIM_and_SIEM.md).
+Administrators read it from the **Logs** pill on the **ADMIN** page.
+When security information and event management (SIEM) export is on, the same events also go to the SIEM collector, as described in [SCIM and SIEM](./SCIM_and_SIEM.md).
 
 ## Recovering from a misconfigured provider
 
 A site cannot mix **Local** and **Sso**, so a misconfigured or unreachable identity provider stops every user signing in.
 
-If Profinity starts with **Sso** selected and no **Authority URL (IdP issuer)**, it reverts to **Local** sign-in so that users can still sign in. The **Security** tab refuses to save **Sso** without an authority. A hand-edited `config.yaml` that selects **Sso** without one takes this start-up path.
+If Profinity starts with **Sso** selected and no **Authority URL (IdP issuer)**, it reverts to **Local** sign-in so that users can still sign in.
+The **Security** tab refuses to save **Sso** without an authority.
+A hand-edited `config.yaml` that selects **Sso** without one takes this start-up path.
 When the authority is set but wrong, set the **Sign-in method** back to **Local** in the configuration file, by changing `authenticationMode` under `securityPolicy` in `config.yaml`.
 
 To sign in afterwards you need an administrator account with a local password, because Profinity accepts password sign-in only while the method is **Local**.

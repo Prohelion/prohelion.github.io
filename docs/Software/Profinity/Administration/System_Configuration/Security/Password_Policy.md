@@ -47,14 +47,14 @@ You can do this in two ways:
 - Select **Reset Password** on the user's **User Actions** tab.
 
 **Reset Password** sets the same requirement and signs out the user's active sessions.
-It is the preferred way to recover a compromised account, because no temporary password has to be shared.
-**Reset Password** is hidden on an administrator's own account.
+It is the preferred way to recover a compromised account, because nobody has to share a temporary password.
+Profinity hides **Reset Password** on an administrator's own account.
 
 A user with this requirement sees a **Change password** dialog after signing in.
 They can use Profinity only after they save a new password that meets the policy.
 
 The default `admin` account has this requirement already set, so the first sign-in as `admin` always forces a password change.
-The default `admin` credentials are listed in the [Security guide](../../../Installation/Security.md).
+The [Security guide](../../../Installation/Security.md) lists the default `admin` credentials.
 Refer to [Who can sign in, by installation type](../../../Installation/Applying_a_Licence.md#who-can-sign-in) for which installations have that account.
 
 <figure markdown>
@@ -65,7 +65,7 @@ Refer to [Who can sign in, by installation type](../../../Installation/Applying_
 ## Changing your own password
 
 A local user can change their own password.
-The **Change My Password** pill is shown only when the site sign-in method is **Local** and the session is not a kiosk session.
+The **Change My Password** pill appears only when the site sign-in method is **Local** and the session is not a kiosk session.
 
 1. Select **ADMIN** in the side menu, then the **Change My Password** pill.
 2. Enter the current password.

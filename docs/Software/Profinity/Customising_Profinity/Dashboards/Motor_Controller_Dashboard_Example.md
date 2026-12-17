@@ -15,12 +15,13 @@ The dashboard monitors electrical, thermal, and performance values in real time.
 
 To use it on a WaveSculptor22 or WaveSculptor200 component, copy the contents of `dashboard.yaml` from the zip file.
 Open the component dashboard, select **Edit Dashboard** in the title bar, and select the **YAML** tab.
-Copy the YAML that is there into a text file first, because **SAVE** replaces the whole dashboard, and Profinity keeps only one safety copy of the previous version, which the next save overwrites.
+Copy the YAML that is there into a text file first, because **SAVE** replaces the whole dashboard.
+Profinity keeps only one safety copy of the previous version, and the next save overwrites it.
 Then paste the contents of `dashboard.yaml`, and select **SAVE**.
-Every message and signal name in the YAML is taken from the [WaveSculptor22 CAN database (DBC) file](../../../../Motor_Controllers/WaveSculptor22/User_Manual/DBC.md).
+Every message and signal name in the YAML comes from the [WaveSculptor22 CAN database (DBC) file](../../../../Motor_Controllers/WaveSculptor22/User_Manual/DBC.md).
 The [CAN protocol appendix](../../../../Motor_Controllers/WaveSculptor22/User_Manual/Appendix_C.md) of the WaveSculptor22 User Manual describes the same messages.
 
-The dashboard uses rows, groups, panels, an accordion and a tab, and has no title bar or footer.
+The dashboard uses rows, groups, panels, an accordion, and a tab, and has no title bar or footer.
 For those top-level elements, refer to [Core elements](./Core_Elements.md).
 Each component used here has a smaller example of its own in the [Component reference](./Component_Reference/index.md).
 
@@ -38,16 +39,16 @@ The Tag Explorer lists both under the component.
 The dashboard binds these tags:
 
 - `BusVoltage` (V) and `BusCurrent` (A) from the `BusMeasurement` message, which the WaveSculptor broadcasts every 200 ms.
-- The temperatures `DspBoardTemp`, `MotorTemp` and `HeatsinkTemp` in °C, broadcast every second.
+- The temperatures `DspBoardTemp`, `MotorTemp`, and `HeatsinkTemp` in °C, broadcast every second.
 - `MotorVelocity` in rpm and `VehicleVelocity` in m/s, which the `MPS` readout shows.
-- The seven limit flags and eight of the nine error flags of the `Status` message, which is broadcast every 200 ms. The `ErrorBadMotorPositionHallSeq` flag is not bound.
+- The seven limit flags and eight of the nine error flags of the `Status` message, which the WaveSculptor broadcasts every 200 ms. The `ErrorBadMotorPositionHallSeq` flag is not bound.
 - A set of detailed measurements.
 
 The detailed measurements are:
 
 - The phase B and C currents (root mean square (RMS), in A).
-- The 15 V, 1.9 V and 3.3 V rails.
-- The motor voltage, motor current and back electromotive force (back-EMF) vectors.
+- The 15 V, 1.9 V, and 3.3 V rails.
+- The motor voltage, motor current, and back electromotive force (back-EMF) vectors.
 - Slip speed (Hz, valid for induction motors only) and odometer (m).
 - The device identifier and the serial number.
 - The CAN transmit and receive error counts.
@@ -62,14 +63,16 @@ The last section is an accordion at the top level.
 ### Status pill section
 
 The dashboard begins with a pill that carries a motor controller icon, so the component is recognisable at a glance.
-The pill groups the bus voltage, bus current, three temperatures and velocities into value items.
+The pill groups the bus voltage, bus current, three temperatures, and velocities into value items.
 Profinity updates the readouts from the CAN bus data, and the precision of each readout suits its measurement.
 Each binding names a tag, and the `DBC/` tags correspond to CAN message signals.
 
 ### Performance charts section
 
 The second row holds two line charts, each in its own titled panel.
-The bus power chart plots the `Properties/BusPower` tag, which the component calculates as the product of `BusVoltage` and `BusCurrent`, and which the WaveSculptor does not transmit as a signal. The same component provides it for a WaveSculptor200.
+The bus power chart plots the `Properties/BusPower` tag, which the component calculates as the product of `BusVoltage` and `BusCurrent`.
+The WaveSculptor does not transmit it as a signal.
+The same component provides it for a WaveSculptor200.
 The velocity chart plots the `DBC/VelocityMeasurement/VehicleVelocity` tag in metres per second.
 Both bind with `seriesMode: timeSeries` to plot recent history, and both hide the legend.
 
@@ -90,10 +93,11 @@ For more information, refer to the [Observation](../../../../Motor_Controllers/C
 
 ### Detailed information section
 
-The last section is the `MORE DETAILS` accordion, which holds a tab labelled `INFO` with panels for low voltage, phase currents, motor vectors, speed, and distance, and other data.
+The last section is the `MORE DETAILS` accordion, which holds a tab labelled `INFO`.
+The tab has panels for low voltage, phase currents, motor vectors, speed, and distance, and other data.
 The other data includes the identifier, serial number, and CAN error counts.
 Keeping the full set of measurements in an accordion leaves the main dashboard with the key metrics.
-A user opens the accordion only when the detail is needed.
+A user opens the accordion only when they need the detail.
 
 ## Complete dashboard example
 

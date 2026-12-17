@@ -16,7 +16,8 @@ This page describes each folder and how dashboard YAML refers to the files in it
 - `styles` holds custom CSS stylesheets.
 - `content` holds general content files such as HTML snippets and templates.
 
-Component properties in dashboard YAML refer to these files by filename only, while HTML component content uses the full path, as described in [File references in dashboard YAML](#file-references-in-dashboard-yaml).
+Component properties in dashboard YAML refer to these files by filename only.
+HTML component content uses the full path, as described in [File references in dashboard YAML](#file-references-in-dashboard-yaml).
 
 ## Folder structure
 
@@ -45,9 +46,10 @@ For the other folders in a profile, refer to [Profile folders](../../Administrat
 
 Add and remove files in [Profile Settings](#add-and-remove-files-in-profile-settings), or copy them into these folders on the Profinity host.
 Profinity creates the four folders for a new profile.
-The Example Profile that ships with Profinity contains only `images` and `styles`, so in that profile create the `models` or `content` folder beside them before adding files to either.
+The Example Profile that ships with Profinity contains only `images` and `styles`.
+In that profile, create the `models` or `content` folder beside them before adding files to either.
 
-The folder names are lowercase, and Profinity serves each folder at a capitalised URL path: `/Profile/Images`, `/Profile/Models`, `/Profile/Styles` and `/Profile/Content`.
+The folder names are lowercase, and Profinity serves each folder at a capitalised URL path: `/Profile/Images`, `/Profile/Models`, `/Profile/Styles`, and `/Profile/Content`.
 Dashboard YAML uses the URL path only inside HTML component content.
 
 ## Add and remove files in Profile Settings
@@ -92,7 +94,7 @@ The `images` folder holds icons, base images for interactive images, logos, syst
 Component properties refer to them by filename only.
 Scalable Vector Graphics (SVG) suits icons and logos because it scales to any size.
 
-The image library of the profile lists and uploads files with the extensions `.svg`, `.png`, `.jpg`, `.jpeg` and `.webp`.
+The image library of the profile lists and uploads files with the extensions `.svg`, `.png`, `.jpg`, `.jpeg`, and `.webp`.
 An uploaded image can be up to 2 MB.
 When a dashboard names an image, the web interface looks for it first among the images built into Profinity and only then in the `images` folder.
 A profile image with the same name as a built-in image, such as the `nav_*` navigation icons, is never used, so give profile images unique names.
@@ -166,7 +168,7 @@ dashboard:
 
 ## Models
 
-The `models` folder holds the 3D model files, in `.glb`, `.gltf`, `.stl` or `.obj` format, that the [3D model](./Component_Reference/Images_and_Models/Model.md) component displays.
+The `models` folder holds the 3D model files, in `.glb`, `.gltf`, `.stl`, or `.obj` format, that the [3D model](./Component_Reference/Images_and_Models/Model.md) component displays.
 The component references a model by its filename relative to the folder, including any subfolder, for example `engine.glb`.
 A model that uses external texture files needs them stored beside it with the same folder structure, or the textures do not load.
 
@@ -176,18 +178,20 @@ model:
     - model: engine.glb
 ```
 
-The [3D model](./Component_Reference/Images_and_Models/Model.md) page lists the parameters, overlays and a complete example.
+The [3D model](./Component_Reference/Images_and_Models/Model.md) page lists the parameters, overlays, and a complete example.
 
 ## Styles
 
 The `styles` folder holds custom CSS stylesheets, which dashboard elements use through the `class` parameter and the `class` attribute of HTML content.
-The web interface loads only the file named `profile.css` from the folder, and `profile.css` loads any other stylesheet in the folder with the CSS `@import` rule, such as `@import url("custom-dashboard.css");`.
+The web interface loads only the file named `profile.css` from the folder.
+The `profile.css` file loads any other stylesheet in the folder with the CSS `@import` rule, such as `@import url("custom-dashboard.css");`.
 To write the stylesheet and apply its classes, refer to [How to style your dashboard](../../How_To_Guides/Style_Dashboard.md).
 
 ## Content
 
 The `content` folder holds HTML snippets and templates that an HTML component shows.
-Files from this folder cannot be included directly in YAML, and the HTML component removes scripts and every other element missing from its [allowed tags and attributes](./Component_Reference/Content/HTML.md#allowed-html).
+Files from this folder cannot be included directly in YAML.
+The HTML component removes scripts and every other element missing from its [allowed tags and attributes](./Component_Reference/Content/HTML.md#allowed-html).
 An HTML component therefore shows a content file in an `iframe` or links to it with an `a` element.
 A Markdown file shown this way appears as plain text, because dashboards have no Markdown renderer.
 
@@ -226,5 +230,5 @@ icon:
   image: /Profile/Images/custom-icon.svg
 ```
 
-Files referenced from within an HTML component, such as in `href` or `src` attributes, are not resolved this way and must use the full URL path, for example `/Profile/Content/filename.html`.
+A file named in an HTML component, such as in an `href` or `src` attribute, needs the full URL path instead, for example `/Profile/Content/filename.html`.
 Subfolders can organise a large number of files within a folder.

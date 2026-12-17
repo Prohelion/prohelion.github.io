@@ -38,7 +38,7 @@ On Windows, that file is `%USERPROFILE%\.cursor\mcp.json`.
 4. Save the file.
 5. Quit Cursor completely, and open it again.
 
-Cursor fills in `${env:PROFINITY_TOKEN}` from the environment it started in, so the token itself is not stored in the file.
+Cursor fills in `${env:PROFINITY_TOKEN}` from the environment it started in, so the token itself stays out of the file.
 Do not type the token into a project's `.cursor/mcp.json`, because everyone who can read the project can then read the token.
 
 ## Trust the certificate
@@ -51,7 +51,7 @@ The host in the address has to be one of the certificate names in [The certifica
 
 ## Confirm Cursor can read data
 
-1. In Cursor, check that `profinity` is listed as an enabled MCP server.
+1. In Cursor, check that `profinity` appears as an enabled MCP server.
 2. Ask Cursor: "What components are in my active profile?"
 
 A list of component names confirms the connection.
@@ -65,7 +65,7 @@ Open Cursor's MCP logs (refer to Cursor's documentation for where they are), and
 |--------------|-------|------------|
 | The log names a certificate, a self-signed issuer, or a host name mismatch | Cursor treats the certificate as untrusted, or the address is missing from it | Trust the certificate, use a name that is on it, or use the HTTP address on the same computer. Then quit Cursor completely and open it again |
 | The log shows 401, or the header still contains `${env:PROFINITY_TOKEN}` | Cursor did not receive the token | Set `PROFINITY_TOKEN` for your login session, then quit Cursor and open it again |
-| `profinity` is missing from **Customize** | The file is invalid JSON, or Cursor was last opened before the file was saved | Correct the file, then quit Cursor and open it again |
+| `profinity` is missing from **Customize** | The file is invalid JSON, or Cursor last started before you saved the file | Correct the file, then quit Cursor and open it again |
 
 For a 403 or another response, refer to [MCP connection errors](Connection_Errors.md).
 When Cursor can read the instance, install [AI Skills](../AI_Skills/Install_AI_Skills.md) so that Cursor can build dashboards, rules, and other configuration from that data.

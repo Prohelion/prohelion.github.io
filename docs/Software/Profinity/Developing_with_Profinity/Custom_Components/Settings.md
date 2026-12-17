@@ -9,7 +9,7 @@ last_reviewed: 2026-10-20
 # Settings
 
 `settings_map.yaml` adds extra fields to the settings dialog of a [Custom Component](index.md).
-Each *section* is drawn as a tab, each *category* as a headed group on that tab, and each *field* as a control in that group.
+The dialog shows each *section* as a tab, each *category* as a headed group on that tab, and each *field* as a control in that group.
 The upload field is **Settings map YAML file (optional)**.
 
 Refer to [Custom Component files](Files.md).

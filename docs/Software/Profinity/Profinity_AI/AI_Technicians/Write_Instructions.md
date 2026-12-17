@@ -13,7 +13,8 @@ The technician reads the same instructions every round, so clear instructions gi
 **Instructions** is a formatting editor, so a long set of instructions can use headings for each device and lists for each check.
 The technician reads the formatting as Markdown, and **Markdown source** shows the text in that form.
 
-Add an [AI Technician](./AI_Technician.md) to the profile first, as described in [Set up an AI Technician](./Set_Up_an_AI_Technician.md). Selecting **Run AI Technician** to check the instructions needs the **Allow component actions** permission.
+Add an [AI Technician](./AI_Technician.md) to the profile first, as described in [Set up an AI Technician](./Set_Up_an_AI_Technician.md).
+Selecting **Run AI Technician** to check the instructions needs the **Allow component actions** permission.
 
 ## What to put in instructions
 
@@ -32,7 +33,8 @@ A new technician starts with the midnight service check example.
 ## What to leave to rules
 
 A fixed limit, such as a temperature above 45 °C, belongs in a [tag rule](../../Tags/Rules/index.md), which checks every value as it arrives and costs nothing.
-Use instructions for the problems a fixed limit misses, such as a trend over the time you named, a pattern across several tags, or a set of alerts with one cause.
+Use instructions for the problems a fixed limit misses.
+Examples are a trend over the time you named, a pattern across related tags, or a set of alerts with one cause.
 
 ## Example: a midnight service check
 

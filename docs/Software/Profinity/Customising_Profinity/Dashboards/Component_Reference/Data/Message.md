@@ -8,8 +8,9 @@ last_reviewed: 2026-12-17
 
 # Message component
 
-A message is a single line on a dashboard with an icon, a title and some text, coloured to show how serious it is.
-The title, text, level and icon can each be fixed in the dashboard or follow a [data binding](../../Data_Binding/index.md), so a message can be a notice that never changes or one that follows a pump, a charger or a rule.
+A message is a single line on a dashboard with an icon, a title, and some text, coloured to show how serious it is.
+The title, text, level, and icon each take a fixed value in the dashboard or follow a [data binding](../../Data_Binding/index.md).
+A message can be a notice that never changes, or one that follows a pump, a charger, or a rule.
 
 The charger dashboards use a message at the foot of the Charger Status panel, where it says what the charger is doing, such as `Ready - Charger is ready.`
 
@@ -20,23 +21,24 @@ Use a [Caption](Caption.md) for a line of plain text without an icon or level, a
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `title` | string | No | None | Bold lead-in shown before the text, joined to it with a dash. Can be bound with the `title` target |
-| `text` | string | No | None | The message itself. Can be bound with the `text` target |
-| `level` | string | No | `info` | How serious the message is: `info`, `warning` or `error`. It sets the colour and the default icon. Can be bound with the `level` target |
-| `icon` | string | No | The icon for the level | A [Carbon icon](https://carbondesignsystem.com/elements/icons/library/) name such as `BatteryCharging`, or the filename of an image in the `/Profile/Images` directory. Can be bound with the `icon` target |
+| `title` | string | No | None | Bold lead-in shown before the text, joined to it with a dash. Bind it with the `title` target |
+| `text` | string | No | None | The message itself. Bind it with the `text` target |
+| `level` | string | No | `info` | How serious the message is: `info`, `warning`, or `error`. It sets the colour and the default icon. Bind it with the `level` target |
+| `icon` | string | No | The icon for the level | A [Carbon icon](https://carbondesignsystem.com/elements/icons/library/) name such as `BatteryCharging`, or the filename of an image in the `/Profile/Images` directory. Bind it with the `icon` target |
 | `class` | string | No | None | Extra CSS class names added to the message |
-| `bind` | array | No | None | Data binding. The `title`, `text`, `level` and `icon` targets are handled |
+| `bind` | array | No | None | Data binding. The message handles the `title`, `text`, `level`, and `icon` targets |
 
-When no `icon` is set, the message uses an information, warning or error icon to match its level.
-A `level` other than the three listed is shown as `info`.
+When the message has no `icon`, it uses an information, warning, or error icon to match its level.
+The message treats any other `level` as `info`.
 
 The message draws nothing when it has neither a title nor text, so a bound message that has no data yet stays hidden.
-The line wraps onto the next line on a narrow screen instead of being cut off.
+On a narrow screen the line wraps onto the next line, so the whole message stays visible.
 
 ## Where a message can go
 
 A message goes in a row or directly in a panel, and it can be the last item in a panel.
-When a panel ends with a message, the panel fills the height of its column and the message sits at the bottom, level with the foot of the panel beside it.
+When a panel ends with a message, the panel fills the height of its column.
+The message sits at the bottom, level with the foot of the panel beside it.
 
 ## Example
 

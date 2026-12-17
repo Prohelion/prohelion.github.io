@@ -23,14 +23,16 @@ Refer to [System Configuration](index.md) for what to expect.
 | **Enable Python scripting** | On or off | Off | - | In the **Optional capabilities** section. Turns on Python script components and the Python script engine. |
 | **Enable Lua scripting** | On or off | Off | - | In the **Optional capabilities** section. Turns on Lua script components and the Lua script engine. |
 
-For the recent tag history window, a dashboard binding that queries a time range starting within the window is served entirely from the in-memory tag buffer.
-A range that starts earlier uses the designated InfluxDB reader for the whole window, when one is configured. To set the reader, turn on **Designated tag historian reader** on one InfluxDB or SQL historian component in the profile.
+When a dashboard binding queries a time range that starts within the recent tag history window, the in-memory tag buffer serves the whole query.
+A range that starts earlier uses the designated InfluxDB reader for the whole window, when the profile has one.
+To set the reader, turn on **Designated tag historian reader** on one InfluxDB or SQL historian component in the profile.
 
 Scripts run code on the host, so turning on a scripting language is a security decision.
 Each language toggle is available only when the licence includes the **Scripting** feature (**Desktop**, **Server**, and **Enterprise** editions).
 An unlicensed instance does not include scripting.
 
-When a language is off, that script type is hidden under Add Component, and scripts in that language are skipped, including scripts attached to custom components.
+When a language is off, Profinity hides that script type under Add Component.
+Profinity also skips scripts in that language, including scripts attached to custom components.
 
 <figure markdown>
 ![The Application Config tab of the System Configuration dialog, with update server and check interval fields, packet and tag history limits, and scripting language checkboxes.](../../images/app_configuration.png)

@@ -8,7 +8,8 @@ last_reviewed: 2026-10-28
 
 # Overlay elements
 
-Overlay elements are the regions, icons, buttons, data values, points, annotation lines and layers that the [Image](Image.md) and [3D model](Model.md) components position on a base image or in a model.
+Overlay elements are the regions, icons, buttons, data values, points, annotation lines, and layers of the [Image](Image.md) and [3D model](Model.md) components.
+The components position them on a base image or in a model.
 This page holds the parameters and rules that the two components share.
 The parameters that differ between the two components stay on the [Image](Image.md) and [3D model](Model.md) pages.
 
@@ -22,12 +23,12 @@ The parameters are the same for an [Image](Image.md) component and a [3D model](
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `invoke` | string | No | `Component` | How a click is carried out, one of `Component`, `System`, `Endpoint` or `Navigate` |
+| `invoke` | string | No | `Component` | How the action runs, one of `Component`, `System`, `Endpoint`, or `Navigate` |
 | `actionId` | string | Conditional | None | Name of the action to run. Required when `invoke` is `Component` or `System` |
 | `target` | string | Conditional | None | Location to navigate to. Required when `invoke` is `Navigate` |
 | `endpointAction` | object | Conditional | None | Details of the HTTP request. Required when `invoke` is `Endpoint` |
 | `value` | string | No | None | Payload posted with a `Component` or `System` request |
-| `confirmMessage` | string | No | None | Not used by overlays. Only the `confirmMessage` of an `endpointAction` is honoured |
+| `confirmMessage` | string | No | None | Not used by overlays. Overlays honour only the `confirmMessage` of an `endpointAction` |
 | `trackProgress` | boolean | No | `false` | Not used by overlays |
 | `restartingOnSuccess` | boolean | No | None | Not used by overlays |
 
@@ -37,7 +38,7 @@ The `action` object of a [Toggle](../Interactive/Toggles.md) is an action invoca
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `invoke` | string | No | `Component` | How a click is carried out, one of `Component`, `System`, `Endpoint` or `Navigate`. The [Actions](../Interactive/Actions.md#invoke-types) page describes each type |
+| `invoke` | string | No | `Component` | How the action runs, one of `Component`, `System`, `Endpoint`, or `Navigate`. The [Actions](../Interactive/Actions.md#invoke-types) page describes each type |
 | `actionId` | string | Conditional | None | Name of the action to run. Required when `invoke` is `Component` or `System` |
 | `target` | string | Conditional | None | Location to navigate to. Required when `invoke` is `Navigate` |
 | `endpointAction` | object | Conditional | None | Details of the HTTP request. Required when `invoke` is `Endpoint`. The [Actions](../Interactive/Actions.md#endpoint-action-parameters) page describes the parameters |
@@ -51,14 +52,14 @@ The `action` object of a [Toggle](../Interactive/Toggles.md) is an action invoca
 Each overlay element has the parameters in this section on both components.
 The position parameters and the other parameters that differ are on the [Image](Image.md) and [3D model](Model.md) pages.
 
-Give every region, icon, button, data value and point an `id` that is unique within the component, because annotation lines refer to elements by `id`.
+Give every region, icon, button, data value, and point an `id` that is unique within the component, because annotation lines refer to elements by `id`.
 
 ### Region parameters
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
 | `id` | string | Yes | None | Unique identifier for the region |
-| `action` | object | Yes | None | Action invocation run when the region is clicked. Refer to [Action invocation](#action-invocation) |
+| `action` | object | Yes | None | Action invocation that runs when the user selects the region. Refer to [Action invocation](#action-invocation) |
 | `label` | string | No | None | Tooltip text displayed on hover |
 | `layer` | string | No | None | Identifier of the layer that controls the visibility of the region |
 
@@ -70,7 +71,7 @@ Give every region, icon, button, data value and point an `id` that is unique wit
 | `icon` | string | Yes | None | Icon source. Refer to [Icon source forms](#icon-source-forms) |
 | `size` | number | No | `24` | Icon size in pixels |
 | `color` | string | No | None | Icon colour, applied to SVG paths and text icons |
-| `action` | object | No | None | Action invocation run when the icon is clicked. Refer to [Action invocation](#action-invocation) |
+| `action` | object | No | None | Action invocation that runs when the user selects the icon. Refer to [Action invocation](#action-invocation) |
 | `layer` | string | No | None | Identifier of the layer that controls the visibility of the icon |
 
 ### Button parameters
@@ -79,21 +80,21 @@ Give every region, icon, button, data value and point an `id` that is unique wit
 |-----------|------|----------|---------|-------------|
 | `id` | string | Yes | None | Unique identifier for the button |
 | `label` | string | No | None | Caption of the button |
-| `action` | object | No | None | Action invocation run when the button is clicked. Refer to [Action invocation](#action-invocation) |
+| `action` | object | No | None | Action invocation that runs when the user selects the button. Refer to [Action invocation](#action-invocation) |
 | `layer` | string | No | None | Identifier of the layer that controls the visibility of the button |
 
 ### Data value parameters
 
 Data values display real-time data from the Profinity system.
 They can bind to any tag.
-They support three display types: text, graph (a bar chart) and status (a lamp).
+They support three display types: text, graph (a bar chart), and status (a lamp).
 Refer to [Display types](#display-types) for an example of each.
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
 | `id` | string | Yes | None | Unique identifier for the data value, also used by annotation lines to refer to it |
 | `bind` | array | Yes | None | Data binding that supplies the live value. Refer to [Display types](#display-types) for the targets |
-| `displayType` | string | No | `text` | How the value is displayed, one of `text`, `graph` (bar chart) or `status` (lamp) |
+| `displayType` | string | No | `text` | How the value appears, one of `text`, `graph` (bar chart), or `status` (lamp) |
 | `lampColor` | string | No | `grey` | Colour of the lamp before a bound colour arrives, when `displayType` is `status`. The values are those of the lamp [colour names](../Data/Lamp.md#colour-names) |
 | `unit` | string | No | None | Unit appended to the formatted value |
 | `precision` | number | No | None | Number of decimal places for the displayed value |
@@ -103,7 +104,7 @@ Refer to [Display types](#display-types) for an example of each.
 ### Point parameters
 
 Points are anchor points for annotation lines.
-They can be displayed as visual markers or used as connection points for annotation lines.
+They can show as visual markers or act as connection points for annotation lines.
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|

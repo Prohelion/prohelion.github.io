@@ -8,9 +8,9 @@ last_reviewed: 2026-10-20
 
 # Service scripts
 
-Service scripts are designed for continuous, long-running operations that keep state and respond to system events.
-They have a full lifecycle of start, stop, pause, and continue, which suits monitoring, continuous data logging and other work that must run reliably for extended periods.
-A user controls a service from the script component's menu with **Start Service**, **Pause Service**, **Continue Service** and **Stop Service**.
+Service scripts are for continuous, long-running operations that keep state and respond to system events.
+They have a full lifecycle of start, stop, pause, and continue, which suits monitoring, continuous data logging, and other work that must run reliably for extended periods.
+A user controls a service from the script component's menu with **Start Service**, **Pause Service**, **Continue Service**, and **Stop Service**.
 The component shows its status as Running, Paused, or Stopped.
 
 A [Custom Component](../../Custom_Components/index.md) main script is a service script.
@@ -30,16 +30,18 @@ A [Custom Component](../../Custom_Components/index.md) main script is a service 
 
 ## Which lifecycle methods are required
 
-Only `OnStart()` (C#) or `on_start` (Python and Lua) is required.
-In C#, `OnStop`, `OnPause`, `OnContinue` and `Run` are virtual, so a service overrides the ones it needs.
-In Python and Lua, the other functions (`on_stop`, `on_pause`, `on_continue` and `run`) are used only when the file defines them.
-The `on_stop()` function or `OnStop()` method is called both when the service is stopped by hand and when Profinity shuts down.
+A service needs only `OnStart()` (C#) or `on_start` (Python and Lua).
+In C#, `OnStop`, `OnPause`, `OnContinue`, and `Run` are virtual, so a service overrides the ones it needs.
+In Python and Lua, Profinity calls the other functions (`on_stop`, `on_pause`, `on_continue`, and `run`) only when the file defines them.
+Profinity calls the `on_stop()` function or `OnStop()` method both when a user stops the service by hand and when Profinity shuts down.
 
 ## Example
 
-Each example implements the start, stop, pause, and continue methods, although only the start method is required, and a `Run()` or `run()` that loops until `Profinity.ScriptCancelled` is set.
-In C#, extend `ProfinityBaseService`, which makes only `OnStart` mandatory, because a class that extends `ProfinityScript` and implements `IProfinityServiceScript` directly must implement all five methods.
-The loop sleeps between iterations with `time.sleep` (Python), `Thread.Sleep` (C#) or `sleep` (Lua), and the Python version declares `global` for the shared run counter.
+Each example implements the start, stop, pause, and continue methods, and a `Run()` or `run()` that loops until `Profinity.ScriptCancelled` is set.
+A service needs only the start method.
+In C#, extend `ProfinityBaseService`, which makes only `OnStart` mandatory.
+A class that extends `ProfinityScript` and implements `IProfinityServiceScript` directly must implement all five methods.
+The loop sleeps between iterations with `time.sleep` (Python), `Thread.Sleep` (C#), or `sleep` (Lua), and the Python version declares `global` for the shared run counter.
 These follow the service template that a new script component in **Run as service** mode starts with in its editor, which shows both single-step and loop-style `run` patterns.
 
 === "C#"
@@ -169,13 +171,13 @@ With **Log script output** on, each line the examples write reaches the Profinit
 ### Cooperative cancellation
 
 Long-running work in `Run()` or `run()` observes `Profinity.ScriptCancelled`, so that loops exit and release resources promptly.
-`Profinity.ScriptCancelled` becomes `true` when the service is stopped or paused, or when Profinity is shutting down.
+`Profinity.ScriptCancelled` becomes `true` when the service stops or pauses, or when Profinity is shutting down.
 A `run()` function with its own `while` loop tests `not Profinity.ScriptCancelled` (or `!Profinity.ScriptCancelled` in C#) in the loop condition, and may break out before slow steps.
-When the service is paused, cancellation is signalled so an inner loop can finish, and when the service continues Profinity calls `run()` again.
+When the service pauses, Profinity signals cancellation so an inner loop can finish, and when the service continues Profinity calls `run()` again.
 
 In Python, the service body uses `import time` for `time.sleep`.
 In C#, `Thread.Sleep` needs `using System.Threading;`.
-In Lua, the `sleep(seconds)` global is limited to 30 seconds per call, so a longer wait is written as repeated calls.
+In Lua, the `sleep(seconds)` global allows at most 30 seconds per call, so write a longer wait as repeated calls.
 
 ### Python module-level variables
 

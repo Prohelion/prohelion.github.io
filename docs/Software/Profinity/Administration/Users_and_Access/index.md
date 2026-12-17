@@ -8,7 +8,8 @@ last_reviewed: 2026-10-14
 
 # Users and access
 
-Profinity controls access with user accounts, and each account holds roles that decide what the person can see and do.
+Profinity controls access with user accounts.
+Each account holds roles that decide what the person can see and do.
 User accounts and roles need the Server licence.
 To create your first user, refer to [Create a user](../../Getting_Started/Create_User.md).
 

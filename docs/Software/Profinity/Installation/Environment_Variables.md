@@ -89,15 +89,20 @@ components:
     name: InfluxDbLogger
 ```
 
-The example reads five variables, and none has a default, so set each one before you start Profinity: `PROFILE_DESCRIPTION` is the profile description, `INFLUXDB_URL` is the address of the InfluxDB server, `INFLUXDB_ORG` is its organisation, `INFLUXDB_BUCKET` is the bucket to write to, and `INFLUXDB_ADMIN_TOKEN` is the access token.
+The example reads five variables, and none has a default, so set each one before you start Profinity.
+`PROFILE_DESCRIPTION` is the profile description, and `INFLUXDB_URL` is the address of the InfluxDB server.
+`INFLUXDB_ORG` is its organisation, `INFLUXDB_BUCKET` is the bucket to write to, and `INFLUXDB_ADMIN_TOKEN` is the access token.
 The same syntax works for any component setting in a profile file.
 
 ## Set a variable
 
 Set the variable in the environment of the process that starts Profinity, then restart Profinity so that it reads the new value.
-The sections for [Windows](#windows), [Linux and macOS](#linux-and-macos) and [Docker](#docker) each end with the restart command.
+The sections for [Windows](#windows), [Linux and macOS](#linux-and-macos), and [Docker](#docker) each end with the restart command.
 
-To check that a variable reached Profinity, open **Administration → Profiles** and confirm that **ACTIVE** shows on the profile that is running. The check is the same on every platform. After a normal start, Profinity writes no log line that prints the profile name. If the profile name matches no profile, the log says that no profile of that name was found and a default profile was created.
+To check that a variable reached Profinity, open **Administration → Profiles** and confirm that **ACTIVE** shows on the profile that is running.
+The check is the same on every platform.
+After a normal start, Profinity writes no log line that prints the profile name.
+If the profile name matches no profile, the log says that no profile of that name was found and a default profile was created.
 
 ### Change a setting from an environment variable
 
@@ -125,18 +130,21 @@ To set a variable permanently:
 2. Add the variable under **User** or **System** variables.
 3. Restart Profinity.
 
-When Profinity runs as a [Windows service](./Run_as_a_Service/Run_as_a_Windows_Service.md), add the variable as a **System** variable, because a user variable is not visible to a service that runs as another account.
-Restart the service, not only the application, so that it reads the new value. Restart it from the **Services** app, or run Profinity again if you run the application directly.
+When Profinity runs as a [Windows service](./Run_as_a_Service/Run_as_a_Windows_Service.md), add the variable as a **System** variable.
+A user variable is not visible to a service that runs as another account.
+Restart the service, not only the application, so that it reads the new value.
+Restart it from the **Services** app, or run Profinity again if you run the application directly.
 
 ### Linux and macOS
 
 In a shell, run `export PROFILE_NAME="Production Profile"` to set a variable for that session.
-For an interactive run, add the same line to a shell profile file such as `~/.bashrc`, `~/.profile` or `~/.zshrc`.
+For an interactive run, add the same line to a shell profile file such as `~/.bashrc`, `~/.profile`, or `~/.zshrc`.
 A service does not read those files.
 
 For the Linux systemd service, add `Environment=` lines to the `[Service]` section of `/etc/systemd/system/profinity.service`, for example `Environment=PROFILE_NAME="Production Profile"`.
 Then run `sudo systemctl daemon-reload` and `sudo systemctl restart profinity`.
-Profinity does not ship a macOS service. If you set one up from the example in [Run as a macOS Service](Run_as_a_Service/Run_as_a_macOS_Service.md), add an `EnvironmentVariables` dictionary to its plist with the variables you need, then restart the service.
+Profinity does not ship a macOS service.
+If you set one up from the example in [Run as a macOS Service](Run_as_a_Service/Run_as_a_macOS_Service.md), add an `EnvironmentVariables` dictionary to its plist with the variables you need, then restart the service.
 Refer to [Run Profinity as a Linux service](./Run_as_a_Service/Run_as_a_Linux_Service.md).
 
 ### Docker
@@ -196,10 +204,14 @@ services:
       - $HOME/Prohelion:/var/lib/prohelion/profinity
 ```
 
-With `HTTP_PORT=8080`, host port 8080 maps to container port 8080, which matches a `config.yaml` that listens on `${HTTP_PORT}`. `HTTPS_PORT` works the same way only if `config.yaml` also has `httpsPort: ${HTTPS_PORT:-18443}`. Profinity does not read `HTTPS_PORT` on its own, so without that placeholder Compose publishes the new port while Profinity still listens on 18443.
-The Profinity image declares only ports 18080 and 18443, and Docker publishes only the ports listed under `ports`. Port `4876` is the Tritium CAN bridge port, which uses TCP and UDP. Keep it only if you use a Tritium adapter, and then publish it for the protocols the adapter uses, as described in [Docker ports and data directory](./Docker/Docker_Ports_and_Data_Directory.md).
+With `HTTP_PORT=8080`, host port 8080 maps to container port 8080, which matches a `config.yaml` that listens on `${HTTP_PORT}`.
+`HTTPS_PORT` works the same way only if `config.yaml` also has `httpsPort: ${HTTPS_PORT:-18443}`.
+Profinity does not read `HTTPS_PORT` on its own, so without that placeholder Compose publishes the new port while Profinity still listens on 18443.
+The Profinity image declares only ports 18080 and 18443, and Docker publishes only the ports listed under `ports`.
+Port `4876` is the Tritium CAN bridge port, which uses TCP and UDP.
+Keep it only if you use a Tritium adapter, and then publish it for the protocols the adapter uses, as described in [Docker ports and data directory](./Docker/Docker_Ports_and_Data_Directory.md).
 
-Mount the whole `/var/lib/prohelion/profinity` directory, so that the licence, security keys, and logs survive when the container is replaced.
+Mount the whole `/var/lib/prohelion/profinity` directory, so that the licence, security keys, and logs survive when you replace the container.
 Keep the `config.yaml` and profile files that hold placeholders in the `config` and `profiles` folders of the mounted directory, as described in [Install Profinity with Docker](./Docker/index.md#install-with-docker-compose).
 
 Docker Compose reads a `.env` file in the same folder as the compose file automatically.

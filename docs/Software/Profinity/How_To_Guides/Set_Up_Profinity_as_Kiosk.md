@@ -18,21 +18,25 @@ You need:
 - Administrator access to the computer that drives the display.
 - Google Chrome on Windows or macOS, or Chromium on Linux.
 - The [profile](../Getting_Started/Profiles.md) to display, and the **Modify profiles** permission.
-- An enabled [user account](../Administration/Users_and_Access/Manage_Users.md) to act as the kiosk user, with only the [permissions](../Administration/Users_and_Access/Roles_and_Permissions.md) the display needs. Kiosk Mode needs the **Profinity Server** licensed feature, as described in [Licensing](../Licensing.md), because the kiosk user is a user account, and user accounts need that feature. [Choosing the kiosk user](../Administration/Kiosk_Mode.md#choosing-the-kiosk-user) describes how to pick that account.
+- An enabled [user account](../Administration/Users_and_Access/Manage_Users.md) to act as the kiosk user, with only the [permissions](../Administration/Users_and_Access/Roles_and_Permissions.md) the display needs.
+  Kiosk Mode needs the **Profinity Server** licensed feature, as described in [Licensing](../Licensing.md), because the kiosk user is a user account, and user accounts need that feature.
+  [Choosing the kiosk user](../Administration/Kiosk_Mode.md#choosing-the-kiosk-user) describes how to pick that account.
 
 ## Turn on Kiosk Mode
 
-Kiosk Mode is set for each profile and applies only to the active profile.
+You set Kiosk Mode for each profile, and it applies only to the active profile.
 
 1. Select **ADMIN** in the side menu, then open the **Profile** pill.
-2. Select the name of the profile to display. The profile settings dialog opens.
+2. Select the name of the profile to display.
+   The profile settings dialog opens.
 3. Select the **Home** tab, then select **Kiosk mode**.
-4. In **Kiosk mode user**, choose the kiosk user. Anyone at the display acts as this user.
+4. In **Kiosk mode user**, choose the kiosk user.
+   Anyone at the display acts as this user.
 5. Select **SAVE**.
 6. If the profile is not already active, select **ACTIVATE** on its row in the profile list.
 
 The profile's row carries the **ACTIVE** marker.
-Profinity refuses the save when **Kiosk mode user** is empty or names a user that is disabled.
+Profinity refuses the save when **Kiosk mode user** is empty or names a disabled user.
 
 <figure markdown>
 ![The Home tab of a profile's settings, with Kiosk mode selected and kiosk-display chosen as the Kiosk mode user, above the Dashboard group and the SAVE button](../images/kiosk-mode-home-tab.png)

@@ -13,8 +13,9 @@ Groups create visual and logical groupings that keep a dashboard organised and e
 ## When to use
 
 Use a group to keep related data displays together as one section and to give them a shared `width`.
-A group stacks its items vertically unless `direction` is set to `horizontal`.
-Use a [Row](Row.md) when the section needs a `height` instead of a width, or when it is a whole band of the dashboard rather than a part of one.
+A group stacks its items vertically unless you set `direction` to `horizontal`.
+Use a [Row](Row.md) when the section needs a `height` instead of a width.
+A row also suits a whole band of the dashboard rather than a part of one.
 
 ## Parameters
 
@@ -22,8 +23,8 @@ Use a [Row](Row.md) when the section needs a `height` instead of a width, or whe
 |-----------|------|----------|---------|-------------|
 | `id` | string | No | None | Set as the `id` attribute of the group element |
 | `class` | string | No | None | CSS class added to the group, alongside the horizontal or vertical layout class |
-| `width` | string | No | None | Width in CSS format, for example `100px`, `50%` or `auto` |
-| `direction` | string | No | `vertical` | Layout direction, `vertical` or `horizontal`. Items are stacked from top to bottom unless the value is `horizontal` |
+| `width` | string | No | None | Width in CSS format, for example `100px`, `50%`, or `auto` |
+| `direction` | string | No | `vertical` | Layout direction, `vertical` or `horizontal`. The group stacks items from top to bottom unless the value is `horizontal` |
 | `items` | array | Yes | None | Components displayed in the group |
 
 ## Example

@@ -9,11 +9,11 @@ last_reviewed: 2026-10-20
 # Developing Plugins
 
 A plugin adds a component type that Profinity does not ship.
-It is compiled with the [Profinity SDK](./index.md), and an administrator installs it through **Components & Plugins**.
-Installing, enabling, and removing a plugin is covered on [Install and manage plugins](../../Administration/Install_and_Manage_Plugins.md).
+A developer compiles it with the [Profinity SDK](./index.md), and an administrator installs it through **Components & Plugins**.
+[Install and manage plugins](../../Administration/Install_and_Manage_Plugins.md) covers installing, enabling, and removing a plugin.
 
 A plugin is separate from a Custom Component, which is a bundle of files and scripts and needs no compiling.
-A plugin is the choice when the component needs compiled code.
+Choose a plugin when the component needs compiled code.
 [Custom Components](../Custom_Components/index.md) compares the two.
 
 ## What the framework provides

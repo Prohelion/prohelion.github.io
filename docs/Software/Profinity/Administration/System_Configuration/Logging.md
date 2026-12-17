@@ -15,11 +15,11 @@ Refer to [System Configuration](index.md) for what to expect.
 
 | Option | Type | Default | Range | Description |
 | ------ | ------ | ------- | ----- | ----------- |
-| `Log Level` | Choice | `Info` | `Trace`, `Debug`, `Info`, `Warn`, `Error`, `Fatal` | Only messages at this level or higher are recorded in the log files. |
-| `Log Rollover Size (MB)` | Whole number | 1 | 1 to 4096 | The size a log file reaches before a new file is started. |
-| `Retained Logs` | Whole number | 10 | 1 to 1000000 | The number of log files kept, after which the oldest are deleted. |
+| `Log Level` | Choice | `Info` | `Trace`, `Debug`, `Info`, `Warn`, `Error`, `Fatal` | Profinity records only messages at this level or higher in the log files. |
+| `Log Rollover Size (MB)` | Whole number | 1 | 1 to 4096 | The size a log file reaches before Profinity starts a new one. |
+| `Retained Logs` | Whole number | 10 | 1 to 1000000 | The number of log files Profinity keeps before it deletes the oldest. |
 
-The default rollover size of 1 MB fills quickly on a busy instance, so raise **Log rollover size (MB)** when a lower log level is used for diagnosis.
+The default rollover size of 1 MB fills quickly on a busy instance, so raise **Log rollover size (MB)** when you use a lower log level for diagnosis.
 
 <figure markdown>
 ![Logging tab of System Configuration showing log level, rollover size and retained logs](../../images/logging_config.png)
@@ -38,5 +38,5 @@ The table lists the levels.
 | `Debug`         | Intermediate level of visibility that is helpful for debugging. Details some underlying application processes     |
 | `Trace`         | Grants full visibility of underlying application execution. Only necessary when performing debugging |
 
-Once a log level is set, it remains in effect across restarts of Profinity.
+A log level you set stays in effect when Profinity restarts.
 To read the logs, refer to [Logs](../Logs_Config.md).

@@ -19,7 +19,7 @@ A `403` also comes back from every endpoint on this page while a server installa
 The message names the licence state, and [Licensing](../../../../Licensing.md#when-a-licence-is-missing-or-has-expired) explains how to leave restricted mode.
 Each endpoint below lists only its other errors.
 
-`{collectionId}` is the collection's identifier, which stays the same when the collection is renamed.
+`{collectionId}` is the collection's identifier, which stays the same through a rename.
 The built-in **(All Tags)** collection has the identifier `All`.
 It is read-only: reads include it, and a save or delete cannot change it.
 
@@ -64,7 +64,7 @@ The call worked when the response is a JSON document with a `collections` list.
 | What you see | Cause | What to do |
 |---|---|---|
 | `400` with "Unable to access active profile." | No profile is loaded. | Load a profile, then repeat the request. |
-| `409` with the reason the file cannot be read | The collections file on disk cannot be read, and an empty document here could invite a save over the access settings it holds. | Fix the file on disk, or upload a corrected collections file. Nothing was changed. |
+| `409` with the reason Profinity cannot read the file | Profinity cannot read the collections file on disk, and an empty document here could invite a save over the access settings it holds. | Fix the file on disk, or upload a corrected collections file. Profinity changed nothing. |
 
 ### `PUT /api/v2/Tags/Collections`
 
@@ -176,7 +176,7 @@ The delete worked when the response is `{ "message": "Collection 'pump-temperatu
 | `400` with "Unable to access active profile." | No profile is loaded. | Load a profile, then repeat the request. |
 | `400` with "Cannot delete collection '…' because it is referenced by one or more rules files." | A rule, rule inside a group, or group scope uses the collection, and `unlink` is not `true`. | Remove the collection from those rules, or repeat the request with `unlink=true`. |
 | `400` with "Collection '…' was not found." | The profile holds no collection with that identifier. | Check the identifier against `GET /api/v2/Tags/Collections`. |
-| `400` with "Collections file not found" and the file name, or the reason the file cannot be read | The profile has no collections file, or the file cannot be read. | Save a collections document first, or fix the file on disk. |
+| `400` with "Collections file not found" and the file name, or the reason Profinity cannot read the file | The profile has no collections file, or Profinity cannot read the file. | Save a collections document first, or fix the file on disk. |
 
 ## Collection catalogue and members
 

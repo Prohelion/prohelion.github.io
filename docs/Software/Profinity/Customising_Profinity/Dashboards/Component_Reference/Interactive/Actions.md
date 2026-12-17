@@ -7,14 +7,15 @@ last_reviewed: 2026-10-14
 ---
 
 # Actions component
-An action is a clickable button or icon that runs an action on a component, runs a system action, navigates to another location, or sends an HTTP request.
+An action is a clickable button or icon.
+It runs an action on a component, runs a system action, navigates to another location, or sends an HTTP request.
 
 <figure markdown>
 ![A dark title bar holding a switch set to ON, followed by a row of action icons.](../../images/actions.png)
 <figcaption>The title bar of the Prohelion BMU dashboard in the Example Profile, with an ON switch, which is a Toggle, followed by action icons. The YAML examples on this page place actions in the body of a dashboard instead</figcaption>
 </figure>
 
-Use an action for system controls, navigation buttons, data refresh and other commands that the user starts with a click.
+Use an action for system controls, navigation buttons, data refresh, and other commands that the user starts by selecting a button or icon.
 Use a [Toggle](Toggles.md) for a switch that alternates between two states.
 
 ## Parameters
@@ -25,8 +26,8 @@ Use a [Toggle](Toggles.md) for a switch that alternates between two states.
 | `label` | string | No | None | Caption of the button, also used as the title of the confirmation dialog and as the caption of the progress bar |
 | `image` | string | No | None | Icon name, for example `Renew` or `Settings`, shown on `icon` and `button` actions. An icon filename such as `nav_battery_active.svg` is also accepted. Refer to [Icon component](../Content/Icon.md) for how to find icon names |
 | `imageAlt` | string | No | None | Accessible label for the icon |
-| `mode` | string | Yes | None | Display mode, one of `icon`, `button` or `auto`. `auto` displays a button when `label` is set and an icon otherwise |
-| `invoke` | string | No | `Component` | How a click is carried out, one of `Component`, `System`, `Endpoint` or `Navigate`. Refer to [Invoke types](#invoke-types) |
+| `mode` | string | Yes | None | Display mode, one of `icon`, `button`, or `auto`. `auto` displays a button when the action has a `label`, and an icon otherwise |
+| `invoke` | string | No | `Component` | How the action runs, one of `Component`, `System`, `Endpoint`, or `Navigate`. Refer to [Invoke types](#invoke-types) |
 | `actionId` | string | Conditional | None | Name of the action to run. Required when `invoke` is `Component` or `System`. Refer to [Action names](#action-names) |
 | `target` | string | Conditional | None | Location to navigate to. Required when `invoke` is `Navigate` |
 | `endpointAction` | object | Conditional | None | Details of the HTTP request. Required when `invoke` is `Endpoint`. Refer to [Endpoint action parameters](#endpoint-action-parameters) |
@@ -34,15 +35,15 @@ Use a [Toggle](Toggles.md) for a switch that alternates between two states.
 | `trackProgress` | boolean | No | `false` | Shows a progress bar and polls the progress of the action while it runs |
 | `confirmMessage` | string | No | None | Message of a confirmation dialog that the user must accept before the action runs |
 | `restartingOnSuccess` | boolean | No | `false` | After the action succeeds, shows a wait dialog and polls until the Profinity engine is running again. Use the parameter for actions that restart the engine |
-| `enabled` | boolean | No | `true` | Whether the button can be clicked. The state can be bound with the `enabled` target |
-| `bind` | array | No | None | [Data binding](../../Data_Binding/index.md). The `enabled` target sets whether the button can be clicked, the `tooltip` target sets its hover text, and the `classes` target adds CSS classes to it. |
+| `enabled` | boolean | No | `true` | Whether the user can select the button. Bind it with the `enabled` target |
+| `bind` | array | No | None | [Data binding](../../Data_Binding/index.md). The `enabled` target sets whether the user can select the button, the `tooltip` target sets its hover text, and the `classes` target adds CSS classes to it. |
 
-`id`, `hyperlink`, `openHyperLinkInNewWindow`, and `visible` are accepted but have no effect.
+Profinity accepts `id`, `hyperlink`, `openHyperLinkInNewWindow`, and `visible` but ignores them.
 To navigate, use `invoke: Navigate` with `target`.
 To control the visibility of an action, use a binding on the component that contains the action.
 
-In `auto` mode the label decides the display, so an action with a label is displayed as a button and an action without a label is displayed as an icon.
-An `image` value that matches no known icon is loaded as an image file from the `/Profile/Images` directory.
+In `auto` mode the label decides the display, so an action with a label shows as a button, and an action without a label shows as an icon.
+The action loads an `image` value that matches no known icon as an image file from the `/Profile/Images` directory.
 
 ### Invoke types
 
@@ -52,7 +53,7 @@ Refer to [Action invocation](../Images_and_Models/Overlay_Elements.md#action-inv
 | Invoke | Behaviour |
 |--------|-----------|
 | `Component` | Runs the action named by `actionId` on the component that owns the dashboard, and posts `value` with the request. This is the default |
-| `System` | Runs the system-level action named by `actionId` on the Profinity engine. The available system actions are `UPDATE PROFINITY`, `INSTALL PROFINITY` and `RESTART PROFINITY` |
+| `System` | Runs the system-level action named by `actionId` on the Profinity engine. The available system actions are `UPDATE PROFINITY`, `INSTALL PROFINITY`, and `RESTART PROFINITY` |
 | `Navigate` | Navigates the web interface to `target`, entirely in the browser |
 | `Endpoint` | Describes an HTTP request in `endpointAction`. The browser sends the request, on an action button or on a region, icon, or button of an [Image](../Images_and_Models/Image.md) or [3D model](../Images_and_Models/Model.md) component |
 
@@ -61,13 +62,13 @@ Refer to [Action invocation](../Images_and_Models/Overlay_Elements.md#action-inv
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
 | `method` | string | Yes | None | HTTP method of the request |
-| `url` | string | Yes | None | Relative or absolute address that the request is sent to |
+| `url` | string | Yes | None | Relative or absolute address that receives the request |
 | `label` | string | No | None | Caption of the button for the request |
 | `description` | string | No | None | Supporting text beside the button |
 | `image` | string | No | None | Icon name shown on the button |
 | `imageAlt` | string | No | None | Accessible label for the icon |
-| `confirmMessage` | string | No | None | Message of a confirmation dialog shown before the request is sent |
-| `successKinds` | array of string | No | None | What the interface does after the request succeeds. `Toast` shows the response message, or `Action completed.` when the response has no message. On a dashboard only `Toast` has an effect. `ReloadSettings`, `ShowServiceAccountTokenDialog` and `RefreshOnClose` apply on settings pages only |
+| `confirmMessage` | string | No | None | Message of a confirmation dialog shown before the browser sends the request |
+| `successKinds` | array of string | No | None | What the interface does after the request succeeds. `Toast` shows the response message, or `Action completed.` when the response has no message. On a dashboard only `Toast` has an effect. `ReloadSettings`, `ShowServiceAccountTokenDialog`, and `RefreshOnClose` apply on settings pages only |
 
 Endpoint actions run from the browser.
 The browser sends the HTTP request itself, with the signed-in user's credentials.

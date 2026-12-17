@@ -26,13 +26,15 @@ To use InfluxDB Cloud:
 
 1. Sign up for [InfluxDB Cloud](https://cloud2.influxdata.com/) and create an organisation.
 2. Create a bucket for your data.
-3. Generate an API token with read and write access to the bucket. If this historian is not the **Designated tag historian reader**, write access alone is enough.
+3. Generate an API token with read and write access to the bucket.
+   If this historian is not the **Designated tag historian reader**, write access alone is enough.
 4. Note the organisation name, bucket name, API token, and the InfluxDB URL shown in your account.
 
-To use a self-hosted InfluxDB on Linux, macOS or Windows:
+To use a self-hosted InfluxDB on Linux, macOS, or Windows:
 
 1. Install and start InfluxDB on your server.
-2. Create a bucket and an API token that can read and write only that bucket. In the following example, replace `my-org` with your organisation name and `<bucket-id>` with the ID that `influx bucket create` prints:
+2. Create a bucket and an API token that can read and write only that bucket.
+   In the following example, replace `my-org` with your organisation name and `<bucket-id>` with the ID that `influx bucket create` prints:
 
     ```bash
     influx bucket create --name my-profinity-data --org my-org
@@ -46,9 +48,11 @@ To use a self-hosted InfluxDB on Linux, macOS or Windows:
    For InfluxDB Cloud, use the URL shown in your account, such as `https://us-east-1-1.aws.cloud2.influxdata.com`.
    For a self-hosted server, use `http://<your-server>:8086`.
 3. Enter the **InfluxDB organisation**, **InfluxDB bucket**, and **InfluxDB token**.
-4. For InfluxDB Cloud, set **InfluxDB health check** to false, because InfluxDB Cloud does not support the health check endpoint. As of November 2026, the [InfluxDB documentation](https://docs.influxdata.com/influxdb/cloud/reference/cli/influx/ping/) states that its health check does not work with InfluxDB Cloud. For a self-hosted server, leave it on, which is the default.
+4. For InfluxDB Cloud, set **InfluxDB health check** to false, because InfluxDB Cloud does not support the health check endpoint.
+   As of November 2026, the [InfluxDB documentation](https://docs.influxdata.com/influxdb/cloud/reference/cli/influx/ping/) states that its health check does not work with InfluxDB Cloud.
+   For a self-hosted server, leave it on, which is the default.
 5. In **Collections**, add a row for each tag collection to log and select the collection in that row.
-   The historian starts only when at least one collection is configured.
+   The historian needs at least one collection before it can start.
 6. Optional: set the **Update interval (seconds)** and the **Logging mode**.
    [Logging modes](../Components/Logging_Modes.md) describes what each mode sends.
 7. Select **ADD COMPONENT** at the bottom of the dialog.
@@ -58,9 +62,12 @@ The historian starts when the profile loads if **Auto connect** is on, and [Conn
 
 ## Check that data is arriving
 
-1. Check that the historian's status is not **Error**. The reason is written to the **Logs** page under **ADMIN**, as a line such as `<historian name>: could not connect (<reason>). Retrying every 5 s.`
+1. Check that the historian's status is not **Error**.
+   Profinity writes the reason to the **Logs** page under **ADMIN**, as a line such as `<historian name>: could not connect (<reason>). Retrying every 5 s.`
 2. In the InfluxDB web interface, open Data Explorer.
-3. Run this query, replacing `my-profinity-data` with your bucket and `Your_Profile_Name` with your profile name. The measurement is the profile name with leading and trailing spaces removed. Each character other than a letter or digit becomes an underscore, and letter case is kept:
+3. Run this query, replacing `my-profinity-data` with your bucket and `Your_Profile_Name` with your profile name.
+   The measurement is the profile name with leading and trailing spaces removed.
+   Each character other than a letter or digit becomes an underscore, and letter case stays the same:
 
     ```text
     from(bucket: "my-profinity-data")

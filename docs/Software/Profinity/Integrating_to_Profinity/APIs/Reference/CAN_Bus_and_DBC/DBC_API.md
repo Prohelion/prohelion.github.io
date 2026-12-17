@@ -35,7 +35,8 @@ To give a Custom Component a third-party DBC file, so that its messages and sign
 
 ## Signal catalogue shape
 
-Each endpoint that returns more than one signal responds with a JSON object with a key for each component, holding a key for each message, which in turn holds a key for each signal.
+Each endpoint that returns more than one signal responds with a JSON object that has a key for each component.
+Each component holds a key for each message, and each message holds a key for each signal.
 Without `AllInfo`, each signal holds its latest value, or `null` when Profinity has no value for it yet.
 With `AllInfo`, each signal holds its definition from the DBC file, with these fields:
 

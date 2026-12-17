@@ -26,12 +26,12 @@ Use a [Group](Group.md) when the components need no title or panel frame.
 | `class` | string | No | None | Style variant of the panel body. `sunken` is the only variant that Profinity defines |
 | `title` | string | Yes | None | Title text in the panel header, at the top of the panel |
 | `menu` | object | No | None | Accepted, but it has no effect. The panel header shows no menu icon |
-| `width` | string | No | None | Width in CSS format, for example `100px`, `50%` or `auto`, applied to the panel |
-| `height` | string | No | None | Height in CSS format, for example `100px`, `50vh` or `auto`, applied to the body area of the panel |
+| `width` | string | No | None | Width in CSS format, for example `100px`, `50%`, or `auto`, applied to the panel |
+| `height` | string | No | None | Height in CSS format, for example `100px`, `50vh`, or `auto`, applied to the body area of the panel |
 | `minHeight` | string | No | None | Minimum height of the panel body in CSS format. The body grows with its content and stays at or above this value. The value sets a floor only, so the panel is as tall as its content or this value, whichever is taller |
 | `items` | array | Yes | None | Components displayed in the body of the panel |
 
-`id` is accepted but has no effect.
+Profinity accepts `id` but ignores it.
 
 The `sunken` variant suits charts and state diagrams, and it applies to the panel body rather than to the whole panel.
 A panel accepts these components in `items`:

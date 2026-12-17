@@ -15,12 +15,12 @@ Profinity provides four ways to create a custom component, from a simple dashboa
 - That same Custom Component packed, so another installation can add it by name.
 - A full [plugin](../SDK/Developing_Plugins.md) written in C#, compiled against the [Profinity SDK](../SDK/index.md), and installed through **Components & Plugins**.
 
-Once any of them is in a profile, it is monitored, graphed, logged, and used by rules and scripts in the same way as a built-in component.
+Once any of them is in a profile, Profinity monitors, graphs, and logs it like a built-in component, and rules and scripts use it in the same way.
 
 A Dashboard Component is enough when the page only needs existing tags.
 A Custom Component is enough when files can describe the behaviour.
 A packed Custom Component is that same component made installable on another system.
-A dynamic-link library (DLL) plugin is used when files and scripts are not enough.
+Use a dynamic-link library (DLL) plugin when files and scripts are not enough.
 
 <figure markdown>
 ```mermaid

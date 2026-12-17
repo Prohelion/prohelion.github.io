@@ -11,9 +11,10 @@ last_reviewed: 2026-10-14
 Conditional styling lets a dashboard component change its appearance, visibility, and behaviour with the current value of a tag.
 The dashboard then follows the state of the system and gives users immediate visual feedback.
 It uses [data binding](./index.md) and the same `bind` list as every other dashboard component.
-The `target` of a binding names the component property that the data drives, and a value mapping turns a number or boolean into a colour name or label.
+The `target` of a binding names the component property that the data drives.
+A value mapping turns a number or boolean into a colour name or label.
 
-Each component accepts only a fixed set of targets, and a binding with a target that the component does not support is ignored.
+Each component accepts a fixed set of targets, and ignores a binding with any other target.
 
 | Target | Effect | Components |
 |--------|--------|------------|
@@ -29,14 +30,15 @@ The Readout, Lamp, Caption, Tab, Accordion, Footer, and Action definitions in th
 ## Show or hide a component
 
 Binding the `visible` target shows or hides a component with a data value.
-Use it for parts of a dashboard that matter only some of the time, such as a detail readout while a limit is active, a tab or accordion that hides when its data is unavailable, or an advanced readout that appears once a condition is met.
+Use it for parts of a dashboard that matter only at times.
+Examples are a detail readout while a limit is active, a tab or accordion that hides when its data is unavailable, and an advanced readout that appears once a condition is true.
 
 The `visible` target removes the component from view.
 The `enabled` target leaves it on screen in a greyed state, so that users can see that the item exists while a component is offline.
 
 The following readout always shows the bus current, and it appears only while the controller reports that the bus current limit is active.
 The `visible` binding follows the `DBC/Status/LimitBusCurrent` tag.
-When the tag value is `0` the readout is hidden, and when it is `1` the readout is shown.
+The readout hides when the tag value is `0` and shows when it is `1`.
 
 ``` yaml
 dashboard:
@@ -59,8 +61,9 @@ dashboard:
 ```
 
 A `visible` binding only changes the display when it receives a value.
-If the tag stops updating, a readout, accordion or footer keeps its last visibility state, so a readout that should have disappeared stays on screen.
-A tab is hidden instead, because the tab treats a missing value as false.
+If the tag stops updating, a readout, accordion, or footer keeps its last visibility state.
+A readout that was due to disappear then stays on screen.
+A tab hides instead, because the tab treats a missing value as false.
 To hide a lamp, place it in an accordion that has a `visible` binding.
 
 ## Change colour or label

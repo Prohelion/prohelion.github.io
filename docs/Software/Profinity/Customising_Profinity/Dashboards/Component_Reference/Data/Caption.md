@@ -8,7 +8,8 @@ last_reviewed: 2026-10-18
 
 # Caption component
 
-A caption is a line of text that displays a static string or a string from a [data binding](../../Data_Binding/index.md), such as a status message or a mapped text value.
+A caption is a line of text.
+It displays a static string or a string from a [data binding](../../Data_Binding/index.md), such as a status message or a mapped text value.
 
 Use a caption for status messages, mapped text such as `Online` and `Offline`, and short headings that depend on data.
 Use [Readouts](Readouts.md) for a measurement with a unit and precision, and [HTML](../Content/HTML.md) for formatted content.
@@ -18,13 +19,13 @@ Use [Readouts](Readouts.md) for a measurement with a unit and precision, and [HT
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
 | `class` | string | No | None | Extra CSS class names added to the caption |
-| `color` | string | No | None | Status colour of the text: `red`, `green`, `amber` or `grey`, the same colours as a [Lamp](Lamp.md). Can be bound with the `color` target |
+| `color` | string | No | None | Status colour of the text: `red`, `green`, `amber` or `grey`, the same colours as a [Lamp](Lamp.md). Bind it with the `color` target |
 | `value` | string | No | None | Static text shown until a `value` binding supplies the text. When no data is available, the caption shows `--` and no other style changes |
-| `bind` | array | No | None | Data binding. The `value` target supplies the text, which is displayed as a string, and the `color` target supplies the colour |
+| `bind` | array | No | None | Data binding. The `value` target supplies the text, which the caption displays as a string, and the `color` target supplies the colour |
 
-`id`, `label`, `enabled`, and `visible` are accepted but have no effect.
+Profinity accepts `id`, `label`, `enabled`, and `visible` but ignores them.
 
-A `color` value other than the four listed is ignored, and the text keeps its normal colour.
+The caption ignores a `color` value other than the four listed, and the text keeps its normal colour.
 
 ## Example
 

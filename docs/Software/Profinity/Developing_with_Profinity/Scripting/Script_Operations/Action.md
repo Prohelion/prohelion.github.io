@@ -8,8 +8,9 @@ last_reviewed: 2026-10-20
 
 # Action context
 
-`Profinity.Action` is set during a script that a Custom Component runs from a firmware action.
-The object carries the action name, the profile file the request names (if the action takes one), the user who started the action, and a way for the script to report progress.
+Profinity sets `Profinity.Action` during a script that a Custom Component runs from a firmware action.
+The object carries the action name and the profile file the request names, if the action takes one.
+It also carries the user who started the action and a way for the script to report progress.
 When the script returns, Profinity clears `Profinity.Action`.
 
 A firmware action is an entry under `actions` in `firmware.yaml`.
@@ -29,7 +30,7 @@ A script checks for null before it reads the object.
 | `FilePath` | Text | The absolute path of that file after Profinity has resolved it, or null |
 | `InvokedByUsername` | Text | The user who started the action |
 | `InvokedByJti` | Text | The session identifier of that user |
-| `Variables` | - | A string dictionary. When a file was uploaded it contains `fileName` and `filePath`, with the same values as `FileName` and `FilePath` |
+| `Variables` | - | A string dictionary. When the action has an uploaded file, it contains `fileName` and `filePath`, with the same values as `FileName` and `FilePath` |
 
 `GetVariable(key)` returns the value for that key, or null when the key is missing or empty.
 

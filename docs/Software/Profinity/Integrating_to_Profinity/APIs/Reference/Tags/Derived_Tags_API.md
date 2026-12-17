@@ -59,7 +59,7 @@ The call worked when the response is a JSON document.
 | What you see | Cause | What to do |
 |---|---|---|
 | `400` with "Unable to access active profile." | No profile is loaded. | Load a profile, then repeat the request. |
-| `400` with "Existing derived tags file is invalid" and the reason | The profile's derived tags file exists but cannot be read. | Fix the file on disk. |
+| `400` with "Existing derived tags file is invalid" and the reason | The profile's derived tags file exists, but Profinity cannot read it. | Fix the file on disk. |
 
 ### `PUT /api/v2/Tags/DerivedTags`
 
@@ -108,7 +108,7 @@ The save worked when the response is `{ "message": "Derived tags successfully sa
 | `400` with "You must provide a derived tags payload." or "Derived tags payload could not be parsed." | The body is missing, is not JSON, or is not a derived tags document. | Send the derived tags document as JSON, in the shape that `GET /api/v2/Tags/DerivedTags` returns. |
 | `400` with "Unable to access active profile." | No profile is loaded. | Load a profile, then repeat the request. |
 | `400` with "Active tag tree is not available." | The profile is loaded but its tag tree is not available. | Wait for the profile to finish loading, then repeat the request. |
-| `400` with the reason | The document fails a check, such as a dependency that does not exist or a formula that does not compile. Nothing is saved. | Correct the part the message names, checking formulas with `POST /api/v2/Tags/DerivedTags/Validate`. |
+| `400` with the reason | The document fails a check, such as a dependency that does not exist or a formula that does not compile. Profinity saves nothing. | Correct the part the message names, checking formulas with `POST /api/v2/Tags/DerivedTags/Validate`. |
 | `400` with "Failed to update profile metadata for derived tags save." | The first save wrote the derived tags file but could not name it in the profile. | Save again. |
 
 ### `POST /api/v2/Tags/DerivedTags/Validate`

@@ -70,7 +70,8 @@ dashboard:
 
 The readout in the next example shows a raw value that is a temperature in tenths of a kelvin.
 The `gain` of `0.1` converts the raw value to kelvin first.
-The `offset` of `-273.15` is then added to give degrees Celsius, so a raw value of `2981.5` shows as `25.0` with the `precision` of 1.
+Adding the `offset` of `-273.15` then gives degrees Celsius.
+A raw value of `2981.5` shows as `25.0` with the `precision` of 1.
 The tag `DBC/Example/RawTemperature` is a placeholder for a tag of your own.
 
 ```yaml
@@ -93,8 +94,10 @@ dashboard:
                         toType: "number"
 ```
 
-`invert` takes effect only when a `toType` applies, either the one you set or the default that some components supply, such as the `enabled` target of a lamp.
-For a boolean, `invert` flips the value. For a number, `invert` gives `1` for `0`, and `0` for any other number.
+`invert` takes effect only when a `toType` applies.
+The `toType` is either the one you set or the default that some components supply, such as the `enabled` target of a lamp.
+For a boolean, `invert` flips the value.
+For a number, `invert` gives `1` for `0`, and `0` for any other number.
 To invert a value, set `toType` and `invert: true`:
 
 ```yaml

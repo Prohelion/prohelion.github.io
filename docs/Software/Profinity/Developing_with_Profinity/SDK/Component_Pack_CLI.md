@@ -10,7 +10,7 @@ last_reviewed: 2026-10-20
 
 The `profinity-component-pack` command-line interface (CLI) tool ships as part of the [Profinity SDK](index.md) download, not with the engine install itself.
 It validates [Custom Components](../Custom_Components/index.md) file bundles (YAML, scripts, and maps), packs them as a `.zip` or a `.nupkg`, and installs that package into a profile.
-It does not handle DLL plugins, which are installed through **Components & Plugins** (refer to [Developing Plugins](Developing_Plugins.md)).
+An administrator installs DLL plugins through **Components & Plugins** instead (refer to [Developing Plugins](Developing_Plugins.md)).
 
 `component_metadata.yaml` names the pack in the catalogue and binds the files in the folder.
 Refer to [Component metadata](../Custom_Components/Component_Metadata.md).
@@ -25,7 +25,8 @@ profinity-component-pack pack --component-dir <path> --output bundle.zip
 profinity-component-pack install --package bundle.zip --profinity-dir <Artifacts> --profile <name> --engine-dir <engine-bin>
 ```
 
-`<Artifacts>` is the [Artefacts directory](../../Installation/Artifacts_Directory.md), and `<engine-bin>` is the `bin` folder of the Profinity engine install. On success, each command prints one line: `Component bundle is valid for '<name>'.` for `validate`, `Created component bundle: <path>` for `pack`, and `Installed component '<name>' to <folder>` for `install`.
+`<Artifacts>` is the [Artefacts directory](../../Installation/Artifacts_Directory.md), and `<engine-bin>` is the `bin` folder of the Profinity engine install.
+On success, each command prints one line: `Component bundle is valid for '<name>'.` for `validate`, `Created component bundle: <path>` for `pack`, and `Installed component '<name>' to <folder>` for `install`.
 
 | Command | Purpose |
 |---------|---------|

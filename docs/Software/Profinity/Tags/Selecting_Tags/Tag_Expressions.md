@@ -14,7 +14,8 @@ Derived tags write a value formula over the aliases they declare (`a`, `b`, …)
 The reading names (`Value`, `Text`, `Bool`, and so on) are the same in each place.
 
 You enter expressions in the [collections](../Collections/index.md), [rules](../Rules/index.md), and [derived tags](../Derived_Tags/index.md) editors.
-Use either the guided builder, a form that assembles an expression for you, or free text. The derived tags editor takes free text only.
+Use either the guided builder, a form that assembles an expression for you, or free text.
+The derived tags editor takes free text only.
 Refer to [Build an expression with the guided builder](Build_an_Expression.md) for the builder.
 An invalid member fails validation when you save it in the editor, with a message that points at the correct spelling.
 
@@ -22,7 +23,7 @@ An invalid member fails validation when you save it in the editor, with a messag
 
 Path matching is available only on `tag`, so collections and rules can select tags by their position in the tree.
 A derived alias has already chosen its tag, so Profinity rejects path methods there.
-A leading `/` in the path given to `Is` or `MatchesPath` is ignored, so `/Vehicles/Car1` and `Vehicles/Car1` match the same tags.
+`Is` and `MatchesPath` ignore a leading `/` in their path, so `/Vehicles/Car1` and `Vehicles/Car1` match the same tags.
 
 | Member | Meaning |
 |--------|---------|
@@ -122,7 +123,8 @@ tag.MatchesPath("Elmar Solar MPPT") && tag.IsStale
 
 Sample age in seconds is not part of the language.
 Use `tag.IsStale` together with the rules evaluation tick, `evaluationTickSeconds`, described in [Rule settings](../Rules/Rule_Settings.md#evaluation-tick).
-A tag becomes stale when its validity period ends. Profinity checks for tags whose validity period has ended every 250 milliseconds, so the stale state appears within a quarter of a second of that deadline.
+A tag becomes stale when its validity period ends. Every 250 milliseconds, Profinity checks for tags whose validity period has ended.
+The stale state therefore appears within a quarter of a second of that deadline.
 
 ## Metadata
 
@@ -169,7 +171,7 @@ A tag's `Value` can be empty, because a tag has no value until it has produced o
 The `??` operator uses the right-hand number when the tag has no value, so the result is `0` in that case.
 To get no value instead, test first, as in `a.Value != null ? Math.Abs(a.Value ?? 0) : null`.
 
-A formula that passes `a.Value` straight to a `Math` function, such as `Math.Abs(a.Value)`, is rejected when the derived tag is saved.
+Profinity rejects a formula that passes `a.Value` straight to a `Math` function, such as `Math.Abs(a.Value)`, when you save the derived tag.
 The message is "No applicable method 'Abs' exists in type 'Math'".
 Add `?? 0` to fix it.
 The same applies to `tag.Value` in collection and rule expressions.

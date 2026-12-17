@@ -18,7 +18,7 @@ Profinity AI gives AI the context of a running Profinity system, so it can work 
 
 ## What Profinity AI can see
 
-Profinity AI is connected to your running system and draws on four kinds of context:
+Profinity AI connects to your running system and draws on four kinds of context:
 
 - Live data: every component in the [profile](../Administration/Profiles.md) and its tags, with current values and data quality.
 - Rules and alerts: the alert rules you have defined, the alerts that are active, and the alert history.
@@ -27,10 +27,12 @@ Profinity AI is connected to your running system and draws on four kinds of cont
 
 Live data, rules, alerts, and history reach the assistant through the [MCP Server](./MCP_Server/index.md), which is read-only.
 Profinity AI cannot change tags, alerts, or configuration through it.
-Profinity AI sees only what the signed-in user could already see in Profinity, so tags and alerts you do not have permission to view are left out of its answers.
+Profinity AI sees only what the signed-in user can already see in Profinity.
+Its answers include only the tags and alerts you have permission to view.
 
-An administrator can also switch on web search for the Claude, OpenAI, and OpenRouter providers, which lets the assistant look beyond the documentation.
-Questions and tool results are sent to the configured AI provider, so refer to [AI Chat](./AI_Chat.md) before you discuss sensitive data.
+An administrator can also switch on web search for the Claude, OpenAI, and OpenRouter providers.
+Web search lets the assistant look beyond the documentation.
+Profinity sends questions and tool results to the configured AI provider, so refer to [AI Chat](./AI_Chat.md) before you discuss sensitive data.
 
 ## From context to diagnosis
 
@@ -42,12 +44,13 @@ With that context in one place, Profinity AI can do these things:
 - Compare current readings against history and trends.
 - Propose a likely root cause and next steps, with the evidence it used.
 
-A question such as "Why is Pump 3 running hot?" can therefore be answered from the alert, the neighbouring devices, the cooling system, and the service manual together.
+Profinity AI can therefore answer a question such as "Why is Pump 3 running hot?" from the alert, the neighbouring devices, the cooling system, and the service manual together.
 
 ## Choose how to use it
 
 AI Chat answers questions, and AI Skills helps you build things.
-An [AI Technician](./AI_Technicians/index.md) asks the same kind of question without anyone at the screen, on a schedule or after an alert, and publishes its answer as tags that alert rules can use.
+An [AI Technician](./AI_Technicians/index.md) asks the same kind of question on a schedule or after an alert, without anyone at the screen.
+It publishes its answer as tags that alert rules can use.
 You can also pair AI Skills with the Model Context Protocol (MCP) server and use your own AI tool for the same questions.
 Users need the **Profinity AI** permission to open AI Chat, and the built-in **Administrators** role has it by default.
 [Roles and permissions](../Administration/Users_and_Access/Roles_and_Permissions.md) lists the **Profinity AI** and **MCP integration** permissions.

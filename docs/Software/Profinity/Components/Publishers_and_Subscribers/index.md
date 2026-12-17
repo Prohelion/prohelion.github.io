@@ -40,6 +40,6 @@ A publisher pushes to a receiver that is listening now, whereas a [logger](../Lo
 To share tags between two Profinity instances, use [Tag Relay](../Tag_Relays/index.md) instead, which has its own snapshot format and does not use Sparkplug.
 
 The two publishers share the **Logging mode** setting, described in [Logging modes](../Logging_Modes.md).
-Neither starts until at least one collection is selected and every selected collection exists in the profile.
+Each needs at least one selected collection, and every selected collection must exist in the profile, before it can start.
 
 To set one up, refer to [MQTT Publisher](MQTT_Publisher.md), [Webhook Publisher](Webhook_Publisher.md) or [MQTT Subscriber](MQTT_Subscriber/index.md).

@@ -33,20 +33,20 @@ A broker disconnect marks all subscriber tags **Stale**.
 
 While connected, the subscriber announces itself to the broker as online under its **Host ID**.
 It publishes an offline state when the subscriber stops.
-The state message is retained on the broker, so a Sparkplug-aware consumer can see the last known state.
+The broker retains the state message, so a Sparkplug-aware consumer can see the last known state.
 
 ## Sequence gaps and metric death {#sequence-gaps-and-rebirth}
 
 When a message arrives out of sequence, the subscriber asks the edge node to republish its data.
 It does not apply the out-of-sequence values as current values.
 
-When a metric dies, or a later announcement from the edge node omits a metric that was known before, the tag is kept and its quality is set to **Stale**.
+When a metric dies, or a later announcement from the edge node omits a known metric, the subscriber keeps the tag and sets its quality to **Stale**.
 History and dashboard bindings against that tag path keep working and show the value as no longer live.
-Refer to [Tags](../../../Tags/index.md) for how data quality is shown.
+For how Profinity shows data quality, refer to [Tags](../../../Tags/index.md).
 
 ## Data types and malformed payloads {#data-types}
 
 The subscriber supports scalar metric types only: boolean, string, Int8, Int16, Int32, Int64, UInt8, UInt16, UInt32, UInt64, float, double, and DateTime.
 It skips dataset, template, bytes, and property-set values.
 It also skips a metric until the edge node announces that metric's name.
-A payload that cannot be decoded is logged and dropped, and the subscriber stays connected.
+The subscriber logs and drops a payload it cannot decode, and stays connected.

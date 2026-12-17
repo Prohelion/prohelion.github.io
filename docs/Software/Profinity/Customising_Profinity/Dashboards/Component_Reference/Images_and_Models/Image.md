@@ -8,14 +8,15 @@ last_reviewed: 2026-10-14
 
 # Image component
 
-An interactive image is a base image from the `/Profile/Images` directory with overlay elements positioned on it, such as clickable regions, icons, buttons, live data values, points, and annotation lines.
+An interactive image is a base image from the `/Profile/Images` directory with overlay elements on it.
+The overlay elements include clickable regions, icons, buttons, live data values, points, and annotation lines.
 
 <figure markdown>
 ![A solar car photo overlaid with a green Battery State of Charge bar, three solar-panel icons on leader lines and four outlined regions.](../../images/image.png)
 <figcaption>Interactive image component showing clickable regions, icons, data values, and annotation lines</figcaption>
 </figure>
 
-Use an interactive image for device diagrams, system layouts, interactive schematics and visual data overlays.
+Use an interactive image for device diagrams, system layouts, interactive schematics, and visual data overlays.
 Use the [HTML](../Content/HTML.md) component with an `img` element for a simple static image, the [Charts](../Data/Charts.md) component for charts, and the [3D model](Model.md) component for a three-dimensional view.
 
 The base image carries six kinds of overlay element, plus layers that group them:
@@ -28,10 +29,10 @@ The base image carries six kinds of overlay element, plus layers that group them
 
 Layers are named groups of overlay elements that the user shows and hides.
 
-Icons can be an emoji, a Scalable Vector Graphics (SVG) path or an image file.
-Every overlay element is positioned relative to the base image.
-The action invocation, layer, icon source, display type and annotation line parameters are shared with the [3D model](Model.md) component.
-They are described on [Overlay elements](Overlay_Elements.md).
+Icons can be an emoji, a Scalable Vector Graphics (SVG) path, or an image file.
+Every overlay position is relative to the base image.
+The [3D model](Model.md) component shares the action invocation, layer, icon source, display type, and annotation line parameters.
+[Overlay elements](Overlay_Elements.md) describes them.
 
 ## Parameters
 

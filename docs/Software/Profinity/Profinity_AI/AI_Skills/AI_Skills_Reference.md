@@ -59,7 +59,7 @@ When the tool can run commands, the script and plugin skills run `profinity-scri
 Those three tools reuse the MCP connection from their own setup guides.
 Other tools that load `SKILL.md` skills can use the agent skills, and Prohelion's setup guides cover the four tools in this table.
 
-ChatGPT uses the Custom GPT package because a Custom GPT has no shell and its connection is fixed when you build it.
+ChatGPT uses the Custom GPT package because a Custom GPT has no shell and you set its connection when you build it.
 The script and plugin GPTs give you the commands to run yourself.
 The dashboard GPT shows you the converted dashboard before it saves.
 To build one, refer to [Connect ChatGPT to Profinity](Connect_ChatGPT.md).

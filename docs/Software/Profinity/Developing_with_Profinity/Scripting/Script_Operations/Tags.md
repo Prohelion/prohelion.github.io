@@ -9,7 +9,7 @@ last_reviewed: 2026-10-14
 # Tags
 
 The `Tags` object lets a script read tag values, publish values to tags, and describe the tags it publishes.
-It is provided automatically in every script, in every script mode, and works the same way in C#, Python and Lua.
+Profinity provides it automatically in every script, in every script mode, and it works the same way in C#, Python, and Lua.
 
 Access to tags varies by language:
 
@@ -20,7 +20,7 @@ Access to tags varies by language:
 ## Tag paths
 
 Paths passed to `Profinity.Tags` can address any tag in the tag tree.
-How a path is written decides where it starts:
+Where a path starts depends on how you write it.
 
 | Path | Starts at | Example (script on a component named `Inverter`) |
 |------|-----------|---------------------------------------------------|
@@ -28,14 +28,14 @@ How a path is written decides where it starts:
 | Leading `/` | The **root of the tag tree** | `/Battery/Voltage` is the tag `Battery/Voltage`, on another component. |
 
 A leading `/` means the same as it does in dashboards and rules: the root of the tag tree.
-A relative path that has several segments, such as `Battery/Voltage` or `position/latitude`, is still placed under the host component, so `Battery/Voltage` on `Inverter` is `Inverter/Battery/Voltage`.
+A relative path with more than one segment, such as `Battery/Voltage` or `position/latitude`, still sits under the host component, so `Battery/Voltage` on `Inverter` is `Inverter/Battery/Voltage`.
 A relative path is always placed under the host component, even when it starts with the component's name, so `Inverter/SpeedKmh` on `Inverter` is `Inverter/Inverter/SpeedKmh`.
 To name a tag by its full path, start it with `/`, as in `/Inverter/SpeedKmh`.
 Capitals matter, so `speedkmh` and `SpeedKmh` are different tags.
 
-Use a relative path for a script's own component, which keeps the script working if the component is renamed or copied.
+Use a relative path for a script's own component, which keeps the script working if you rename or copy the component.
 Use a leading `/` to read or write tags that belong to other components.
-If the component is mounted in a folder using a [Tag tree path](../../../Tags/Selecting_Tags/Tag_Paths.md#nest-a-component-with-a-tag-tree-path), a relative path still starts at the component.
+If a [Tag tree path](../../../Tags/Selecting_Tags/Tag_Paths.md#nest-a-component-with-a-tag-tree-path) nests the component in a folder, a relative path still starts at the component.
 A path with a leading `/` starts at the root of the whole tree, so it includes that folder.
 
 !!! note "Paths are not a security boundary"
@@ -58,14 +58,14 @@ A script can:
 ## Reading tag values
 
 `GetSample` returns a sample for the tag.
-If the tag cannot be found, the sample has a `Quality` of `Unavailable` rather than throwing, so check the quality before using the value.
+If Profinity cannot find the tag, the sample has a `Quality` of `Unavailable` rather than throwing, so check the quality before using the value.
 `ReadSample` returns `true` and fills in the sample only when the tag exists.
 
 A sample has these properties:
 
 | Property | Type | Description |
 |---|---|---|
-| `Value` | - | The scalar reading, or null when unavailable. Enumeration values are returned as their name. |
+| `Value` | - | The scalar reading, or null when unavailable. Enumeration values come back as their name. |
 | `Quality` | Choice | `Good`, `Unavailable`, `Stale` or `Bad`. |
 | `UtcTimestamp` | Time | The source timestamp in Coordinated Universal Time (UTC). |
 | `Reason` | Text | A machine-readable reason for the quality. |
@@ -134,7 +134,7 @@ To read a tag on another component, start the path with `/`:
 `SetValue` publishes a value to a tag.
 It creates the tag path first if it does not exist, and returns `true` when the write succeeds.
 Values must be scalar (a number, string, or true/false value).
-Other types are rejected.
+`SetValue` rejects other types.
 
 `SetValue` also accepts a quality as a third argument.
 `ClearValue` sets the value to null, and `MarkStale` flags the existing value as stale without changing it.

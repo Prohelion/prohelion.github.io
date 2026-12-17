@@ -15,18 +15,19 @@ This page covers:
 - A CAN to Ethernet bridge that Auto Discovery does not find.
 - The bit rate that every device on a CAN bus must share.
 
-The adapters are listed on [CAN bus adapters](index.md).
+[CAN bus adapters](index.md) lists the adapters.
 
 ## Adapter status
 
 Once you add the adapter to the Profile, a coloured status indicator appears in the sidebar next to the device name.
 Green is the state of a working adapter, and [How to add a component to your profile](../../../How_To_Guides/Add_Component_to_Profile.md#check-the-component-status) lists every colour.
-An adapter that is connected but has no data arriving shows amber, and one that is stopped, or still making its first connection attempt, is outlined with no fill. The indicator has no text label, so the colour is the only cue.
+An adapter that is connected but has no data arriving shows amber, and one that is stopped, or still making its first connection attempt, shows an outline with no fill.
+The indicator has no text label, so the colour is the only cue.
 
 | What you see | Cause | What to do |
 |---|---|---|
 | An amber indicator | The adapter is connected, but no data is arriving. | Check that the bit rate matches the bus, that the bus is terminated and whether another device is transmitting. |
-| A red indicator | An attempt to connect failed, or the connection was lost. | Read the [Logs](../../../Administration/Logs_Config.md) page under **ADMIN** for the reason. Common causes: a missing Peak driver, a wrong TCP bridge address or port, or a wrong SocketCAN interface name. |
+| A red indicator | An attempt to connect failed, or the connection dropped. | Read the [Logs](../../../Administration/Logs_Config.md) page under **ADMIN** for the reason. Common causes: a missing Peak driver, a wrong TCP bridge address or port, or a wrong SocketCAN interface name. |
 
 ## If a Peak adapter is not found
 
@@ -37,7 +38,7 @@ The Peak Systems CAN Adapter needs the Peak driver installed on the machine that
 | The adapter does not appear in the **Discovered** category, or an adapter in the Profile shows a red status with the message "The Peak driver is not installed. Install the latest Peak drivers from the Peak website, then restart Profinity." | The Peak driver is not installed. | Install the latest driver from the [Peak System website](https://www.peak-system.com/), confirm with the Peak tools that the adapter works, then restart Profinity. |
 | The adapter is plugged in and still shows red | The driver is out of date, which stops the adapter connecting. | Update the driver. Peak updates its driver often. |
 
-On Linux, a Peak adapter appears as a SocketCAN interface instead, so use the SocketCAN adapter and no Peak driver is needed.
+On Linux, a Peak adapter appears as a SocketCAN interface instead, so use the SocketCAN adapter, which needs no Peak driver.
 
 ## If a CAN to Ethernet bridge is not found
 

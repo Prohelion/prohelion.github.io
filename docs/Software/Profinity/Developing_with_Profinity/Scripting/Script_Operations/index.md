@@ -8,14 +8,15 @@ last_reviewed: 2026-10-20
 
 # Supported operations
 
-The following operations are available to every script, regardless of the language used, through the `Profinity` object.
+Every script, in any language, reaches these operations through the `Profinity` object.
 
 - CAN bus communication: scripts can send CAN packets and read the latest received packets.
   Refer to [CAN Bus](./CANBus.md) for examples and usage.
 - CAN database (DBC) message and signal information: scripts read signal values from the loaded DBC files by component, message, and signal name.
   Profinity converts the raw CAN data to physical values.
   Refer to [DBC](./DBC.md) for examples and usage.
-- State management: Profinity provides two state stores. `State` keeps data for a single script between its runs, and `GlobalState` shares data across multiple scripts.
+- State management: Profinity provides two state stores.
+  `State` keeps data for one script between its runs, and `GlobalState` shares data across scripts.
   Refer to [State](./State.md) for examples and usage.
 - Tags: scripts can read tag values, publish values to tags, and attach metadata to the tags they publish.
   Refer to [Tags](./Tags.md) for examples and usage.
@@ -34,5 +35,6 @@ Refer to [Component and firmware settings](./Settings.md) for the methods, which
 ## Where to go next
 
 Each operation has its own page.
-The [Profinity SDK](../../SDK/index.md) page describes how to write and test a script offline, and Profinity offers a starting template for each script type when you create a script.
+The [Profinity SDK](../../SDK/index.md) page describes how to write and test a script offline.
+Profinity offers a starting template for each script type when you create a script.
 The language references are on [Supported Languages](../Supported_Languages/index.md).

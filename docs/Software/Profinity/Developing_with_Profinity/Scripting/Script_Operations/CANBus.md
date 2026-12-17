@@ -15,13 +15,13 @@ A script reaches them through two variables:
   It suits waiting for and buffering the packets that one script cares about.
 - `Profinity.CANBus` is the shared cache of the latest packet for every CAN ID that the Profinity engine has seen.
 
-For real-time packet reception, [Receive scripts](../Script_Types/Receive_Scripts.md) run automatically when matching CAN packets are received.
+For real-time packet reception, [Receive scripts](../Script_Types/Receive_Scripts.md) run automatically when matching CAN packets arrive.
 
 ## Sending CAN packets
 
 The following examples create a CAN packet and transmit it to the bus.
 Create a packet from its CAN ID, then fill it using typed data properties such as `Int32Pos0` and `Int32Pos1`.
-In C#, a packet can also be created directly from a byte array.
+In C#, you can also create a packet directly from a byte array.
 
 === "C#"
 
@@ -61,9 +61,9 @@ In C#, a packet can also be created directly from a byte array.
     local sent = Profinity.CAN:Send(packet)
     ```
 
-`Profinity.CAN.Send()` returns `true` when the packet was sent.
-`Profinity.CANBus.SendMessage()` returns the number of interfaces the packet was sent on.
-That is one for each CAN adapter the packet went out on, so more than one when several CAN adapters are configured.
+`Profinity.CAN.Send()` returns `true` when it sends the packet.
+`Profinity.CANBus.SendMessage()` returns the number of interfaces the packet went out on.
+That is one for each CAN adapter the packet went out on, so more than one when the profile has two or more CAN adapters.
 
 ## Reading received CAN packets
 
@@ -78,7 +78,7 @@ The setting defaults to 5000 and accepts -1 to 60000:
 
 A script saved earlier with 0 now sees no valid packets until you change the value to -1 or to a time window.
 The method returns null (`None` in Python, `nil` in Lua) when no valid packet exists.
-**Milliseconds valid** is shown only in Run on receipt of CAN message mode.
+**Milliseconds valid** appears only in Run on receipt of CAN message mode.
 
 === "C#"
 
@@ -133,7 +133,7 @@ The method returns null (`None` in Python, `nil` in Lua) when no valid packet ex
     ```
 
 For real-time CAN packet reception, use [Receive scripts](../Script_Types/Receive_Scripts.md).
-Receive scripts automatically execute when matching CAN packets are received, which suits real-time monitoring and processing.
+Receive scripts run automatically when matching CAN packets arrive, which suits real-time monitoring and processing.
 
 === "C#"
 
@@ -253,4 +253,4 @@ The following example sends a packet and then checks for a response.
 Receive scripts are the better choice for real-time packet reception than polling `LatestCanBusPacketReceived`.
 The `LatestCanBusPacketsReceived` dictionary stores only the most recent packet for each CAN ID, so an older packet is overwritten by a newer one.
 Check for null, `None` or `nil` before reading packet properties, because no packet may exist for a given CAN ID.
-The `SendMessage()` return value is the number of interfaces the packet was sent on, which helps when debugging a multi-adapter configuration.
+The `SendMessage()` return value is the number of interfaces the packet went out on, which helps when debugging a multi-adapter configuration.

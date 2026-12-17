@@ -12,11 +12,11 @@ These changes in Profinity 2.3 can affect an installation, integration, or plugi
 Read them with [Upgrade from Profinity 2.2](../Installation/Upgrading/Upgrade_From_2_2.md) before you upgrade a production system.
 The [Profinity 2.3 release notes](2.3.1.md) describe the new features and known issues.
 
-Each section says who is affected, what changed, and what to do.
+Each section says who the change affects, what changed, and what to do.
 
 ## Invalid settings files stop Profinity
 
-All installations are affected.
+This change affects all installations.
 
 Profinity 2.3 stops at startup when `config.yaml` or `security.yaml` has one of these problems:
 
@@ -50,12 +50,14 @@ Profinity 2.3 ignores these keys, which 2.2 wrote to `config.yaml` and 2.3 no lo
 Any other key that 2.3 does not define stops Profinity.
 
 Profinity checks both files when it starts, and writes nothing if a file is invalid.
-If Profinity stops at startup, correct the file that the message names. If a `<file>.bak` copy exists, you can restore it by copying it over the file instead, as described in [When a configuration file is invalid](../Administration/System_Configuration/Invalid_Configuration_Files.md). Profinity keeps a `<file>.bak` copy only after it saves or rewrites the file, so a file that has never been saved may have none.
+If Profinity stops at startup, correct the file that the message names.
+If a `<file>.bak` copy exists, you can restore it by copying it over the file instead, as described in [When a configuration file is invalid](../Administration/System_Configuration/Invalid_Configuration_Files.md).
+Profinity keeps a `<file>.bak` copy only after it saves or rewrites the file, so a file it has never saved may have none.
 
 !!! warning "Deleting security.yaml resets its users, roles, and two-factor secrets"
     Copy the file to a safe place before you delete it.
 
-A container that restarts automatically repeats the message until the file is fixed.
+A container that restarts automatically repeats the message until you fix the file.
 Refer to [When a configuration file is invalid](../Administration/System_Configuration/Invalid_Configuration_Files.md).
 
 Other settings files fall back to a default and record it in the log:
@@ -69,7 +71,7 @@ Profinity records the last sign-in time in `user_activity.yaml`, so signing in l
 
 ## Security file format
 
-All installations that upgrade from 2.2 are affected.
+This change affects all installations that upgrade from 2.2.
 
 Profinity 2.3 replaces security groups with roles.
 Each user holds assigned roles, and each role holds a list of permissions.
@@ -93,7 +95,7 @@ A file without `roles` loads with no error, and its users then hold no roles, so
 
 ## Licensing
 
-Installations that upgrade from 2.2 without a licence file are affected.
+This change affects installations that upgrade from 2.2 without a licence file.
 
 Features that were available without limit in 2.2 now depend on the edition.
 A 2.2 installation without a licence file loses every feature that needs an edition above the no-licence level.
@@ -103,7 +105,7 @@ Apply a licence before you upgrade a production system that relies on any of the
 
 ## Data locations
 
-Linux installations are affected, and so are backups, automation, and Docker volume mounts that refer to the 2.2 Linux path.
+This change affects Linux installations, as well as backups, automation, and Docker volume mounts that refer to the 2.2 Linux path.
 
 On Linux, the data folder changes from `~/.local/share/Prohelion/Profinity` to `/var/lib/prohelion/profinity`, unless `PROFINITY_HOME` is set.
 Profinity moves existing data to the new folder on first start.
@@ -123,23 +125,24 @@ Refer to [Artefacts directory](../Installation/Artifacts_Directory.md).
 
 ## Windows install with a Server licence accepts remote connections
 
-Windows installations are affected, including the Windows service that `ProfinityService.cmd` registers.
+This change affects Windows installations, including the Windows service that `ProfinityService.cmd` registers.
 
 In 2.2, a Windows installation served its web interface to the local computer only, whatever licence it held.
-In 2.3, a Windows installation serves the local computer only until a Server licence is applied.
+In 2.3, a Windows installation serves the local computer only until you apply a Server licence.
 The Windows service is a desktop host, so it has no local trial.
 
 With a Server licence, Profinity uses the address configured under **Profinity Web**.
 It also creates the default `admin` account, so people on other computers can sign in.
 The `admin` account must change its password at first sign-in.
 
-The built-in sign-in that the desktop window uses is refused when it comes from another computer.
-After you apply a Server licence, restart Profinity so that the web interface listens for other computers. The desktop window keeps signing in automatically.
+Profinity refuses the built-in sign-in that the desktop window uses when it comes from another computer.
+After you apply a Server licence, restart Profinity so that the web interface listens for other computers.
+The desktop window keeps signing in automatically.
 Refer to [Who can sign in, by installation type](../Installation/Applying_a_Licence.md#who-can-sign-in).
 
 ## Profile files
 
-Installations with a profile file under another name, a profile stored as a single file, or an unknown key in a profile are affected.
+This change affects installations with a profile file under another name, a profile stored as a single file, or an unknown key in a profile.
 
 Profinity 2.3 reads a profile only from `profile.yaml` in the profile's folder.
 Profinity 2.2 also accepted other profile file names, and at startup it turned a single profile file in the `profiles` folder into a profile folder.
@@ -154,14 +157,15 @@ This check covers the top level of the profile only.
 When Profinity saves the profile, it drops any setting that a component does not recognise, and it does not log or show a warning.
 
 Profinity renames a `Profile.yaml` file to `profile.yaml` itself.
-Profinity does not rename any other file name. For a profile with any other file name, or stored as a single file, rename its file to `profile.yaml` in the profile's folder.
+Profinity does not rename any other file name.
+For a profile with any other file name, or stored as a single file, rename its file to `profile.yaml` in the profile's folder.
 Copy the profile's folder to a safe place first, or download the profile as a pack, as described in [Download a profile pack](../Administration/Manage_Profiles.md#download-a-profile-pack).
 
 Refer to [When a configuration file is invalid](../Administration/System_Configuration/Invalid_Configuration_Files.md#profiles).
 
 ## Tag paths
 
-Dashboards, scripts, and integrations that pass tag addresses are affected.
+This change affects dashboards, scripts, and integrations that pass tag addresses.
 
 Tag addresses are slash paths, such as `Component/DBC/Message/Signal`.
 Profinity 2.3 refuses these 2.2 forms:
@@ -176,25 +180,30 @@ Where a bind began with `{COMPONENT_NAME}`, use a path relative to the component
 
 Profinity 2.3 also reads every tag path the way a file system does, so some paths that 2.2 tolerated now behave differently:
 
-- Capitals matter everywhere. A scope of `pump` or an expression such as `tag.MatchesPath("pump")` no longer selects the tags under `Pump`.
-- A relative path always goes under its starting point, even when it begins with the same text. A group scope of `Pack1/Cells` inside a scope of `Pack1` now means `Pack1/Pack1/Cells`, and a script path such as `GPS Unit/position/latitude` run by the `GPS Unit` component now looks under `GPS Unit/GPS Unit`. Begin the path with `/` to start from the root.
-- A part of a path that starts or ends with a space, or contains `*` where a single tag is named, is refused. The rule, collection or derived tag that holds it is skipped, and the report names it.
+- Capitals matter everywhere.
+  A scope of `pump` or an expression such as `tag.MatchesPath("pump")` no longer selects the tags under `Pump`.
+- A relative path always goes under its starting point, even when it begins with the same text.
+  A group scope of `Pack1/Cells` inside a scope of `Pack1` now means `Pack1/Pack1/Cells`.
+  A script path such as `GPS Unit/position/latitude` run by the `GPS Unit` component now looks under `GPS Unit/GPS Unit`.
+  Begin the path with `/` to start from the root.
+- Profinity refuses a part of a path that starts or ends with a space, or that contains `*` where the path names a single tag.
+  It skips the rule, collection, or derived tag that holds it, and the report names it.
 
 Profinity writes a warning to the logs for each scope that matches nothing as written but would match if capitals were ignored, and shows the spelling to use.
-Check each rule, collection, derived tag and script that names a tag after the upgrade.
+Check each rule, collection, derived tag, and script that names a tag after the upgrade.
 
 Check each dashboard after the upgrade, as described in the dashboard check in [Upgrade from Profinity 2.2](../Installation/Upgrading/Upgrade_From_2_2.md).
 Refer to [Tag paths](../Tags/Selecting_Tags/Tag_Paths.md).
 
 ## Dashboard time range settings are renamed
 
-Dashboards and API integrations that use `store`, `timeRangeStart`, or `timeRangeStop` are affected, and so are plugins that use the time range types.
+This change affects dashboards and API integrations that use `store`, `timeRangeStart`, or `timeRangeStop`, and plugins that use the time range types.
 
 Profinity 2.3 removes the `store` setting from dashboard bindings and from the `TagQuerySet` API.
 It renames `timeRangeStart` and `timeRangeStop` to `start` and `stop`.
 A binding no longer names a store, because Profinity reads recent data from memory and older data from the [designated historian](../Components/Historians/Designated_Historian.md).
 
-A dashboard that still uses `store`, `timeRangeStart`, or `timeRangeStop` is refused.
+Profinity refuses a dashboard that still uses `store`, `timeRangeStart`, or `timeRangeStop`.
 The message names the setting and says to use `start` and `stop`.
 An API request that uses these names returns an error for that binding.
 
@@ -207,7 +216,7 @@ Rebuild each plugin against the 2.3 SDK.
 
 ## Rules, collections, and derived tags with an unknown key are skipped
 
-All installations that use rules, collections, or derived tags are affected.
+This change affects all installations that use rules, collections, or derived tags.
 
 In 2.2, Profinity ignored a key that it did not define, and the rule, collection, or derived tag still worked.
 In 2.3, Profinity skips an item with an unknown key, such as a misspelt setting name, and every other item still works.
@@ -218,7 +227,7 @@ Refer to [When a configuration file is invalid](../Administration/System_Configu
 
 ## Uploads and imports are checked
 
-Anyone who uploads dashboards or imports profile packs is affected.
+This change affects anyone who uploads dashboards or imports profile packs.
 
 Profinity checks an uploaded dashboard when you upload it, and refuses one that would fail to load.
 It also refuses a profile pack whose `profile.yaml` is invalid, and removes anything it extracted.
@@ -230,9 +239,9 @@ Refer to [Profile Dashboard](../Administration/Profile_Dashboard.md) and [Manage
 
 ## YAML documents
 
-Tools that read or write Profinity YAML files directly are affected.
+This change affects tools that read or write Profinity YAML files directly.
 
-Profinity writes every YAML document it owns with camelCase keys, lowercase file and folder names, and `version: "2.3"`.
+Profinity writes every YAML document it owns with `version: "2.3"`, camelCase keys, and lowercase file and folder names.
 Older PascalCase files still load.
 Profinity rewrites an older `security.yaml`, `profile.yaml`, or `config.yaml` in the new format when it loads the file.
 It rewrites other documents when it saves them.
@@ -248,7 +257,7 @@ Update any tool that reads these files directly to use the new key, file, and fo
 
 ## Settings in config.yaml
 
-Administrators who configured single sign-on (SSO), provisioning, or event export in `security.yaml` are affected.
+This change affects administrators who configured single sign-on (SSO), provisioning, or event export in `security.yaml`.
 
 The OpenID Connect (OIDC) SSO settings are now in `config.yaml`.
 So are the System for Cross-domain Identity Management (SCIM) provisioning settings and the security information and event management (SIEM) export settings.
@@ -259,7 +268,7 @@ Saving System Configuration restarts Profinity.
 
 ## Site sign-in method
 
-Sites that use SSO, per-user sign-in modes, or per-role two-factor settings are affected.
+This change affects sites that use SSO, per-user sign-in modes, or per-role two-factor settings.
 
 One site-wide **Sign-in method**, **Local** or **Sso**, replaces the per-user sign-in mode.
 Every user on a site signs in with the same method.
@@ -270,7 +279,7 @@ Choose the sign-in method as described in [SSO and sign-in method](../Administra
 
 ## REST API errors
 
-Integrations that call the `/api/v2` Representational State Transfer (REST) API are affected.
+This change affects integrations that call the `/api/v2` Representational State Transfer (REST) API.
 
 Every `/api/v2` endpoint reports failure with the HTTP status code and an `application/problem+json` body, as defined in Request for Comments (RFC) 7807.
 The `200 OK` response with `{"success": false}` is gone.
@@ -299,7 +308,7 @@ Refer to [Profinity REST APIs](../Integrating_to_Profinity/APIs/index.md).
 
 ## Auto Connect replaces Auto Start
 
-Profiles with loggers, historians, publishers, the MQTT Subscriber, the Tag Relay sender or receiver, or the Open Platform Communications Unified Architecture (OPC UA) server are affected.
+This change affects profiles with loggers, historians, publishers, the MQTT Subscriber, the Tag Relay sender or receiver, or the Open Platform Communications Unified Architecture (OPC UA) server.
 
 The setting that connects a component when the profile loads is now **Auto Connect** on every component that holds a connection, except the Elcon charger, which has no connection step.
 In 2.2, loggers, historians, publishers, the Tag Relay sender, and the OPC UA server called it **Auto Start**.
@@ -311,7 +320,7 @@ If a profile turned **Auto Start** off for a component, turn **Auto Connect** of
 
 ## Connections start in Error instead of failing
 
-Components that connect to a broker, device, server, or database are affected, and so is anything that relied on a failed start to detect a missing device.
+This change affects components that connect to a broker, device, server, or database, and anything that relied on a failed start to detect a missing device.
 
 A component that connects to another system now starts when that system is unavailable.
 It shows **Error** and tries again at an interval that depends on the component:
@@ -326,37 +335,39 @@ The MQTT and Tag Relay subscribers retry at a steady interval, in place of backi
 To detect a missing device, watch for the **Error** status.
 
 For plugin authors, `ManagedConnection` in `Profinity.Sdk` replaces a plugin's own reconnect scheduler.
-`PolledDeviceController<TPoint>` in `Profinity.Sdk.Components` provides the connect, poll, sample, and write lifecycle for a device that is read by polling.
+`PolledDeviceController<TPoint>` in `Profinity.Sdk.Components` provides the connect, poll, sample, and write lifecycle for a polled device.
 A protocol plugin then supplies only how to open its transport, and how to read and write one point.
 Refer to [Connections and reconnecting](../Components/Connections_and_Reconnecting.md).
 
 ## Firmware passcodes
 
-Users of Gen2 battery management systems (BMS) are affected.
+This change affects users of Gen2 battery management systems (BMS).
 
-Profinity holds the firmware configuration key and setup passcodes of a Gen2 BMS only for the current sign-in session, and keeps them out of the profile, so enter the key again after each sign-in when you need the Admin parameters.
+Profinity holds the firmware configuration key and setup passcodes of a Gen2 BMS only for the current sign-in session, and keeps them out of the profile.
+Enter the key again after each sign-in when you need the Admin parameters.
 
 Refer to [Unlock administration firmware parameters](../Components/Battery_Management_Systems/Prohelion_BMU/Update_BMU_Configuration_and_Firmware.md#unlock-administration-firmware-parameters).
 
 ## BACnet device instance
 
-Building Automation and Control Networks (BACnet) components are affected, especially those that left **Device instance** at its default of `0`.
+This change affects Building Automation and Control Networks (BACnet) components, especially those that left **Device instance** at its default of `0`.
 
 The BACnet component reads the Device object of the device at its **Remote host**, and compares its instance with **Device instance**.
 If the two numbers differ, the component neither connects to the device nor reads any of its points.
 It shows **Error** with the reason, and retries.
 The allowed range of **Device instance** is now `0` to `4194302`.
 
-Set **Device instance** to the real instance of the device. The component's error message gives the instance that the device reports.
+Set **Device instance** to the real instance of the device.
+The component's error message gives the instance that the device reports.
 A component left at `0` needs this change before it can read points.
 Refer to [BACnet](../Components/Industrial_Protocols/BACnet.md).
 
 ## OPC UA server listens on this computer only by default
 
-OPC UA servers that other computers connect to are affected.
+This change affects OPC UA servers that other computers connect to.
 
 By default, the OPC UA server listens on `127.0.0.1` only.
-A **Bind URL** saved as `0.0.0.0` or `localhost` is treated as `127.0.0.1`.
+Profinity treats a **Bind URL** saved as `0.0.0.0` or `localhost` as `127.0.0.1`.
 The server uses no security policy and accepts anonymous clients.
 
 !!! warning "The OPC UA server accepts anonymous, unsecured connections"
@@ -366,7 +377,7 @@ If other computers connect to the server, set the **Bind URL** to the IP address
 
 ## Default series window is now ten minutes
 
-Plugins that ask for a local series without their own time range are affected.
+This change affects plugins that ask for a local series without their own time range.
 
 `DataSource.DefaultLocalSeriesTimeRangeStart` in the plugin SDK changes from `-5m` to `-10m`.
 A data source that asks for a local series without its own range now starts ten minutes back.
@@ -376,11 +387,11 @@ Rebuild the plugin against the 2.3 SDK to use `-10m`.
 
 ## InfluxDB historians no longer have Allow retrieval
 
-Installations with an InfluxDB historian are affected.
+This change affects installations with an InfluxDB historian.
 
-The **Allow retrieval** setting is removed.
-Which historian answers history queries is now decided only by **Designated tag historian reader**.
-A saved `allowRetrieval` key is ignored.
+Profinity 2.3 removes the **Allow retrieval** setting.
+Only **Designated tag historian reader** now decides which historian answers history queries.
+Profinity ignores a saved `allowRetrieval` key.
 
 A historian that is the designated reader now always answers history queries, including one that had **Allow retrieval** turned off.
-If you turned **Allow retrieval** off to stop a historian being read, make sure it is not the designated reader.
+If you turned **Allow retrieval** off to stop Profinity reading a historian, make sure it is not the designated reader.

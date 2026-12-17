@@ -8,7 +8,8 @@ last_reviewed: 2026-10-15
 
 # Prohelion Profinity 2.3
 
-Profinity is a CAN bus and industrial data management platform that connects industrial equipment and vehicles to AI tools, cloud services, APIs, and big data analytics.
+Profinity is a CAN bus and industrial data management platform.
+It connects industrial equipment and vehicles to AI tools, cloud services, APIs, and big data analytics.
 It reads data from CAN bus adapters and industrial protocols, shows that data on dashboards, and passes it on to the systems that use it.
 This documentation is for administrators who install and configure Profinity, integrators who connect other systems to it, and developers who extend it.
 
@@ -17,12 +18,13 @@ Most of its features build on Tags to provide richer data visualisation, transmi
 For what changed since Profinity 2.2, refer to the [Release notes](Release_Notes/index.md).
 
 [Tags](Tags/index.md) give data from any protocol a common data model, for both real-time and historical values.
-[Rules](Tags/Rules/index.md) evaluate tag values and raise an [alert](Tags/Alerts.md) when a value goes out of range, for example when a battery pack temperature exceeds a limit.
+[Rules](Tags/Rules/index.md) evaluate tag values and raise an [alert](Tags/Alerts.md) when a value goes out of range.
+For example, a rule can raise an alert when a motor temperature exceeds a limit.
 [Actions](Tags/Rules/Actions/index.md) respond when a rule fires, for example by writing an entry to the Profinity log.
 
-Tags, Rules, and Actions can then describe both the active system state and the context of that state to [Profinity AI](Profinity_AI/AI_Chat.md).
-They can also describe it to external AI tools that connect through the [Model Context Protocol (MCP) server](Profinity_AI/MCP_Server/index.md).
-These tools can then help identify and address issues.
+Tags, Rules, and Actions give [Profinity AI](Profinity_AI/AI_Chat.md) the active system state and its context.
+They give the same to external AI tools that connect through the [Model Context Protocol (MCP) server](Profinity_AI/MCP_Server/index.md).
+These tools can then help find and fix issues.
 
 [Plugins](Developing_with_Profinity/SDK/Developing_Plugins.md) add third-party or in-house components to Profinity in the same way as Prohelion components.
 [Scripts](Developing_with_Profinity/Scripting/index.md) automate tasks.

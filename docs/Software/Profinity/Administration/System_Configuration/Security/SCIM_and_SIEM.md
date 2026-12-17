@@ -21,7 +21,8 @@ The **SCIM provisioning** group appears while **Sign-in method** is **Sso**, bec
 To turn on provisioning:
 
 1. Turn on **Enable SCIM user provisioning**.
-2. In **SCIM bearer token**, enter a long, random value of your choice. Profinity accepts any length and format, and the field is required while provisioning is on.
+2. In **SCIM bearer token**, enter a long, random value of your choice.
+   Profinity accepts any length and format, and requires the field while provisioning is on.
 3. In **Default assigned roles**, enter at least one existing role name.
 4. Select **SAVE**. Profinity restarts.
 5. Enter the same token in the identity provider's SCIM settings, with the address in [Endpoint and supported operations](#endpoint-and-supported-operations).
@@ -44,7 +45,8 @@ A valid token returns status `200` and the service provider settings as `applica
 
 Requests with the old token return `401` from the moment you save the new one, so make both changes in one sitting.
 
-1. Keep a copy of the current token in a password manager, so that you can go back to it. Profinity does not show the saved token again, so keep the copy before you enter the new value.
+1. Keep a copy of the current token in a password manager, so that you can go back to it.
+   Profinity does not show the saved token again, so keep the copy before you enter the new value.
 2. Enter the new value in **SCIM bearer token**, then select **SAVE**.
 3. Enter the same value in the identity provider's SCIM settings.
 4. Check the connection with the command in [SCIM provisioning](#scim-provisioning).
@@ -95,7 +97,10 @@ Role permissions are listed in [Roles and permissions](../../Users_and_Access/Ro
 ## SIEM export
 
 When **Enable SIEM export** is on, Profinity forwards its security audit events, such as sign-ins, failed sign-ins, and licence changes, to the collector configured in the **SIEM export** group.
-The other settings appear only after you switch on **Enable SIEM export**. Set **SIEM host** and a real **SIEM port** before you rely on export. Profinity does not refuse a save with port 0. With a host filled in, it sends to port 0, and with a blank host it sends nothing.
+The other settings appear only after you switch on **Enable SIEM export**.
+Set **SIEM host** and a real **SIEM port** before you rely on export.
+Profinity does not refuse a save with port 0.
+With a host filled in, it sends to port 0, and with a blank host it sends nothing.
 
 | Setting | Type | Default | Description |
 |---------|------|---------|-------------|
@@ -141,5 +146,7 @@ The event names are:
 
 ## Securing the integration
 
-The SCIM bearer token is stored encrypted in `config.yaml`, in the `config` folder of the [Artefacts directory](../../../Installation/Artifacts_Directory.md). Restrict access to that file, to its `config.yaml.bak` copy, and to any backup of the folder. Profinity writes `config.yaml.bak` itself when it saves `config.yaml` over a valid file, copying the file as it was before the save.
+Profinity stores the SCIM bearer token encrypted in `config.yaml`, in the `config` folder of the [Artefacts directory](../../../Installation/Artifacts_Directory.md).
+Restrict access to that file, to its `config.yaml.bak` copy, and to any backup of the folder.
+Profinity writes `config.yaml.bak` itself when it saves `config.yaml` over a valid file, copying the file as it was before the save.
 Serve Profinity over HTTPS, as described in [Profinity Web](../Profinity_Web.md), so that sign-in and provisioning traffic is encrypted on the network.

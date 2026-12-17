@@ -85,7 +85,7 @@ These settings are in the **MQTT** group, shown when **Protocol** is **MQTT**.
 | **MQTT broker port** | Whole number, 1 to 65535 | `1883` | The broker's port. A port in the broker URL takes precedence. With an `mqtts://` URL that has no port, leaving this at `1883` connects on `8883`. |
 | **Trust all server certificates** | On or off | Off | Accepts the broker's TLS certificate without validating it. Turn it on only for a trusted broker that uses a self-signed certificate. |
 | **MQTT username** | Text | None | Optional. The user name for a broker that requires authentication. |
-| **MQTT password** | Secret | None | Optional. The password for a broker that requires authentication. It is stored encrypted. |
+| **MQTT password** | Secret | None | Optional. The password for a broker that requires authentication. Profinity stores it encrypted. |
 | **MQTT client id** | Text | None | Optional. Leave blank to generate a client ID. Each client on the broker needs a different ID. |
 | **MQTT subscribe topic** | Text | None | Required for MQTT. The topic the sender publishes to, for example `profinity/relay/site1`. It matches the sender's **MQTT snapshot topic**. Profinity checks it when the receiver starts. |
 
@@ -105,9 +105,9 @@ With a receiver prefix of `Fleet` and a sender prefix of `Vehicle12`, the tags a
 When the broker drops a running MQTT receiver, the relayed tags keep their last value and show **Stale** until the sender's next snapshot arrives.
 
 !!! info "Relayed tags are read-only"
-    A tag created by the receiver is read-only.
+    A tag the receiver creates is read-only.
     Only the next update from the sender changes its value.
-    A path already used by a tag that relay does not own, such as a local device tag, causes the whole update to be rejected.
+    If a tag that relay does not own, such as a local device tag, already uses a path, the receiver rejects the whole update.
     Refer to [Collision rules](../../Tags/Tag_Relay.md#collision-rules).
 
 ## Example

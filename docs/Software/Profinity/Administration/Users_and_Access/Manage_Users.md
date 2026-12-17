@@ -34,7 +34,7 @@ Refer to [Who can sign in, by installation type](../../Installation/Applying_a_L
 
 | Field | Type | Description | Default |
 |-------|----|-------------|---------|
-| **Profinity username** | Text | A unique name for the account, up to 256 characters, using only letters, numbers, periods, hyphens, underscores, and `@`. A name with any other character is rejected. | None |
+| **Profinity username** | Text | A unique name for the account, up to 256 characters, using only letters, numbers, periods, hyphens, underscores, and `@`. Profinity rejects a name with any other character. | None |
 | **Password** | Secret | The initial password for local sign-in, which must meet the [Password policy](../System_Configuration/Security/Password_Policy.md). When editing an existing user, leave it blank to keep the current password. | None |
 | **Is the user currently enabled** | On or off | Only enabled users can sign in or use the API. Switching it off blocks a person's access without deleting the account. | On |
 | **Service account** | On or off | Marks an account that exists for automation and signs in with a token instead of a password, as described in [Service accounts](./Service_Accounts.md). | Off |
@@ -53,7 +53,8 @@ Sites that use single sign-on (SSO) create the user in the same way, then add an
 Each user holds the combined permissions of all their roles.
 Give each person one role that matches their job, and add a second role only when they have a second job.
 
-Profinity provides a single built-in role, **Administrators**, which holds every permission and is assigned to the default `admin` account.
+Profinity provides a single built-in role, **Administrators**, which holds every permission.
+Profinity assigns it to the default `admin` account.
 An administrator creates every other role from the **Roles** tab to suit the site.
 [Create a role](./Create_a_Role.md) explains how to build a role and suggests starting points, and [Roles and permissions](./Roles_and_Permissions.md) lists every permission.
 Examples are a viewer role for people who only watch the system and a role for people who run it each day.
@@ -91,8 +92,8 @@ Changing the user's **Assigned roles** has the same effect.
 ## Password and sign-in rules
 
 The [Password policy](../System_Configuration/Security/Password_Policy.md) sets password length, age, and complexity for the whole site.
-[Two-factor authentication](../System_Configuration/Security/Two_Factor_Authentication/index.md) describes how the second sign-in step is enabled and what users see.
-How long a sign-in lasts and when repeated failures lock a user out are set in [Session policy and login lockout](../System_Configuration/Security/Session_Policy.md).
+[Two-factor authentication](../System_Configuration/Security/Two_Factor_Authentication/index.md) describes how to enable the second sign-in step and what users see.
+[Session policy and login lockout](../System_Configuration/Security/Session_Policy.md) covers how long a sign-in lasts and when repeated failures lock a user out.
 
 ## After creating a user
 

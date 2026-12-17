@@ -33,13 +33,14 @@ A project can use `.codex/config.toml` instead when only that project needs the 
 4. Quit Codex, and start it again.
 
 `bearer_token_env_var` names the variable that holds the token, so the token itself stays out of the file.
-Add the server in the file rather than on the Codex settings screen, because the file is where the variable is named.
+Add the server in the file rather than on the Codex settings screen, because you name the variable in the file.
 
 ## Trust the certificate
 
 Skip this section for an `http://` address.
 For an `https://` address, trust the exported certificate in the operating system, as described in [Trust the HTTPS certificate](Trust_HTTPS_Certificate.md), then restart Codex.
-As of October 2026, Codex has no setting that points one MCP server at a certificate file, and no setting that turns certificate checking off.
+As of October 2026, Codex has no setting that points one MCP server at a certificate file.
+It also has no setting that turns certificate checking off.
 The host in the address has to be one of the certificate names in [The certificate Profinity generates](Trust_HTTPS_Certificate.md#the-certificate-profinity-generates).
 
 When the operating system trusts the certificate and Codex still reports a certificate error, use a certificate from a trusted authority.
@@ -47,7 +48,8 @@ Refer to [HTTPS certificates](../../Administration/System_Configuration/Profinit
 
 ## Confirm Codex can read data
 
-1. In Codex, run `/mcp`, and confirm that `profinity` is connected. `/mcp verbose` adds the server detail.
+1. In Codex, run `/mcp`, and confirm that `profinity` is connected.
+   `/mcp verbose` adds the server detail.
 2. Ask: "What components are in my active profile?"
 
 Codex calls `get_all_components`, and a list of component names confirms the connection.

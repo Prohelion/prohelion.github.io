@@ -15,7 +15,7 @@ Saving needs **Modify tag rules**, as listed under [Rule settings](Rule_Settings
 
 1. In the side menu, select **RULES & ACTIONS** under **TAG UTILITIES**. The **Editing Rules & Actions** editor opens.
 2. In the **Rule Set** list, select the profile's rule set.
-3. Select **+ RULE**. A new rule is added to the selected group, or to the rule set when no group is selected. Its settings open in the inspector.
+3. Select **+ RULE**. The editor adds a new rule to the selected group, or to the rule set when no group is selected. Its settings open in the inspector.
 4. Set **Display name** to `Max cell temperature`. The editor generates the **Rule id** itself, such as `Rule1`, and the field is read-only.
 5. In **Item Scope**, enter `/Prohelion BMU/DBC/MinMaxCellTemp/MaxCellTemp`. The leading `/` starts the path at the root of the tag tree, so the rule watches that tag whatever scope the rule set has.
 6. Set **Rule type** to **Threshold rule**, and leave **Expression** as `tag.HasValue`.
@@ -27,7 +27,7 @@ Saving needs **Modify tag rules**, as listed under [Rule settings](Rule_Settings
     1. Set **Operator** to `>` and **Value** to `35`.
     2. Set **Clear value (deadband)** to `34.5`.
     3. Set **Level** to **Fatal**, and set **Enter message** to `Max cell temperature above 35 C`.
-9. Optional: Set **Dwell seconds** to `10`. The temperature then has to stay above a limit for 10 seconds before the alert is raised.
+9. Optional: Set **Dwell seconds** to `10`. The temperature then has to stay above a limit for 10 seconds before the rule raises the alert.
 10. Select **SAVE**. The editor shows "Rules saved". A failed save shows "Save failed:" followed by the validation error.
 
 Each step opens in the inspector with its own operator, values, level, messages, and actions, and **+ ADD STEP** sits below the last step.

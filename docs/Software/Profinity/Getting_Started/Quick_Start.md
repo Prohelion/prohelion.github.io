@@ -9,7 +9,7 @@ last_reviewed: 2026-10-28
 # Quick start guide
 
 By the end of this guide, Profinity 2.3 is running with live example data on its dashboards, and you have edited a dashboard.
-You do not need a licence, a CAN bus adapter or any hardware.
+You do not need a licence, a CAN bus adapter, or any hardware.
 
 You need the Profinity installer or image from Prohelion, on Windows, Linux, macOS, or Docker.
 
@@ -22,7 +22,7 @@ You need the Profinity installer or image from Prohelion, on Windows, Linux, mac
    Profinity asks you to set a new password at the first sign-in.
 
 The Profinity homepage opens.
-An unlicensed Windows desktop installation is limited to personal, non-commercial use.
+An unlicensed Windows desktop installation is for personal, non-commercial use only.
 For licences, refer to [Apply a licence](../Installation/Applying_a_Licence.md) and [Licensing](../Licensing.md).
 
 ## Step 2: Load the example profile
@@ -42,7 +42,7 @@ The profile includes:
 
 - A Prohelion 12v.
 - A Prohelion Battery Management Unit (BMU).
-- Three Elmar Solar Maximum Power Point Tracker (MPPT) devices (6A0, 6B0 and 6C0).
+- Three Elmar Solar Maximum Power Point Tracker (MPPT) devices (6A0, 6B0, and 6C0).
 - Two Prohelion WaveSculptor 22 Motor Controllers (Left and Right).
 
 ## Step 3: Replay the example CAN log
@@ -63,7 +63,7 @@ For the full set of controls, refer to [Log / replay CAN bus messages](../CAN_Ut
 ## Step 4: Edit your first dashboard
 
 You need the **Modify dashboards** permission, which the desktop user and the `admin` account hold.
-Every dashboard in Profinity is built the same way, so the source of an existing dashboard shows the format for a new one.
+Every dashboard in Profinity uses the same format, so the source of an existing dashboard shows how to write a new one.
 
 1. In the side menu, select **BATTERY MANAGEMENT SYSTEMS**, then **Prohelion BMU**.
 2. Select the pencil (**Edit Dashboard**) icon in the menu at the right of the dashboard title bar.
@@ -87,7 +87,7 @@ The Example Profile includes battery alert rules for the Prohelion 12v and the P
 1. Select **TAG UTILITIES** in the side menu.
 2. Select **RULES & ACTIONS**.
 3. Expand a rule group, such as **Cell limits** or **Critical status flags**.
-4. Open a rule to see the tags it watches, its condition, its `level` and its description.
+4. Open a rule to see the tags it watches, its condition, its `level`, and its description.
 
 To see alerts, select **ALL ALERTS** in the side menu to open the Alerts Log. Checkpoint: alerts start to appear on the Alerts Log after the example log plays.
 The **Active** tab lists alerts that are firing now, and the **History** tab lists earlier alerts, newest first.

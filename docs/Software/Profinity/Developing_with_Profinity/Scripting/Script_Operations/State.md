@@ -8,14 +8,15 @@ last_reviewed: 2026-10-14
 
 # State
 
-Scripts in Profinity run and then stop, so information that must survive between invocations of a script, or be shared between different scripts, needs to be held in state.
-Profinity provides two key-value stores for this, with examples in C#, Python and Lua.
+Scripts in Profinity run and then stop, so state holds any information that must survive between invocations of a script or that different scripts share.
+Profinity provides two key-value stores for this, with examples in C#, Python, and Lua.
 
-`State` holds values that persist between runs of the same script, so a script that runs several times finds the values it stored on the earlier runs.
+`State` holds values that persist between runs of the same script, so a script that runs more than once finds the values it stored on the earlier runs.
 `GlobalState` holds values that every script can read and change, which allows scripts to pass data to each other.
-Either store accepts any object type as a value, and each individual call is thread-safe, so several scripts can use the stores at the same time.
+Either store accepts any object type as a value, and each individual call is thread-safe, so two or more scripts can use the stores at the same time.
 
-Saving or editing a script does not clear State. The values are kept in memory for as long as the component runs and are lost when Profinity restarts.
+Saving or editing a script does not clear State.
+Profinity keeps the values in memory for as long as the component runs, and a restart of Profinity clears them.
 
 ## Store and retrieve state values
 
@@ -59,7 +60,7 @@ The examples in this section save data to both the local and global state stores
     Profinity.GlobalState:Set('totalScriptsRun', 'Shared data')
     ```
 
-A key can be retrieved only from the store it was set in, and a key that does not exist returns null.
+Read a key from the store you wrote it to, and a key that does not exist returns null.
 
 === "C#"
 
@@ -108,7 +109,7 @@ A key can be retrieved only from the store it was set in, and a key that does no
 ## More complete examples
 
 The examples in this section show both `State` and `GlobalState` in typical scenarios, including a run counter and shared configuration.
-The C# and Python versions are shown.
+The examples show the C# and Python versions.
 Lua uses the `Profinity.State:Get` and `Profinity.State:Set` calls from the Storing state values and Retrieving state values sections for the same pattern.
 
 === "C#"
@@ -178,7 +179,7 @@ A read followed by a write can lose an update when two scripts run it at the sam
 A counter held in `GlobalState` is one case. The run counter in the More complete examples section uses `State`, which is not shared with other scripts.
 Neither store survives a Profinity restart, and both keep their values in memory, so store only the data a script needs.
 
-`Get` returns null for a key that has not been set, so check every `Get` for null.
+`Get` returns null for a key that no script has set, so check every `Get` for null.
 Name each key for its purpose.
 Store one value type under each key.
 Prefix the keys written to `GlobalState` with the script name, so that two scripts do not overwrite each other.

@@ -8,7 +8,8 @@ last_reviewed: 2026-10-14
 
 # Footer component
 The footer is the bar at the bottom of a dashboard.
-The web interface displays the bar and can show and hide it from a [data binding](../../Data_Binding/index.md), but it does not display the content of the `menu` parameter.
+The web interface displays the bar, and a [data binding](../../Data_Binding/index.md) can show and hide it.
+The web interface ignores the content of the `menu` parameter.
 
 <figure markdown>
 ![A plain light grey bar with rounded lower corners, spanning the full width of the dashboard.](../../images/footer.png)
@@ -18,17 +19,17 @@ The web interface displays the bar and can show and hide it from a [data binding
 ## When to use
 
 Use the footer to show or hide the bar at the bottom of a dashboard from a data binding.
-Do not use it for navigation links, help links or actions, because the web interface does not display `menu` items in the footer.
+Do not use it for navigation links, help links, or actions, because the web interface does not display `menu` items in the footer.
 Use the [Titlebar](Titlebar.md) menu or an [Action](../Interactive/Actions.md) component instead.
 
 ## Parameters
 
 | Parameter | Type | Required | Default | Description |
 |-----------|------|----------|---------|-------------|
-| `visible` | boolean | No | `true` | When `false`, or when bound to `false`, the footer is hidden |
+| `visible` | boolean | No | `true` | When `false`, or when bound to `false`, Profinity hides the footer |
 | `bind` | array | No | None | Data binding. The `visible` target shows and hides the footer |
 
-`id`, `class`, and `menu` are accepted but have no effect.
+Profinity accepts `id`, `class`, and `menu` but ignores them.
 
 A footer that has a `menu` looks the same as one without it, because the web interface hides menu items in the footer.
 
