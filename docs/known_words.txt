@@ -185,6 +185,7 @@ reusability
 
 # Units
 milli
+milliamps
 ah
 iq
 mv

@@ -160,6 +160,18 @@ function structureFindings(text) {
     }
   });
 
+  // Component pages: a settings table and a screenshot of the settings dialog (style guide, Images).
+  if (data && data.type === 'component') {
+    const hasSettingsTable = lines.some((l, i) => /^\s*\|.*\bDefault\b.*\|/i.test(l) && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1] || ''));
+    if (!hasSettingsTable) {
+      add('ComponentSettingsTable', 'warning', 1, 'A component page needs a settings table with a Default column. Every component has settings (style guide, component pages).');
+    }
+    const hasSettingsImage = lines.some((l) => /!\[[^\]]*\bsettings\b[^\]]*\]\(/i.test(l));
+    if (!hasSettingsImage) {
+      add('ComponentSettingsScreenshot', 'warning', 1, "A component page needs a screenshot of the component's settings dialog, with alt text that names the settings dialog. Follow Prometheus_Logger.md (style guide, Images).");
+    }
+  }
+
   // Procedures
   if (data && (data.type === 'task' || data.type === 'tutorial')) {
     const numbered = lines.filter((l) => /^\s*\d+\.\s+\S/.test(l)).length;

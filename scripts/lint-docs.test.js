@@ -183,3 +183,60 @@ test('a lower-case AI technician is reported and the capitalised name passes', (
   const goodResult = run(good, '--details');
   assert.ok(!goodResult.stdout.includes('ProductNames'), `did not expect a ProductNames finding in:\n${goodResult.stdout}`);
 });
+
+// Style guide: every component page has a settings table and a screenshot of its settings dialog.
+const componentPage = (body) => `---
+title: Example Device
+description: Configure the Example Device component to read values from a device into Profinity tags, with its settings.
+type: component
+owner: Documentation
+last_reviewed: 2026-12-17
+---
+
+# Example Device
+
+${body}
+`;
+const settingsTable = '## Settings\n\n| Setting | Type | Default | Effect |\n| --- | --- | --- | --- |\n| **Host** | Text | None | The device address. |\n';
+const settingsImage = '<figure markdown>\n![The Example Device settings dialog on its Settings tab, with the Host field](../../images/example-settings.png)\n</figure>\n';
+
+test('a component page with no settings table or settings screenshot is reported', () => {
+  const rules = structureFindings(componentPage('The component reads a device.')).findings.map((f) => f.rule);
+  assert.ok(rules.includes('ComponentSettingsTable'), rules.join());
+  assert.ok(rules.includes('ComponentSettingsScreenshot'), rules.join());
+});
+
+test('a component page with a settings table and a settings screenshot passes both checks', () => {
+  const rules = structureFindings(componentPage(settingsTable + settingsImage)).findings.map((f) => f.rule);
+  assert.ok(!rules.includes('ComponentSettingsTable'), rules.join());
+  assert.ok(!rules.includes('ComponentSettingsScreenshot'), rules.join());
+});
+
+test('an image that does not show settings does not satisfy the screenshot check', () => {
+  const other = '![A diagram of the data flow](../../images/flow.png)\n';
+  const rules = structureFindings(componentPage(settingsTable + other)).findings.map((f) => f.rule);
+  assert.ok(rules.includes('ComponentSettingsScreenshot'), rules.join());
+});
+
+test('only component pages need the settings table and screenshot', () => {
+  const task = componentPage('1. Open it.\n2. Close it.').replace('type: component', 'type: concept');
+  const rules = structureFindings(task).findings.map((f) => f.rule);
+  assert.ok(!rules.some((r) => r.startsWith('ComponentSettings')), rules.join());
+});
+
+// Acceptance: no real component page is missing its settings table or settings screenshot.
+// Plan: tasks/plans/component-settings-pattern.md. Rule: STYLE_GUIDE.md, component pages and Images.
+test('every component page under Components has a settings table and a settings screenshot', () => {
+  const fs = require('fs');
+  const root = path.join(__dirname, '..', 'docs', 'Software', 'Profinity', 'Components');
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(path.join(dir, e.name)) : e.name.endsWith('.md') ? [path.join(dir, e.name)] : []);
+  const missing = [];
+  for (const file of walk(root)) {
+    const rules = structureFindings(fs.readFileSync(file, 'utf8')).findings.map((f) => f.rule);
+    for (const r of rules.filter((x) => x.startsWith('ComponentSettings'))) {
+      missing.push(`${path.relative(root, file)}: ${r}`);
+    }
+  }
+  assert.deepStrictEqual(missing, []);
+});

@@ -52,7 +52,7 @@ Keep one job on as few pages as it needs. A procedure of about five steps or few
 Page shapes are maximums, not minimums. Use only the parts a page needs, in the order shown, and leave out any part that would be one line long or empty. A short page is better than a padded one. Prerequisites and a check that it worked are always required, but on a short task they are a sentence in the introduction and a sentence after the last step, not headings.
 
 - **Task:** outcome in one sentence; prerequisites and permissions; numbered steps, one action each, with the expected result; how to verify it worked; the three most likely failures and their fixes (only where there are real ones); related pages (only where they add something the body has not already linked).
-- **Component:** what it does and its category; a diagram of where it sits in the data flow; a quick start with the minimum configuration; a settings table (name, type, default, effect); tags produced or consumed; an example configuration; troubleshooting; related components.
+- **Component:** what it does and its category; a diagram of where it sits in the data flow; a quick start with the minimum configuration; a settings table (name, type, default, effect) with one screenshot of the component's settings dialog, because every component has settings and every component page documents them; tags produced or consumed; an example configuration; troubleshooting; related components.
 - **Concept:** what it is in two sentences; why it exists and when to use it; how it works, with a diagram; how it relates to other parts of Profinity; where to go next.
 - **Tutorial:** what the reader will have at the end, shown first; time needed and prerequisites; a single path with no branches; a checkpoint after each stage; what to try next.
 - **Reference:** a one-line description, then complete entries in a consistent format, grouped logically.
@@ -126,6 +126,7 @@ Sentence rhythm depends on the page type. Prohelion's existing prose runs long a
   Keep a negative where it is the fact: a safety prohibition ("Do not disconnect the pack while it is charging"), a symptom the reader sees ("If you cannot reach Profinity"), a state defined by an absence ("No licence file is installed"), or a contrast the reader needs ("Disabling a component hides it, and does not uninstall it").
 - Do not use minimising words: "simply", "just", "easily", "straightforward", "merely", "obviously". A step that is not simple for the reader makes the page feel unfriendly, and a step that is simple needs no label.
 - Repeating a page shape or an opening sentence template across sibling pages is normal and expected, not something to "vary for freshness". Repeating a fact is different: each fact (a setting's meaning, a licensing rule, an environment variable) lives on one authoritative page, and every other page links to it, so the copies cannot drift apart.
+  The exception is a few settings shared by sibling component pages, as section 2.9 describes.
 - Near-identical opening paragraphs recur deliberately across product generations — the D1000 Gen1 and Gen2 Warnings pages share nearly the same opening two paragraphs; the WS22 and WS200 datasheets both open "This document describes the specifications, performance and properties of the Prohelion WaveSculptor [X] Motor Controller." When documenting a family of similar products, reuse the same sentence template rather than manufacturing artificial variation between pages.
 
 ### 2.5 Terminology
@@ -240,7 +241,9 @@ Readers arrive from a search engine or an AI assistant, often on a single page, 
 - **Answer first.** The first paragraph states the answer or the outcome. Background follows it.
 - **Headings name the topic.** Write "Configure an SSH deploy key", not "Step 3" or "Overview". An excerpt of one section has to make sense alone.
 - **Strict hierarchy.** One H1 per page, matching the title, and no skipped levels (H2 then H4).
-- **Self-contained pages.** A reader or assistant should be able to act on the page without opening another. Where a page depends on a fact owned elsewhere, restate it in one sentence and link to the owner. This is the exception to one home per fact: restate a dependency in one line, and never copy a section, a procedure or a settings table.
+- **Self-contained pages.** A reader or assistant should be able to act on the page without opening another. Where a page depends on a fact owned elsewhere, restate it in one sentence and link to the owner. This is the exception to one home per fact: restate a dependency in one line, and never copy a section, a procedure or a long settings table.
+- **Shared settings on sibling pages.** A few settings that sibling component pages share, such as the six network settings on the TDK and Siglent power supply pages, may repeat on each sibling page, so that each page reads on its own and its settings table is complete.
+  A long shared table, or one that the pages must keep in step, still lives in one place, and the sibling pages link to it.
 - **Consistent terms.** Use the same term for the same thing across pages, so retrieval finds all of them. The glossary and 2.5 are the source.
 - **Explicit types and limits.** For settings, API fields and parameters, state the type, allowed values, default and unit, because an assistant cannot infer them.
 - **Complete examples.** Examples are copyable as they stand (see section 4).
@@ -270,6 +273,7 @@ These decisions come from the product owners. Apply them without asking again.
 - Every image has alt text that says what it shows, not "screenshot" or "diagram".
 - Leave counts, version numbers and dates out of alt text, such as "page 1 of 21", "Version 2.3" or "14 October 2026". They change every time the screenshots are refreshed, and the alt text then describes a different image. Write "a table of Warning alerts", not "a table of Warning alerts, shown as page 1 of 21".
 - Capture product screenshots and tutorial clips with the capture tool in the Profinity code repository (`tools/docs-screenshots`, stills in `manifest.json` and clips in `clips.json`), so every image is taken the same way and can be taken again, and add one to the docs only after a person approves it on the tool's review page. The tool uses a 1400 by 900 viewport at a device scale factor of 2, the light colour scheme, and the Example Profile with its demo data. A screen the tool cannot reach is listed in the manifest as a manual item and captured by hand at the same settings. A screenshot shows no real passwords, tokens, licence keys, customer names or personal data.
+- Every component page has one screenshot of the component's settings dialog on its **Settings** tab, placed with the settings table. Lay the **Settings** section out as `docs/Software/Profinity/Components/Loggers/Prometheus_Logger.md` does: one sentence naming the groups the dialog shows, then the screenshot in a `<figure>` with a short caption, then a table with the columns **Setting**, **Group**, **Type**, **Default** and **Effect**. One screenshot covers the dialog, so a component's other tabs, such as **Security**, need their own only where the page documents them. Where several component types share one settings page, that page carries the screenshot and each component page links to it.
 - Do not carry information by colour alone.
 - Concept and component pages include a diagram of where the subject sits in the data flow. Sibling pages in the same category reuse the same diagram shape, so readers can compare them.
 - Draw diagrams as Mermaid, not as image files. Mermaid is enabled in `mkdocs.yml`, so a diagram is plain text in the page, reviewed in a pull request and edited like any other content. Use an image only for a screenshot of the product, or for a drawing Mermaid cannot express.
@@ -472,7 +476,7 @@ Never guess a default, a permission name, a limit, a UI label, a file location o
 - Confirm the page has one type, follows that type's shape, and states its purpose in the first sentence (see Page types and templates)
 - Read the page aloud and remove structure it does not need (see 2.6a)
 - Confirm each Mermaid diagram renders on the built page, and that its caption and the text around it state what it shows
-- Confirm every fact on the page has one authoritative home and is linked rather than copied
+- Confirm every fact on the page has one authoritative home and is linked rather than copied, except for a few shared settings, as section 2.9 describes
 - Run the mkdocs build and spellcheck, and `scripts/verify-2.3-doc-urls.js`, with no new warnings
 - Add genuine product terms to the spellcheck word list instead of rewording around them
 - Check the page against the quick reference below before it is published
