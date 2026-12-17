@@ -57,6 +57,7 @@ The [Data binding](../Data_Binding/index.md) page describes the binding properti
 | Data | [State](Data/State.md) | State machine diagram |
 | Data | [Tables](Data/Tables.md) | Tabular data display |
 | Data | [Caption](Data/Caption.md) | Bound text caption |
+| Data | [Message](Data/Message.md) | One-line message with an icon, title and text, coloured by level |
 | Content | [Icon](Content/Icon.md) | Single icon |
 | Content | [HTML](Content/HTML.md) | Custom HTML content or a map that follows a position |
 | Content | [Redirect](Content/Redirect.md) | Immediate navigation to another location |
@@ -70,7 +71,7 @@ The [Data binding](../Data_Binding/index.md) page describes the binding properti
 ## Nesting rules
 
 Some components accept only particular components in their `items`.
-A [Panels](Layout/Panels.md) component holds `panel` entries, and a [Panel](Layout/Panel.md) holds a chart, lamps, state, group, readouts, table, HTML, redirect, or caption component, so any other component goes inside a `group`.
+A [Panels](Layout/Panels.md) component holds `panel` entries, and a [Panel](Layout/Panel.md) holds a chart, lamps, state, group, readouts, table, HTML, redirect, caption, or message component, so any other component goes inside a `group`.
 A [Tab](Interactive/Tabs.md) holds `panels` entries in its `items`, and an [Accordion](Layout/Accordion.md) holds `row` entries.
 
 ## Next steps

@@ -41,6 +41,7 @@ A panel accepts these components in `items`:
 - [Group](Group.md)
 - [HTML](../Content/HTML.md)
 - [Lamps](../Data/Lamps.md)
+- [Message](../Data/Message.md)
 - [Readouts](../Data/Readouts.md)
 - [Redirect](../Content/Redirect.md)
 - [State](../Data/State.md) diagram
