@@ -1,6 +1,5 @@
 nav:
   - index.md
-  - Industrial_Protocol_Components.md
   - BACnet.md
   - EtherNet_IP.md
   - Modbus.md

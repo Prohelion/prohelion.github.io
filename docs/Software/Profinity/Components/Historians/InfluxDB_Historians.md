@@ -78,7 +78,7 @@ The capture shows the v2 historian with example connection values, a masked toke
 | **Update interval (seconds)** | **Logger settings** | Time | 10 | How often data is sent, from 1 to 86400 seconds. |
 | **Collections** | **Logger settings** | Choice | None | One or more [tag collections](../../Tags/Collections/index.md) to record. The picker shows display names (and group path); the profile stores the collection id. The component needs at least one collection before it can start. |
 | **Auto connect** | **Logger settings** | On or off | On | Starts the historian when the profile loads. When off, start it with **Start Logger**. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
-| **Designated tag historian reader** | **Data storage** | On or off | Off | Makes this historian the one that dashboards and integrations read older tag history from. Turn it on for exactly one historian in the profile. Refer to [Designated historian](Designated_Historian.md). |
+| **Designated tag historian reader** | **Data storage** | On or off | Off | Makes this historian the one that dashboards and integrations read older tag history from. Turn it on for exactly one historian in the profile. Refer to [Designated historian](index.md#designated-historian). |
 
 ## Example
 

@@ -30,7 +30,7 @@ flowchart LR
 </figure>
 
 !!! info "Licence required"
-    The Modbus plugin requires the **Industrial Protocols** licensed component group, and [Install an industrial protocol plugin](Industrial_Protocol_Components.md#install-a-plugin) explains how to obtain, install, and licence it.
+    The Modbus plugin requires the **Industrial Protocols** licensed component group, and [Install an industrial protocol plugin](index.md#install-a-plugin) explains how to obtain, install, and licence it.
 
 Add a Modbus Device to your [Profile](../../Getting_Started/Profiles.md) from the **Industrial Protocols** group of the **AVAILABLE COMPONENTS** list, as described in [How to add a component to your profile](../../How_To_Guides/Add_Component_to_Profile.md).
 Add one component for each slave you want to read.
@@ -99,7 +99,7 @@ If they differ, the slave does not answer.
 The point map lists the coils and registers to read.
 Each row becomes one tag.
 This component has no **Browse** button, because a Modbus device does not publish a register list.
-For folders, refer to [Industrial protocol components](Industrial_Protocol_Components.md#point-map).
+For folders, refer to [Industrial protocols](index.md#point-map).
 
 | Column | Type | Default | Description |
 |---|---|---|---|

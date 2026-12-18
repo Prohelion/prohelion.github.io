@@ -201,7 +201,7 @@ This change affects dashboards and API integrations that use `store`, `timeRange
 
 Profinity 2.3 removes the `store` setting from dashboard bindings and from the `TagQuerySet` API.
 It renames `timeRangeStart` and `timeRangeStop` to `start` and `stop`.
-A binding no longer names a store, because Profinity reads recent data from memory and older data from the [designated historian](../Components/Historians/Designated_Historian.md).
+A binding no longer names a store, because Profinity reads recent data from memory and older data from the [designated historian](../Components/Historians/index.md#designated-historian).
 
 Profinity refuses a dashboard that still uses `store`, `timeRangeStart`, or `timeRangeStop`.
 The message names the setting and says to use `start` and `stop`.
@@ -346,7 +346,7 @@ This change affects users of Gen2 battery management systems (BMS).
 Profinity holds the firmware configuration key and setup passcodes of a Gen2 BMS only for the current sign-in session, and keeps them out of the profile.
 Enter the key again after each sign-in when you need the Admin parameters.
 
-Refer to [Unlock administration firmware parameters](../Components/Battery_Management_Systems/Prohelion_BMU/Update_BMU_Configuration_and_Firmware.md#unlock-administration-firmware-parameters).
+Refer to [Unlock administration firmware parameters](../Components/Battery_Management_Systems/Update_BMU_Configuration_and_Firmware.md#unlock-administration-firmware-parameters).
 
 ## BACnet device instance
 

@@ -9,12 +9,12 @@ last_reviewed: 2026-11-11
 # Read real-time and historical tag data
 
 Read the latest value of a set of tags, or their values over a time window, from your own application, then poll the same set for changes.
-Profinity serves recent values from memory, and older values from the profile's [designated historian](../../Components/Historians/Designated_Historian.md).
+Profinity serves recent values from memory, and older values from the profile's [designated historian](../../Components/Historians/index.md#designated-historian).
 
 You need:
 
 - A Bearer token for a user with the **View tags** permission, as described in [Authenticate to the Profinity REST API](API_Authentication.md).
-- For values older than those Profinity keeps in memory, a historian in the profile with **Designated tag historian reader** turned on, as described in [Designated historian](../../Components/Historians/Designated_Historian.md).
+- For values older than those Profinity keeps in memory, a historian in the profile with **Designated tag historian reader** turned on, as described in [Designated historian](../../Components/Historians/index.md#designated-historian).
 
 ## Read a set of tags
 

@@ -34,7 +34,7 @@ It talks only to the device at the **Remote host** address you set, so it does n
 
 You need:
 
-- An edition with the **Industrial Protocols** licensed component group, and the BACnet plugin installed, as described in [Install an industrial protocol plugin](Industrial_Protocol_Components.md#install-a-plugin).
+- An edition with the **Industrial Protocols** licensed component group, and the BACnet plugin installed, as described in [Install an industrial protocol plugin](index.md#install-a-plugin).
 - A BACnet/IP device that the computer running Profinity can reach on the network, and its device instance number, which a BACnet configuration tool or the device's own display shows.
 - The **Security administration** permission to view the component dashboard in step 7.
 
@@ -78,7 +78,7 @@ Profinity reads the device only while the two match, so a changed address never 
 ### Point map
 
 The point map lists the BACnet objects to read, and each row becomes one tag.
-For folders and **Browse**, refer to [Industrial protocol components](Industrial_Protocol_Components.md#point-map).
+For folders and **Browse**, refer to [Industrial protocols](index.md#point-map).
 **Browse** lists the device's objects only while the component is connected.
 
 | Column | Type | Default | Description |
@@ -152,4 +152,4 @@ The two points appear in the tag tree as `/Plant Room Controller/Points/SupplyTe
 
 For how the log records failed reads and recovery, refer to [Connections and reconnecting](../Connections_and_Reconnecting.md), and read the messages on the [Logs](../../Administration/Logs_Config.md) page.
 
-To compare BACnet with the other protocol components, refer to [Industrial protocol components](Industrial_Protocol_Components.md).
+To compare BACnet with the other protocol components, refer to [Industrial protocols](index.md).

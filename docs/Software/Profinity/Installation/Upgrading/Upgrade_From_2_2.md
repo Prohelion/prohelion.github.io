@@ -115,7 +115,7 @@ The 2.2 image kept its data in a `Profinity` folder inside the folder that the 2
     Profinity 2.3 also compares capitals exactly in every tag path, and a relative path always starts from its component or group.
     Check the scopes in your rules, collections, and derived tags, and the paths in your scripts, as described in the [Profinity 2.3 breaking changes](../../Release_Notes/Breaking_Changes_2_3.md#tag-paths).
 
-6. If you change the firmware configuration of an M48 Gen2, C48 Gen2, or D1000 Gen2 battery management system (BMS), enter its **Firmware configuration key** first, as described in [Unlock administration firmware parameters](../../Components/Battery_Management_Systems/Prohelion_BMU/Update_BMU_Configuration_and_Firmware.md#unlock-administration-firmware-parameters).
+6. If you change the firmware configuration of an M48 Gen2, C48 Gen2, or D1000 Gen2 battery management system (BMS), enter its **Firmware configuration key** first, as described in [Unlock administration firmware parameters](../../Components/Battery_Management_Systems/Update_BMU_Configuration_and_Firmware.md#unlock-administration-firmware-parameters).
     Profinity 2.3 holds the key for a limited session of 30 minutes by default and never saves it in the profile.
     Enter it in each session in which you change the firmware configuration.
 

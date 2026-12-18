@@ -30,7 +30,7 @@ flowchart LR
 </figure>
 
 !!! info "Licence required"
-    The OPC UA plugin requires the **Industrial Protocols** licensed component group, and [Install an industrial protocol plugin](Industrial_Protocol_Components.md#install-a-plugin) explains how to obtain, install, and licence it.
+    The OPC UA plugin requires the **Industrial Protocols** licensed component group, and [Install an industrial protocol plugin](index.md#install-a-plugin) explains how to obtain, install, and licence it.
 
 Add the client to your [Profile](../../Getting_Started/Profiles.md) from the **Industrial Protocols** group of the **AVAILABLE COMPONENTS** list, as described in [How to add a component to your profile](../../How_To_Guides/Add_Component_to_Profile.md).
 You can change the settings later from the component's **Change Settings** menu action.
@@ -83,7 +83,7 @@ With **Auto connect** on, Profinity keeps trying to connect when the server is d
 The point map lists the OPC UA nodes to read.
 Each row becomes one tag.
 
-For folders and **Browse**, refer to [Industrial protocol components](Industrial_Protocol_Components.md#point-map).
+For folders and **Browse**, refer to [Industrial protocols](index.md#point-map).
 Browse the server once the client is connected:
 
 1. Select **SAVE**.

@@ -19,7 +19,7 @@ The message names the licence state, and [Licensing](../../../../Licensing.md#wh
 Each endpoint below lists only its other errors.
 
 To read a window of values with aggregation, refer to [Read real-time and historical tag data](../../Read_Tag_Data.md).
-These endpoints read stored values from the profile's [designated historian](../../../../Components/Historians/Designated_Historian.md), which the **Live** and **View at a time** control on a dashboard also uses, as described in [View a dashboard at a past time](../../../../How_To_Guides/View_Dashboard_at_a_Past_Time.md).
+These endpoints read stored values from the profile's [designated historian](../../../../Components/Historians/index.md#designated-historian), which the **Live** and **View at a time** control on a dashboard also uses, as described in [View a dashboard at a past time](../../../../How_To_Guides/View_Dashboard_at_a_Past_Time.md).
 They need the **Historians** licensed feature, described in [Licensing](../../../../Licensing.md), and exactly one historian with **Designated tag historian reader** turned on.
 
 | Method | Endpoint | Permission | Purpose |

@@ -58,7 +58,7 @@ The same reference describes `seriesMode`, `start`, `stop`, `aggregationWindow`,
 A `seriesMode` of `timeSeriesDelta` plots the differences between successive samples.
 Set `start` and `stop` on the chart, not on a binding, so that every series shares one window.
 The [Visual Editor](../../Visual_Editor.md) sets `-10m` and `0m` on the chart when you choose a series mode and the chart has no window yet. The editor keeps a window that you have already set, and clearing the series mode clears the window.
-Older values that a window reaches back to come from the [designated historian](../../../../Components/Historians/Designated_Historian.md), as described in [Live and past data](../../Data_Binding/index.md#live-and-past-data).
+Older values that a window reaches back to come from the [designated historian](../../../../Components/Historians/index.md#designated-historian), as described in [Live and past data](../../Data_Binding/index.md#live-and-past-data).
 
 ## Chart types
 

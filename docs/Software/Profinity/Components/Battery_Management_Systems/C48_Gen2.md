@@ -31,7 +31,7 @@ flowchart LR
 
 ## Quick start
 
-You need the **Modify components** permission, and a [CAN adapter](../../CAN_Bus_Protocols/index.md) in the profile that connects to the BMU's CAN bus.
+You need the **Modify components** permission, and a [CAN adapter](../CAN_Bus_Protocols/index.md) in the profile that connects to the BMU's CAN bus.
 
 1. Select **ADD COMPONENT**, then select **Prohelion C48 Gen2 BMS** in the **Battery Management Systems** group.
 2. Keep **Base address** at `0x600`, or enter the BMU's base address.
@@ -44,14 +44,14 @@ When you add the BMU, the **Add component** dialog shows **Component identifier*
 **Firmware configuration key** appears only after you add the BMU and select **Change Settings** from its menu, so it is not in the **Add component** dialog that the screenshot shows.
 
 <figure markdown>
-![The C48 Gen2 BMU settings dialog on its Settings tab, with the Component identifier and Device settings groups](../../../images/bmu-c48-gen2-settings.png)
+![The C48 Gen2 BMU settings dialog on its Settings tab, with the Component identifier and Device settings groups](../../images/bmu-c48-gen2-settings.png)
 <figcaption>C48 Gen2 BMU settings</figcaption>
 </figure>
 
 | Setting | Group | Type | Default | Effect |
 |---|---|---|---|---|
 | **Name** | **Component identifier** | Text | `Prohelion C48 Gen2 BMS` | The name of the BMU, which must be unique in the profile, ignoring capitals. Required. |
-| **Tag tree path** | **Component identifier** | Text | `/` | The folder in the tag tree that holds the BMU's tags, with **Name** added to it. Refer to [Nest a component in the tag tree](../../../Tags/Selecting_Tags/Nest_a_Component_in_the_Tag_Tree.md). |
+| **Tag tree path** | **Component identifier** | Text | `/` | The folder in the tag tree that holds the BMU's tags, with **Name** added to it. Refer to [Nest a component in the tag tree](../../Tags/Selecting_Tags/Nest_a_Component_in_the_Tag_Tree.md). |
 | **Firmware configuration key** | **Prohelion BMU settings** | Hexadecimal number, `0` to `FFFF` | No active session | Unlocks the Admin firmware parameters for your sign-in session. Profinity never saves it to the profile. Select **Enter** to type the key, as described in [Unlock the Admin firmware parameters](Update_BMU_Configuration_and_Firmware.md#unlock-administration-firmware-parameters). |
 | **Milliseconds valid** | **Device settings** | Whole number | `5000` | How long, in milliseconds, a message from the BMU stays valid, from 1 to 60000. When no message arrives within this time, Profinity treats the connection as lost. |
 | **Base address** | **Device settings** | Hexadecimal number | `0x600` | The BMU's base CAN address. Enter it in hexadecimal. The `0x` prefix is optional, so `600` and `0x600` are the same address. |

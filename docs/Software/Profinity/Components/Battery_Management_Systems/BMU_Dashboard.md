@@ -9,10 +9,10 @@ last_reviewed: 2026-12-17
 # BMU dashboard
 
 The Battery Management Unit (BMU) dashboard shows the data of a Prohelion Battery Management System (BMS).
-It appears as a tab in the sidebar once you add a [Prohelion BMU](index.md) to the [Profile](../../../Getting_Started/Profiles.md).
+It appears as a tab in the sidebar once you add a [Prohelion BMU](index.md) to the [Profile](../../Getting_Started/Profiles.md).
 
 <figure markdown>
-![Prohelion BMU dashboard showing the summary row, cell graphs, status indicators and state flowchart](../../../images/prohelion_bmu.png)
+![Prohelion BMU dashboard showing the summary row, cell graphs, status indicators and state flowchart](../../images/prohelion_bmu.png)
 <figcaption>Prohelion BMU</figcaption>
 </figure>
 
@@ -20,7 +20,7 @@ The top section of the dashboard shows data from the BMU.
 The **MORE DETAILS** banner appears once data has arrived from the BMU.
 Select the banner to expand it and display telemetry from the Cell Management Units (CMUs).
 All six BMU models share the banner and its **Node Telemetry** table, and show a **Device Info** tab when the BMU reports its device information.
-The controls for the CAN signals and messages on the dashboard open the CAN signals and messages from the BMS in the [CAN database (DBC) viewer](../../../CAN_Utilities/CAN_Bus_DBC.md).
+The controls for the CAN signals and messages on the dashboard open the CAN signals and messages from the BMS in the [CAN database (DBC) viewer](../../CAN_Utilities/CAN_Bus_DBC.md).
 
 ## BMU data
 
@@ -81,10 +81,10 @@ The hardware reference pages for the D1000 Gen1, D1000 Gen2, and M48 Gen1 descri
 
 | Model | Status flags | State machine | Configuration parameters |
 |-------|--------------|---------------|--------------------------|
-| D1000 Gen1 | [Transmitted CAN Packets](../../../../../Battery_Management_Systems/Prohelion_BMS_D1000_Gen1/Communications_Protocol/Transmitted_CAN_Packets.md) | [BMS State Machine](../../../../../Battery_Management_Systems/Prohelion_BMS_D1000_Gen1/Operation/BMS_State_Machine.md) | Not listed separately |
-| D1000 Gen2, Firmware V1.2 | [Messages and Signals](../../../../../Battery_Management_Systems/Prohelion_BMS_D1000_Gen2/Firmware/V1.2/Messages_and_Signals.md) (BMS Info message) | [State Machine](../../../../../Battery_Management_Systems/Prohelion_BMS_D1000_Gen2/Firmware/V1.2/State_Machine.md) | [Configuration Parameters](../../../../../Battery_Management_Systems/Prohelion_BMS_D1000_Gen2/Firmware/V1.2/Configuration_Parameters.md) |
-| D1000 Gen2, Firmware V1.1 | [Messages and Signals](../../../../../Battery_Management_Systems/Prohelion_BMS_D1000_Gen2/Firmware/V1.1/Messages_and_Signals.md) (BMS Info message) | [State Machine](../../../../../Battery_Management_Systems/Prohelion_BMS_D1000_Gen2/Firmware/V1.1/State_Machine.md) | [Configuration Parameters](../../../../../Battery_Management_Systems/Prohelion_BMS_D1000_Gen2/Firmware/V1.1/Configuration_Parameters.md) |
-| M48 Gen1 | Not listed separately | [Software Specifications](../../../../../Battery_Management_Systems/Prohelion_BMS_M48_Gen1/Software_Specifications.md) | [Software Specifications](../../../../../Battery_Management_Systems/Prohelion_BMS_M48_Gen1/Software_Specifications.md) |
+| D1000 Gen1 | [Transmitted CAN Packets](../../../../Battery_Management_Systems/Prohelion_BMS_D1000_Gen1/Communications_Protocol/Transmitted_CAN_Packets.md) | [BMS State Machine](../../../../Battery_Management_Systems/Prohelion_BMS_D1000_Gen1/Operation/BMS_State_Machine.md) | Not listed separately |
+| D1000 Gen2, Firmware V1.2 | [Messages and Signals](../../../../Battery_Management_Systems/Prohelion_BMS_D1000_Gen2/Firmware/V1.2/Messages_and_Signals.md) (BMS Info message) | [State Machine](../../../../Battery_Management_Systems/Prohelion_BMS_D1000_Gen2/Firmware/V1.2/State_Machine.md) | [Configuration Parameters](../../../../Battery_Management_Systems/Prohelion_BMS_D1000_Gen2/Firmware/V1.2/Configuration_Parameters.md) |
+| D1000 Gen2, Firmware V1.1 | [Messages and Signals](../../../../Battery_Management_Systems/Prohelion_BMS_D1000_Gen2/Firmware/V1.1/Messages_and_Signals.md) (BMS Info message) | [State Machine](../../../../Battery_Management_Systems/Prohelion_BMS_D1000_Gen2/Firmware/V1.1/State_Machine.md) | [Configuration Parameters](../../../../Battery_Management_Systems/Prohelion_BMS_D1000_Gen2/Firmware/V1.1/Configuration_Parameters.md) |
+| M48 Gen1 | Not listed separately | [Software Specifications](../../../../Battery_Management_Systems/Prohelion_BMS_M48_Gen1/Software_Specifications.md) | [Software Specifications](../../../../Battery_Management_Systems/Prohelion_BMS_M48_Gen1/Software_Specifications.md) |
 
 The M48 Gen2, C48 Gen2, and C20 Gen1 have no separate reference page.
 
@@ -103,10 +103,10 @@ Only a D1000 Gen1 node has a PCB temperature (**PCB TEMP**).
 A D1000 Gen1 or C20 Gen1 node has one cell-temperature sensor (**CELL TEMP**).
 A D1000 Gen2, M48 Gen1, M48 Gen2, or C48 Gen2 node has four (**CELL TEMP 1** to **CELL TEMP 4**).
 A negative voltage is a trust error, where the two redundant measurement channels disagree, and the table shows it as a positive number.
-The value `-32768` indicates a cell position that the BMU has not configured as present, as described in [Transmitted CAN Packets](../../../../../Battery_Management_Systems/Prohelion_BMS_D1000_Gen1/Communications_Protocol/Transmitted_CAN_Packets.md).
+The value `-32768` indicates a cell position that the BMU has not configured as present, as described in [Transmitted CAN Packets](../../../../Battery_Management_Systems/Prohelion_BMS_D1000_Gen1/Communications_Protocol/Transmitted_CAN_Packets.md).
 
 <figure markdown>
-![Node Telemetry table listing each CMU and the voltage of each cell it monitors](../../../images/node_data.png)
+![Node Telemetry table listing each CMU and the voltage of each cell it monitors](../../images/node_data.png)
 <figcaption>Prohelion CMU</figcaption>
 </figure>
 

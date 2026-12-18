@@ -142,7 +142,7 @@ flowchart LR
 </figure>
 
 Only the tags that a historian records have older values, and a window with no designated historian shows only the values in memory.
-Refer to [Designated historian](../../../Components/Historians/Designated_Historian.md) for how to choose the historian.
+Refer to [Designated historian](../../../Components/Historians/index.md#designated-historian) for how to choose the historian.
 For older values, configure and enable data logging for the profile, as described in [How to configure data logging](../../../How_To_Guides/Configure_Data_Logging.md).
 A binding with a window that reaches further back looks like this:
 

@@ -60,7 +60,7 @@ The capture has a collection selected and example values in **Update interval (s
 | **Auto connect** | **Logger settings** | On or off | On | Starts the historian when the profile loads. When it is off, start the historian with **Start Logger** from its menu. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
 | **Logging mode** | **Logger settings** | Choice | `Snapshot` | What is written on each interval: `Snapshot`, `On Change`, or `Everything`. Refer to [Logging modes](../Logging_Modes.md). |
 | **Retention (days)** | **Data storage** | Whole number | `30` | After each write, Profinity deletes samples older than this many days. |
-| **Designated tag historian reader** | **Data storage** | On or off | On | Makes this historian the one that dashboards and integrations read older tag history from. Turn it on for exactly one historian in the profile. Refer to [Designated historian](Designated_Historian.md). |
+| **Designated tag historian reader** | **Data storage** | On or off | On | Makes this historian the one that dashboards and integrations read older tag history from. Turn it on for exactly one historian in the profile. Refer to [Designated historian](index.md#designated-historian). |
 
 Because the default is on, turn **Designated tag historian reader** off on this historian when another historian in the profile is already the reader.
 When two or more historians have it on, Profinity uses none of them, and windows of older history return no data.
@@ -114,7 +114,7 @@ Unloading a profile leaves the file in place, because only removing the componen
 
 ## Reading history back
 
-The designated historian serves the older part of a dashboard's time window and of the history that integrations request, as described in [Designated historian](Designated_Historian.md).
+The designated historian serves the older part of a dashboard's time window and of the history that integrations request, as described in [Designated historian](index.md#designated-historian).
 
 !!! info "Moving a component starts a new history"
     The historian records each tag under its path, so moving a component to another place in the tag tree starts a new series at the new path.

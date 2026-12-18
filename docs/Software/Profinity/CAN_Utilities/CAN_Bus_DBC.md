@@ -14,7 +14,7 @@ For the moment, Profinity provides a DBC Viewer.
 The DBC Viewer takes a DBC file and shows the CAN bus traffic travelling through Profinity as Messages and Signals.
 
 Many of the components that Profinity supports have DBC support built in.
-Examples are the [Elmar Solar MPPT](../Components/MPPT/Elmar_Solar_MPPT.md) (Maximum Power Point Tracker) and the [WaveSculptor](../Components/Motor_Controller/index.md).
+Examples are the [Elmar Solar MPPT](../Components/MPPT/Elmar_Solar_MPPT.md) (Maximum Power Point Tracker) and the [WaveSculptor](../Components/Motor_Controller/WaveSculptor.md).
 These components show their Messages and Signals from their own built-in DBC.
 
 Prohelion publishes the DBC files that describe its devices with the hardware documentation.

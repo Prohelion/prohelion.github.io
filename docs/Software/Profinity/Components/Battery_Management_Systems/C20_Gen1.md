@@ -31,7 +31,7 @@ flowchart LR
 
 ## Quick start
 
-You need the **Modify components** permission, and a [CAN adapter](../../CAN_Bus_Protocols/index.md) in the profile that connects to the BMU's CAN bus.
+You need the **Modify components** permission, and a [CAN adapter](../CAN_Bus_Protocols/index.md) in the profile that connects to the BMU's CAN bus.
 
 1. Select **ADD COMPONENT**, then select **Prohelion C20 Gen1 BMS** in the **Battery Management Systems** group.
 2. Keep **Base address** at `0x100`, or enter the BMU's base address.
@@ -44,14 +44,14 @@ The settings dialog shows **Component identifier**, with the component's **Name*
 To change the settings after you add the BMU, select **Change Settings** on its dashboard.
 
 <figure markdown>
-![The C20 Gen1 BMU settings dialog on its Settings tab, with the Component identifier and Device settings groups](../../../images/bmu-c20-gen1-settings.png)
+![The C20 Gen1 BMU settings dialog on its Settings tab, with the Component identifier and Device settings groups](../../images/bmu-c20-gen1-settings.png)
 <figcaption>C20 Gen1 BMU settings</figcaption>
 </figure>
 
 | Setting | Group | Type | Default | Effect |
 |---|---|---|---|---|
 | **Name** | **Component identifier** | Text | `Prohelion C20 Gen1 BMS` | The name of the BMU, which must be unique in the profile, ignoring capitals. Required. |
-| **Tag tree path** | **Component identifier** | Text | `/` | The folder in the tag tree that holds the BMU's tags, with **Name** added to it. Refer to [Nest a component in the tag tree](../../../Tags/Selecting_Tags/Nest_a_Component_in_the_Tag_Tree.md). |
+| **Tag tree path** | **Component identifier** | Text | `/` | The folder in the tag tree that holds the BMU's tags, with **Name** added to it. Refer to [Nest a component in the tag tree](../../Tags/Selecting_Tags/Nest_a_Component_in_the_Tag_Tree.md). |
 | **Milliseconds valid** | **Device settings** | Whole number | `5000` | How long, in milliseconds, a message from the BMU stays valid, from 1 to 60000. When no message arrives within this time, Profinity treats the connection as lost. |
 | **Base address** | **Device settings** | Hexadecimal number | `0x100` | The BMU's base CAN address. Enter it in hexadecimal. The `0x` prefix is optional, so `100` and `0x100` are the same address. |
 

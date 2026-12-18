@@ -20,7 +20,7 @@ Before you begin:
 - Add the BMU to a profile and check that it reports data, as described in [Prohelion BMU](index.md).
 - Changing settings needs the **Modify components** permission.
 - Flashing firmware needs the **Modify profiles** and **Allow firmware actions** permissions, and the `.bin` firmware file for your model.
-- Flashing a Gen1 BMU needs a [CAN to Ethernet bridge](../../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/index.md) in the profile, or a [Prohelion Virtual CAN Bus Adapter](../../CAN_Bus_Protocols/Virtual_CAN_Adapter.md) together with another CAN adapter that carries the traffic. You can flash a Gen2 BMU through the CAN adapter it already uses.
+- Flashing a Gen1 BMU needs a [CAN to Ethernet bridge](../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/index.md) in the profile, or a [Prohelion Virtual CAN Bus Adapter](../CAN_Bus_Protocols/Virtual_CAN_Adapter.md) together with another CAN adapter that carries the traffic. You can flash a Gen2 BMU through the CAN adapter it already uses.
 
 ## Change the BMU configuration
 
@@ -34,7 +34,7 @@ Before you begin:
 4. Change the setting. Profinity writes each setting to the BMU as you change it.
 
 <figure markdown>
-![Change Settings dialog with the Firmware Settings tab showing the BMU firmware configuration parameters](../../../images/update_bmu_firmware_config.png)
+![Change Settings dialog with the Firmware Settings tab showing the BMU firmware configuration parameters](../../images/update_bmu_firmware_config.png)
 <figcaption>The Firmware Settings tab of the BMU settings dialog</figcaption>
 </figure>
 
@@ -44,7 +44,7 @@ To return to the saved settings on a Gen2 BMU, select **CLICK TO UPDATE FIRMWARE
 On a Gen1 BMU, set each value back by hand.
 
 Each D1000 Gen2 parameter has a User or Admin permission level, which the configuration parameters page for the model lists.
-The M48 Gen1 parameters are on its [Software Specifications](../../../../../Battery_Management_Systems/Prohelion_BMS_M48_Gen1/Software_Specifications.md) page.
+The M48 Gen1 parameters are on its [Software Specifications](../../../../Battery_Management_Systems/Prohelion_BMS_M48_Gen1/Software_Specifications.md) page.
 
 ## Unlock the Admin firmware parameters {#unlock-administration-firmware-parameters}
 
@@ -81,8 +81,8 @@ Each signed-in user holds their own session.
 
 When the progress completes, check that the BMU dashboard shows data from the BMU again.
 
-Profinity keeps the uploaded file in the `firmware` folder of the active profile, described in [Profile folders](../../../Administration/Profile_Folders.md).
-For the M48 Gen1, the hardware manual's [M48 Gen1 Firmware Update Procedure](../../../../../Battery_Management_Systems/Prohelion_BMS_M48_Gen1/Firmware_update_procedure.md) covers the CAN bus requirements in full.
+Profinity keeps the uploaded file in the `firmware` folder of the active profile, described in [Profile folders](../../Administration/Profile_Folders.md).
+For the M48 Gen1, the hardware manual's [M48 Gen1 Firmware Update Procedure](../../../../Battery_Management_Systems/Prohelion_BMS_M48_Gen1/Firmware_update_procedure.md) covers the CAN bus requirements in full.
 
 ## Troubleshooting
 

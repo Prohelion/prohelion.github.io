@@ -18,7 +18,7 @@ To add one, refer to [How to add a component to your profile](../How_To_Guides/A
 - [Industrial protocols](Industrial_Protocols/index.md): poll BACnet, EtherNet/IP, Modbus, Open Platform Communications Unified Architecture (OPC UA) or S7 devices into tags, or expose tags as an OPC UA server.
 - [Battery management systems](Battery_Management_Systems/index.md): add a Prohelion Battery Management Unit (BMU), read its dashboard and update its firmware.
 - [Chargers and power supplies](Chargers_and_Power/index.md): add a TDK, Siglent, or Elcon charger, set its limits and start a charge.
-- [Motor controllers](Motor_Controller/index.md): add a WaveSculptor, read its dashboard and update its configuration and firmware.
+- [Motor controllers](Motor_Controller/WaveSculptor.md): add a WaveSculptor, read its dashboard and update its configuration and firmware.
 - [Elmar Solar MPPT](MPPT/Elmar_Solar_MPPT.md): monitor an Elmar Solar maximum power point tracker.
 
 ## Store, send, and share data

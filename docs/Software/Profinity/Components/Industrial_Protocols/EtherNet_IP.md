@@ -28,7 +28,7 @@ flowchart LR
 </figure>
 
 !!! info "Licence required"
-    The EtherNet/IP plugin requires the **Industrial Protocols** licensed component group, and [Install an industrial protocol plugin](Industrial_Protocol_Components.md#install-a-plugin) explains how to obtain, install, and licence it.
+    The EtherNet/IP plugin requires the **Industrial Protocols** licensed component group, and [Install an industrial protocol plugin](index.md#install-a-plugin) explains how to obtain, install, and licence it.
 
 Add an EtherNetIP PLC to your [Profile](../../Getting_Started/Profiles.md) from the **Industrial Protocols** group of the **AVAILABLE COMPONENTS** list, as described in [How to add a component to your profile](../../How_To_Guides/Add_Component_to_Profile.md).
 Add one component for each PLC you want to read.
@@ -39,7 +39,7 @@ The component does not browse the PLC's CIP objects to discover tags for you. On
 
 ## Quick start
 
-**You need** the **Industrial Protocols** licensed component group, as described in [Install an industrial protocol plugin](Industrial_Protocol_Components.md#install-a-plugin), and network access to the PLC.
+**You need** the **Industrial Protocols** licensed component group, as described in [Install an industrial protocol plugin](index.md#install-a-plugin), and network access to the PLC.
 
 1. Select **ADD COMPONENT**, then select **EtherNetIP PLC** in the **Industrial Protocols** group.
 2. On the **Communications** tab, set **Gateway** to the IP address of the PLC, or of the gateway module that the PLC sits behind. The default is `127.0.0.1`.
@@ -87,7 +87,7 @@ With **Auto connect** on, Profinity keeps trying to connect when the PLC is down
 The point map lists the PLC tags to read.
 Each row becomes one tag.
 
-For folders and **Browse**, refer to [Industrial protocol components](Industrial_Protocol_Components.md#point-map).
+For folders and **Browse**, refer to [Industrial protocols](index.md#point-map).
 On a ControlLogix, CompactLogix or Micro800 controller, select **SAVE** in the component settings, then wait until the PLC is connected before **Browse** lists its tags.
 A PLC-5 or SLC has no symbol list, so type the file address, for example `N7:0`.
 

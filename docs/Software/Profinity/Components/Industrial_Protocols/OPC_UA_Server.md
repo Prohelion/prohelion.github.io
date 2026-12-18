@@ -24,7 +24,7 @@ flowchart LR
 
 You need:
 
-- An edition with the **Industrial Protocols** licensed component group, and the OPC UA plugin installed, as described in [Install an industrial protocol plugin](Industrial_Protocol_Components.md#install-a-plugin).
+- An edition with the **Industrial Protocols** licensed component group, and the OPC UA plugin installed, as described in [Install an industrial protocol plugin](index.md#install-a-plugin).
 - The **Security administration** permission to view the component dashboard in step 5.
 
 1. Select **ADD COMPONENT**, then select **OPC UA Server** in the **Industrial Protocols** group.

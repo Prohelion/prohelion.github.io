@@ -62,6 +62,6 @@ Selecting **STOP** stops the charger and disengages the pack.
 
 | What you see | Cause | What to do |
 |---|---|---|
-| You cannot select **START** | The BMU has **Control pack** off, so Profinity cannot engage the pack. | Turn on **Control pack** in the BMU settings, as described in [Prohelion BMU](../Battery_Management_Systems/Prohelion_BMU/index.md). |
+| You cannot select **START** | The BMU has **Control pack** off, so Profinity cannot engage the pack. | Turn on **Control pack** in the BMU settings, as described in [Prohelion BMU](../Battery_Management_Systems/index.md). |
 | The message stays on **Ready**, or **START** returns | Profinity did not start the charge, because a start stage failed or the charger did not provide current within five seconds. | Read the Profinity log for the error that names the failed stage, fix that cause, then select **START** again. |
 | The charge stops and the pack disengages without you selecting **STOP** | The battery management system or the charger goes into an error state, or stops reporting normally, during the charge. | Check the status of the battery management system and the charger, correct the fault, then select **START** again. Profinity stops the charge and disengages the pack. |

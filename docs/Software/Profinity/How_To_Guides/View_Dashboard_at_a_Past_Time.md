@@ -11,7 +11,7 @@ last_reviewed: 2026-11-04
 Use the **VIEW AT A TIME** and **LIVE** control in the title bar of a dashboard to switch from live values to the values from an earlier time.
 You can then step forward and back through them.
 The control appears only on a dashboard that has a title bar, and only when the profile has a designated historian that holds history for the tags on the dashboard.
-Set up the historian with [Designated historian](../Components/Historians/Designated_Historian.md), and record the history with [How to configure data logging](./Configure_Data_Logging.md).
+Set up the historian with [Designated historian](../Components/Historians/index.md#designated-historian), and record the history with [How to configure data logging](./Configure_Data_Logging.md).
 
 <figure markdown>
 ![A dashboard title bar with the VIEW AT A TIME and LIVE control, and the time picker open beneath it showing a calendar month, the hour and minute lists with step buttons on either side, and the VIEW button](../images/view-at-a-time-picker.png)
@@ -41,7 +41,7 @@ Selecting **LIVE** returns the control to **LIVE**, and the values update as new
 
 | What you see | Cause | What to do |
 |--------------|-------|------------|
-| The **VIEW AT A TIME** and **LIVE** control does not appear | The profile has no designated historian, more than one, or the Historians feature is not licensed. | Refer to [Designated historian](../Components/Historians/Designated_Historian.md) and [Licensing](../Licensing.md). |
+| The **VIEW AT A TIME** and **LIVE** control does not appear | The profile has no designated historian, more than one, or the Historians feature is not licensed. | Refer to [Designated historian](../Components/Historians/index.md#designated-historian) and [Licensing](../Licensing.md). |
 | **VIEW AT A TIME** is greyed out, or the picker shows "No stored samples for the tags on this dashboard yet." | The historian holds no values for the tags on the dashboard. | Check that data logging records the tags, as described in [How to configure data logging](./Configure_Data_Logging.md), and wait until the historian stores values. |
 | A chart is empty or has gaps at the chosen time | A chart window reaches further back than the stored values. | Choose a later time, or refer to [Live and past data](../Customising_Profinity/Dashboards/Data_Binding/index.md#live-and-past-data) to see how a window fills. |
 

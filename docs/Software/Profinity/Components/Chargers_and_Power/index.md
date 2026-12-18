@@ -46,7 +46,7 @@ flowchart LR
 
 Every charger component sits in the **Chargers & Power Supplies** group.
 It charges through a Prohelion BMU in the same Profile with **Control pack** on, because Profinity engages and disengages the pack for each charge.
-**Control pack** is off by default, and [Prohelion BMU](../Battery_Management_Systems/Prohelion_BMU/index.md) describes it.
+**Control pack** is off by default, and [Prohelion BMU](../Battery_Management_Systems/index.md) describes it.
 To use the charging controls, a user needs the **Control charging** permission, as described in [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md).
 
 Each charger asks for the limits of the wall circuit that feeds it.

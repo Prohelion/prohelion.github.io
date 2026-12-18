@@ -76,7 +76,7 @@ The capture holds a masked connection string, an example **Table name**, and a s
 
 | Setting | Group | Type | Default | Effect |
 |---|---|---|---|---|
-| **Designated tag historian reader** | **Data storage** | On or off | Off | Makes this historian the store that answers long-range history queries. Enable it on one component only. Refer to [Designated historian](Designated_Historian.md). |
+| **Designated tag historian reader** | **Data storage** | On or off | Off | Makes this historian the store that answers long-range history queries. Enable it on one component only. Refer to [Designated historian](index.md#designated-historian). |
 
 ## Table layout
 

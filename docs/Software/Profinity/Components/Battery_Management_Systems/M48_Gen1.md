@@ -10,7 +10,7 @@ last_reviewed: 2026-12-17
 
 The **Prohelion M48 Gen1 BMS** component connects Profinity to the Battery Management Unit (BMU) of an M48 Gen1, the first generation of the Prohelion 48 V Battery Management System (BMS).
 It sits in the **Battery Management Systems** group, and reads the BMU's CAN messages through a CAN adapter in the same profile, as the diagram shows.
-The [M48 Gen1 documentation](../../../../../Battery_Management_Systems/Prohelion_BMS_M48_Gen1/index.md) describes the hardware.
+The [M48 Gen1 documentation](../../../../Battery_Management_Systems/Prohelion_BMS_M48_Gen1/index.md) describes the hardware.
 
 Profinity monitors an M48 Gen1 and has no control of its pack.
 A charger dashboard with this BMU selected shows **Battery control limited**, and monitors the charger without controlling the charge.
@@ -32,7 +32,7 @@ flowchart LR
 
 ## Quick start
 
-You need the **Modify components** permission, and a [CAN adapter](../../CAN_Bus_Protocols/index.md) in the profile that connects to the BMU's CAN bus.
+You need the **Modify components** permission, and a [CAN adapter](../CAN_Bus_Protocols/index.md) in the profile that connects to the BMU's CAN bus.
 
 1. Select **ADD COMPONENT**, then select **Prohelion M48 Gen1 BMS** in the **Battery Management Systems** group.
 2. Keep **Base address** at `0x600`, or enter the BMU's base address.
@@ -45,16 +45,16 @@ The settings dialog shows **Component identifier**, with the component's **Name*
 To change the settings after you add the BMU, select **Change Settings** on its dashboard.
 
 <figure markdown>
-![The M48 Gen1 BMU settings dialog on its Settings tab, with the Component identifier and Device settings groups](../../../images/bmu-m48-gen1-settings.png)
+![The M48 Gen1 BMU settings dialog on its Settings tab, with the Component identifier and Device settings groups](../../images/bmu-m48-gen1-settings.png)
 <figcaption>M48 Gen1 BMU settings</figcaption>
 </figure>
 
 | Setting | Group | Type | Default | Effect |
 |---|---|---|---|---|
 | **Name** | **Component identifier** | Text | `Prohelion M48 Gen1 BMS` | The name of the BMU, which must be unique in the profile, ignoring capitals. Required. |
-| **Tag tree path** | **Component identifier** | Text | `/` | The folder in the tag tree that holds the BMU's tags, with **Name** added to it. Refer to [Nest a component in the tag tree](../../../Tags/Selecting_Tags/Nest_a_Component_in_the_Tag_Tree.md). |
+| **Tag tree path** | **Component identifier** | Text | `/` | The folder in the tag tree that holds the BMU's tags, with **Name** added to it. Refer to [Nest a component in the tag tree](../../Tags/Selecting_Tags/Nest_a_Component_in_the_Tag_Tree.md). |
 | **Milliseconds valid** | **Device settings** | Whole number | `5000` | How long, in milliseconds, a message from the BMU stays valid, from 1 to 60000. When no message arrives within this time, Profinity treats the connection as lost. |
-| **Base address** | **Device settings** | Hexadecimal number | `0x600` | The BMU's base CAN address, as described in [M48 Gen1 CAN Communication](../../../../../Battery_Management_Systems/Prohelion_BMS_M48_Gen1/CAN_Communication.md). Enter it in hexadecimal. The `0x` prefix is optional, so `600` and `0x600` are the same address. |
+| **Base address** | **Device settings** | Hexadecimal number | `0x600` | The BMU's base CAN address, as described in [M48 Gen1 CAN Communication](../../../../Battery_Management_Systems/Prohelion_BMS_M48_Gen1/CAN_Communication.md). Enter it in hexadecimal. The `0x` prefix is optional, so `600` and `0x600` are the same address. |
 
 ## Troubleshooting
 

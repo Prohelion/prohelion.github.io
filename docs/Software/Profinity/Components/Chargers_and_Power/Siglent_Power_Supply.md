@@ -129,4 +129,4 @@ Replace `SUPPLY_IP_ADDRESS` with the IP address of the supply, and set `chargerC
 | **DC OUTPUT** is red during a charge | Profinity asks the channel for current and the channel delivers none. | Check the connection between the channel output and the pack, and check the supply for a protection fault. |
 
 For the reasons a charge stops or fails to start, refer to [Start a charge](Start_a_Charge.md).
-The BMU that the supply charges is described in [Prohelion BMU](../Battery_Management_Systems/Prohelion_BMU/index.md).
+The BMU that the supply charges is described in [Prohelion BMU](../Battery_Management_Systems/index.md).

@@ -98,5 +98,5 @@ The adapter dashboard has a connection switch in its title bar, which reads **OF
 | The adapter is not discovered | Discovery depends on the adapter type and the network. | Add the adapter by its type and enter its settings, as in step 2 of [Add the adapter in Profinity](#add-the-adapter-in-profinity). |
 | The connection to the bridge fails | A bridge in TCP mode accepts one connection at a time, and one that was connected and disconnected rapidly rejects new TCP connections for a short time. | Check that no other program is connected to the bridge, wait 30 seconds to a minute, then turn on the switch in the title bar of the adapter dashboard again. Refer to [Common Problems & Solutions](../../../Solar_Car_Racing/CAN_Ethernet_Bridge/Common_Problems_And_Solutions.md). |
 
-Next, add the devices on the bus, such as a [Prohelion BMU](../Components/Battery_Management_Systems/Prohelion_BMU/index.md), and watch their messages as described in [How to send and receive CAN bus messages](./Send_Receive_CAN_Bus.md).
+Next, add the devices on the bus, such as a [Prohelion BMU](../Components/Battery_Management_Systems/index.md), and watch their messages as described in [How to send and receive CAN bus messages](./Send_Receive_CAN_Bus.md).
 For the bridge manual and datasheet, refer to [CAN Bus to Ethernet Bridge](../../../Solar_Car_Racing/CAN_Ethernet_Bridge/index.md).

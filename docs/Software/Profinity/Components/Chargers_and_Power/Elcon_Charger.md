@@ -124,4 +124,4 @@ Set the limits to match the charger and the wall circuit.
 | **COMMUNICATIONS** turns red during a charge | The charger has stopped receiving the commands Profinity sends. | Check that the CAN adapter can send on the bus, and check **Elcon command CAN bus ID** against the charger. |
 
 For the reasons a charge stops or fails to start, refer to [Start a charge](Start_a_Charge.md).
-The BMU that the charger charges is described in [Prohelion BMU](../Battery_Management_Systems/Prohelion_BMU/index.md).
+The BMU that the charger charges is described in [Prohelion BMU](../Battery_Management_Systems/index.md).

@@ -107,7 +107,7 @@ Expand the **MORE DETAILS** banner to see these readings:
 - MOSFET, controller, and power connector temperatures.
 - The auxiliary 12 V and 3 V supply and battery-side output voltages.
 
-The [Prohelion BMU](../Battery_Management_Systems/Prohelion_BMU/index.md) page describes the state of a connected battery.
+The [Prohelion BMU](../Battery_Management_Systems/index.md) page describes the state of a connected battery.
 
 ## Tags
 
