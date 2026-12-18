@@ -435,8 +435,6 @@ plugins:
         'Profinity_Software/Profinity_Version_2.3/Components/Battery_Management_Systems/Prohelion_BMU.md': 'Software/Profinity/Components/Battery_Management_Systems/Prohelion_BMU/index.md'
         'Profinity_Software/Profinity_Version_2.3/Components/Battery_Management_Systems/Update_BMU_Configuration_and_Firmware.md': 'Software/Profinity/Components/Battery_Management_Systems/Prohelion_BMU/Update_BMU_Configuration_and_Firmware.md'
         'Profinity_Software/Profinity_Version_2.3/Components/CAN_Bus_Protocols/index.md': 'Software/Profinity/Components/CAN_Bus_Protocols/index.md'
-        'Profinity_Software/Profinity_Version_2.3/Components/CAN_Bus_Protocols/CAN_Bus_Adapter_Settings.md': 'Software/Profinity/Components/CAN_Bus_Protocols/CAN_Bus_Adapter_Settings.md'
-        'Profinity_Software/Profinity_Version_2.3/Components/CAN_Bus_Protocols/CAN_Bus_Adapter_Troubleshooting.md': 'Software/Profinity/Components/CAN_Bus_Protocols/CAN_Bus_Adapter_Troubleshooting.md'
         'Profinity_Software/Profinity_Version_2.3/Components/CAN_Bus_Protocols/CAN_Bus_Adapters.md': 'Software/Profinity/Components/CAN_Bus_Protocols/index.md'
         'Profinity_Software/Profinity_Version_2.3/Components/CAN_Bus_Protocols/Virtual_CAN_Adapter.md': 'Software/Profinity/Components/CAN_Bus_Protocols/Virtual_CAN_Adapter.md'
         'Profinity_Software/Profinity_Version_2.3/Components/Chargers_and_Power/index.md': 'Software/Profinity/Components/Chargers_and_Power/index.md'

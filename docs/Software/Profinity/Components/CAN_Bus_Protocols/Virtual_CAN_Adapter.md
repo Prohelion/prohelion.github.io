@@ -100,7 +100,7 @@ Profinity can only select the network interface.
     This joins two separate CAN bus networks into one virtual bus over Ethernet.
     Two bridges on the same CAN bus that are also on the same Ethernet network form a cyclic network.
     Give each bridge a unique bus number unless you are joining two buses deliberately.
-    Refer to [Network Topologies](../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/User_Manual/Network_Topologies.md) and the [bus number guidance](CAN_Bus_Adapter_Settings.md#tritium-can-to-ethernet-bridge) for the physical bridge.
+    Refer to [Network Topologies](../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/User_Manual/Network_Topologies.md) and the [bus number guidance](Tritium_CAN_to_Ethernet_Bridge.md#settings) for the physical bridge.
 
 ## Tags
 

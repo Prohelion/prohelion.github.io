@@ -96,7 +96,7 @@ Each component has a coloured indicator on its icon that displays the operationa
 | What you see | Cause | What to do |
 |---|---|---|
 | A red indicator | The component is in an error state. | Check the [logs](../Administration/Logs_Config.md). |
-| The component stays red, or shows an empty lamp, after you add it | The most common cause is an adapter that is not connected. The CAN bus may also not be delivering data. | Refer to [CAN bus adapter troubleshooting](../Components/CAN_Bus_Protocols/CAN_Bus_Adapter_Troubleshooting.md), which covers the usual causes and fixes for an adapter. |
+| The component stays red, or shows an empty lamp, after you add it | The most common cause is an adapter that is not connected. The CAN bus may also not be delivering data. | Refer to [Adapter status](../Components/CAN_Bus_Protocols/index.md#adapter-status) and the **Troubleshooting** table on the adapter's page, which cover the usual causes and fixes. |
 | An outlined lamp | The component is switched off, has not started, or is still making its first connection attempt. | Check **Auto connect**, and start the component. |
 
 ## Connect the component
