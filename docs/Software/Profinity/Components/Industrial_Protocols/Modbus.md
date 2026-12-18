@@ -18,8 +18,10 @@ Profinity acts as a Modbus master only, not as a Modbus slave or server.
 <figure markdown>
 ```mermaid
 flowchart LR
-    Slave["Modbus slave"]
-    subgraph Profinity
+    subgraph Hardware["Hardware"]
+        Slave["Modbus slave"]
+    end
+    subgraph Profinity["Profinity"]
         Component["Modbus Device"] --> Tags
     end
     Slave --> Component
@@ -28,7 +30,7 @@ flowchart LR
 </figure>
 
 !!! info "Licence required"
-    The Modbus plugin requires the **Industrial Protocols** licensed component group, and [Install an industrial protocol plugin](Install_an_Industrial_Protocol_Plugin.md) explains how to obtain, install, and licence it.
+    The Modbus plugin requires the **Industrial Protocols** licensed component group, and [Install an industrial protocol plugin](Industrial_Protocol_Components.md#install-a-plugin) explains how to obtain, install, and licence it.
 
 Add a Modbus Device to your [Profile](../../Getting_Started/Profiles.md) from the **Industrial Protocols** group of the **AVAILABLE COMPONENTS** list, as described in [How to add a component to your profile](../../How_To_Guides/Add_Component_to_Profile.md).
 Add one component for each slave you want to read.
@@ -46,7 +48,7 @@ To view the dashboard, sign in as a user who can see the component.
 5. If **Auto connect** is off, which is its default, select **Connect / Disconnect** from the component's menu to start polling.
 6. On the component dashboard, check that **STATUS** shows **Connected** and **CONNECTED** is true.
 
-## Communications settings
+## Settings
 
 The settings dialog has **Settings**, **Communications**, **Points**, and **Security** tabs.
 **Name** is in the **Component identifier** group of the **Settings** tab, with **Tag tree path**, and must be unique within the profile.
@@ -61,38 +63,38 @@ Every other setting is on the **Communications** tab, and **Connection mode** de
 
 The **Communications** group applies in both modes.
 
-| Setting | Type | Default | Description |
-|---|---|---|---|
-| **Connection mode** | Choice | `TCP` | `TCP` or `RTU`. Selects whether the tab shows the **TCP settings** group or the **Serial settings** group. The profile file holds `Tcp` or `Rtu`. |
-| **Unit ID** | Whole number | `1` | The Modbus unit (slave) address. Between `0` and `255`. |
-| **Poll interval (ms)** | Time | `1000` | How often Profinity reads the point map, in milliseconds. Between `50` and `600000`. |
-| **Request timeout (ms)** | Time | `1000` | How long Profinity waits for the slave to answer a request, in milliseconds. Between `50` and `60000`. |
-| **Reconnect delay (ms)** | Time | `2000` | How long Profinity waits between connection attempts, in milliseconds. Between `0` and `600000`. |
-| **Auto connect** | On or off | Off | Connects automatically when the profile loads. Off by default, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md#the-auto-connect-switch). |
+| Setting | Group | Type | Default | Effect |
+|---|---|---|---|---|
+| **Connection mode** | **Communications** | Choice | `TCP` | `TCP` or `RTU`. Selects whether the tab shows the **TCP settings** group or the **Serial settings** group. The profile file holds `Tcp` or `Rtu`. |
+| **Unit ID** | **Communications** | Whole number | `1` | The Modbus unit (slave) address. Between `0` and `255`. |
+| **Poll interval (ms)** | **Communications** | Time | `1000` | How often Profinity reads the point map, in milliseconds. Between `50` and `600000`. |
+| **Request timeout (ms)** | **Communications** | Time | `1000` | How long Profinity waits for the slave to answer a request, in milliseconds. Between `50` and `60000`. |
+| **Reconnect delay (ms)** | **Communications** | Time | `2000` | How long Profinity waits between connection attempts, in milliseconds. Between `0` and `600000`. |
+| **Auto connect** | **Communications** | On or off | Off | Connects automatically when the profile loads. Off by default, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md#the-auto-connect-switch). |
 
 With **Auto connect** on, Profinity keeps trying to connect when the device is down at start and after a connection is lost, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md). With **Auto connect** off, it connects only after you switch the component on.
 
 With **Connection mode** set to `TCP`, the **TCP settings** group follows.
 
-| Setting | Type | Default | Description |
-|---|---|---|---|
-| **Host** | Text | `127.0.0.1` | The IP address of the slave. Required. |
-| **Port** | Whole number | `502` | The TCP port. Between `1` and `65535`. |
+| Setting | Group | Type | Default | Effect |
+|---|---|---|---|---|
+| **Host** | **TCP settings** | Text | `127.0.0.1` | The IP address of the slave. Required. |
+| **Port** | **TCP settings** | Whole number | `502` | The TCP port. Between `1` and `65535`. |
 
 With **Connection mode** set to `RTU`, the **Serial settings** group takes the place of **TCP settings**.
 
-| Setting | Type | Default | Description |
-|---|---|---|---|
-| **Serial port** | Choice | Empty | The serial port the slave is connected to. Required for RTU. |
-| **Baud rate** | Whole number | `9600` | The serial baud rate. |
-| **Parity** | Choice | `None` | The serial parity. |
-| **Data bits** | Whole number | `8` | `7` or `8`. |
-| **Stop bits** | Choice | `One` | The number of stop bits. |
+| Setting | Group | Type | Default | Effect |
+|---|---|---|---|---|
+| **Serial port** | **Serial settings** | Choice | Empty | The serial port the slave is connected to. Required for RTU. |
+| **Baud rate** | **Serial settings** | Whole number | `9600` | The serial baud rate. |
+| **Parity** | **Serial settings** | Choice | `None` | The serial parity. |
+| **Data bits** | **Serial settings** | Whole number | `8` | `7` or `8`. |
+| **Stop bits** | **Serial settings** | Choice | `One` | The number of stop bits. |
 
 Match the serial settings to those configured on the slave.
 If they differ, the slave does not answer.
 
-## Point map
+### Point map
 
 The point map lists the coils and registers to read.
 Each row becomes one tag.
@@ -127,6 +129,15 @@ Profinity writes only to the `HoldingRegister` and `Coil` tables.
 
 !!! warning "Writing to a device"
     Leave **Writable** off for any point that Profinity should only monitor, because a write changes the device.
+
+## Dashboard
+
+The component dashboard shows the connection **STATUS** (Connected, Not connected; retrying, or Disconnected) and whether the device is **CONNECTED**. **Disconnected** means polling has not started. **Not connected; retrying** means polling has started and the device is not connected yet. If the status is **Disconnected**, check the [Log](../../Administration/Logs_Config.md).
+It also shows the number of values read (**RECEIVED**) and values written (**SENT**).
+Use the **Connect / Disconnect** menu action to start or stop polling manually.
+Viewing the dashboard needs you to be signed in and allowed to see this component, as described under [Component and collection security](../../Administration/Users_and_Access/Component_And_Collection_Security/index.md).
+
+Polled values behave like any other tag, so they can be shown on a [dashboard](../Dashboard/Dashboard_Component.md), logged, watched by a rule, or read by a script.
 
 ## Example
 
@@ -164,18 +175,9 @@ Add it under `components:` in the `profile.yaml` file of the profile.
 
 Replace `SLAVE_IP_ADDRESS` with the IP address of your Modbus slave.
 Profinity fills in a missing or duplicate `id`, and a missing `tagTreeParentPath` (set to `/`), when it loads the profile, so you can leave them out. Set `name`, the connection settings and `points`. `type` names the component kind, so keep it as shown.
-Each value is a setting from the [Communications settings](#communications-settings) or a column from the [Point map](#point-map).
+Each value is a setting from the [Settings](#settings) or a column from the [Point map](#point-map).
 
-## Dashboard
-
-The component dashboard shows the connection **STATUS** (Connected, Not connected; retrying, or Disconnected) and whether the device is **CONNECTED**. **Disconnected** means polling has not started. **Not connected; retrying** means polling has started and the device is not connected yet. If the status is **Disconnected**, check the [Log](../../Administration/Logs_Config.md).
-It also shows the number of values read (**RECEIVED**) and values written (**SENT**).
-Use the **Connect / Disconnect** menu action to start or stop polling manually.
-Viewing the dashboard needs you to be signed in and allowed to see this component, as described under [Component and collection security](../../Administration/Users_and_Access/Component_And_Collection_Security/index.md).
-
-Polled values behave like any other tag, so they can be shown on a [dashboard](../Dashboard/Dashboard_Component.md), logged, watched by a rule, or read by a script.
-
-## If a point shows bad quality
+## Troubleshooting
 
 If a point cannot be read, its tag is marked as bad quality.
 Check the usual causes in this table before reading the [Log](../../Administration/Logs_Config.md) for the reason.

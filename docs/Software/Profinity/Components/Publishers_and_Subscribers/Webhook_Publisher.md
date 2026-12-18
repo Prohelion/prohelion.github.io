@@ -54,19 +54,19 @@ The capture holds an example **Destination URL**, masked because it is a secret,
 
 ### Connection settings
 
-| Setting | Type | Default | Required | Purpose |
+| Setting | Group | Type | Default | Effect |
 |---|---|---|---|---|
-| **Destination URL** | Secret | Empty | Yes | The HTTP or HTTPS address the publisher POSTs to on each publish. Profinity stores it encrypted and masks it on screen, because webhook URLs often embed an access token. A save without it fails with "You must provide a webhook destination URL." |
-| **Authentication** | Choice | **None** | No | **None**, **Bearer token**, **API key header** or **Basic auth**. Defaults to **None**. Refer to [Authentication](#authentication). |
+| **Destination URL** | **Connection settings** | Secret | Empty | The HTTP or HTTPS address the publisher POSTs to on each publish. Profinity stores it encrypted and masks it on screen, because webhook URLs often embed an access token. A save without it fails with "You must provide a webhook destination URL." Required. |
+| **Authentication** | **Connection settings** | Choice | **None** | **None**, **Bearer token**, **API key header** or **Basic auth**. Defaults to **None**. Refer to [Authentication](#authentication). |
 
 ### Logger settings {#logger-settings}
 
-| Setting | Type | Default | Purpose |
-|---|---|---|---|
-| **Logging mode** | Choice | **Snapshot** | What the publisher sends. **Snapshot** sends every member on each interval, and **On change** sends only the members whose values changed since the previous interval. Refer to [Logging modes](../Logging_Modes.md) for the three modes and what each publishes. |
-| **Update interval (seconds)** | Time | 10 | From 1 to 86400 seconds. Refer to [Logging modes](../Logging_Modes.md) for how each mode uses it. |
-| **Collections** | Choice | None | The tag collections to publish. Add one or more, and choose each by name in the **Collection** field. An empty entry fails validation with "You must select a collection." |
-| **Auto connect** | On or off | On | Starts the publisher when the profile loads. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
+| Setting | Group | Type | Default | Effect |
+|---|---|---|---|---|
+| **Logging mode** | **Logger settings** | Choice | **Snapshot** | What the publisher sends. **Snapshot** sends every member on each interval, and **On change** sends only the members whose values changed since the previous interval. Refer to [Logging modes](../Logging_Modes.md) for the three modes and what each publishes. |
+| **Update interval (seconds)** | **Logger settings** | Time | 10 | From 1 to 86400 seconds. Refer to [Logging modes](../Logging_Modes.md) for how each mode uses it. |
+| **Collections** | **Logger settings** | Choice | None | The tag collections to publish. Add one or more, and choose each by name in the **Collection** field. An empty entry fails validation with "You must select a collection." |
+| **Auto connect** | **Logger settings** | On or off | On | Starts the publisher when the profile loads. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
 
 ## Authentication
 
@@ -128,6 +128,22 @@ It also exposes two tags under its own component, `LastDeliverySuccess` and `Las
 | `LastDeliverySuccess` | `true` when the most recent delivery succeeded, and `false` otherwise. |
 | `LastDeliveryError` | Empty when healthy. After a failed delivery it reads "Webhook delivery failed - see log for details." |
 
+## Example
+
+This example is for illustration.
+It posts only the values that changed, to a web service that checks a bearer token.
+Select **ADD COMPONENT**, then select **Webhook Publisher** in the **Publishers & Subscribers** group, and enter these values.
+
+- **Destination URL**: `https://RECEIVER_HOST/profinity/tags`
+- **Authentication**: **Bearer token**, with the token in **Bearer token**
+- **Logging mode**: **On change**
+- **Update interval (seconds)**: `10`
+- **Collections**: one collection from the profile
+
+Replace `RECEIVER_HOST` with the address of your receiver, and use the token that the receiver gives you.
+
+## Troubleshooting
+
 Check the [Logs](../../Administration/Logs_Config.md) for the underlying message first.
 
 | What you see | Cause | What to do |
@@ -138,7 +154,5 @@ Check the [Logs](../../Administration/Logs_Config.md) for the underlying message
 | The status shows **Error**. | The receiver does not return a success status. | Make the receiver return a success status for the POST. |
 | The status shows **Error** for an HTTPS destination. | The receiver presents a certificate that the Profinity server does not trust. | Use a certificate that the Profinity server trusts. The Webhook Publisher always validates certificates. |
 
-## Related pages
-
-Use the [MQTT Publisher](MQTT_Publisher.md) to publish to a broker, or the [MQTT Subscriber](MQTT_Subscriber/index.md) to bring external data in.
+Use the [MQTT Publisher](MQTT_Publisher.md) to publish to a broker, or the [MQTT Subscriber](MQTT_Subscriber.md) to bring external data in.
 A [rule action](../../Tags/Rules/Actions/index.md) can also send a one-off webhook or MQTT message, and needs the **Tag Rule Actions** licensed feature.

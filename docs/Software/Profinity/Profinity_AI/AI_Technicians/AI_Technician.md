@@ -26,7 +26,15 @@ flowchart LR
 <figcaption>A wake starts a round, the technician reads the profile and publishes findings tags, which the findings rules and a historian use like any other tags</figcaption>
 </figure>
 
-The minimum configuration is a **Run as** user, usually a [service account](../../Administration/Users_and_Access/Service_Accounts.md#run-an-ai-technician), and your own **Instructions**.
+## Quick start
+
+You need the **AI** licensed feature, Profinity AI configured, and a [service account](../../Administration/Users_and_Access/Service_Accounts.md#run-an-ai-technician) for the technician to run as.
+
+1. Select **ADD COMPONENT**, then select **AI Technician** in the **AI Agents** group.
+2. On the **Settings** tab, set **Run as** to the service account.
+3. Open the **Instructions** tab and replace the example with your own instructions.
+4. Save the component.
+
 For each step, from the service account to the first round and a nightly schedule, refer to [Set up an AI Technician](./Set_Up_an_AI_Technician.md).
 
 ## Settings
@@ -56,30 +64,6 @@ The **Settings** tab of the settings dialog shows the **Component identifier**, 
 A Quartz cron expression has six or seven fields that start with seconds, so `0 0 0 * * ?` runs at midnight every day.
 [Run scripts](../../Developing_with_Profinity/Scripting/Script_Types/Run_Scripts.md) describes the same format.
 Profinity rejects a save with an expression it cannot read, and it reads the expression on the clock of the computer that runs Profinity.
-
-## Example
-
-This example runs a review every night at midnight as a service account named `technician`.
-Add it under `components:` in the `profile.yaml` file of the profile.
-
-```yaml
-- component:
-    type: AiTechnicianComponent
-    id: AiTechnicianComponent1
-    name: AI Technician
-    tagTreeParentPath: /
-    enabled: true
-    runAsServiceAccount: technician
-    instructions: YOUR_INSTRUCTIONS
-    scheduleMode: CronSchedule
-    cronSchedule: 0 0 0 * * ?
-    timeoutSeconds: 300
-    alertCooldownMinutes: 60
-    dailyLimit: 10
-```
-
-Replace `technician` with the user name of the account the technician runs as, and `YOUR_INSTRUCTIONS` with the review.
-The keys match the settings: `runAsServiceAccount` is **Run as**, `scheduleMode` is **Schedule**, `timeoutSeconds` is **Round timeout (seconds)**, and the others follow the setting names.
 
 ## Actions
 
@@ -150,6 +134,30 @@ To look back at past findings, record the findings tags with a historian, as des
 A [TAG SQL Historian](../../Components/Historians/TAG_SQL_Historian.md), a [TAG Local Historian](../../Components/Historians/TAG_Local_Historian.md) or an [InfluxDB historian](../../Components/Historians/InfluxDB_Historians.md) stores text.
 
 `Report` is the largest tag, so include it in the logged collection only when you want the report kept for every round.
+
+## Example
+
+This example runs a review every night at midnight as a service account named `technician`.
+Add it under `components:` in the `profile.yaml` file of the profile.
+
+```yaml
+- component:
+    type: AiTechnicianComponent
+    id: AiTechnicianComponent1
+    name: AI Technician
+    tagTreeParentPath: /
+    enabled: true
+    runAsServiceAccount: technician
+    instructions: YOUR_INSTRUCTIONS
+    scheduleMode: CronSchedule
+    cronSchedule: 0 0 0 * * ?
+    timeoutSeconds: 300
+    alertCooldownMinutes: 60
+    dailyLimit: 10
+```
+
+Replace `technician` with the user name of the account the technician runs as, and `YOUR_INSTRUCTIONS` with the review.
+The keys match the settings: `runAsServiceAccount` is **Run as**, `scheduleMode` is **Schedule**, `timeoutSeconds` is **Round timeout (seconds)**, and the others follow the setting names.
 
 ## Troubleshooting
 

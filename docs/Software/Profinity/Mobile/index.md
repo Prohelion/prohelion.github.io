@@ -15,10 +15,10 @@ User Datagram Protocol (UDP) heartbeat discovery lets phones on the same local a
 <figure markdown>
 ```mermaid
 flowchart LR
-    subgraph Server["Profinity server"]
-        Engine["Profinity"]
+    subgraph Profinity["Profinity"]
+        Engine["Profinity server"]
     end
-    subgraph Phone["Phone"]
+    subgraph Hardware["Hardware"]
         List["Discovery list"] --> Interface["Web interface"]
     end
     Engine --> List

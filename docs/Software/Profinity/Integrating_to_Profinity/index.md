@@ -39,7 +39,7 @@ APIs and MCP are for systems that call Profinity.
 Profinity can also send data out, or bring it in, without a custom client.
 
 The [MQTT Publisher](../Components/Publishers_and_Subscribers/MQTT_Publisher.md) and [Webhook Publisher](../Components/Publishers_and_Subscribers/Webhook_Publisher.md) components send tag values to other systems.
-The [MQTT Subscriber](../Components/Publishers_and_Subscribers/MQTT_Subscriber/index.md) component brings values in.
+The [MQTT Subscriber](../Components/Publishers_and_Subscribers/MQTT_Subscriber.md) component brings values in.
 [Tag relay](../Tags/Tag_Relay.md) shares live tags between Profinity instances, and the receiving instance needs the **Receive external tags** permission.
 
 ## Scripting vs APIs

@@ -13,7 +13,21 @@ A Prohelion Battery Management Unit (BMU) in the same Profile then charges the p
 It sits in the **Chargers & Power Supplies** group.
 Profinity sends the supply Standard Commands for Programmable Instruments (SCPI) commands over a Transmission Control Protocol (TCP) connection.
 A supply with only a serial port needs a TCP to serial converter between it and the network.
-To compare it with the other chargers, refer to [Charger components](Charger_Components.md).
+To compare it with the other chargers, refer to [Chargers and power supplies](index.md).
+
+<figure markdown>
+```mermaid
+flowchart LR
+    subgraph Profinity["Profinity"]
+        BMU["Prohelion BMU"] --> Component["TDK Power Supply"]
+    end
+    subgraph Hardware["Hardware"]
+        Supply["TDK supply"]
+    end
+    Component --> Supply
+```
+<figcaption>The Prohelion BMU supplies pack data to the TDK Power Supply component in Profinity, which sends charge commands to the supply over TCP</figcaption>
+</figure>
 
 ## Quick start
 
@@ -55,11 +69,16 @@ The settings dialog shows **Component identifier**, with the component's **Name*
 | **Reconnect delay (ms)** | **Charger communications** | Time | `5000` | The milliseconds between connection attempts, from 500 to 600000. Shown when **Auto reconnect** is on. |
 | **Charger voltage limit** | **Charger current / voltage limits** | Decimal number | `300` | The maximum voltage, in volts, that the supply can output, from 1 to 1000. Required. |
 | **Charger current limit** | **Charger current / voltage limits** | Decimal number | `10` | The maximum current, in amps, that the supply can output, from 1 to 1000. Required. |
-| **Charger power limit** | **Charger current / voltage limits** | Decimal number | `3000` | The maximum power, in watts, that the supply can output, from 1 to 1000000. Refer to [How the limits combine](Supply_Limits.md#how-the-limits-combine). Required. |
+| **Charger power limit** | **Charger current / voltage limits** | Decimal number | `3000` | The maximum power, in watts, that the supply can output, from 1 to 1000000. Refer to [How the limits combine](index.md#how-the-limits-combine). Required. |
 
-The **Supply current / voltage limits** group is the same on every charger, and [Supply limits](Supply_Limits.md) describes it.
+The **Supply current / voltage limits** group is the same on every charger, and [Supply limits](index.md#supply-limits) describes it.
 
-## Dashboard and tags
+## Tags
+
+The component publishes the tags every charger publishes, listed in [Chargers and power supplies](index.md#tags-every-charger-publishes).
+It also publishes `Properties/IsConnected`, which is true while Profinity is connected to the supply.
+
+## Dashboard
 
 The lamps under **Charger status** on the dashboard show the state of the supply.
 
@@ -68,9 +87,6 @@ The lamps under **Charger status** on the dashboard show the state of the supply
 | **CHARGER STATUS**, **COMMUNICATIONS**, and **AC SUPPLY** | Green while the supply output is on, grey while Profinity is connected and the output is off, and pale while Profinity is disconnected or the supply does not answer. |
 | **TEMPERATURE** | Always pale, because the supply reports no temperature to Profinity. |
 | **DC OUTPUT** | Green while the supply delivers the current Profinity asks for, red when Profinity asks for current and the supply delivers none, and pale while Profinity asks for no current. |
-
-The component publishes the tags every charger publishes, listed in [Charger components](Charger_Components.md#tags-every-charger-publishes).
-It also publishes `Properties/IsConnected`, which is true while Profinity is connected to the supply.
 
 ## Example
 

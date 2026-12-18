@@ -9,15 +9,30 @@ last_reviewed: 2026-12-17
 # Prohelion M48 Gen1 BMU
 
 The **Prohelion M48 Gen1 BMS** component connects Profinity to the Battery Management Unit (BMU) of an M48 Gen1, the first generation of the Prohelion 48 V Battery Management System (BMS).
-It sits in the **Battery Management Systems** group, and reads the BMU's CAN messages through a CAN adapter in the same profile, as shown on the [Prohelion BMU](index.md) page.
+It sits in the **Battery Management Systems** group, and reads the BMU's CAN messages through a CAN adapter in the same profile, as the diagram shows.
 The [M48 Gen1 documentation](../../../../../Battery_Management_Systems/Prohelion_BMS_M48_Gen1/index.md) describes the hardware.
 
 Profinity monitors an M48 Gen1 and has no control of its pack.
 A charger dashboard with this BMU selected shows **Battery control limited**, and monitors the charger without controlling the charge.
 
+<figure markdown>
+```mermaid
+flowchart LR
+    subgraph Hardware["Hardware"]
+        BMU["M48 Gen1 BMU"]
+    end
+    Adapter["CAN adapter"]
+    subgraph Profinity["Profinity"]
+        Component["M48 Gen1 component"] --> Dashboard["BMU dashboard"]
+    end
+    BMU --> Adapter --> Component
+```
+<figcaption>The M48 Gen1 BMU sends CAN messages through a CAN adapter, the M48 Gen1 component in Profinity decodes them into tags, and the BMU dashboard shows them</figcaption>
+</figure>
+
 ## Quick start
 
-You need the **Modify components** permission, and a [CAN adapter](../../CAN_Bus_Protocols/CAN_Bus_Adapters/index.md) in the profile that connects to the BMU's CAN bus.
+You need the **Modify components** permission, and a [CAN adapter](../../CAN_Bus_Protocols/index.md) in the profile that connects to the BMU's CAN bus.
 
 1. Select **ADD COMPONENT**, then select **Prohelion M48 Gen1 BMS** in the **Battery Management Systems** group.
 2. Keep **Base address** at `0x600`, or enter the BMU's base address.

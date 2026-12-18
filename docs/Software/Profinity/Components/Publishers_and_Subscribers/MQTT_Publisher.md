@@ -13,7 +13,7 @@ It publishes either on a fixed interval or whenever a member tag's value changes
 Any system subscribed to the broker receives the data as the publisher sends it.
 
 A publisher pushes to a subscriber that is listening now, whereas a [logger](../Loggers/index.md) writes to a file or database for later retrieval.
-To bring data from an external source into Profinity instead, use the [MQTT Subscriber](MQTT_Subscriber/index.md).
+To bring data from an external source into Profinity instead, use the [MQTT Subscriber](MQTT_Subscriber.md).
 
 <figure markdown>
 ```mermaid
@@ -64,14 +64,14 @@ The capture has **Payload** set to **JSON**, so the **Sparkplug** group is hidde
 
 ### Connection settings
 
-| Setting | Type | Required | Default | Purpose |
+| Setting | Group | Type | Default | Effect |
 |---|---|---|---|---|
-| **Server URL** | Text | Yes | None | The broker's connection URL, for example `mqtt://broker.example.com:1883`. Use `mqtt` for a plain connection and `mqtts` for a connection that uses Transport Layer Security (TLS). |
-| **Trust all server certificates** | On or off | No | Off | Disables Transport Layer Security (TLS) server certificate validation for this connection. Enable only when connecting to a trusted broker using a self-signed certificate. |
-| **Username** / **Password** | Text and Secret | No | None | Credentials for broker authentication, when the broker requires them. Profinity stores the password encrypted. Leave it empty for username-only authentication. |
-| **Device ID** | Text | Yes | None | The MQTT client ID this publisher connects with. It must be unique among the clients connected to the broker. It is also used as the **Edge node ID** when that field is empty. |
-| **Payload** | Choice | No | **JSON** | **JSON** or **Sparkplug B**, an MQTT payload format for industrial data. Defaults to **JSON**. Refer to [Payload formats](#payload-formats). |
-| **Destination topic** | Text | Yes, for JSON | None | The topic the publisher sends the flat JSON payload to, for example `profinity/site1/tags`. Shown only when **Payload** is **JSON**. A save without it fails with "You must provide a destination topic." |
+| **Server URL** | **Connection settings** | Text | None | The broker's connection URL, for example `mqtt://broker.example.com:1883`. Use `mqtt` for a plain connection and `mqtts` for a connection that uses Transport Layer Security (TLS). Required. |
+| **Trust all server certificates** | **Connection settings** | On or off | Off | Disables Transport Layer Security (TLS) server certificate validation for this connection. Enable only when connecting to a trusted broker using a self-signed certificate. |
+| **Username** / **Password** | **Connection settings** | Text and Secret | None | Credentials for broker authentication, when the broker requires them. Profinity stores the password encrypted. Leave it empty for username-only authentication. |
+| **Device ID** | **Connection settings** | Text | None | The MQTT client ID this publisher connects with. It must be unique among the clients connected to the broker. It is also used as the **Edge node ID** when that field is empty. Required. |
+| **Payload** | **Connection settings** | Choice | **JSON** | **JSON** or **Sparkplug B**, an MQTT payload format for industrial data. Defaults to **JSON**. Refer to [Payload formats](#payload-formats). |
+| **Destination topic** | **Connection settings** | Text | None | The topic the publisher sends the flat JSON payload to, for example `profinity/site1/tags`. Shown only when **Payload** is **JSON**. A save without it fails with "You must provide a destination topic." |
 
 The URL sets the connection:
 
@@ -82,19 +82,19 @@ The URL sets the connection:
 
 The **Sparkplug** group appears only when **Payload** is **Sparkplug B**.
 
-| Setting | Type | Required | Default | Purpose |
+| Setting | Group | Type | Default | Effect |
 |---|---|---|---|---|
-| **Group ID** | Text | Yes | None | The Sparkplug group ID used in the topic path. A save without it fails with "You must provide a Sparkplug Group ID." |
-| **Edge node ID** | Text | No | Empty | The Sparkplug edge node ID. Defaults to **Device ID** when left empty. |
+| **Group ID** | **Sparkplug** | Text | None | The Sparkplug group ID used in the topic path. A save without it fails with "You must provide a Sparkplug Group ID." Required. |
+| **Edge node ID** | **Sparkplug** | Text | Empty | The Sparkplug edge node ID. Defaults to **Device ID** when left empty. |
 
 ### Logger settings
 
-| Setting | Type | Default | Purpose |
-|---|---|---|---|
-| **Logging mode** | Choice | **Snapshot** | What the publisher sends on each interval. Refer to [Logging modes](../Logging_Modes.md) for the three modes and what each publishes. |
-| **Update interval (seconds)** | Time | 10 | From 1 to 86400 seconds. Refer to [Logging modes](../Logging_Modes.md) for how each mode uses it. |
-| **Collections** | Choice | None | The tag collections to publish. Add one or more, and choose each by name in the **Collection** field. An empty entry fails validation with "You must select a collection." |
-| **Auto connect** | On or off | On | Starts the publisher when the profile loads. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
+| Setting | Group | Type | Default | Effect |
+|---|---|---|---|---|
+| **Logging mode** | **Logger settings** | Choice | **Snapshot** | What the publisher sends on each interval. Refer to [Logging modes](../Logging_Modes.md) for the three modes and what each publishes. |
+| **Update interval (seconds)** | **Logger settings** | Time | 10 | From 1 to 86400 seconds. Refer to [Logging modes](../Logging_Modes.md) for how each mode uses it. |
+| **Collections** | **Logger settings** | Choice | None | The tag collections to publish. Add one or more, and choose each by name in the **Collection** field. An empty entry fails validation with "You must select a collection." |
+| **Auto connect** | **Logger settings** | On or off | On | Starts the publisher when the profile loads. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
 
 ## Payload formats
 
@@ -125,7 +125,24 @@ An identifier uses Uuid, and text and lists use String, with a list sent as JSON
 A tag that is new, or whose kind of value changes, is announced again before its data, because Sparkplug fixes a metric's datatype when it is announced.
 Sparkplug B is available on the MQTT Publisher only, not on the [Webhook Publisher](Webhook_Publisher.md).
 
-## Status and troubleshooting
+## Example
+
+This example is for illustration.
+It publishes a snapshot of one tag collection every 10 seconds, as flat JSON, to a broker that needs no sign-in.
+Select **ADD COMPONENT**, then select **MQTT Publisher** in the **Publishers & Subscribers** group, and enter these values.
+
+- **Server URL**: `mqtt://BROKER_HOST:1883`
+- **Device ID**: `pump-station-1`
+- **Payload**: **JSON**
+- **Destination topic**: `profinity/pump-station/tags`
+- **Logging mode**: **Snapshot**
+- **Update interval (seconds)**: `10`
+- **Collections**: one collection from the profile
+
+Replace `BROKER_HOST` with the address of your broker.
+The **Device ID** is the client ID the broker sees, so give each publisher its own.
+
+## Troubleshooting
 
 The MQTT Publisher shows **On** while it is running, **Off** when it is stopped, and **Error** when it is running but cannot reach the broker, which includes a failed publish.
 The status returns to **On** after the next successful publish.

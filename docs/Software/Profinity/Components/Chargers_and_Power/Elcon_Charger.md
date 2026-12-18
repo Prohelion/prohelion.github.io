@@ -11,22 +11,26 @@ last_reviewed: 2026-12-17
 The **Elcon Charger** component lets Profinity control an Elcon charger over a Controller Area Network (CAN) bus.
 A Prohelion Battery Management Unit (BMU) in the same Profile then charges the pack through it.
 It sits in the **Chargers & Power Supplies** group.
-To compare it with the other chargers, refer to [Charger components](Charger_Components.md).
+To compare it with the other chargers, refer to [Chargers and power supplies](index.md).
 
 The charger sends status messages on the bus.
 During a charge, Profinity answers each one with a command that holds the voltage and current to charge at.
-Both travel through a [CAN bus adapter](../CAN_Bus_Protocols/CAN_Bus_Adapters/index.md) in the Profile.
+Both travel through a [CAN bus adapter](../CAN_Bus_Protocols/index.md) in the Profile.
 The component therefore has no connection step of its own, and starts listening as soon as you add it.
 
 <figure markdown>
 ```mermaid
 flowchart LR
     subgraph Profinity["Profinity"]
-        Component["Elcon Charger"] --> Adapter["CAN adapter"]
+        BMU["Prohelion BMU"] --> Component["Elcon Charger"]
     end
-    Adapter --> Charger["Elcon charger"]
+    Adapter["CAN adapter"]
+    subgraph Hardware["Hardware"]
+        Charger["Elcon charger"]
+    end
+    Component --> Adapter --> Charger
 ```
-<figcaption>The Elcon Charger component reaches the charger through a CAN adapter in the Profile, which carries the commands to the charger and its status messages back</figcaption>
+<figcaption>The Prohelion BMU supplies pack data to the Elcon Charger in Profinity, which sends charge commands to the charger and reads its status through a CAN adapter</figcaption>
 </figure>
 
 ## Quick start
@@ -62,11 +66,15 @@ The settings dialog shows **Component identifier**, with the component's **Name*
 | **Milliseconds valid** | **Charger communications** | Time | `5000` | The milliseconds a status message from the charger stays valid, from 1 to 60000. When no new one arrives in that time, Profinity treats the charger as unavailable. Required. |
 | **Charger voltage limit** | **Charger current / voltage limits** | Decimal number | `198` | The maximum voltage, in volts, that the charger can output, from 1 to 1000. Required. |
 | **Charger current limit** | **Charger current / voltage limits** | Decimal number | `46` | The maximum current, in amps, that the charger can output, from 1 to 1000. Required. |
-| **Charger power limit** | **Charger current / voltage limits** | Decimal number | `6600` | The maximum power, in watts, that the charger can output, from 1 to 1000000. Refer to [How the limits combine](Supply_Limits.md#how-the-limits-combine). Required. |
+| **Charger power limit** | **Charger current / voltage limits** | Decimal number | `6600` | The maximum power, in watts, that the charger can output, from 1 to 1000000. Refer to [How the limits combine](index.md#how-the-limits-combine). Required. |
 
-The **Supply current / voltage limits** group is the same on every charger, and [Supply limits](Supply_Limits.md) describes it.
+The **Supply current / voltage limits** group is the same on every charger, and [Supply limits](index.md#supply-limits) describes it.
 
-## Dashboard and tags
+## Tags
+
+The component publishes the tags every charger publishes, listed in [Chargers and power supplies](index.md#tags-every-charger-publishes).
+
+## Dashboard
 
 Outside a charge, Profinity commands the charger to 0 V and 0 A whenever its status message reports an output.
 The charger therefore delivers power only while Profinity runs a charge.
@@ -82,8 +90,6 @@ Every lamp is pale while Profinity receives no status messages.
 | **COMMUNICATIONS** | Red during a charge when the charger reports that it has stopped receiving commands, and green otherwise. The charger raises that flag whenever it has had no recent command, which is normal outside a charge. |
 | **AC SUPPLY** | Red when the charger reports a fault on its AC input, and green otherwise. |
 | **DC OUTPUT** | Red when the charger reports no DC voltage at its output, and green otherwise. |
-
-The component publishes the tags every charger publishes, listed in [Charger components](Charger_Components.md#tags-every-charger-publishes).
 
 ## Example
 

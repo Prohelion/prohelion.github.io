@@ -18,14 +18,20 @@ To record the values of [tags](../../Tags/index.md) instead, use the [TAG File L
 <figure markdown>
 ```mermaid
 flowchart LR
-    Adapter["CAN adapter"] --> Logger["CAN File Logger"] --> Files["Log files"]
+    subgraph Hardware["Hardware"]
+        Adapter["CAN adapter"]
+    end
+    subgraph Profinity["Profinity"]
+        Logger["CAN File Logger"] --> Files["Log files"]
+    end
+    Adapter --> Logger
 ```
 <figcaption>The CAN File Logger writes the messages that pass through a CAN adapter to log files on the computer that runs Profinity</figcaption>
 </figure>
 
 ## Quick start
 
-You need a [CAN adapter](../CAN_Bus_Protocols/CAN_Bus_Adapters/index.md) connected to a CAN bus that carries traffic, because the logger writes a line only when a message arrives.
+You need a [CAN adapter](../CAN_Bus_Protocols/index.md) connected to a CAN bus that carries traffic, because the logger writes a line only when a message arrives.
 
 1. Select **ADD COMPONENT**, then select **CAN File Logger** in the **Loggers** group.
 2. Keep **Name** as `CAN File Logger`, or enter a name that is unique in the profile.

@@ -1,8 +1,6 @@
 nav:
   - index.md
-  - Charger_Components.md
   - Elcon_Charger.md
   - Siglent_Power_Supply.md
   - TDK_Power_Supply.md
-  - Supply_Limits.md
   - Start_a_Charge.md

@@ -44,6 +44,8 @@ You need the Historians licensed feature, a database that the Profinity server c
 5. Select **ADD COMPONENT** at the bottom of the dialog.
 6. Check that the status shows **On**. In Snapshot mode, the default **Logging mode**, rows appear in the table named by **Table name** after each **Update interval (seconds)**, which is 10 seconds by default. If the status shows **Error**, read the [Logs](../../Administration/Logs_Config.md) for the reason.
 
+## Settings
+
 The settings dialog shows **Component identifier**, with the component's **Name** and **Tag tree path**, then the **Connection settings**, **Logger settings**, and **Data storage** groups.
 The capture holds a masked connection string, an example **Table name**, and a selected collection, and the following tables give the defaults for every setting.
 
@@ -54,27 +56,27 @@ The capture holds a masked connection string, an example **Table name**, and a s
 
 ### Connection settings
 
-| Setting | Type | Default | Purpose |
-|---|---|---|---|
-| **Database provider** | Choice | SQLite | The SQL engine to connect to: **SQLite**, **SQL server / Azure SQL**, **PostgreSQL**, **MySQL** or **Oracle**. |
-| **Connection string** | Secret | None | The connection string for the chosen database provider, in that provider's own format. Required. Profinity encrypts it in the profile file when it saves the profile, unless it is an environment variable reference. |
-| **Table name** | Text | `TagChangeLog` | The table the historian writes rows to. Use letters, digits, and underscores only, and do not start with a digit. |
-| **Auto create table** | On or off | On | Creates the table when the historian starts, if it does not already exist. |
+| Setting | Group | Type | Default | Effect |
+|---|---|---|---|---|
+| **Database provider** | **Connection settings** | Choice | SQLite | The SQL engine to connect to: **SQLite**, **SQL server / Azure SQL**, **PostgreSQL**, **MySQL** or **Oracle**. |
+| **Connection string** | **Connection settings** | Secret | None | The connection string for the chosen database provider, in that provider's own format. Required. Profinity encrypts it in the profile file when it saves the profile, unless it is an environment variable reference. |
+| **Table name** | **Connection settings** | Text | `TagChangeLog` | The table the historian writes rows to. Use letters, digits, and underscores only, and do not start with a digit. |
+| **Auto create table** | **Connection settings** | On or off | On | Creates the table when the historian starts, if it does not already exist. |
 
 ### Logger settings
 
-| Setting | Type | Default | Purpose |
-|---|---|---|---|
-| **Update interval (seconds)** | Time | 10 | The seconds between writes to the database, from 1 to 86400. Refer to [Logging modes](../Logging_Modes.md) for how each mode uses it. |
-| **Collections** | Choice | None | One or more [tag collections](../../Tags/Collections/index.md) to record. The picker shows display names (and group path); the profile stores the collection id. The component needs at least one collection before it can start. |
-| **Auto connect** | On or off | On | Starts the historian when the profile loads. When off, start it with **Start Logger**. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
-| **Logging mode** | Choice | `Snapshot` | Sets what is written on each interval: `Snapshot`, `On Change` or `Everything`. Refer to [Logging modes](../Logging_Modes.md) for what each mode writes. |
+| Setting | Group | Type | Default | Effect |
+|---|---|---|---|---|
+| **Update interval (seconds)** | **Logger settings** | Time | 10 | The seconds between writes to the database, from 1 to 86400. Refer to [Logging modes](../Logging_Modes.md) for how each mode uses it. |
+| **Collections** | **Logger settings** | Choice | None | One or more [tag collections](../../Tags/Collections/index.md) to record. The picker shows display names (and group path); the profile stores the collection id. The component needs at least one collection before it can start. |
+| **Auto connect** | **Logger settings** | On or off | On | Starts the historian when the profile loads. When off, start it with **Start Logger**. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
+| **Logging mode** | **Logger settings** | Choice | `Snapshot` | Sets what is written on each interval: `Snapshot`, `On Change` or `Everything`. Refer to [Logging modes](../Logging_Modes.md) for what each mode writes. |
 
 ### Data storage
 
-| Setting | Type | Default | Purpose |
-|---|---|---|---|
-| **Designated tag historian reader** | On or off | Off | Makes this historian the store that answers long-range history queries. Enable it on one component only. Refer to [Designated historian](Designated_Historian.md). |
+| Setting | Group | Type | Default | Effect |
+|---|---|---|---|---|
+| **Designated tag historian reader** | **Data storage** | On or off | Off | Makes this historian the store that answers long-range history queries. Enable it on one component only. Refer to [Designated historian](Designated_Historian.md). |
 
 ## Table layout
 
@@ -162,7 +164,7 @@ Replace `DB_HOST` and `DB_PASSWORD` with the host name and password of your data
 Each value is a setting from the [Connection settings](#connection-settings), [Logger settings](#logger-settings), or [Data storage](#data-storage) section.
 Profinity stores the connection string encrypted when it saves the profile. Until then, a password written in plain text stays readable in the file.
 
-## If the historian does not start
+## Troubleshooting
 
 Settings cannot be saved in two cases. When the settings save but no rows arrive, the Profinity system logs show one of two messages.
 

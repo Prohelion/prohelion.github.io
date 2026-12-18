@@ -20,14 +20,14 @@ This page covers:
 ## Adapter status
 
 Once you add the adapter to the Profile, a coloured status indicator appears in the sidebar next to the device name.
-Green is the state of a working adapter, and [How to add a component to your profile](../../../How_To_Guides/Add_Component_to_Profile.md#check-the-component-status) lists every colour.
+Green is the state of a working adapter, and [How to add a component to your profile](../../How_To_Guides/Add_Component_to_Profile.md#check-the-component-status) lists every colour.
 An adapter that is connected but has no data arriving shows amber, and one that is stopped, or still making its first connection attempt, shows an outline with no fill.
 The indicator has no text label, so the colour is the only cue.
 
 | What you see | Cause | What to do |
 |---|---|---|
 | An amber indicator | The adapter is connected, but no data is arriving. | Check that the bit rate matches the bus, that the bus is terminated and whether another device is transmitting. |
-| A red indicator | An attempt to connect failed, or the connection dropped. | Read the [Logs](../../../Administration/Logs_Config.md) page under **ADMIN** for the reason. Common causes: a missing Peak driver, a wrong TCP bridge address or port, or a wrong SocketCAN interface name. |
+| A red indicator | An attempt to connect failed, or the connection dropped. | Read the [Logs](../../Administration/Logs_Config.md) page under **ADMIN** for the reason. Common causes: a missing Peak driver, a wrong TCP bridge address or port, or a wrong SocketCAN interface name. |
 
 ## If a Peak adapter is not found
 
@@ -42,7 +42,7 @@ On Linux, a Peak adapter appears as a SocketCAN interface instead, so use the So
 
 ## If a CAN to Ethernet bridge is not found
 
-Profinity discovers a CAN to Ethernet bridge from the UDP heartbeat datagrams that the bridge sends periodically (refer to [Bridge Heartbeat](../../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/Ethernet_Interface/Bridge_Heartbeat.md)).
+Profinity discovers a CAN to Ethernet bridge from the UDP heartbeat datagrams that the bridge sends periodically (refer to [Bridge Heartbeat](../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/Ethernet_Interface/Bridge_Heartbeat.md)).
 If the bridge does not appear in the **Discovered** category, check the causes in the following table.
 
 | What you see | Cause | What to do |
@@ -54,10 +54,10 @@ If the bridge does not appear in the **Discovered** category, check the causes i
 
 The bridge documentation covers further troubleshooting:
 
-- [CAN to Ethernet bridges](../../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/index.md)
-- [Quickstart](../../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/Quickstart.md)
-- [Supported Network Setups](../../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/Supported_Network_Setups.md)
-- [Common Problems and Solutions](../../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/Common_Problems_And_Solutions.md)
+- [CAN to Ethernet bridges](../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/index.md)
+- [Quickstart](../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/Quickstart.md)
+- [Supported Network Setups](../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/Supported_Network_Setups.md)
+- [Common Problems and Solutions](../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/Common_Problems_And_Solutions.md)
 
 ## Set the same bit rate on every CAN device
 
@@ -69,6 +69,6 @@ Prohelion devices support 1 Mbit/s and 500, 250, 125, 100 and 50 kbit/s.
 A device changed from the default constrains the rest of the network.
 
 The CAN to Ethernet bridge does not terminate the bus, so terminate the CAN bus with 120 ohm resistors at each end.
-Refer to the [bridge DB9 connector datasheet](../../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/Datasheet/DB9_Connector.md).
+Refer to the [bridge DB9 connector datasheet](../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/Datasheet/DB9_Connector.md).
 
-To change the bit rate of a CAN to Ethernet bridge, set **Bit rate (kbps)** in its firmware settings, as described in [CAN Bridge Configuration](../../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/User_Manual/Bridge_Configuration.md). For the parameters of each adapter, refer to [CAN bus adapter settings](CAN_Bus_Adapter_Settings.md).
+To change the bit rate of a CAN to Ethernet bridge, set **Bit rate (kbps)** in its firmware settings, as described in [CAN Bridge Configuration](../../../../Solar_Car_Racing/CAN_Ethernet_Bridge/User_Manual/Bridge_Configuration.md). For the parameters of each adapter, refer to [CAN bus adapter settings](CAN_Bus_Adapter_Settings.md).

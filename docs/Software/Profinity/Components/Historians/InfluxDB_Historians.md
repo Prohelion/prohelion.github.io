@@ -65,7 +65,7 @@ The capture shows the v2 historian with example connection values, a masked toke
 <figcaption>InfluxDB v2 Historian settings</figcaption>
 </figure>
 
-| Setting | Group | Type | Default | Purpose |
+| Setting | Group | Type | Default | Effect |
 |---|---|---|---|---|
 | **InfluxDB bucket** | **Connection settings** | Text | None | InfluxDB v2 Historian only. The InfluxDB bucket that holds the data. Required. |
 | **Influx server URL** | **Connection settings** | Text | `http://localhost:8086/` | The endpoint URL that InfluxDB is running on. |

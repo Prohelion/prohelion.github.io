@@ -1,11 +1,9 @@
 nav:
   - index.md
-  - Install_an_Industrial_Protocol_Plugin.md
   - Industrial_Protocol_Components.md
   - BACnet.md
   - EtherNet_IP.md
   - Modbus.md
   - OPC_UA_Client.md
   - OPC_UA_Server.md
-  - OPC_UA_Certificates.md
   - S7.md

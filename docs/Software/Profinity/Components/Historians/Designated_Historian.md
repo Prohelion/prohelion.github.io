@@ -23,7 +23,7 @@ flowchart LR
         History["Tag history"]
     end
     Historian --> History
-    History -- "designated historian only" --> Queries["History queries"]
+    History --> Queries["History queries"]
 ```
 <figcaption>Tag history is written by each historian, and long-range history queries are answered from the store of the historian that has Designated tag historian reader enabled</figcaption>
 </figure>

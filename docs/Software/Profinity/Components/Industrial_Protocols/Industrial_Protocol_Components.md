@@ -1,14 +1,14 @@
 ---
 title: Industrial protocol components
-description: Compare the BACnet, EtherNet/IP, Modbus, OPC UA and S7 components, what each connects to, and how a point map row identifies a value.
-type: reference
+description: Install the BACnet, EtherNet/IP, Modbus, OPC UA or S7 plugin, compare what each component connects to, and see how a point map row identifies a value.
+type: concept
 owner: Documentation
 last_reviewed: 2026-11-02
 ---
 
 # Industrial protocol components
 
-This page lists each industrial protocol plugin, the components it provides and how each component identifies a value.
+This page explains how to install each industrial protocol plugin, and lists the components it provides and how each component identifies a value.
 Each plugin has its own page describing its settings and point map.
 
 ## Plugins
@@ -22,7 +22,49 @@ Each plugin has its own page describing its settings and point map.
 | [OPC UA Server](OPC_UA_Server.md) | Read-only server that exposes Profinity's tag tree to third-party OPC UA clients | Enterprise and SCADA system integration |
 | [S7](S7.md) | S7comm (Siemens S7 communication) client that polls values into Profinity tags | Siemens PLCs such as S7-300, S7-400, S7-1200 and S7-1500 |
 
-The Open Platform Communications Unified Architecture (OPC UA) plugin has one page for each component, and [OPC UA certificates](OPC_UA_Certificates.md) covers the certificate folders that both components use.
+The Open Platform Communications Unified Architecture (OPC UA) plugin has one page for each component, and [OPC UA certificates](OPC_UA_Client.md#opc-ua-certificates) covers the certificate folders that both components use.
+
+## Install a plugin
+
+The plugins are an add-on to the standard Profinity installation.
+Each one brings data in as ordinary Profinity tags, and the Open Platform Communications Unified Architecture (OPC UA) plugin can also expose Profinity's tag tree to third-party clients.
+
+<figure markdown>
+```mermaid
+flowchart LR
+    subgraph Hardware["Hardware"]
+        Device["Industrial device"]
+    end
+    subgraph Profinity["Profinity"]
+        Component["Protocol component"] --> Tags
+        Tags --> Server["OPC UA Server"]
+    end
+    subgraph Third["OPC UA client"]
+        Client["Third-party client"]
+    end
+    Device --> Component
+    Server --> Client
+```
+<figcaption>Each protocol component polls values from an industrial device into Profinity tags, and the OPC UA Server exposes the tag tree to third-party OPC UA clients</figcaption>
+</figure>
+
+You need an edition with the **Industrial Protocols** licensed component group, which is an add-on to your Desktop, Server, or Enterprise edition, and the **Modify plugins** permission.
+Installing a plugin makes its components available only with that group.
+
+1. [Contact Prohelion](https://www.prohelion.com/contact-us/) to arrange access to the protocols you need. Prohelion supplies the plugins on request.
+2. Select **ADMIN** in the side menu and open the **Components & Plugins** pill.
+3. Install each plugin from its `.zip` or `.nupkg` package, as described in [Install and manage plugins](../../Administration/Install_and_Manage_Plugins.md). A plugin's components appear in the **AVAILABLE COMPONENTS** list once the plugin is installed.
+4. Add its components from the **Industrial Protocols** group, as described in [How to add a component to your profile](../../How_To_Guides/Add_Component_to_Profile.md).
+
+To check that it worked, confirm that **Licensed component groups** in [Licensing](../../Licensing.md) lists the **Industrial Protocols** group, and that the plugin's components appear in the **Industrial Protocols** group of the **AVAILABLE COMPONENTS** list.
+With every protocol plugin installed, the group lists six components.
+
+<figure markdown>
+![The Available Components screen filtered to the Industrial Protocols group, listing BACnet Device, EtherNetIP PLC, Modbus Device, OPC UA Client, OPC UA Server, and S7 PLC](../../images/industrial-protocols-catalogue-group.png)
+<figcaption>The Industrial Protocols group with every protocol plugin installed</figcaption>
+</figure>
+
+Then open the page for your protocol from the [Industrial protocols](index.md) list to configure it.
 
 ## Components
 

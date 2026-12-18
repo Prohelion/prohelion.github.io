@@ -17,9 +17,16 @@ Add only the BMU to the [profile](../../../Getting_Started/Profiles.md), and its
 <figure markdown>
 ```mermaid
 flowchart LR
-    BMU --> Adapter["CAN adapter"] --> Component["BMU component"] --> Dashboard["BMU dashboard"]
+    subgraph Hardware["Hardware"]
+        BMU
+    end
+    Adapter["CAN adapter"]
+    subgraph Profinity["Profinity"]
+        Component["BMU component"] --> Dashboard["BMU dashboard"]
+    end
+    BMU --> Adapter --> Component
 ```
-<figcaption>The BMU, which manages its CMUs, sends CAN messages through a CAN adapter, the BMU component in the Profile decodes them into tags, and the BMU dashboard shows the data for the whole BMS</figcaption>
+<figcaption>The BMU, which manages its CMUs, sends CAN messages through a CAN adapter, the BMU component in Profinity decodes them into tags, and the BMU dashboard shows the data for the whole BMS</figcaption>
 </figure>
 
 Each model's page describes how to add its component and what its settings do.

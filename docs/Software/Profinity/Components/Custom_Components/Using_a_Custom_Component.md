@@ -23,16 +23,9 @@ Each of these parts is optional:
 <figure markdown>
 ```mermaid
 flowchart LR
-    subgraph Files["Optional files"]
-        Dbc["DBC file"]
-        Dash["Dashboard"]
-        Rules["Rules"]
-        Script["Main script"]
-    end
-    Files --> Component["Custom Component"] --> Tags
-    Tags --> Others["Dashboards, loggers, rules"]
+    Files["Optional files"] --> Component["Custom Component"] --> Tags --> Others["Dashboards, loggers, rules"]
 ```
-<figcaption>A Custom Component takes its optional files and publishes tags that dashboards, loggers, and rules use</figcaption>
+<figcaption>A Custom Component takes its optional files (a DBC file, a dashboard, rules, and a main script) and publishes tags that dashboards, loggers, and rules use</figcaption>
 </figure>
 
 For a first build, follow [Make your first Custom Component](../../Developing_with_Profinity/Custom_Components/First_Custom_Component.md).
@@ -66,7 +59,7 @@ The **Settings** tab holds the **Component identifier** group, with **Name** and
 Each file field on **Pack files** is optional, so leave a field empty when the component does not need that file.
 The format of each YAML file is in [Custom Component files](../../Developing_with_Profinity/Custom_Components/Files.md).
 
-| Setting | Tab | Type | Default | Effect |
+| Setting | Group | Type | Default | Effect |
 |---|---|---|---|---|
 | **Rebase DBC** | **Settings** | On or off | Off | Resets the DBC file to the base address in **Rebase address**. |
 | **Rebase address** | **Settings** | Hexadecimal number | `0x0` | The base CAN address of the device, to which Profinity resets the addresses of the DBC file. Shown only when **Rebase DBC** is on. |
@@ -103,6 +96,13 @@ A Custom Component publishes the signals of its DBC file under its `DBC` folder,
 A dashboard can bind to the script's tags whether or not the component has a DBC file.
 For the DBC, dashboard, and rules files together, refer to [DBC, dashboard, and rules](../../Developing_with_Profinity/Custom_Components/DBC_Dashboard_and_Rules.md).
 
+## Check the component {#check-the-component}
+
+1. Check that the component is in the side menu and opens its dashboard.
+2. If you set a main script and **Auto start main script** is off, select **Start Main Service** from the component's menu.
+3. Check that the tags the script publishes update on the dashboard.
+4. If you attached a DBC file, open **Messages and Signals** and check that the device's messages arrive. To check without the device, supply recorded traffic as described in [How to replay CAN bus logs](../../How_To_Guides/Replay_CAN_Logs.md).
+
 ## Example
 
 This example adds a Custom Component with a dashboard and a main script that starts when the Profile loads.
@@ -122,13 +122,6 @@ Add it under `components:` in the `profile.yaml` file of the Profile.
 Replace `YOUR_COMPONENT_NAME` with a name that is unique in the Profile, and `YOUR_DASHBOARD` and `YOUR_SCRIPT` with the names of the files you uploaded in **Upload dashboard (optional)** and **Main script (optional)**, which store them in the profile's `dashboards` and `scripts` folders.
 The script file can end in `.cs`, `.py`, or `.lua`.
 `autoStart` is **Auto start main script**.
-
-## Check the component {#check-the-component}
-
-1. Check that the component is in the side menu and opens its dashboard.
-2. If you set a main script and **Auto start main script** is off, select **Start Main Service** from the component's menu.
-3. Check that the tags the script publishes update on the dashboard.
-4. If you attached a DBC file, open **Messages and Signals** and check that the device's messages arrive. To check without the device, supply recorded traffic as described in [How to replay CAN bus logs](../../How_To_Guides/Replay_CAN_Logs.md).
 
 ## Troubleshooting
 

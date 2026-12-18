@@ -240,3 +240,113 @@ test('every component page under Components has a settings table and a settings 
   }
   assert.deepStrictEqual(missing, []);
 });
+
+// Rule: STYLE_GUIDE.md, Images and diagrams. A physical device and Profinity are two boxes.
+test('a device diagram pairs the Hardware and Profinity boxes', () => {
+  const front = '---\ntitle: T\ndescription: "A description that is long enough to pass the seventy character minimum comfortably."\n---\n\n# T\n\n';
+  const bare = front + '```mermaid\nflowchart LR\n    subgraph Hardware["Hardware"]\n        Device["Pump"]\n    end\n```\n';
+  assert.ok(structureFindings(bare).findings.some((f) => f.rule === 'FlowDiagram' && /Profinity box/.test(f.message)));
+
+  const oldTitle = front + '```mermaid\nflowchart LR\n    subgraph Profile["Profile"]\n        Component["Pump"]\n    end\n```\n';
+  assert.ok(structureFindings(oldTitle).findings.some((f) => f.rule === 'FlowDiagram'));
+
+  const labelled = front + '```mermaid\nflowchart LR\n    subgraph Hardware["Hardware"]\n        Device["Pump"]\n    end\n    subgraph Profinity["Profinity"]\n        Component["Pump component"]\n    end\n    Component -- "TCP" --> Device\n```\n';
+  assert.ok(structureFindings(labelled).findings.some((f) => f.rule === 'FlowDiagram' && /caption/.test(f.message)));
+
+  const good = front + '```mermaid\nflowchart LR\n    subgraph Hardware["Hardware"]\n        Device["WaveSculptor"]\n    end\n    Adapter["CAN adapter"]\n    subgraph Profinity["Profinity"]\n        Component["WaveSculptor component"] --> Dashboard["WaveSculptor dashboard"]\n    end\n    Device --> Adapter --> Component\n```\n';
+  assert.deepStrictEqual(structureFindings(good).findings.filter((f) => f.rule === 'FlowDiagram'), []);
+});
+
+// Rule: STYLE_GUIDE.md, Images and diagrams.
+test('every Profinity 2.3 device diagram uses the Hardware and Profinity boxes', () => {
+  const fs = require('fs');
+  const root = path.join(__dirname, '..', 'docs', 'Software', 'Profinity');
+  const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+    e.isDirectory() ? walk(path.join(dir, e.name)) : e.name.endsWith('.md') ? [path.join(dir, e.name)] : []);
+  const missing = [];
+  for (const file of walk(root)) {
+    const found = structureFindings(fs.readFileSync(file, 'utf8')).findings.filter((f) => f.rule === 'FlowDiagram');
+    for (const f of found) missing.push(`${path.relative(root, file)}:${f.line} ${f.message}`);
+  }
+  assert.deepStrictEqual(missing, []);
+});
+
+// Plan: tasks/plans/component-page-consistency.md, step 1. Rules: STYLE_GUIDE.md, component pages.
+const pumpPage = (sections) => `---
+title: Pump Monitor
+description: "Add a Pump Monitor component to a profile to read pump speed and pressure, and find what to do when readings stop."
+type: component
+owner: Documentation
+last_reviewed: 2026-12-18
+---
+
+# Pump Monitor
+
+The Pump Monitor reads the speed and pressure of a pump.
+
+\`\`\`mermaid
+flowchart LR
+    Device --> Component
+\`\`\`
+
+${sections}
+`;
+
+const PUMP_SETTINGS = `## Settings
+
+The dialog shows **Component identifier**, then **Device settings**.
+
+<figure markdown>
+![The Pump Monitor settings dialog on its Settings tab](../images/pump.png)
+<figcaption>Pump Monitor settings</figcaption>
+</figure>
+
+| Setting | Group | Type | Default | Effect |
+|---|---|---|---|---|
+| **Name** | **Component identifier** | Text | \`Pump\` | The name. Required. |
+`;
+const PUMP_QUICK = '## Quick start\n\n1. Add it.\n2. Check it.\n';
+const PUMP_TROUBLE = '## Troubleshooting\n\n| What you see | Cause | What to do |\n|---|---|---|\n| No data | Off | Turn it on |\n';
+const pumpShape = (text) => structureFindings(text).findings.filter((f) => f.rule === 'ComponentShape').map((f) => f.message);
+
+test('a component page with the canonical sections has no shape findings', () => {
+  const sections = [PUMP_QUICK, PUMP_SETTINGS, '## Tags\n\nText.\n', '## Dashboard\n\nText.\n', '## Example\n\nText.\n', PUMP_TROUBLE].join('\n');
+  assert.deepStrictEqual(pumpShape(pumpPage(sections)), []);
+});
+
+test('component sections out of order, or named differently, are flagged', () => {
+  const swapped = [PUMP_QUICK, '## Example\n\nText.\n', PUMP_SETTINGS, PUMP_TROUBLE].join('\n');
+  assert.ok(pumpShape(pumpPage(swapped)).some((m) => /Settings comes before Example|Example comes before Settings/.test(m)));
+  const renamed = [PUMP_QUICK, PUMP_SETTINGS.replace('## Settings', '## Communications settings'), PUMP_TROUBLE].join('\n');
+  assert.ok(pumpShape(pumpPage(renamed)).some((m) => /Name the section Settings/.test(m)));
+  const point = [PUMP_QUICK, PUMP_SETTINGS, '## Point map\n\nText.\n', PUMP_TROUBLE].join('\n');
+  assert.ok(pumpShape(pumpPage(point)).some((m) => /### subsection of Settings/.test(m)));
+  const combined = [PUMP_QUICK, PUMP_SETTINGS, '## Dashboard and tags\n\nText.\n', PUMP_TROUBLE].join('\n');
+  assert.ok(pumpShape(pumpPage(combined)).some((m) => /Tags section and a Dashboard section/.test(m)));
+});
+
+test('the settings table columns, screenshot position and troubleshooting section are checked', () => {
+  const columns = [PUMP_QUICK, PUMP_SETTINGS.replace('| Setting | Group | Type | Default | Effect |', '| Setting | Type | Default | Purpose |'), PUMP_TROUBLE].join('\n');
+  assert.ok(pumpShape(pumpPage(columns)).some((m) => /columns Setting, Type, Default, Purpose/.test(m)));
+  const noImage = [PUMP_QUICK, PUMP_SETTINGS.replace(/<figure[\s\S]*<\/figure>\n\n/, ''), PUMP_TROUBLE].join('\n');
+  assert.ok(pumpShape(pumpPage(noImage)).some((m) => /screenshot inside the Settings section/.test(m)));
+  const noTrouble = [PUMP_QUICK, PUMP_SETTINGS].join('\n');
+  assert.ok(pumpShape(pumpPage(noTrouble)).some((m) => /needs a Troubleshooting section/.test(m)));
+  const badTrouble = [PUMP_QUICK, PUMP_SETTINGS, '## Status and troubleshooting\n\nText.\n'].join('\n');
+  assert.ok(pumpShape(pumpPage(badTrouble)).some((m) => /Name the section Troubleshooting/.test(m)));
+});
+
+test('a component page without a diagram is flagged, and other page types are not checked', () => {
+  const sections = [PUMP_QUICK, PUMP_SETTINGS, PUMP_TROUBLE].join('\n');
+  const noDiagram = pumpPage(sections).replace(/```mermaid[\s\S]*?```\n/, '');
+  assert.ok(pumpShape(noDiagram).some((m) => /Mermaid diagram/.test(m)));
+  assert.deepStrictEqual(pumpShape(noDiagram.replace('type: component', 'type: reference')), []);
+});
+
+test('a label on a diagram arrow is flagged on any diagram', () => {
+  const page = (arrow) => pumpPage([PUMP_QUICK, PUMP_SETTINGS, PUMP_TROUBLE].join('\n')).replace('Device --> Component', arrow);
+  const flagged = (text) => structureFindings(text).findings.some((f) => f.rule === 'FlowDiagram' && /labels on the arrows/.test(f.message));
+  assert.ok(flagged(page('Device -- "scrapes" --> Component')));
+  assert.ok(flagged(page('Device -->|scrapes| Component')));
+  assert.ok(!flagged(page('Device --> Component')));
+});

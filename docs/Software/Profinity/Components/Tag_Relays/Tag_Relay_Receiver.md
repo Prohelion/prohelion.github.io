@@ -26,8 +26,7 @@ flowchart LR
     subgraph Receiving["Receiving instance"]
         Receiver["Tag Relay Receiver"] --> Tags["Read-only tags"]
     end
-    Sender -- "HTTPS" --> Receiver
-    Sender -- "MQTT" --> Broker["MQTT broker"] --> Receiver
+    Sender --> Receiver
 ```
 <figcaption>The Tag Relay Sender in the sending instance sends a snapshot of its tag collections to the Tag Relay Receiver in the receiving instance, directly over HTTPS or through an MQTT broker, and the receiver mounts them as read-only tags</figcaption>
 </figure>
@@ -37,7 +36,7 @@ flowchart LR
 
 ## Quick start {#adding-a-tag-relay-receiver}
 
-To set up a sender and a receiver together for the first time, refer to [Set up a tag relay](Set_Up_a_Tag_Relay.md).
+To set up a sender and a receiver together for the first time, refer to [Set up a tag relay](index.md#set-up-a-tag-relay).
 
 1. Select **ADD COMPONENT** on the homepage or at the bottom of the sidebar, then choose **Tag Relay Receiver** from the **Tag Relays** category. See [How to add a component to your profile](../../How_To_Guides/Add_Component_to_Profile.md).
 2. Set **Protocol** to the same protocol as the sender, **HTTPS** or **MQTT**.
@@ -69,31 +68,31 @@ The capture has **MQTT** chosen, with example values in every MQTT field and the
 
 These settings are in the **Tag relay** group.
 
-| Setting | Type | Default | Purpose |
-|---|---|---|---|
-| **Protocol** | Choice of **HTTPS** or **MQTT** | **HTTPS** | With **HTTPS**, the sender posts each update straight to this instance, so every connection starts at the sender. With **MQTT**, the receiver subscribes to a topic on a broker and applies each update it receives. Set it to match the sender's **Protocol**. |
-| **Auto connect** | On or off | On | Shown only when **Protocol** is **MQTT**. Connects to the broker when the profile loads. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
-| **Receiver tag path prefix** | Text | None | Required. The profile subtree that receives every update from the sender. It sits outside the tag path of every component and the prefix of every other receiver in the profile, and the check ignores case. The sender's **Sender tag path prefix** is added beneath it. Refer to [Tag paths](../../Tags/Selecting_Tags/Tag_Paths.md). |
+| Setting | Group | Type | Default | Effect |
+|---|---|---|---|---|
+| **Protocol** | **Tag relay** | Choice of **HTTPS** or **MQTT** | **HTTPS** | With **HTTPS**, the sender posts each update straight to this instance, so every connection starts at the sender. With **MQTT**, the receiver subscribes to a topic on a broker and applies each update it receives. Set it to match the sender's **Protocol**. |
+| **Auto connect** | **Tag relay** | On or off | On | Shown only when **Protocol** is **MQTT**. Connects to the broker when the profile loads. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
+| **Receiver tag path prefix** | **Tag relay** | Text | None | Required. The profile subtree that receives every update from the sender. It sits outside the tag path of every component and the prefix of every other receiver in the profile, and the check ignores case. The sender's **Sender tag path prefix** is added beneath it. Refer to [Tag paths](../../Tags/Selecting_Tags/Tag_Paths.md). |
 
 ### MQTT settings
 
 These settings are in the **MQTT** group, shown when **Protocol** is **MQTT**.
 
-| Setting | Type | Default | Purpose |
-|---|---|---|---|
-| **MQTT broker URL** | URL starting `mqtt://`, `mqtts://`, `http://` or `https://` | None | Required for MQTT. The broker's connection URL. Use `mqtts://` for Transport Layer Security (TLS). |
-| **MQTT broker port** | Whole number, 1 to 65535 | `1883` | The broker's port. A port in the broker URL takes precedence. With an `mqtts://` URL that has no port, leaving this at `1883` connects on `8883`. |
-| **Trust all server certificates** | On or off | Off | Accepts the broker's TLS certificate without validating it. Turn it on only for a trusted broker that uses a self-signed certificate. |
-| **MQTT username** | Text | None | Optional. The user name for a broker that requires authentication. |
-| **MQTT password** | Secret | None | Optional. The password for a broker that requires authentication. Profinity stores it encrypted. |
-| **MQTT client id** | Text | None | Optional. Leave blank to generate a client ID. Each client on the broker needs a different ID. |
-| **MQTT subscribe topic** | Text | None | Required for MQTT. The topic the sender publishes to, for example `profinity/relay/site1`. It matches the sender's **MQTT snapshot topic**. Profinity checks it when the receiver starts. |
+| Setting | Group | Type | Default | Effect |
+|---|---|---|---|---|
+| **MQTT broker URL** | **MQTT** | URL starting `mqtt://`, `mqtts://`, `http://` or `https://` | None | Required for MQTT. The broker's connection URL. Use `mqtts://` for Transport Layer Security (TLS). |
+| **MQTT broker port** | **MQTT** | Whole number, 1 to 65535 | `1883` | The broker's port. A port in the broker URL takes precedence. With an `mqtts://` URL that has no port, leaving this at `1883` connects on `8883`. |
+| **Trust all server certificates** | **MQTT** | On or off | Off | Accepts the broker's TLS certificate without validating it. Turn it on only for a trusted broker that uses a self-signed certificate. |
+| **MQTT username** | **MQTT** | Text | None | Optional. The user name for a broker that requires authentication. |
+| **MQTT password** | **MQTT** | Secret | None | Optional. The password for a broker that requires authentication. Profinity stores it encrypted. |
+| **MQTT client id** | **MQTT** | Text | None | Optional. Leave blank to generate a client ID. Each client on the broker needs a different ID. |
+| **MQTT subscribe topic** | **MQTT** | Text | None | Required for MQTT. The topic the sender publishes to, for example `profinity/relay/site1`. It matches the sender's **MQTT snapshot topic**. Profinity checks it when the receiver starts. |
 
 ### Receiving over HTTPS
 
 With **HTTPS**, the sender posts each update straight to this instance, with a token for a user that holds the **Receive external tags** permission.
 The default Administrators role holds it.
-Enter a token from a [service account](../../Administration/Users_and_Access/Service_Accounts.md) on this instance in the sender's **Bearer token**, so the relay keeps working without anyone signing in, as [Set up a tag relay](Set_Up_a_Tag_Relay.md#set-up-a-relay-over-https) describes.
+Enter a token from a [service account](../../Administration/Users_and_Access/Service_Accounts.md) on this instance in the sender's **Bearer token**, so the relay keeps working without anyone signing in, as [Set up a tag relay](index.md#set-up-a-relay-over-https) describes.
 
 An instance accepts relayed updates for one Tag Relay Receiver set to HTTPS, so add a single HTTPS receiver per instance.
 That receiver sets the **Receiver tag path prefix** and shows the receiving status.
@@ -169,4 +168,4 @@ If no tags appear, check the [**Logs**](../../Administration/Logs_Config.md) fir
 | Over HTTPS, the sender receives a 429 response with `Too many relay requests.` | The same user and client address sent more than 120 requests in one minute. | Lengthen the sender's interval, so that it posts fewer than 120 times a minute. |
 | Over HTTPS, the sender receives a 503 response. | This instance has not finished loading its tag tree. | Wait for the instance to finish loading, then check that the sender's next update arrives. |
 
-To connect a sender to this receiver end to end, refer to [Set up a tag relay](Set_Up_a_Tag_Relay.md).
+To connect a sender to this receiver end to end, refer to [Set up a tag relay](index.md#set-up-a-tag-relay).

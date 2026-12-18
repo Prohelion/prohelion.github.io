@@ -9,7 +9,7 @@ last_reviewed: 2026-10-15
 # Start a charge
 
 Start a charge from the dashboard of a charger component.
-The charger must be in the same Profile as a Prohelion Battery Management Unit (BMU) with **Control pack** switched on (refer to [Charger components](Charger_Components.md)).
+The charger must be in the same Profile as a Prohelion Battery Management Unit (BMU) with **Control pack** switched on (refer to [Chargers and power supplies](index.md)).
 
 Open the charger from **Chargers & Power Supplies**.
 The dashboard shows:
@@ -34,7 +34,7 @@ The panel has four controls:
 </figure>
 
 Set the supply and charge limits before a first charge, because a **Supply current limit** higher than the rating of the wall circuit can overload that circuit.
-Refer to [Supply limits](Supply_Limits.md) for the limits and the risks of setting them wrongly.
+Refer to [Supply limits](index.md#supply-limits) for the limits and the risks of setting them wrongly.
 
 To start a charge, follow these steps.
 

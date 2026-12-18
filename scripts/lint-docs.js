@@ -34,6 +34,13 @@ const THIN_SECTION_WORDS = 35;
 const MAX_ADMONITIONS = 2;
 const ADMONITION_WORDS = 600;
 
+// Component page shape (style guide, Page types and templates, and Images and diagrams).
+// Sections that appear must appear in this order. Page-specific sections may sit between them.
+const COMPONENT_ORDER = ['Quick start', 'Settings', 'Tags', 'Dashboard', 'Example', 'Troubleshooting'];
+const COMPONENT_REQUIRED = ['Quick start', 'Settings', 'Troubleshooting'];
+const SETTINGS_COLUMNS = ['Setting', 'Group', 'Type', 'Default', 'Effect'];
+const TROUBLESHOOTING_COLUMNS = ['What you see', 'Cause', 'What to do'];
+
 function splitFrontMatter(text) {
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
   if (!match) return { data: null, body: text, bodyOffset: 0 };
@@ -172,6 +179,10 @@ function structureFindings(text) {
     }
   }
 
+  if (data && data.type === 'component') {
+    findings.push(...componentShapeFindings(lines, headings, body, bodyOffset));
+  }
+
   // Procedures
   if (data && (data.type === 'task' || data.type === 'tutorial')) {
     const numbered = lines.filter((l) => /^\s*\d+\.\s+\S/.test(l)).length;
@@ -180,7 +191,123 @@ function structureFindings(text) {
     }
   }
 
+  findings.push(...diagramFindings(body, bodyOffset));
+
   return { findings, data };
+}
+
+const headingName = (text) => text.replace(/\s*\{#[^}]+\}\s*$/, '').trim();
+
+/** Cells of every table in lines[from, to) whose first header cell is `first`. */
+function tableHeaders(lines, from, to, first) {
+  const out = [];
+  for (let i = from; i < to; i += 1) {
+    if (/^\s*\|/.test(lines[i]) && /^\s*\|[\s:|-]+\|\s*$/.test(lines[i + 1] || '')) {
+      const cells = lines[i].trim().replace(/^\||\|$/g, '').split('|').map((c) => c.trim());
+      if (cells[0] === first) out.push({ cells, line: i + 1 });
+    }
+  }
+  return out;
+}
+
+/** Every component page has the same sections in the same order (style guide, component pages). */
+function componentShapeFindings(lines, headings, body, bodyOffset) {
+  const findings = [];
+  const add = (line, message) => findings.push({ rule: 'ComponentShape', severity: 'warning', line: line + bodyOffset, message });
+  const h2s = headings.filter((h) => h.level === 2).map((h) => ({ ...h, name: headingName(h.text) }));
+
+  const aliases = [
+    [/^dashboard and tags$/i, 'Split into a Tags section and a Dashboard section, in that order.'],
+    [/^(communications|virtual adapter|connection|device) settings$|^add the component$/i, "Name the section Settings. Group the fields with ### headings if the page needs them."],
+    [/^point map$/i, 'Make Point map a ### subsection of Settings.'],
+    [/^(if .+|status and troubleshooting|.*\bdoes not start|related pages)$/i, 'Name the section Troubleshooting and use the What you see, Cause, What to do table. Put related links in the closing sentence.'],
+  ];
+  for (const h of h2s) {
+    for (const [re, message] of aliases) {
+      if (re.test(h.name)) add(h.line, `The section '${h.name}' does not follow the component page shape. ${message}`);
+    }
+  }
+
+  const present = COMPONENT_ORDER.map((name) => ({ name, at: h2s.findIndex((h) => h.name === name) }));
+  for (const name of COMPONENT_REQUIRED) {
+    if (!present.find((p) => p.name === name && p.at >= 0)) add(1, `A component page needs a ${name} section (style guide, component pages).`);
+  }
+  const found = present.filter((p) => p.at >= 0);
+  for (let i = 1; i < found.length; i += 1) {
+    if (found[i].at < found[i - 1].at) {
+      add(h2s[found[i].at].line, `${found[i].name} comes before ${found[i - 1].name}. Order the sections ${COMPONENT_ORDER.join(', ')}.`);
+    }
+  }
+
+  const sectionRange = (name) => {
+    const i = h2s.findIndex((h) => h.name === name);
+    if (i < 0) return null;
+    return { from: h2s[i].index + 1, to: h2s[i + 1] ? h2s[i + 1].index : lines.length };
+  };
+
+  const settings = sectionRange('Settings');
+  if (settings) {
+    const hasImage = lines.slice(settings.from, settings.to).some((l) => /!\[[^\]]*\]\(/.test(l));
+    if (!hasImage) add(settings.from, 'Put the settings dialog screenshot inside the Settings section, above the table (style guide, Images and diagrams).');
+    const tables = tableHeaders(lines, settings.from, settings.to, 'Setting');
+    if (!tables.length) add(settings.from, 'Put the settings table inside the Settings section.');
+    for (const t of tables) {
+      if (t.cells.join('|') !== SETTINGS_COLUMNS.join('|')) {
+        add(t.line, `The settings table has the columns ${t.cells.join(', ')}. Use ${SETTINGS_COLUMNS.join(', ')}, and say Required in the Effect column.`);
+      }
+    }
+  }
+
+  const trouble = sectionRange('Troubleshooting');
+  if (trouble) {
+    const tables = tableHeaders(lines, trouble.from, trouble.to, 'What you see');
+    if (!tables.length) {
+      add(trouble.from, `Write troubleshooting as a table with the columns ${TROUBLESHOOTING_COLUMNS.join(', ')}.`);
+    }
+    for (const t of tables) {
+      if (t.cells.join('|') !== TROUBLESHOOTING_COLUMNS.join('|')) {
+        add(t.line, `The troubleshooting table has the columns ${t.cells.join(', ')}. Use ${TROUBLESHOOTING_COLUMNS.join(', ')}.`);
+      }
+    }
+  }
+
+  if (!/```mermaid/.test(body)) {
+    add(1, 'A component page has a Mermaid diagram of where the component sits in the data flow (style guide, Images and diagrams).');
+  }
+  return findings;
+}
+
+/** Hardware and Profinity boxes on device data-flow diagrams (style guide, Images and diagrams). */
+function diagramFindings(body, bodyOffset) {
+  const findings = [];
+  const re = /```mermaid[^\n]*\n([\s\S]*?)```/g;
+  let match;
+  while ((match = re.exec(body))) {
+    const block = match[1];
+    const line = body.slice(0, match.index).split('\n').length + bodyOffset;
+    const hardware = block.match(/subgraph\s+Hardware(?:\["([^"]*)"\])?/);
+    const profinity = block.match(/subgraph\s+Profinity(?:\["([^"]*)"\])?/);
+    const add = (message) => findings.push({ rule: 'FlowDiagram', severity: 'warning', line, message });
+    if (hardware && !profinity) {
+      add('A Hardware box is paired with a Profinity box in the same diagram (style guide, Images and diagrams).');
+    }
+    if (hardware && hardware[1] !== undefined && hardware[1] !== 'Hardware') {
+      add('Title the device box Hardware, so every device diagram uses the same boxes (style guide, Images and diagrams).');
+    }
+    if (hardware && profinity && profinity[1] !== undefined && profinity[1] !== 'Profinity') {
+      add('Title the Profinity box Profinity, so every device diagram uses the same boxes (style guide, Images and diagrams).');
+    }
+    if (/(?:--\s+"[^"]+"\s*-->|-->\s*\|[^|]+\|)/.test(block)) {
+      add('Put the protocol or condition in the caption. A diagram has no labels on the arrows (style guide, Images and diagrams).');
+    }
+    if (/subgraph\s+(?:Profile|Device|Phone)\b/.test(block)) {
+      add('Title the two places Hardware and Profinity when the diagram separates a physical device from Profinity (style guide, Images and diagrams).');
+    }
+    if (/\["CAN adapter"\]/.test(block) && !(hardware && profinity)) {
+      add('A diagram with a CAN adapter shows the physical device in a Hardware box and Profinity in a Profinity box (style guide, Images and diagrams).');
+    }
+  }
+  return findings;
 }
 
 

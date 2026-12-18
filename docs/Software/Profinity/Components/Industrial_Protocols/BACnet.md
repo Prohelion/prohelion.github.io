@@ -15,8 +15,10 @@ The component sits in the **Industrial Protocols** group.
 <figure markdown>
 ```mermaid
 flowchart LR
-    Device["BACnet device"]
-    subgraph Profinity
+    subgraph Hardware["Hardware"]
+        Device["BACnet device"]
+    end
+    subgraph Profinity["Profinity"]
         Component["BACnet Device"] --> Tags
     end
     Device --> Component
@@ -32,7 +34,7 @@ It talks only to the device at the **Remote host** address you set, so it does n
 
 You need:
 
-- An edition with the **Industrial Protocols** licensed component group, and the BACnet plugin installed, as described in [Install an industrial protocol plugin](Install_an_Industrial_Protocol_Plugin.md).
+- An edition with the **Industrial Protocols** licensed component group, and the BACnet plugin installed, as described in [Install an industrial protocol plugin](Industrial_Protocol_Components.md#install-a-plugin).
 - A BACnet/IP device that the computer running Profinity can reach on the network, and its device instance number, which a BACnet configuration tool or the device's own display shows.
 - The **Security administration** permission to view the component dashboard in step 7.
 
@@ -46,7 +48,7 @@ You need:
 
 To change the settings later, select **Change Settings** from the component's menu, then select **SAVE**.
 
-## Communications settings
+## Settings
 
 The settings dialog has **Settings**, **Communications**, **Points**, and **Security** tabs.
 **Name** is in the **Component identifier** group of the **Settings** tab, with **Tag tree path**, and must be unique within the profile.
@@ -59,21 +61,21 @@ Every other setting is in the **Communications** group of the **Communications**
 <figcaption>BACnet Device communications settings</figcaption>
 </figure>
 
-| Setting | Type | Default | Description |
-|---|---|---|---|
-| **Local UDP port** | Whole number | `47808` | The User Datagram Protocol (UDP) port that Profinity uses on this computer, from `1` to `65535`. `47808` is the standard BACnet/IP port. |
-| **Remote host** | Text | `127.0.0.1` | The IP address of the BACnet device. Required. The default is this computer, not the device, and Profinity sends every request to this address, so set it before you connect. |
-| **Device instance** | Whole number | `0` | The instance number that the device holds in its own Device object, from `0` to `4194302`. Set it even when the instance is `0`. |
-| **Poll interval (ms)** | Time | `1000` | How often Profinity reads the point map, in milliseconds, from `50` to `600000`. |
-| **Request timeout (ms)** | Time | `1000` | How long Profinity waits for the device to answer a request, in milliseconds, from `50` to `60000`. |
-| **Reconnect delay (ms)** | Time | `2000` | How long Profinity waits between connection attempts, in milliseconds, from `0` to `600000`. |
-| **Auto connect** | On or off | Off | Connects to the device when the profile loads, and keeps trying when the device is down or the connection is lost. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md#the-auto-connect-switch). |
+| Setting | Group | Type | Default | Effect |
+|---|---|---|---|---|
+| **Local UDP port** | **Communications** | Whole number | `47808` | The User Datagram Protocol (UDP) port that Profinity uses on this computer, from `1` to `65535`. `47808` is the standard BACnet/IP port. |
+| **Remote host** | **Communications** | Text | `127.0.0.1` | The IP address of the BACnet device. Required. The default is this computer, not the device, and Profinity sends every request to this address, so set it before you connect. |
+| **Device instance** | **Communications** | Whole number | `0` | The instance number that the device holds in its own Device object, from `0` to `4194302`. Set it even when the instance is `0`. |
+| **Poll interval (ms)** | **Communications** | Time | `1000` | How often Profinity reads the point map, in milliseconds, from `50` to `600000`. |
+| **Request timeout (ms)** | **Communications** | Time | `1000` | How long Profinity waits for the device to answer a request, in milliseconds, from `50` to `60000`. |
+| **Reconnect delay (ms)** | **Communications** | Time | `2000` | How long Profinity waits between connection attempts, in milliseconds, from `0` to `600000`. |
+| **Auto connect** | **Communications** | On or off | Off | Connects to the device when the profile loads, and keeps trying when the device is down or the connection is lost. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md#the-auto-connect-switch). |
 
 Every BACnet device holds a Device object, which records its identity, including its instance number.
 Each time Profinity connects, and again after a read fails, it reads the Device object at the **Remote host** and compares its instance number with **Device instance**.
 Profinity reads the device only while the two match, so a changed address never leads it to read another device.
 
-## Point map
+### Point map
 
 The point map lists the BACnet objects to read, and each row becomes one tag.
 For folders and **Browse**, refer to [Industrial protocol components](Industrial_Protocol_Components.md#point-map).
@@ -94,6 +96,14 @@ It writes to an object only when **Writable** is on for that row.
 !!! warning "Writing to a device"
     A write can change how the building plant behaves.
     Turn **Writable** on only for points that Profinity must control.
+
+## Dashboard
+
+The component dashboard shows the connection **STATUS**, whether the device is **CONNECTED**, the number of values read (**RECEIVED**), and the number written (**SENT**).
+Select **Connect / Disconnect** from the component's menu to start or stop polling.
+Viewing the dashboard needs the **Security administration** permission, as described in [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md).
+
+The point tags work like any other tag, so a [dashboard](../Dashboard/Dashboard_Component.md), a logger, a rule, or a script can use them.
 
 ## Example
 
@@ -129,14 +139,6 @@ Add it under `components:` in the `profile.yaml` file of the profile.
 Replace `DEVICE_IP_ADDRESS` with the IP address of your BACnet device and `DEVICE_INSTANCE` with its instance number.
 The other keys match the settings and point map columns in the tables on this page.
 The two points appear in the tag tree as `/Plant Room Controller/Points/SupplyTemperature` and `/Plant Room Controller/Points/TemperatureSetpoint`.
-
-## Dashboard
-
-The component dashboard shows the connection **STATUS**, whether the device is **CONNECTED**, the number of values read (**RECEIVED**), and the number written (**SENT**).
-Select **Connect / Disconnect** from the component's menu to start or stop polling.
-Viewing the dashboard needs the **Security administration** permission, as described in [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md).
-
-The point tags work like any other tag, so a [dashboard](../Dashboard/Dashboard_Component.md), a logger, a rule, or a script can use them.
 
 ## Troubleshooting
 

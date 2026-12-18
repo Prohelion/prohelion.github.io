@@ -67,13 +67,13 @@ On the TAG SFTP Logger, the **Settings** tab shows **Component identifier**, the
 
 The **Logger settings** group holds the settings in the following table, in this order on both loggers.
 
-| Setting | Type | Default | Purpose |
-|---|---|---|---|
-| **Update interval (seconds)** | Time | 10 | The seconds between writes. The value must be between 1 and 86400. The dialog refuses a value outside this range and shows "The field IntervalSec must be between 1 and 86400." Refer to [Logging modes](../Logging_Modes.md) for how each mode uses it. |
-| **Collections** | Choice | None | One or more [tag collections](../../Tags/Collections/index.md) to log. The picker shows display names (and group path); the profile stores the collection id. The logger needs at least one collection before it can start. |
-| **Auto connect** | On or off | On | Starts the logger when the profile loads. When it is off, select **Start Logger** from the component's menu. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
-| **Logging mode** | Choice | **Snapshot** | **Snapshot**, **On change** or **Everything**. Refer to [Logging modes](../Logging_Modes.md) for what each mode writes. |
-| **File format** | Choice | **CSV** | **CSV** or **JSON lines**. Refer to [File formats](#file-formats). |
+| Setting | Group | Type | Default | Effect |
+|---|---|---|---|---|
+| **Update interval (seconds)** | **Logger settings** | Time | 10 | The seconds between writes. The value must be between 1 and 86400. The dialog refuses a value outside this range and shows "The field IntervalSec must be between 1 and 86400." Refer to [Logging modes](../Logging_Modes.md) for how each mode uses it. |
+| **Collections** | **Logger settings** | Choice | None | One or more [tag collections](../../Tags/Collections/index.md) to log. The picker shows display names (and group path); the profile stores the collection id. The logger needs at least one collection before it can start. |
+| **Auto connect** | **Logger settings** | On or off | On | Starts the logger when the profile loads. When it is off, select **Start Logger** from the component's menu. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
+| **Logging mode** | **Logger settings** | Choice | **Snapshot** | **Snapshot**, **On change** or **Everything**. Refer to [Logging modes](../Logging_Modes.md) for what each mode writes. |
+| **File format** | **Logger settings** | Choice | **CSV** | **CSV** or **JSON lines**. Refer to [File formats](#file-formats). |
 
 **Rotate by** and the archive settings are on the **Rotation & archive** tab of both loggers, and [File logger rotation, archive, and SFTP settings](File_Logger_Rotation_Archive_and_SFTP.md) describes them with the remote server settings.
 

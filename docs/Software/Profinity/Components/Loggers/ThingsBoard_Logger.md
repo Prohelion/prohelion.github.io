@@ -49,7 +49,7 @@ You need the Data Relay licensed feature, the ThingsBoard Logger plugin installe
    The dialog closes and the component appears in the profile.
 7. Check that the component status shows **On**. If it shows **Error**, read the Profinity System Logs for the reason.
 
-## Add the component
+## Settings
 
 Only one ThingsBoard Logger can exist in a Profile.
 Add it from **ADD COMPONENT** (refer to [How to add a component to your profile](../../How_To_Guides/Add_Component_to_Profile.md)) and choose **ThingsBoard Logger** under **Loggers**.
@@ -62,7 +62,7 @@ The capture holds an example device ID, a masked access token, and a selected co
 <figcaption>ThingsBoard Logger settings</figcaption>
 </figure>
 
-| Setting | Group | Type | Default | Notes |
+| Setting | Group | Type | Default | Effect |
 |---|---|---|---|---|
 | **Name** | **Component identifier** | Text | ThingsBoard Logger | The name shown in the Profile. |
 | **ThingsBoard access token** | **Connection settings** | Secret | None | The access token for the device. Required, and stored encrypted. |
@@ -79,6 +79,19 @@ It connects out from the Profinity server to the ThingsBoard server in the **Ser
 No inbound port is needed.
 
 
+
+## Example
+
+This example is for illustration.
+It sends a snapshot of one tag collection to a ThingsBoard Cloud device every 60 seconds.
+Select **ADD COMPONENT**, then select **ThingsBoard Logger** in the **Loggers** group, and enter these values.
+
+- **ThingsBoard access token**: the access token of the device
+- **ThingsBoard device ID**: the device ID from ThingsBoard
+- **Server URL**: leave the default, `mqtts://mqtt.thingsboard.cloud:8883/`
+- **Logging mode**: **Snapshot**
+- **Update interval (seconds)**: `60`
+- **Collections**: one collection from the profile
 
 ## Troubleshooting
 

@@ -24,7 +24,7 @@ flowchart LR
 
 You need:
 
-- An edition with the **Industrial Protocols** licensed component group, and the OPC UA plugin installed, as described in [Install an industrial protocol plugin](Install_an_Industrial_Protocol_Plugin.md).
+- An edition with the **Industrial Protocols** licensed component group, and the OPC UA plugin installed, as described in [Install an industrial protocol plugin](Industrial_Protocol_Components.md#install-a-plugin).
 - The **Security administration** permission to view the component dashboard in step 5.
 
 1. Select **ADD COMPONENT**, then select **OPC UA Server** in the **Industrial Protocols** group.
@@ -45,15 +45,15 @@ The settings dialog has **Settings** and **Security** tabs, and every setting is
 <figcaption>OPC UA Server settings</figcaption>
 </figure>
 
-| Setting | Type | Default | Description |
-|---|---|---|---|
-| **Name** | Text | `OPC UA Server` | The name of the component. Must be unique within the profile. |
-| **Bind URL** | Text | `opc.tcp://127.0.0.1:4840/Profinity` | The address the server listens on, which is also the address clients connect to. Required, and must start with `opc.tcp://`. |
-| **Auto connect** | On or off | Off | Starts the server when the profile loads, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md#the-auto-connect-switch). |
-| **Trust all client certificates** | On or off | Off | When on, the server accepts any client certificate. When off, it refuses a certificate that is not in its `trusted` folder and stores it in `rejected`. Turn it on only on a trusted network. |
+| Setting | Group | Type | Default | Effect |
+|---|---|---|---|---|
+| **Name** | **Communications** | Text | `OPC UA Server` | The name of the component. Must be unique within the profile. |
+| **Bind URL** | **Communications** | Text | `opc.tcp://127.0.0.1:4840/Profinity` | The address the server listens on, which is also the address clients connect to. Required, and must start with `opc.tcp://`. |
+| **Auto connect** | **Communications** | On or off | Off | Starts the server when the profile loads, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md#the-auto-connect-switch). |
+| **Trust all client certificates** | **Communications** | On or off | Off | When on, the server accepts any client certificate. When off, it refuses a certificate that is not in its `trusted` folder and stores it in `rejected`. Turn it on only on a trusted network. |
 
 To change the settings later, select **Change Settings** from the component's menu.
-For where the server keeps its certificates, refer to [OPC UA certificates](OPC_UA_Certificates.md).
+For where the server keeps its certificates, refer to [OPC UA certificates](OPC_UA_Client.md#opc-ua-certificates).
 
 ## Tags
 
@@ -64,6 +64,11 @@ Each tag is a node whose NodeId is `ns=2;s=` followed by the tag's [tag tree pat
 The address space is read-only, so clients can view values and cannot change them.
 The server builds it when it starts, from the tags that are readable then, so a tag added to the profile later appears after the server restarts.
 A tag with no sample, or with a null value, reads as `BadNoData`.
+
+## Dashboard
+
+The dashboard shows the server **STATUS**, whether it is **LISTENING**, and the number of client requests **RECEIVED** and responses **SENT** since it last started listening.
+Viewing it needs the **Security administration** permission, as described in [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md).
 
 ## Example
 
@@ -99,13 +104,8 @@ To accept clients on other computers, replace the host in the **Bind URL**, for 
 
 The server certificate names the host in the **Bind URL**.
 When the server starts with a host that the certificate does not name, such as after you change the **Bind URL**, Profinity deletes the old certificate and its private key and creates new ones.
-To keep the old certificate, copy the `own` folder from the `opcua_pki` folder first, as described in [OPC UA certificates](OPC_UA_Certificates.md).
+To keep the old certificate, copy the `own` folder from the `opcua_pki` folder first, as described in [OPC UA certificates](OPC_UA_Client.md#opc-ua-certificates).
 Each client then refuses the new certificate until you trust it on the client.
-
-## Dashboard
-
-The dashboard shows the server **STATUS**, whether it is **LISTENING**, and the number of client requests **RECEIVED** and responses **SENT** since it last started listening.
-Viewing it needs the **Security administration** permission, as described in [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md).
 
 ## Troubleshooting
 
@@ -118,4 +118,4 @@ For the reason behind a failure, read the [Logs](../../Administration/Logs_Confi
 | A tag reads as `BadNoData` | The tag has no sample, or its value is null. | Check in **TAG EXPLORER** that the tag has a value. |
 | A client cannot write a value | The address space is read-only. | Change the value at its source in Profinity. |
 | A client refuses to connect after the **Bind URL** changes | Profinity created a new server certificate for the new host. | Trust the new certificate on the client. |
-| The server refuses a client certificate | The certificate is not in the server's `trusted` folder, so the server stored it in `rejected`. | Check the certificate, then move it from `rejected` to `trusted`, as described in [OPC UA certificates](OPC_UA_Certificates.md). |
+| The server refuses a client certificate | The certificate is not in the server's `trusted` folder, so the server stored it in `rejected`. | Check the certificate, then move it from `rejected` to `trusted`, as described in [OPC UA certificates](OPC_UA_Client.md#opc-ua-certificates). |

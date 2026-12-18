@@ -111,7 +111,7 @@ After you sign in, the Profinity homepage appears.
 ## Expose devices to the container
 
 Docker does not expose all devices to containers.
-SocketCAN is the Linux kernel's CAN interface, which Profinity can read natively when it runs in Docker, as described in [CAN bus adapters](../../Components/CAN_Bus_Protocols/CAN_Bus_Adapters/index.md).
+SocketCAN is the Linux kernel's CAN interface, which Profinity can read natively when it runs in Docker, as described in [CAN bus adapters](../../Components/CAN_Bus_Protocols/index.md).
 To use the host's SocketCAN interfaces, run the container on the host network.
 
 On a Linux host, remove the `#` from the `network_mode: host` line in the `docker-compose.yml` file from the installation steps, then run `docker compose up -d` again.

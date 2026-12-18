@@ -9,14 +9,29 @@ last_reviewed: 2026-12-17
 # Prohelion M48 Gen2 BMU
 
 The **Prohelion M48 Gen2 BMS** component connects Profinity to the Battery Management Unit (BMU) of an M48 Gen2, the second generation of the Prohelion 48 V Battery Management System (BMS).
-It sits in the **Battery Management Systems** group, and reads the BMU's CAN messages through a CAN adapter in the same profile, as shown on the [Prohelion BMU](index.md) page.
+It sits in the **Battery Management Systems** group, and reads the BMU's CAN messages through a CAN adapter in the same profile, as the diagram shows.
 
 Profinity monitors an M48 Gen2 and has no control of its pack.
 A charger dashboard with this BMU selected shows **Battery control limited**, and monitors the charger without controlling the charge.
 
+<figure markdown>
+```mermaid
+flowchart LR
+    subgraph Hardware["Hardware"]
+        BMU["M48 Gen2 BMU"]
+    end
+    Adapter["CAN adapter"]
+    subgraph Profinity["Profinity"]
+        Component["M48 Gen2 component"] --> Dashboard["BMU dashboard"]
+    end
+    BMU --> Adapter --> Component
+```
+<figcaption>The M48 Gen2 BMU sends CAN messages through a CAN adapter, the M48 Gen2 component in Profinity decodes them into tags, and the BMU dashboard shows them</figcaption>
+</figure>
+
 ## Quick start
 
-You need the **Modify components** permission, and a [CAN adapter](../../CAN_Bus_Protocols/CAN_Bus_Adapters/index.md) in the profile that connects to the BMU's CAN bus.
+You need the **Modify components** permission, and a [CAN adapter](../../CAN_Bus_Protocols/index.md) in the profile that connects to the BMU's CAN bus.
 
 1. Select **ADD COMPONENT**, then select **Prohelion M48 Gen2 BMS** in the **Battery Management Systems** group.
 2. Keep **Base address** at `0x600`, or enter the BMU's base address.
@@ -29,7 +44,7 @@ When you add the BMU, the **Add component** dialog shows **Component identifier*
 **Firmware configuration key** appears only after you add the BMU and select **Change Settings** from its menu, so it is not in the **Add component** dialog that the screenshot shows.
 
 <figure markdown>
-![The Add component dialog on its Settings tab, with the M48 Gen2 BMU settings in the Component identifier and Device settings groups](../../../images/bmu-m48-gen2-settings.png)
+![The M48 Gen2 BMU settings dialog on its Settings tab, with the Component identifier and Device settings groups](../../../images/bmu-m48-gen2-settings.png)
 <figcaption>M48 Gen2 BMU settings</figcaption>
 </figure>
 

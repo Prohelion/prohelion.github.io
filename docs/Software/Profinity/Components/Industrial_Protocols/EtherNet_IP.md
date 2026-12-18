@@ -16,8 +16,10 @@ It supports ControlLogix, CompactLogix, Micro800, PLC-5, and SLC controllers.
 <figure markdown>
 ```mermaid
 flowchart LR
-    PLC["Allen-Bradley PLC"]
-    subgraph Profinity
+    subgraph Hardware["Hardware"]
+        PLC["Allen-Bradley PLC"]
+    end
+    subgraph Profinity["Profinity"]
         Component["EtherNetIP PLC"] --> Tags
     end
     PLC --> Component
@@ -26,7 +28,7 @@ flowchart LR
 </figure>
 
 !!! info "Licence required"
-    The EtherNet/IP plugin requires the **Industrial Protocols** licensed component group, and [Install an industrial protocol plugin](Install_an_Industrial_Protocol_Plugin.md) explains how to obtain, install, and licence it.
+    The EtherNet/IP plugin requires the **Industrial Protocols** licensed component group, and [Install an industrial protocol plugin](Industrial_Protocol_Components.md#install-a-plugin) explains how to obtain, install, and licence it.
 
 Add an EtherNetIP PLC to your [Profile](../../Getting_Started/Profiles.md) from the **Industrial Protocols** group of the **AVAILABLE COMPONENTS** list, as described in [How to add a component to your profile](../../How_To_Guides/Add_Component_to_Profile.md).
 Add one component for each PLC you want to read.
@@ -37,7 +39,7 @@ The component does not browse the PLC's CIP objects to discover tags for you. On
 
 ## Quick start
 
-**You need** the **Industrial Protocols** licensed component group, as described in [Install an industrial protocol plugin](Install_an_Industrial_Protocol_Plugin.md), and network access to the PLC.
+**You need** the **Industrial Protocols** licensed component group, as described in [Install an industrial protocol plugin](Industrial_Protocol_Components.md#install-a-plugin), and network access to the PLC.
 
 1. Select **ADD COMPONENT**, then select **EtherNetIP PLC** in the **Industrial Protocols** group.
 2. On the **Communications** tab, set **Gateway** to the IP address of the PLC, or of the gateway module that the PLC sits behind. The default is `127.0.0.1`.
@@ -47,7 +49,7 @@ The component does not browse the PLC's CIP objects to discover tags for you. On
 6. If **Auto connect** is off, which is its default, switch the component on with the **Connect / Disconnect** menu action.
 7. On the component dashboard, check that **STATUS** shows **Connected** and **CONNECTED** is true, and that the tags under `Points` show values rather than bad quality.
 
-## Communications settings
+## Settings
 
 The settings dialog has **Settings**, **Communications**, **Points**, and **Security** tabs.
 **Name** is in the **Component identifier** group of the **Settings** tab, with **Tag tree path**, and must be unique within the profile.
@@ -60,15 +62,15 @@ Every other setting is in the **Communications** group of the **Communications**
 <figcaption>EtherNetIP PLC communications settings</figcaption>
 </figure>
 
-| Setting | Type | Default | Description |
-|---|---|---|---|
-| **Gateway** | Text | `127.0.0.1` | The IP address of the PLC, or of the gateway module that the PLC sits behind. Required. |
-| **CIP path** | Text | `1,0` | The route to the PLC's central processing unit (CPU), as comma-separated values. |
-| **PLC kind** | Choice | `ControlLogix` | The family of PLC: `ControlLogix`, `CompactLogix`, `Micro800`, `PLC-5` or `SLC`. |
-| **Poll interval (ms)** | Time | `1000` | How often Profinity reads the point map, in milliseconds. Between `50` and `600000`. |
-| **Request timeout (ms)** | Time | `1000` | How long Profinity waits for the PLC to answer a request, in milliseconds. Between `50` and `60000`. |
-| **Reconnect delay (ms)** | Time | `2000` | How long Profinity waits between connection attempts, in milliseconds. Between `0` and `600000`. |
-| **Auto connect** | On or off | Off | Connects to the PLC automatically when the profile loads. Off by default, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md#the-auto-connect-switch). |
+| Setting | Group | Type | Default | Effect |
+|---|---|---|---|---|
+| **Gateway** | **Communications** | Text | `127.0.0.1` | The IP address of the PLC, or of the gateway module that the PLC sits behind. Required. |
+| **CIP path** | **Communications** | Text | `1,0` | The route to the PLC's central processing unit (CPU), as comma-separated values. |
+| **PLC kind** | **Communications** | Choice | `ControlLogix` | The family of PLC: `ControlLogix`, `CompactLogix`, `Micro800`, `PLC-5` or `SLC`. |
+| **Poll interval (ms)** | **Communications** | Time | `1000` | How often Profinity reads the point map, in milliseconds. Between `50` and `600000`. |
+| **Request timeout (ms)** | **Communications** | Time | `1000` | How long Profinity waits for the PLC to answer a request, in milliseconds. Between `50` and `60000`. |
+| **Reconnect delay (ms)** | **Communications** | Time | `2000` | How long Profinity waits between connection attempts, in milliseconds. Between `0` and `600000`. |
+| **Auto connect** | **Communications** | On or off | Off | Connects to the PLC automatically when the profile loads. Off by default, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md#the-auto-connect-switch). |
 
 Profinity sends the **CIP path** to the PLC as you enter it:
 
@@ -80,7 +82,7 @@ Profinity sends the **CIP path** to the PLC as you enter it:
 
 With **Auto connect** on, Profinity keeps trying to connect when the PLC is down at start and after a connection is lost, as described in [Connections and reconnecting](../Connections_and_Reconnecting.md). With **Auto connect** off, it connects only after you switch the component on.
 
-## Point map
+### Point map
 
 The point map lists the PLC tags to read.
 Each row becomes one tag.
@@ -111,6 +113,15 @@ Each row reads one element of the size given for its data type.
 
 !!! warning "Writing to a PLC"
     A write can change the controlled process, so turn **Writable** on only for tags that Profinity must set.
+
+## Dashboard
+
+The component dashboard shows the connection **STATUS** and whether the PLC is **CONNECTED**.
+It also shows the number of values read (**RECEIVED**) and values written (**SENT**).
+Use the **Connect / Disconnect** menu action to start or stop polling manually.
+Viewing the dashboard requires the **Security administration** permission, described under [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md).
+
+Polled values behave like any other tag, so they can be shown on a [dashboard](../Dashboard/Dashboard_Component.md), logged, watched by a rule, or read by a script.
 
 ## Example
 
@@ -144,20 +155,11 @@ Add it under `components:` in the `profile.yaml` file of the profile.
 ```
 
 Replace `PLC_IP_ADDRESS` with the IP address of your PLC.
-Each value is a setting from the [Communications settings](#communications-settings) or a column from the [Point map](#point-map).
+Each value is a setting from the [Settings](#settings) or a column from the [Point map](#point-map).
 The `tagName` value is the **PLC tag** column.
 Profinity fills in a missing or duplicate `id`, and a missing `tagTreeParentPath` (set to `/`), when it loads the profile, so you can leave them out. `type` names the component kind, so keep it as shown.
 
-## Dashboard
-
-The component dashboard shows the connection **STATUS** and whether the PLC is **CONNECTED**.
-It also shows the number of values read (**RECEIVED**) and values written (**SENT**).
-Use the **Connect / Disconnect** menu action to start or stop polling manually.
-Viewing the dashboard requires the **Security administration** permission, described under [Roles and permissions](../../Administration/Users_and_Access/Roles_and_Permissions.md).
-
-Polled values behave like any other tag, so they can be shown on a [dashboard](../Dashboard/Dashboard_Component.md), logged, watched by a rule, or read by a script.
-
-## If a point shows bad quality
+## Troubleshooting
 
 If a point cannot be read, its tag is marked as bad quality.
 Check the usual causes in this table before reading the [Log](../../Administration/Logs_Config.md) for the reason.

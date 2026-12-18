@@ -13,7 +13,21 @@ A Prohelion Battery Management Unit (BMU) in the same Profile then charges the p
 It sits in the **Chargers & Power Supplies** group.
 Profinity sends the supply Standard Commands for Programmable Instruments (SCPI) commands over a Transmission Control Protocol (TCP) connection.
 Its default limits match the 32 V, 3.2 A output of one SPD3303X-E channel.
-To compare it with the other chargers, refer to [Charger components](Charger_Components.md).
+To compare it with the other chargers, refer to [Chargers and power supplies](index.md).
+
+<figure markdown>
+```mermaid
+flowchart LR
+    subgraph Profinity["Profinity"]
+        BMU["Prohelion BMU"] --> Component["Siglent Power Supply"]
+    end
+    subgraph Hardware["Hardware"]
+        Supply["Siglent supply"]
+    end
+    Component --> Supply
+```
+<figcaption>The Prohelion BMU supplies pack data to the Siglent Power Supply component in Profinity, which sends charge commands to the supply over TCP</figcaption>
+</figure>
 
 <figure markdown>
 ![Close-up of a two-channel power supply display: CH1 set to 32.00 V with 31.99 V and 0.00 A output, and CH2 set to 12.00 V with 12.00 V and 0.42 A output, both switched on.](../../images/SiglentCharger.png)
@@ -60,11 +74,16 @@ The settings dialog shows **Component identifier**, with the component's **Name*
 | **Reconnect delay (ms)** | **Charger communications** | Time | `5000` | The milliseconds between connection attempts, from 500 to 600000. Shown when **Auto reconnect** is on. |
 | **Charger voltage limit** | **Charger current / voltage limits** | Decimal number | `32` | The maximum voltage, in volts, that the channel can output, from 1 to 1000. Required. |
 | **Charger current limit** | **Charger current / voltage limits** | Decimal number | `3.2` | The maximum current, in amps, that the channel can output, from 1 to 1000. Required. |
-| **Charger power limit** | **Charger current / voltage limits** | Decimal number | `102` | The maximum power, in watts, that the channel can output, from 1 to 1000000. Refer to [How the limits combine](Supply_Limits.md#how-the-limits-combine). Required. |
+| **Charger power limit** | **Charger current / voltage limits** | Decimal number | `102` | The maximum power, in watts, that the channel can output, from 1 to 1000000. Refer to [How the limits combine](index.md#how-the-limits-combine). Required. |
 
-The **Supply current / voltage limits** group is the same on every charger, and [Supply limits](Supply_Limits.md) describes it.
+The **Supply current / voltage limits** group is the same on every charger, and [Supply limits](index.md#supply-limits) describes it.
 
-## Dashboard and tags
+## Tags
+
+The component publishes the tags every charger publishes, listed in [Chargers and power supplies](index.md#tags-every-charger-publishes).
+It also publishes `Properties/IsConnected`, which is true while Profinity is connected to the supply.
+
+## Dashboard
 
 Profinity reads the output voltage and current of the channel whenever its output is on.
 The **Charge Current (Amps)** chart therefore also shows a charge started from the front panel of the supply.
@@ -76,9 +95,6 @@ The lamps under **Charger status** show the state of the supply.
 | **COMMUNICATIONS** and **AC SUPPLY** | Green while Profinity is connected to the supply, and off while it is disconnected. |
 | **TEMPERATURE** | Always pale, because the supply reports no temperature to Profinity. |
 | **DC OUTPUT** | Off outside a charge. During a charge, green while the channel delivers the current Profinity asks for, and red when the channel delivers none. |
-
-The component publishes the tags every charger publishes, listed in [Charger components](Charger_Components.md#tags-every-charger-publishes).
-It also publishes `Properties/IsConnected`, which is true while Profinity is connected to the supply.
 
 ## Example
 

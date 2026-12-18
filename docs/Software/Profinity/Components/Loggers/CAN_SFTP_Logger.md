@@ -15,22 +15,19 @@ It writes the same files as the [CAN File Logger](CAN_File_Logger.md), which des
 <figure markdown>
 ```mermaid
 flowchart LR
-    Adapter["CAN adapter"] --> Logger["CAN SFTP Logger"] --> Server["SFTP server"]
+    subgraph Hardware["Hardware"]
+        Adapter["CAN adapter"]
+    end
+    subgraph Profinity["Profinity"]
+        Logger["CAN SFTP Logger"]
+    end
+    subgraph Server["SFTP server"]
+        Files["Log files"]
+    end
+    Adapter --> Logger --> Files
 ```
-<figcaption>The CAN SFTP Logger writes the messages that pass through a CAN adapter to log files, and uploads each finished file to an SFTP server</figcaption>
+<figcaption>The CAN SFTP Logger in Profinity takes the messages from the CAN adapter and sends each finished log file to an SFTP server</figcaption>
 </figure>
-
-## When the logger sends files
-
-The logger writes to a file on the computer that runs Profinity, and uploads each finished file.
-A file finishes when it rotates.
-If the logger stops before a file finishes, it uploads that file the next time it starts.
-**Rotate by** defaults to **No rotation**.
-To have the logger send files while it runs, set **Rotate by** to **Time** or **File size** on the **Rotation & archive** tab.
-
-After a file uploads, the logger deletes its local copy.
-If an upload fails, the file stays in the `archive` folder beneath the logger's folder in `can_bus_logs`, and **STATUS** shows **Error** until the next upload succeeds or the logger restarts.
-Refer to the [artefacts directory](../../Installation/Artifacts_Directory.md) for where `can_bus_logs` sits on each platform.
 
 ## Quick start
 
@@ -65,6 +62,18 @@ This table covers the rest of the **Settings** tab.
 | **Update interval (seconds)** | **Logger settings** | Time | `10` | How often the logger checks whether a file is due to rotate by time, from 1 to 86400 seconds. The logger writes each message as it arrives, whatever the interval. |
 | **Auto connect** | **Logger settings** | On or off | On | Starts the logger when the profile loads. When it is off, select **Start Logger** from the component's menu. Refer to [Connections and reconnecting](../Connections_and_Reconnecting.md). |
 | **File format** | **Logger settings** | Choice | **Prohelion** | The layout of each line, **Prohelion** or **Tritium**, as described in [File formats](CAN_File_Logger.md#file-formats). |
+
+## When the logger sends files
+
+The logger writes to a file on the computer that runs Profinity, and uploads each finished file.
+A file finishes when it rotates.
+If the logger stops before a file finishes, it uploads that file the next time it starts.
+**Rotate by** defaults to **No rotation**.
+To have the logger send files while it runs, set **Rotate by** to **Time** or **File size** on the **Rotation & archive** tab.
+
+After a file uploads, the logger deletes its local copy.
+If an upload fails, the file stays in the `archive` folder beneath the logger's folder in `can_bus_logs`, and **STATUS** shows **Error** until the next upload succeeds or the logger restarts.
+Refer to the [artefacts directory](../../Installation/Artifacts_Directory.md) for where `can_bus_logs` sits on each platform.
 
 ## Troubleshooting
 

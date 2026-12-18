@@ -65,7 +65,7 @@ Refer to [Send / receive CAN bus messages](../../../../CAN_Utilities/Send_Receiv
 |--------|----------|------------|---------|
 | GET | `/api/v2/CAN` | **View CAN data** | Returns the latest copy of every packet, as a `received` object and a `sent` object, each keyed by CAN ID as a decimal number. |
 | GET | `/api/v2/CAN/{canId}` | **View CAN data** | Returns the latest received packet with that CAN ID. |
-| GET | `/api/v2/CAN/Status` | **View CAN data** | Reports whether a [CAN bus adapter](../../../../Components/CAN_Bus_Protocols/CAN_Bus_Adapters/index.md) is connected, and what the connected adapters support. |
+| GET | `/api/v2/CAN/Status` | **View CAN data** | Reports whether a [CAN bus adapter](../../../../Components/CAN_Bus_Protocols/index.md) is connected, and what the connected adapters support. |
 
 ### `GET /api/v2/CAN`
 

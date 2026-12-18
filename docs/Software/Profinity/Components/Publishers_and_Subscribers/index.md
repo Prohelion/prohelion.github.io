@@ -17,9 +17,9 @@ You can show those tags on a [dashboard](../../Customising_Profinity/Dashboards/
 |---|---|---|---|
 | [MQTT Publisher](MQTT_Publisher.md) | Out of Profinity | A Message Queuing Telemetry Transport (MQTT) broker, in JSON or Sparkplug B format. Sparkplug B is an MQTT payload format for industrial data. | Other systems already subscribe to a broker for your data. |
 | [Webhook Publisher](Webhook_Publisher.md) | Out of Profinity | An HTTP or HTTPS address, with an HTTP POST and a JSON payload | The consumer is an ordinary web service rather than a broker. |
-| [MQTT Subscriber](MQTT_Subscriber/index.md) | Into Profinity | A Sparkplug B namespace on an MQTT broker | The data comes from an external edge node, gateway, or industrial IoT platform. |
+| [MQTT Subscriber](MQTT_Subscriber.md) | Into Profinity | A Sparkplug B namespace on an MQTT broker | The data comes from an external edge node, gateway, or industrial IoT platform. |
 
-For the Sparkplug messages and metric types that the MQTT Subscriber applies, refer to [MQTT Subscriber Sparkplug behaviour](MQTT_Subscriber/MQTT_Subscriber_Sparkplug_Behaviour.md).
+For the Sparkplug messages and metric types that the MQTT Subscriber applies, refer to [MQTT Subscriber Sparkplug behaviour](MQTT_Subscriber.md#sparkplug-behaviour).
 
 All three components have **Auto connect** on by default.
 The data format and the retry behaviour differ.
@@ -42,4 +42,4 @@ To share tags between two Profinity instances, use [Tag Relay](../Tag_Relays/ind
 The two publishers share the **Logging mode** setting, described in [Logging modes](../Logging_Modes.md).
 Each needs at least one selected collection, and every selected collection must exist in the profile, before it can start.
 
-To set one up, refer to [MQTT Publisher](MQTT_Publisher.md), [Webhook Publisher](Webhook_Publisher.md) or [MQTT Subscriber](MQTT_Subscriber/index.md).
+To set one up, refer to [MQTT Publisher](MQTT_Publisher.md), [Webhook Publisher](Webhook_Publisher.md) or [MQTT Subscriber](MQTT_Subscriber.md).

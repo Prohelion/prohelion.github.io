@@ -21,9 +21,9 @@ flowchart LR
     subgraph Profinity["Profinity"]
         Collections["Tag collections"] --> Prom["Prometheus Logger"]
     end
-    Prometheus["Prometheus server"] -- "scrapes" --> Prom
+    Prom --> Prometheus["Prometheus server"]
 ```
-<figcaption>The Prometheus Logger serves the selected tag collections, and a Prometheus server calls Profinity to read the latest values</figcaption>
+<figcaption>The Prometheus Logger serves the selected tag collections, and a Prometheus server calls Profinity to read the latest values, so the arrow shows the direction the data travels</figcaption>
 </figure>
 
 ## Quick start

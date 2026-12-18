@@ -18,25 +18,21 @@ The [Solar Charge Controllers by Elmar](../../../../Solar_Charge_Controllers/ind
 <figure markdown>
 ```mermaid
 flowchart LR
-    subgraph Device["Elmar Solar MPPT"]
-        MPPT["CAN messages"]
+    subgraph Hardware["Hardware"]
+        Device["Elmar Solar MPPT"]
     end
     Adapter["CAN adapter"]
-    subgraph Profile["Profile"]
-        Component["MPPT component"]
-        Dashboard["MPPT dashboard"]
-        DBC["DBC view"]
+    subgraph Profinity["Profinity"]
+        Component["MPPT component"] --> Dashboard["MPPT dashboard"]
     end
-    MPPT --> Adapter --> Component
-    Component --> Dashboard
-    Component --> DBC
+    Device --> Adapter --> Component
 ```
-<figcaption>The Elmar Solar MPPT sends CAN messages through a CAN adapter, the MPPT component in the Profile decodes them into tags for the MPPT dashboard, and the same raw data is available in the DBC view</figcaption>
+<figcaption>The Elmar Solar MPPT sends CAN messages through a CAN adapter, the MPPT component in Profinity decodes them into tags, and the MPPT dashboard shows those tags</figcaption>
 </figure>
 
 ## Quick start
 
-You need the **Modify components** permission to add the component. The Elmar Solar MPPT must send its CAN messages on a CAN network that the Profinity host reads through a [CAN adapter](../CAN_Bus_Protocols/CAN_Bus_Adapters/index.md) in the Profile. The component shows only the messages it receives from that network.
+You need the **Modify components** permission to add the component. The Elmar Solar MPPT must send its CAN messages on a CAN network that the Profinity host reads through a [CAN adapter](../CAN_Bus_Protocols/index.md) in the Profile. The component shows only the messages it receives from that network.
 
 1. Select **ADD COMPONENT**, then select **Elmar Solar MPPT** in the **MPPTs** group.
 2. Set **Base address** to the CAN address of the MPPT, as described in the [Elmar MPPT DBC](../../../../Solar_Charge_Controllers/DBC.md). The default is `0x300`.

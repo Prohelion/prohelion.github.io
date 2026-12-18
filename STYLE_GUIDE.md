@@ -49,10 +49,20 @@ Where a reader needs two types, link between two pages instead of combining them
 
 Keep one job on as few pages as it needs. A procedure of about five steps or fewer is a section of the task it belongs to, not a page of its own, and a reader should not have to open a chain of pages to finish one job. Give a procedure its own page only when several pages link to it, or when it is long enough to need its own headings.
 
+The same applies to every page, not only procedures. A page of about 70 lines or fewer that has one parent is a section of that parent. This covers a settings reference, a protocol note, a limits table, a setup procedure and a second landing page for the same group. Give such content its own page only when several other pages link to it and each needs it whole, or when it is long enough to need its own headings. Two pages never share a title, and a page typed `index` holds links and one short paragraph, not content. Content that explains or looks things up belongs on a `concept` or `reference` page, or in a section of the page it serves.
+
 Page shapes are maximums, not minimums. Use only the parts a page needs, in the order shown, and leave out any part that would be one line long or empty. A short page is better than a padded one. Prerequisites and a check that it worked are always required, but on a short task they are a sentence in the introduction and a sentence after the last step, not headings.
 
 - **Task:** outcome in one sentence; prerequisites and permissions; numbered steps, one action each, with the expected result; how to verify it worked; the three most likely failures and their fixes (only where there are real ones); related pages (only where they add something the body has not already linked).
-- **Component:** what it does and its category; a diagram of where it sits in the data flow; a quick start with the minimum configuration; a settings table (name, type, default, effect) with one screenshot of the component's settings dialog, because every component has settings and every component page documents them; tags produced or consumed; an example configuration; troubleshooting; related components.
+- **Component:** every component page has the same sections in the same order, so a reader who has used one can find things on any other, and `npm run lint-docs` checks it. Open with what the component does and its category, then a diagram of where it sits in the data flow, then these `##` sections:
+    1. **Quick start**, the minimum configuration.
+    2. **Settings**, one sentence naming the groups the dialog shows, one screenshot of the dialog, then a table with the columns **Setting**, **Group**, **Type**, **Default** and **Effect**. A required setting says "Required." in its **Effect** cell, and there is no **Required** column. A protocol component puts its **Point map** under Settings as a `###` heading. Fields that need a group of their own go under `###` headings, still inside Settings.
+    3. **Tags**, the tags produced or consumed (only where the component has its own).
+    4. **Dashboard**, the dashboard it ships with (only where there is one). It follows Tags and is never merged with it.
+    5. **Example**, a configuration the reader can copy.
+    6. **Troubleshooting**, a table with the columns **What you see**, **Cause** and **What to do**. The heading is always "Troubleshooting".
+
+  Page-specific sections, such as **Payload formats** or **What is stored**, sit between Settings and Example. Related components are linked in the closing sentence, not under a heading of their own. Sibling components, such as every BMU model or every charger, use the same sections and the same diagram shape. A page may leave out an optional section, and it does not rename one.
 - **Concept:** what it is in two sentences; why it exists and when to use it; how it works, with a diagram; how it relates to other parts of Profinity; where to go next.
 - **Tutorial:** what the reader will have at the end, shown first; time needed and prerequisites; a single path with no branches; a checkpoint after each stage; what to try next.
 - **Reference:** a one-line description, then complete entries in a consistent format, grouped logically.
@@ -275,10 +285,11 @@ These decisions come from the product owners. Apply them without asking again.
 - Capture product screenshots and tutorial clips with the capture tool in the Profinity code repository (`tools/docs-screenshots`, stills in `manifest.json` and clips in `clips.json`), so every image is taken the same way and can be taken again, and add one to the docs only after a person approves it on the tool's review page. The tool uses a 1400 by 900 viewport at a device scale factor of 2, the light colour scheme, and the Example Profile with its demo data. A screen the tool cannot reach is listed in the manifest as a manual item and captured by hand at the same settings. A screenshot shows no real passwords, tokens, licence keys, customer names or personal data.
 - Every component page has one screenshot of the component's settings dialog on its **Settings** tab, placed with the settings table. Lay the **Settings** section out as `docs/Software/Profinity/Components/Loggers/Prometheus_Logger.md` does: one sentence naming the groups the dialog shows, then the screenshot in a `<figure>` with a short caption, then a table with the columns **Setting**, **Group**, **Type**, **Default** and **Effect**. One screenshot covers the dialog, so a component's other tabs, such as **Security**, need their own only where the page documents them. Where several component types share one settings page, that page carries the screenshot and each component page links to it.
 - Do not carry information by colour alone.
-- Concept and component pages include a diagram of where the subject sits in the data flow. Sibling pages in the same category reuse the same diagram shape, so readers can compare them.
+- Concept and component pages include a diagram of where the subject sits in the data flow. Pages that share a data flow reuse the same diagram shape, so readers can compare them. The menu group does not decide the shape: a battery management unit, a motor controller, and a maximum power point tracker that all arrive over CAN use one diagram.
 - Draw diagrams as Mermaid, not as image files. Mermaid is enabled in `mkdocs.yml`, so a diagram is plain text in the page, reviewed in a pull request and edited like any other content. Use an image only for a screenshot of the product, or for a drawing Mermaid cannot express.
 - Wrap a Mermaid diagram in the same `figure` and `figcaption` as an image. A Mermaid diagram has no alt text, so the caption states what the diagram shows, and the surrounding text states the flow in a sentence.
 - Show where each part runs by grouping nodes in a `subgraph` titled with the place, such as "Publishing instance", "MQTT server" or "Receiving instance". Draw the arrows between nodes, not between groups.
+- When the diagram shows a physical device and Profinity, put each in its own subgraph, titled `Hardware` and `Profinity`. Pages with the same data flow use this same shape, and only the names inside the boxes change. A CAN adapter that links a device to Profinity sits between the boxes. When the adapter is the hardware the component reads, as on a CAN logger, the adapter is the node in the Hardware box. A link that is only a protocol, such as TCP, is named in the caption, not on an arrow. Data that Profinity reads flows from the Hardware box into the Profinity box. Commands that Profinity sends flow from the Profinity box to the Hardware box. A software place that is not a physical device, such as a broker, a database, or another Profinity instance, keeps a subgraph titled with that place.
 - Keep diagrams narrow. Mermaid shrinks a diagram to fit the page width, so a wide diagram ends up with small, hard-to-read text. Use a left-to-right `flowchart` of five or fewer nodes in one row, with labels of one to three words that match the names the reader sees in the product, and no labels on the arrows. Put the trigger, format or condition in the caption and the text around the diagram. Use top-to-bottom (`flowchart TB`) when one node fans out to several, and split a diagram that needs more than about eight nodes.
 - Do not put colour, styling or click handlers in a diagram. Its colours (white nodes with black text and outline, black arrows, grey group boxes) come from the site stylesheet, so every diagram looks the same and a change is made in one place.
 
@@ -298,6 +309,25 @@ flowchart LR
     Publisher --> Broker --> Subscriber
 ```
 <figcaption>The MQTT Publisher in the publishing instance sends tag collections to the broker on an MQTT server, and the broker delivers them to every subscriber in the receiving instance</figcaption>
+</figure>
+````
+
+A device Profinity monitors over CAN uses the two boxes, with the CAN adapter between them. A device Profinity polls uses the same boxes and connects the device straight to the component. A charger draws the Profinity box on the left and the Hardware box on the right.
+
+````markdown
+<figure markdown>
+```mermaid
+flowchart LR
+    subgraph Hardware["Hardware"]
+        Device["WaveSculptor"]
+    end
+    Adapter["CAN adapter"]
+    subgraph Profinity["Profinity"]
+        Component["WaveSculptor component"] --> Dashboard["WaveSculptor dashboard"]
+    end
+    Device --> Adapter --> Component
+```
+<figcaption>The WaveSculptor sends CAN messages through a CAN adapter, the WaveSculptor component in Profinity decodes them into tags, and the WaveSculptor dashboard shows those tags</figcaption>
 </figure>
 ````
 
@@ -475,7 +505,7 @@ Never guess a default, a permission name, a limit, a UI label, a file location o
 - Confirm the page reads as a user guide: no source-code names, internal plan or ticket references, or design-history commentary (see 2.8)
 - Confirm the page has one type, follows that type's shape, and states its purpose in the first sentence (see Page types and templates)
 - Read the page aloud and remove structure it does not need (see 2.6a)
-- Confirm each Mermaid diagram renders on the built page, and that its caption and the text around it state what it shows
+- Confirm each Mermaid diagram renders on the built page, and that its caption and the text around it state what it shows. A diagram of a physical device uses the Hardware and Profinity boxes, and pages with the same data flow use the same shape (see Images and diagrams)
 - Confirm every fact on the page has one authoritative home and is linked rather than copied, except for a few shared settings, as section 2.9 describes
 - Run the mkdocs build and spellcheck, and `scripts/verify-2.3-doc-urls.js`, with no new warnings
 - Add genuine product terms to the spellcheck word list instead of rewording around them
