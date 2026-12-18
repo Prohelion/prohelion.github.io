@@ -1,5 +1,9 @@
 nav:
     - index.md
-    - CAN_Bus_Adapter_Settings.md
-    - CAN_Bus_Adapter_Troubleshooting.md
+    - Tritium_CAN_to_Ethernet_Bridge.md
     - Virtual_CAN_Adapter.md
+    - SocketCANd_Adapter.md
+    - Peak_CAN_Adapter.md
+    - Peak_CAN_FD_Adapter.md
+    - Ewert_CANdapter.md
+    - SocketCAN_Adapter.md
