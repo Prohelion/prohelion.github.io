@@ -39,6 +39,11 @@ You need the **Modify components** permission.
 
 Its settings dialog groups the settings under **Component identifier**, **Peak PCAN Settings**, and **Peak PCAN FD settings**.
 
+<figure markdown>
+![The Peak Systems CANFD Adapter settings dialog on its Settings tab, showing the Component identifier, Peak PCAN Settings, and Peak PCAN FD settings groups](../../images/peak-can-fd-adapter-settings.png)
+<figcaption>Peak Systems CANFD Adapter settings</figcaption>
+</figure>
+
 | Setting | Group | Type | Default | Effect |
 |---|---|---|---|---|
 | **Name** | **Component identifier** | Text | `Peak Systems CANFD Adapter` | The name of the adapter, which must be unique in the profile, ignoring capitals. Required. |

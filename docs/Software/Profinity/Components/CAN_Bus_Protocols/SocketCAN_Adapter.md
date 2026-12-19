@@ -40,6 +40,11 @@ You need the **Modify components** permission.
 
 Its settings dialog groups the settings under **Component identifier** and **Socket CAN settings**.
 
+<figure markdown>
+![The SocketCAN Adapter settings dialog on its Settings tab, showing the Component identifier and Socket CAN settings groups](../../images/socketcan-adapter-settings.png)
+<figcaption>SocketCAN Adapter settings</figcaption>
+</figure>
+
 | Setting | Group | Type | Default | Effect |
 |---|---|---|---|---|
 | **Name** | **Component identifier** | Text | `SocketCAN Adapter` | The name of the adapter, which must be unique in the profile, ignoring capitals. Required. |
