@@ -39,6 +39,11 @@ You need the **Modify components** permission.
 
 Its settings dialog groups the settings under **Component identifier**, **Socket CAN settings**, and **Network connection settings**.
 
+<figure markdown>
+![The SocketCANd Adapter settings dialog on its Settings tab, showing the Component identifier, Socket CAN settings, and Network connection settings groups](../../images/socketcand-adapter-settings.png)
+<figcaption>SocketCANd Adapter settings</figcaption>
+</figure>
+
 | Setting | Group | Type | Default | Effect |
 |---|---|---|---|---|
 | **Name** | **Component identifier** | Text | `SocketCANd Adapter` | The name of the adapter, which must be unique in the profile, ignoring capitals. Required. |

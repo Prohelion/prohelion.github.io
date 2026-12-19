@@ -40,6 +40,11 @@ You need the **Modify components** permission.
 
 Its settings dialog groups the settings under **Component identifier** and **Peak PCAN Settings**.
 
+<figure markdown>
+![The Peak Systems CAN Adapter settings dialog on its Settings tab, showing the Component identifier and Peak PCAN Settings groups](../../images/peak-can-adapter-settings.png)
+<figcaption>Peak Systems CAN Adapter settings</figcaption>
+</figure>
+
 | Setting | Group | Type | Default | Effect |
 |---|---|---|---|---|
 | **Name** | **Component identifier** | Text | `Peak Systems CAN Adapter` | The name of the adapter, which must be unique in the profile, ignoring capitals. Required. |

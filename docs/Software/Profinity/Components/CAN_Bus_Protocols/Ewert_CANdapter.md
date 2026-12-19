@@ -39,6 +39,11 @@ You need the **Modify components** permission.
 
 Its settings dialog groups the settings under **Component identifier** and **Ewert Candapter Settings**.
 
+<figure markdown>
+![The Ewert CANdapter settings dialog on its Settings tab, showing the Component identifier and Ewert Candapter Settings groups](../../images/ewert-candapter-settings.png)
+<figcaption>Ewert CANdapter settings</figcaption>
+</figure>
+
 | Setting | Group | Type | Default | Effect |
 |---|---|---|---|---|
 | **Name** | **Component identifier** | Text | `Ewert CANdapter` | The name of the adapter, which must be unique in the profile, ignoring capitals. Required. |
